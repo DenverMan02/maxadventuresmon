@@ -112,6 +112,10 @@ The following Pokémon have been confirmed as dexited:
 - Kyogre
 - Rayquaza
 
+### Unova dragon
+
+- Kyurem
+
 ### Mythicals
 
 - Darkrai
@@ -123,4 +127,4 @@ The following Pokémon have been confirmed as dexited:
 - Phione
 - Celebi
 
-**Current dexit total: 36 Pokémon.**
+**Current dexit total: 37 Pokémon.**
