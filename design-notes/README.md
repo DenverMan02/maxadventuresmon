@@ -32,6 +32,28 @@ This folder collects the game's design decisions and mechanics. Treat confirmed 
 
 - The game includes both Dynamax and Z-Moves.
 - A Pokémon holding a Z-Crystal cannot Dynamax. These mechanics are mutually exclusive for that Pokémon.
+- The Light Trio have an anti-Z-Move perk on their designated signature moves: when one of these moves targets a Pokémon that is currently attempting to use a Z-Move, it receives infinite priority and resolves first. This does not directly cancel the Z-Move; if the target survives, its Z-Move can still proceed.
+  - Solgaleo: Sunsteel Strike.
+  - Lunala: Moongeist Beam.
+  - Necrozma: Photon Geyser and Prismatic Laser.
+
+## Special forms and transformations
+
+- Ultra Burst forms are activated using Z-Crystals.
+- The following forms are treated as Ultra Bursts, converting the corresponding Z-Mega concepts:
+  - Ultra Lucario.
+  - Ultra Garchomp.
+  - Ultra Absol.
+- Ultra Zygarde is also included as a special form, based on Mega Zygarde.
+- Zacian and Zamazenta each have a signature Z-Move. Using the move transforms them into their respective Crowned forms, and they remain in those forms until the Z-Move has been fully used.
+- Eternatus can temporarily transform into a nerfed Eternamax form.
+- Mega Froslass is converted into a Gigantamax form.
+
+## Gigantamax and Dynamax interactions
+
+- All Gigantamax forms gain +50 base HP, since many of them are otherwise downgrades.
+- Dynamaxed Calyrex is immune to the perk that causes moves to deal double damage to Dynamaxed Pokémon.
+- This Calyrex exception is lore-informed: Calyrex's Dynamax uses a different, blue energy. Zacian's, Zamazenta's, and Eternatus's anti-Dynamax moves were made to counter Eternatus's Dynamax, not Calyrex's.
 
 ## Co-op
 
