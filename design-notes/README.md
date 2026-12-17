@@ -58,3 +58,48 @@ This folder collects the game's design decisions and mechanics. Treat confirmed 
 ## Co-op
 
 - Co-op expeditions are possible only in expeditions where the player already has ally trainers.
+
+## Dexit list
+
+The following Pokémon have been confirmed as dexited:
+
+### Paldea
+
+- Koraidon
+- Miraidon
+- Terapagos
+- Okidogi
+- Munkidori
+- Fezandipiti
+
+### Regis
+
+- Regirock
+- Regice
+- Registeel
+- Regigigas
+- Regieleki
+- Regidrago
+
+### Forces of Nature (Genies)
+
+- Tornadus
+- Thundurus
+- Landorus
+- Enamorus
+
+### Swords of Justice
+
+- Cobalion
+- Terrakion
+- Virizion
+- Keldeo
+
+### Eon duo and other individual cuts
+
+- Latias
+- Latios
+- Darkrai (Mythical)
+- Cresselia
+
+**Current dexit total: 24 Pokémon.**
