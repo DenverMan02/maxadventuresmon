@@ -107,4 +107,10 @@ The following Pokémon have been confirmed as dexited:
 - Xerneas
 - Yveltal
 
-**Current dexit total: 26 Pokémon.**
+### Super-Ancient Pokémon
+
+- Groudon
+- Kyogre
+- Rayquaza
+
+**Current dexit total: 29 Pokémon.**
