@@ -99,7 +99,6 @@ The following Pokémon have been confirmed as dexited:
 
 - Latias
 - Latios
-- Darkrai (Mythical)
 - Cresselia
 
 ### Kalos duo
@@ -113,4 +112,15 @@ The following Pokémon have been confirmed as dexited:
 - Kyogre
 - Rayquaza
 
-**Current dexit total: 29 Pokémon.**
+### Mythicals
+
+- Darkrai
+- Zeraora
+- Magearna
+- Diancie
+- Hoopa
+- Manaphy
+- Phione
+- Celebi
+
+**Current dexit total: 36 Pokémon.**
