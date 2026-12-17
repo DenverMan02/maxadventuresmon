@@ -118,6 +118,10 @@ The following Pokémon have been confirmed as dexited:
 - Zekrom
 - Kyurem
 
+### Deoxys
+
+- Deoxys (all formes)
+
 ### Mythicals
 
 - Darkrai
@@ -129,4 +133,4 @@ The following Pokémon have been confirmed as dexited:
 - Phione
 - Celebi
 
-**Current dexit total: 39 Pokémon.**
+**Current dexit total: 40 Pokémon.**
