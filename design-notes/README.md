@@ -102,4 +102,9 @@ The following Pokémon have been confirmed as dexited:
 - Darkrai (Mythical)
 - Cresselia
 
-**Current dexit total: 24 Pokémon.**
+### Kalos duo
+
+- Xerneas
+- Yveltal
+
+**Current dexit total: 26 Pokémon.**
