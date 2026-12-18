@@ -41,6 +41,10 @@
     {
       "level": 7,
       "move": "Ember"
+    },
+    {
+      "level": 8,
+      "move": "FireFang"
     }
   ],
   "forms": []

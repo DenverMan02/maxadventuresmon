@@ -1,0 +1,8 @@
+{
+  "name": "Bite",
+  "type": "Dark",
+  "category": "physical",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 25
+}

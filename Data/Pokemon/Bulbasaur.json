@@ -41,7 +41,11 @@
   "level_up_moves": [
     {
       "level": 7,
-      "move": "Vine Whip"
+      "move": "VineWhip"
+    },
+    {
+      "level": 8,
+      "move": "RazorLeaf"
     }
   ],
   "forms": []

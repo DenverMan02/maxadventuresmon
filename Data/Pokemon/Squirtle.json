@@ -35,12 +35,16 @@
   },
   "starting_moves": [
     "Tackle",
-    "Tail Whip"
+    "TailWhip"
   ],
   "level_up_moves": [
     {
       "level": 7,
-      "move": "Water Gun"
+      "move": "WaterGun"
+    },
+    {
+      "level": 8,
+      "move": "Bite"
     }
   ],
   "forms": []

@@ -52,7 +52,7 @@ This folder collects the game's design decisions and mechanics. Treat confirmed 
 
 * A local training battle is available from the main menu. It is a one-on-one, turn-based fight against another starter selected to give the player's starter a favorable type matchup.
 * Starter records define `starting_moves` and `level_up_moves`. Move definitions are separate JSON files in `Data/Moves`, with the filename stem serving as the stable move ID.
-* The initial move set includes damaging moves and basic Attack/Defense stage-lowering moves. Move data includes type, category, power, accuracy, and PP.
+* The initial move set includes damaging moves and basic Attack/Defense stage-lowering moves. Move data includes type, category, power, accuracy, and PP. Bulbasaur learns Vine Whip at level 7 and Razor Leaf at level 8; Charmander learns Ember and Fire Fang; Squirtle learns Water Gun and Bite.
 * Battle stats are calculated from species base stats and level using the standard neutral baseline formulas, with IVs and EVs treated as zero and neutral natures. IVs, EVs, natures, abilities, held items, critical hits, status conditions, switching, and the full type chart are not implemented in this prototype.
 * Damage supports physical/special categories, STAB, random damage variation, and Fire/Water/Grass type interactions.
 * The prototype starts the selected starter at level 7. Winning a training battle grants 100 experience. Experience uses a cubic total-experience curve (`level^3`); level and known moves are saved in the local profile. Each new battle restores both Pokémon to full HP.

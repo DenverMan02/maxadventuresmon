@@ -748,8 +748,8 @@ func _show_party_screen() -> void:
 	var next_level_experience := (_player_level + 1) * (_player_level + 1) * (_player_level + 1) if _player_level < 100 else _player_experience
 	var experience_remaining := maxi(0, next_level_experience - _player_experience)
 	var stat_text := (
-		"Level %d   •   %d EXP to next level\n"
-		+ "HP %d     ATK %d     DEF %d\nSP. ATK %d     SP. DEF %d     SPEED %d\n\nMoves: %s"
+		("Level %d   •   %d EXP to next level\n"
+		+ "HP %d     ATK %d     DEF %d\nSP. ATK %d     SP. DEF %d     SPEED %d\n\nMoves: %s")
 		% [
 			_player_level,
 			experience_remaining,
