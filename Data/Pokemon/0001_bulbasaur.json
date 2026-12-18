@@ -1,0 +1,26 @@
+{
+  "national_dex_number": 1,
+  "name": "Bulbasaur",
+  "species": "Seed Pokémon",
+  "types": [
+    "Grass",
+    "Poison"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 6.9,
+  "base_stats": {
+    "hp": 45,
+    "attack": 49,
+    "defense": 49,
+    "special_attack": 65,
+    "special_defense": 65,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Overgrow"
+    ],
+    "hidden": "Chlorophyll"
+  },
+  "forms": []
+}
