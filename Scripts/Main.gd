@@ -14,8 +14,8 @@ const COLOR_CREAM := Color(0.96, 0.97, 0.90, 0.97)
 const COLOR_BORDER := Color(0.13, 0.20, 0.26, 1.0)
 const FONT_BODY = preload("res://Fonts/power clear.ttf")
 const FONT_BOLD = preload("res://Fonts/power clear bold.ttf")
-const BATTLE_GRASS_BACKGROUND := "res://Assets/Backgrounds/Battles/grass_bg.png"
-const BATTLE_GRASS_PLATFORM := "res://Assets/Backgrounds/Battles/grass_base.png"
+const BATTLE_GRASS_BACKGROUND := "res://Assets/Backgrounds/Battles/grass_morning_bg.png"
+const BATTLE_GRASS_PLATFORM := "res://Assets/Backgrounds/Battles/grass_morning_base.png"
 
 const BattleEngineScript = preload("res://Scripts/Battle/BattleEngine.gd")
 const STARTING_LEVEL := 7
@@ -235,121 +235,140 @@ func _begin_screen(title_text: String, subtitle_text: String) -> VBoxContainer:
 	return page
 
 func _show_starter_selection() -> void:
-	var title_text := "CHOOSE YOUR STARTER"
-	var subtitle_text := "Choose your first partner. You can change this later in Settings."
+	var title_text := "CHOOSE YOUR PARTNER"
+	var subtitle_text := "Three first partners. One choice to begin your expedition."
 	if not _selection_return_page.is_empty():
-		title_text = "CHANGE YOUR STARTER"
-		subtitle_text = "Choose a new partner for your expeditions."
+		title_text = "CHANGE YOUR PARTNER"
+		subtitle_text = "Choose a new partner for your next expedition."
 
 	var page := _begin_screen(title_text, subtitle_text)
 
-	var cards_row := HBoxContainer.new()
-	cards_row.add_theme_constant_override("separation", 22)
-	cards_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page.add_child(cards_row)
+	var section_label := Label.new()
+	section_label.text = "AVAILABLE PARTNERS"
+	section_label.add_theme_font_override("font", FONT_BOLD)
+	section_label.add_theme_font_size_override("font_size", 15)
+	section_label.add_theme_color_override("font_color", COLOR_ACCENT)
+	page.add_child(section_label)
+
+	var choices := VBoxContainer.new()
+	choices.add_theme_constant_override("separation", 12)
+	choices.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.add_child(choices)
 
 	for starter_id in STARTER_IDS:
-		cards_row.add_child(_build_starter_card(starter_id))
+		choices.add_child(_build_starter_card(starter_id))
 
 	var footer := HBoxContainer.new()
-	footer.add_theme_constant_override("separation", 16)
-	footer.alignment = BoxContainer.ALIGNMENT_CENTER
+	footer.add_theme_constant_override("separation", 18)
+	footer.alignment = BoxContainer.ALIGNMENT_END
 	page.add_child(footer)
 
 	_selection_status = Label.new()
-	_selection_status.text = "Select a Pokémon to continue."
+	_selection_status.text = (
+		"%s selected." % _selected_starter
+		if not _selected_starter.is_empty()
+		else "Select a partner to continue."
+	)
 	_selection_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_selection_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_selection_status.add_theme_font_size_override("font_size", 15)
 	_selection_status.add_theme_color_override("font_color", COLOR_MUTED)
 	footer.add_child(_selection_status)
 
 	if not _selection_return_page.is_empty():
-		footer.add_child(_make_button(
-			"BACK",
+		var cancel_button := _make_button(
+			"CANCEL",
 			Callable(self, "_cancel_starter_selection"),
 			54.0
-		))
+		)
+		cancel_button.custom_minimum_size.x = 160.0
+		footer.add_child(cancel_button)
 
 	var confirm_button := _make_button(
-		"CONFIRM STARTER",
+		"CONFIRM PARTNER",
 		Callable(self, "_confirm_starter"),
-		58.0
+		54.0
 	)
-	confirm_button.custom_minimum_size.x = 230.0
+	confirm_button.custom_minimum_size.x = 250.0
 	confirm_button.disabled = _selected_starter.is_empty()
 	footer.add_child(confirm_button)
 
 	_refresh_starter_cards()
 
-
 func _build_starter_card(starter_id: String) -> Control:
 	var pokemon: Dictionary = PokemonDatabase.get_pokemon(starter_id)
 	var pokemon_types: Array = pokemon.get("types", [])
-	var accent := _get_type_color(str(pokemon_types[0]) if not pokemon_types.is_empty() else "Normal")
-
-	var card := PanelContainer.new()
-	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	card.add_theme_stylebox_override(
-		"panel",
-		_make_panel_style(Color(0.065, 0.085, 0.125, 1.0), accent.darkened(0.45), 2)
-	)
-	_starter_cards[starter_id] = card
-
-	var column := VBoxContainer.new()
-	column.alignment = BoxContainer.ALIGNMENT_CENTER
-	column.add_theme_constant_override("separation", 10)
-	card.add_child(column)
-
-	var index_label := Label.new()
-	index_label.text = "STARTER PARTNER   /   #%03d" % int(pokemon.get("nationaldex", 0))
-	index_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	index_label.add_theme_font_size_override("font_size", 13)
-	index_label.add_theme_color_override("font_color", accent)
-	column.add_child(index_label)
-
-	var sprite := _create_pokemon_sprite(starter_id, Vector2(230, 220))
-	sprite.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	column.add_child(sprite)
-
-	var name_label := Label.new()
-	name_label.text = str(pokemon.get("name", starter_id)).to_upper()
-	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	name_label.add_theme_font_override("font", FONT_BOLD)
-	name_label.add_theme_font_size_override("font_size", 27)
-	name_label.add_theme_color_override("font_color", COLOR_TEXT)
-	column.add_child(name_label)
-
-	var species_label := Label.new()
-	species_label.text = str(pokemon.get("species", "")).to_upper()
-	species_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	species_label.add_theme_font_size_override("font_size", 13)
-	species_label.add_theme_color_override("font_color", COLOR_MUTED)
-	column.add_child(species_label)
-
-	var type_row := HBoxContainer.new()
-	type_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	type_row.add_theme_constant_override("separation", 8)
-	column.add_child(type_row)
-	_add_type_badges(type_row, pokemon_types, Vector2(92, 36))
-
+	var primary_type := str(pokemon_types[0]) if not pokemon_types.is_empty() else "Normal"
+	var accent := _get_type_color(primary_type)
 	var stats: Dictionary = pokemon.get("base_stats", {})
 	var stat_total := 0
 	for stat_value in stats.values():
 		stat_total += int(stat_value)
 
-	var stats_label := Label.new()
-	stats_label.text = "BASE STAT TOTAL     %d" % stat_total
-	stats_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	stats_label.add_theme_font_size_override("font_size", 14)
-	stats_label.add_theme_color_override("font_color", COLOR_MUTED)
-	column.add_child(stats_label)
+	var card := PanelContainer.new()
+	card.custom_minimum_size = Vector2(0, 150)
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.size_flags_vertical = Control.SIZE_FILL
+	card.add_theme_stylebox_override(
+		"panel",
+		_make_flat_style(Color(0.075, 0.095, 0.135, 1.0), accent.darkened(0.48), 1, 5)
+	)
+	_starter_cards[starter_id] = card
+
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 16)
+	card.add_child(row)
+
+	var type_marker := ColorRect.new()
+	type_marker.color = accent
+	type_marker.custom_minimum_size = Vector2(7, 0)
+	row.add_child(type_marker)
+
+	var sprite := _create_pokemon_sprite(starter_id, Vector2(150, 132))
+	sprite.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	row.add_child(sprite)
+
+	var details := VBoxContainer.new()
+	details.alignment = BoxContainer.ALIGNMENT_CENTER
+	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	details.add_theme_constant_override("separation", 5)
+	row.add_child(details)
+
+	var index_label := Label.new()
+	index_label.text = "PARTNER CANDIDATE   /   #%03d" % int(pokemon.get("nationaldex", 0))
+	index_label.add_theme_font_size_override("font_size", 12)
+	index_label.add_theme_color_override("font_color", accent)
+	details.add_child(index_label)
+
+	var name_label := Label.new()
+	name_label.text = str(pokemon.get("name", starter_id)).to_upper()
+	name_label.add_theme_font_override("font", FONT_BOLD)
+	name_label.add_theme_font_size_override("font_size", 26)
+	name_label.add_theme_color_override("font_color", COLOR_TEXT)
+	details.add_child(name_label)
+
+	var species_label := Label.new()
+	species_label.text = "%s   /   BASE STAT TOTAL %d" % [
+		str(pokemon.get("species", "")).to_upper(),
+		stat_total
+	]
+	species_label.add_theme_font_size_override("font_size", 13)
+	species_label.add_theme_color_override("font_color", COLOR_MUTED)
+	details.add_child(species_label)
+
+	var type_row := HBoxContainer.new()
+	type_row.add_theme_constant_override("separation", 7)
+	details.add_child(type_row)
+	_add_type_badges(type_row, pokemon_types, Vector2(76, 27))
 
 	var select_button := _make_button(
-		"SELECT PARTNER",
+		"SELECT",
 		Callable(self, "_on_starter_selected").bind(starter_id),
-		56.0
+		52.0
 	)
-	column.add_child(select_button)
+	select_button.custom_minimum_size.x = 170.0
+	select_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+	row.add_child(select_button)
 	_starter_buttons[starter_id] = select_button
 
 	return card
@@ -389,21 +408,22 @@ func _refresh_starter_cards() -> void:
 		if card == null or button == null:
 			continue
 
+		var pokemon: Dictionary = PokemonDatabase.get_pokemon(starter_id)
+		var pokemon_types: Array = pokemon.get("types", [])
+		var primary_type := str(pokemon_types[0]) if not pokemon_types.is_empty() else "Normal"
+		var accent := _get_type_color(primary_type)
 		var selected := starter_id == _selected_starter
-		var panel_color := COLOR_PANEL
-		var outline := Color(0.20, 0.27, 0.37, 1.0)
-		if selected:
-			panel_color = COLOR_PANEL_HIGHLIGHT
-			outline = COLOR_ACCENT
-			button.text = "SELECTED"
-		else:
-			button.text = "SELECT"
 
+		button.text = "SELECTED" if selected else "SELECT"
 		card.add_theme_stylebox_override(
 			"panel",
-			_make_panel_style(panel_color, outline, 2 if selected else 1)
+			_make_flat_style(
+				Color(0.12, 0.16, 0.18, 1.0) if selected else Color(0.075, 0.095, 0.135, 1.0),
+				accent if selected else accent.darkened(0.48),
+				3 if selected else 1,
+				5
+			)
 		)
-
 
 func _confirm_starter() -> void:
 	if _selected_starter.is_empty():
@@ -435,56 +455,120 @@ func _show_main_menu() -> void:
 		_show_starter_selection()
 		return
 
-	var page := _begin_screen("POKÉMON EXPEDITIONS", "YOUR NEXT ADVENTURE STARTS HERE")
 	var starter_data: Dictionary = PokemonDatabase.get_pokemon(_current_starter)
-	_add_starter_summary(page, starter_data)
+	var page := _begin_screen("FIELD CAMP", "TRAINER PROFILE   /   EXPEDITION PREPARATION")
 
-	var section_label := Label.new()
-	section_label.text = "DESTINATIONS"
-	section_label.add_theme_font_override("font", FONT_BOLD)
-	section_label.add_theme_font_size_override("font_size", 17)
-	section_label.add_theme_color_override("font_color", COLOR_ACCENT)
-	page.add_child(section_label)
+	var content := HBoxContainer.new()
+	content.add_theme_constant_override("separation", 28)
+	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.add_child(content)
 
-	var menu_grid := GridContainer.new()
-	menu_grid.columns = 2
-	menu_grid.add_theme_constant_override("h_separation", 18)
-	menu_grid.add_theme_constant_override("v_separation", 16)
-	menu_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page.add_child(menu_grid)
+	content.add_child(_build_trainer_profile(starter_data))
 
-	menu_grid.add_child(_create_menu_tile(
-		"TRAINING BATTLE",
-		"Test your moves, learn battle flow, and earn experience.",
-		Callable(self, "_show_training_battle")
-	))
-	menu_grid.add_child(_create_menu_tile(
+	var destinations := VBoxContainer.new()
+	destinations.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	destinations.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	destinations.add_theme_constant_override("separation", 12)
+	content.add_child(destinations)
+
+	var featured := PanelContainer.new()
+	featured.custom_minimum_size = Vector2(0, 220)
+	featured.add_theme_stylebox_override(
+		"panel",
+		_make_flat_style(Color(0.09, 0.14, 0.16, 1.0), Color(0.34, 0.55, 0.42, 1.0), 2, 6)
+	)
+	destinations.add_child(featured)
+
+	var feature_row := HBoxContainer.new()
+	feature_row.add_theme_constant_override("separation", 22)
+	featured.add_child(feature_row)
+
+	var feature_art := TextureRect.new()
+	feature_art.texture = load(BATTLE_GRASS_PLATFORM)
+	feature_art.custom_minimum_size = Vector2(220, 150)
+	feature_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	feature_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	feature_art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	feature_row.add_child(feature_art)
+
+	var feature_details := VBoxContainer.new()
+	feature_details.alignment = BoxContainer.ALIGNMENT_CENTER
+	feature_details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	feature_details.add_theme_constant_override("separation", 8)
+	feature_row.add_child(feature_details)
+
+	var feature_kicker := Label.new()
+	feature_kicker.text = "READY WHEN YOU ARE"
+	feature_kicker.add_theme_font_size_override("font_size", 12)
+	feature_kicker.add_theme_color_override("font_color", COLOR_ACCENT)
+	feature_details.add_child(feature_kicker)
+
+	var feature_title := Label.new()
+	feature_title.text = "TRAINING BATTLE"
+	feature_title.add_theme_font_override("font", FONT_BOLD)
+	feature_title.add_theme_font_size_override("font_size", 27)
+	feature_title.add_theme_color_override("font_color", COLOR_TEXT)
+	feature_details.add_child(feature_title)
+
+	var feature_body := Label.new()
+	feature_body.text = "Test your moves against another starter and earn experience."
+	feature_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	feature_body.add_theme_font_size_override("font_size", 14)
+	feature_body.add_theme_color_override("font_color", COLOR_MUTED)
+	feature_details.add_child(feature_body)
+
+	var battle_button := _make_button(
+		"ENTER TRAINING BATTLE",
+		Callable(self, "_show_training_battle"),
+		54.0
+	)
+	battle_button.add_theme_color_override("font_color", COLOR_INK)
+	battle_button.add_theme_color_override("font_hover_color", COLOR_INK)
+	battle_button.add_theme_stylebox_override(
+		"normal",
+		_make_flat_style(Color(0.57, 0.84, 0.56, 1.0), Color(0.31, 0.57, 0.34, 1.0), 2, 5)
+	)
+	battle_button.add_theme_stylebox_override(
+		"hover",
+		_make_flat_style(Color(0.69, 0.90, 0.63, 1.0), Color(0.22, 0.49, 0.29, 1.0), 2, 5)
+	)
+	feature_details.add_child(battle_button)
+
+	var destinations_heading := Label.new()
+	destinations_heading.text = "OTHER DESTINATIONS"
+	destinations_heading.add_theme_font_override("font", FONT_BOLD)
+	destinations_heading.add_theme_font_size_override("font_size", 15)
+	destinations_heading.add_theme_color_override("font_color", COLOR_ACCENT)
+	destinations.add_child(destinations_heading)
+
+	_add_menu_destination(
+		destinations,
 		"EXPEDITIONS",
-		"Explore routes, encounter wild Pokémon, and challenge bosses.",
+		"Routes, wild encounters, and boss battles.",
+		"IN DEVELOPMENT",
 		Callable(self, "_show_expedition_screen")
-	))
-	menu_grid.add_child(_create_menu_tile(
+	)
+	_add_menu_destination(
+		destinations,
 		"POKÉMON",
-		"Review your partner's stats, moves, and current progress.",
+		"Inspect your partner's stats and known moves.",
+		"AVAILABLE",
 		Callable(self, "_show_party_screen")
-	))
-	menu_grid.add_child(_create_menu_tile(
+	)
+	_add_menu_destination(
+		destinations,
 		"BAG",
-		"Manage items, Poké Balls, held items, and Z-Crystals.",
+		"Items, Poké Balls, held items, and Z-Crystals.",
+		"IN DEVELOPMENT",
 		Callable(self, "_show_bag_screen")
-	))
-	menu_grid.add_child(_create_menu_tile(
+	)
+	_add_menu_destination(
+		destinations,
 		"SETTINGS",
-		"Manage your profile and local save data.",
+		"Change your partner or manage local save data.",
+		"AVAILABLE",
 		Callable(self, "_show_settings_screen")
-	))
-
-	var footer := Label.new()
-	footer.text = "FIELD PROFILE   /   %s   /   GL COMPATIBILITY" % _current_starter.to_upper()
-	footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	footer.add_theme_font_size_override("font_size", 12)
-	footer.add_theme_color_override("font_color", COLOR_MUTED)
-	page.add_child(footer)
+	)
 
 func _add_starter_summary(page: VBoxContainer, pokemon: Dictionary) -> void:
 	var panel := PanelContainer.new()
@@ -560,6 +644,154 @@ func _add_starter_summary(page: VBoxContainer, pokemon: Dictionary) -> void:
 	xp_label.add_theme_font_size_override("font_size", 13)
 	xp_label.add_theme_color_override("font_color", COLOR_MUTED)
 	xp_row.add_child(xp_label)
+
+func _build_trainer_profile(pokemon: Dictionary) -> Control:
+	var pokemon_types: Array = pokemon.get("types", [])
+	var accent := _get_type_color(str(pokemon_types[0]) if not pokemon_types.is_empty() else "Normal")
+
+	var profile := PanelContainer.new()
+	profile.custom_minimum_size = Vector2(390, 0)
+	profile.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	profile.add_theme_stylebox_override(
+		"panel",
+		_make_flat_style(Color(0.075, 0.095, 0.135, 1.0), Color(0.24, 0.34, 0.39, 1.0), 1, 5)
+	)
+
+	var column := VBoxContainer.new()
+	column.alignment = BoxContainer.ALIGNMENT_CENTER
+	column.add_theme_constant_override("separation", 12)
+	profile.add_child(column)
+
+	var section := Label.new()
+	section.text = "YOUR PARTNER"
+	section.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	section.add_theme_font_override("font", FONT_BOLD)
+	section.add_theme_font_size_override("font_size", 14)
+	section.add_theme_color_override("font_color", accent)
+	column.add_child(section)
+
+	var sprite := _create_pokemon_sprite(_current_starter, Vector2(270, 250))
+	sprite.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	column.add_child(sprite)
+
+	var name_label := Label.new()
+	name_label.text = str(pokemon.get("name", _current_starter)).to_upper()
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.add_theme_font_override("font", FONT_BOLD)
+	name_label.add_theme_font_size_override("font_size", 28)
+	name_label.add_theme_color_override("font_color", COLOR_TEXT)
+	column.add_child(name_label)
+
+	var species_label := Label.new()
+	species_label.text = str(pokemon.get("species", "")).to_upper()
+	species_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	species_label.add_theme_font_size_override("font_size", 13)
+	species_label.add_theme_color_override("font_color", COLOR_MUTED)
+	column.add_child(species_label)
+
+	var types_row := HBoxContainer.new()
+	types_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	types_row.add_theme_constant_override("separation", 7)
+	column.add_child(types_row)
+	_add_type_badges(types_row, pokemon_types, Vector2(82, 29))
+
+	var level_label := Label.new()
+	level_label.text = "LEVEL %02d" % _player_level
+	level_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	level_label.add_theme_font_override("font", FONT_BOLD)
+	level_label.add_theme_font_size_override("font_size", 17)
+	level_label.add_theme_color_override("font_color", COLOR_TEXT)
+	column.add_child(level_label)
+
+	var growth_rate := _get_growth_rate(_current_starter)
+	var level_start := ExperienceManager.get_total_experience(growth_rate, _player_level)
+	var next_level := ExperienceManager.get_total_experience(growth_rate, _player_level + 1) if _player_level < 100 else _player_experience
+	var level_span := maxi(1, next_level - level_start)
+	var earned := clampi(_player_experience - level_start, 0, level_span)
+
+	var xp_bar := ProgressBar.new()
+	xp_bar.min_value = 0
+	xp_bar.max_value = level_span
+	xp_bar.value = earned
+	xp_bar.show_percentage = false
+	xp_bar.custom_minimum_size = Vector2(0, 17)
+	xp_bar.add_theme_stylebox_override("background", _make_flat_style(Color(0.025, 0.04, 0.055, 1.0), Color(0.18, 0.24, 0.27, 1.0), 1, 3))
+	xp_bar.add_theme_stylebox_override("fill", _make_flat_style(COLOR_ACCENT, COLOR_ACCENT, 0, 3))
+	column.add_child(xp_bar)
+
+	var xp_label := Label.new()
+	xp_label.text = (
+		"%d / %d EXP TO NEXT LEVEL" % [earned, level_span]
+		if _player_level < 100
+		else "MAXIMUM LEVEL"
+	)
+	xp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	xp_label.add_theme_font_size_override("font_size", 12)
+	xp_label.add_theme_color_override("font_color", COLOR_MUTED)
+	column.add_child(xp_label)
+
+	return profile
+
+
+func _add_menu_destination(
+	parent: VBoxContainer,
+	title_text: String,
+	description_text: String,
+	status_text: String,
+	action: Callable
+) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	row.custom_minimum_size = Vector2(0, 70)
+	parent.add_child(row)
+
+	var details := VBoxContainer.new()
+	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	details.alignment = BoxContainer.ALIGNMENT_CENTER
+	details.add_theme_constant_override("separation", 3)
+	row.add_child(details)
+
+	var title := Label.new()
+	title.text = title_text
+	title.add_theme_font_override("font", FONT_BOLD)
+	title.add_theme_font_size_override("font_size", 18)
+	title.add_theme_color_override("font_color", COLOR_TEXT)
+	details.add_child(title)
+
+	var description := Label.new()
+	description.text = description_text
+	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	description.add_theme_font_size_override("font_size", 13)
+	description.add_theme_color_override("font_color", COLOR_MUTED)
+	details.add_child(description)
+
+	var status := Label.new()
+	status.text = status_text
+	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	status.custom_minimum_size.x = 135
+	status.add_theme_font_size_override("font_size", 11)
+	status.add_theme_color_override(
+		"font_color",
+		COLOR_ACCENT if status_text == "AVAILABLE" else COLOR_MUTED
+	)
+	row.add_child(status)
+
+	var open_button := _make_button(
+		"VIEW",
+		action,
+		44.0
+	)
+	open_button.custom_minimum_size.x = 112
+	open_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+	row.add_child(open_button)
+
+	var rule := ColorRect.new()
+	rule.color = Color(0.25, 0.33, 0.39, 0.75)
+	rule.custom_minimum_size = Vector2(0, 1)
+	parent.add_child(rule)
+
+
 
 func _create_menu_tile(
 	title_text: String,
@@ -653,132 +885,132 @@ func _show_training_battle() -> void:
 
 
 func _render_training_battle() -> void:
-	var subtitle := "LEVEL %d   /   TRAINING MATCH" % _player_level
-	if not _battle_active:
-		subtitle = "MATCH COMPLETE   /   TRAINING GROUNDS"
-	var page := _begin_screen("BATTLE ARENA", subtitle)
+	_clear_screen()
 
-	var battlefield := Control.new()
-	battlefield.custom_minimum_size = Vector2(0, 535)
-	battlefield.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	battlefield.clip_contents = true
-	page.add_child(battlefield)
+	var field := Control.new()
+	field.anchor_left = 0.0
+	field.anchor_top = 0.0
+	field.anchor_right = 1.0
+	field.anchor_bottom = 0.68
+	add_child(field)
 
-	var arena_background := TextureRect.new()
-	arena_background.texture = load(BATTLE_GRASS_BACKGROUND)
-	arena_background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	arena_background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	arena_background.stretch_mode = TextureRect.STRETCH_SCALE
-	arena_background.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	arena_background.modulate = Color(0.96, 1.0, 0.97, 1.0)
-	arena_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	battlefield.add_child(arena_background)
+	var field_background := TextureRect.new()
+	field_background.texture = load(BATTLE_GRASS_BACKGROUND)
+	field_background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	field_background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	field_background.stretch_mode = TextureRect.STRETCH_SCALE
+	field_background.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	field_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	field.add_child(field_background)
 
-	var field_tint := ColorRect.new()
-	field_tint.color = Color(0.20, 0.42, 0.30, 0.12)
-	field_tint.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	field_tint.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	battlefield.add_child(field_tint)
+	var field_caption := Label.new()
+	field_caption.text = "TRAINING GROUNDS     /     PRACTICE MATCH"
+	field_caption.position = Vector2(52, 25)
+	field_caption.add_theme_font_override("font", FONT_BOLD)
+	field_caption.add_theme_font_size_override("font_size", 15)
+	field_caption.add_theme_color_override("font_color", Color(0.15, 0.31, 0.22, 1.0))
+	field.add_child(field_caption)
 
-	_add_battle_platform(battlefield, Vector2(1110, 185), Vector2(470, 170))
-	_add_battle_platform(battlefield, Vector2(230, 350), Vector2(490, 175))
+	# Opponent occupies the far side of the field; the player's partner is closer.
+	_add_battle_platform(field, Vector2(0.70, 0.63), Vector2(500, 145))
+	_add_battle_platform(field, Vector2(0.21, 0.92), Vector2(570, 155))
 
-	var enemy_sprite := _create_pokemon_sprite(
+	_add_battlefield_sprite(
+		field,
 		str(_battle_enemy.get("id", "")),
-		Vector2(250, 250)
+		Vector2(0.71, 0.42),
+		Vector2(270, 265)
 	)
-	enemy_sprite.position = Vector2(1260, 22)
-	enemy_sprite.size = Vector2(250, 250)
-	enemy_sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	battlefield.add_child(enemy_sprite)
-
-	var player_sprite := _create_pokemon_sprite(
+	_add_battlefield_sprite(
+		field,
 		str(_battle_player.get("id", "")),
-		Vector2(300, 285)
+		Vector2(0.21, 0.75),
+		Vector2(325, 310)
 	)
-	player_sprite.position = Vector2(335, 252)
-	player_sprite.size = Vector2(300, 285)
-	player_sprite.flip_h = true
-	player_sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	battlefield.add_child(player_sprite)
 
 	_add_battle_status_panel(
-		battlefield,
+		field,
 		_battle_enemy,
-		Vector2(92, 30),
-		Vector2(545, 132),
+		Vector2(0.22, 0.20),
+		Vector2(560, 126),
 		false
 	)
 	_add_battle_status_panel(
-		battlefield,
+		field,
 		_battle_player,
-		Vector2(1120, 375),
-		Vector2(570, 138),
+		Vector2(0.78, 0.79),
+		Vector2(600, 132),
 		true
 	)
 
-	var command_row := HBoxContainer.new()
-	command_row.add_theme_constant_override("separation", 18)
-	command_row.custom_minimum_size = Vector2(0, 230)
-	command_row.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	page.add_child(command_row)
-
-	var log_panel := PanelContainer.new()
-	log_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	log_panel.size_flags_stretch_ratio = 0.88
-	log_panel.add_theme_stylebox_override(
+	var console := PanelContainer.new()
+	console.anchor_left = 0.0
+	console.anchor_top = 0.68
+	console.anchor_right = 1.0
+	console.anchor_bottom = 1.0
+	console.add_theme_stylebox_override(
 		"panel",
-		_make_panel_style(Color(0.075, 0.095, 0.14, 1.0), Color(0.25, 0.36, 0.43, 1.0), 1)
+		_make_flat_style(COLOR_CREAM, Color(0.13, 0.20, 0.20, 1.0), 3, 0)
 	)
-	command_row.add_child(log_panel)
+	add_child(console)
+
+	var command_row := HBoxContainer.new()
+	command_row.add_theme_constant_override("separation", 24)
+	console.add_child(command_row)
 
 	var log_column := VBoxContainer.new()
+	log_column.custom_minimum_size.x = 410
+	log_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	log_column.size_flags_stretch_ratio = 0.85
 	log_column.add_theme_constant_override("separation", 10)
-	log_panel.add_child(log_column)
+	command_row.add_child(log_column)
 
 	var log_heading := Label.new()
-	log_heading.text = "BATTLE FEED"
+	log_heading.text = "BATTLE MESSAGE"
 	log_heading.add_theme_font_override("font", FONT_BOLD)
 	log_heading.add_theme_font_size_override("font_size", 15)
-	log_heading.add_theme_color_override("font_color", COLOR_ACCENT)
+	log_heading.add_theme_color_override("font_color", Color(0.16, 0.31, 0.29, 1.0))
 	log_column.add_child(log_heading)
 
 	var log_label := Label.new()
 	log_label.text = _battle_log_text
 	log_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	log_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	log_label.custom_minimum_size = Vector2(0, 120)
-	log_label.add_theme_font_size_override("font_size", 17)
-	log_label.add_theme_color_override("font_color", COLOR_TEXT)
+	log_label.custom_minimum_size = Vector2(0, 105)
+	log_label.add_theme_font_size_override("font_size", 19)
+	log_label.add_theme_color_override("font_color", COLOR_INK)
 	log_column.add_child(log_label)
 
-	var move_panel := PanelContainer.new()
-	move_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	move_panel.size_flags_stretch_ratio = 1.55
-	move_panel.add_theme_stylebox_override(
-		"panel",
-		_make_panel_style(Color(0.075, 0.095, 0.14, 1.0), Color(0.25, 0.36, 0.43, 1.0), 1)
-	)
-	command_row.add_child(move_panel)
+	if _battle_active:
+		var back_button := _make_button(
+			"BACK TO CAMP",
+			Callable(self, "_show_main_menu"),
+			46.0
+		)
+		back_button.custom_minimum_size.x = 210
+		back_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		log_column.add_child(back_button)
 
-	var move_column := VBoxContainer.new()
-	move_column.add_theme_constant_override("separation", 10)
-	move_panel.add_child(move_column)
+	var command_column := VBoxContainer.new()
+	command_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	command_column.size_flags_stretch_ratio = 1.65
+	command_column.add_theme_constant_override("separation", 9)
+	command_row.add_child(command_column)
 
-	var move_heading := Label.new()
-	move_heading.text = "CHOOSE YOUR MOVE" if _battle_active else "MATCH RESULT"
-	move_heading.add_theme_font_override("font", FONT_BOLD)
-	move_heading.add_theme_font_size_override("font_size", 15)
-	move_heading.add_theme_color_override("font_color", COLOR_ACCENT)
-	move_column.add_child(move_heading)
+	var command_heading := Label.new()
+	command_heading.text = "WHAT WILL %s DO?" % str(_battle_player.get("name", "YOUR POKÉMON")).to_upper() if _battle_active else "MATCH RESULT"
+	command_heading.add_theme_font_override("font", FONT_BOLD)
+	command_heading.add_theme_font_size_override("font_size", 15)
+	command_heading.add_theme_color_override("font_color", COLOR_INK)
+	command_column.add_child(command_heading)
 
 	if _battle_active:
 		var move_grid := GridContainer.new()
 		move_grid.columns = 2
-		move_grid.add_theme_constant_override("h_separation", 10)
+		move_grid.add_theme_constant_override("h_separation", 12)
 		move_grid.add_theme_constant_override("v_separation", 10)
 		move_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		move_column.add_child(move_grid)
+		command_column.add_child(move_grid)
 
 		for move_slot in _battle_player.get("moves", []):
 			var move_id := str(move_slot.get("id", ""))
@@ -789,26 +1021,38 @@ func _render_training_battle() -> void:
 	else:
 		var won := int(_battle_enemy.get("current_hp", 0)) <= 0
 		var result_label := Label.new()
-		result_label.text = "VICTORY  /  Your partner won the match!" if won else "DEFEAT  /  Your partner fainted."
-		result_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		result_label.text = "VICTORY!  Your partner won the match." if won else "DEFEAT.  Your partner fainted."
 		result_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		result_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		result_label.add_theme_font_override("font", FONT_BOLD)
-		result_label.add_theme_font_size_override("font_size", 22)
-		result_label.add_theme_color_override("font_color", COLOR_ACCENT if won else Color(0.92, 0.48, 0.48, 1.0))
-		move_column.add_child(result_label)
+		result_label.add_theme_font_size_override("font_size", 24)
+		result_label.add_theme_color_override("font_color", Color(0.18, 0.48, 0.30, 1.0) if won else Color(0.68, 0.23, 0.22, 1.0))
+		command_column.add_child(result_label)
 
 		if won:
 			var reward_label := Label.new()
-			reward_label.text = "REWARD   /   %d EXP     •     CURRENT LEVEL %d" % [_battle_experience_awarded, _player_level]
-			reward_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			reward_label.add_theme_font_size_override("font_size", 14)
-			reward_label.add_theme_color_override("font_color", COLOR_MUTED)
-			move_column.add_child(reward_label)
+			reward_label.text = "REWARD   /   %d EXP     •     LEVEL %d" % [_battle_experience_awarded, _player_level]
+			reward_label.add_theme_font_size_override("font_size", 15)
+			reward_label.add_theme_color_override("font_color", COLOR_INK)
+			command_column.add_child(reward_label)
 
-		move_column.add_child(_make_button("BATTLE AGAIN", Callable(self, "_show_training_battle"), 48.0))
+		var battle_again := _make_button(
+			"BATTLE AGAIN",
+			Callable(self, "_show_training_battle"),
+			52.0
+		)
+		battle_again.custom_minimum_size.x = 260
+		battle_again.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		command_column.add_child(battle_again)
 
-	_add_back_button(page)
+		var return_button := _make_button(
+			"BACK TO CAMP",
+			Callable(self, "_show_main_menu"),
+			52.0
+		)
+		return_button.custom_minimum_size.x = 220
+		return_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		command_column.add_child(return_button)
 
 func _add_battle_status_panel(
 	parent: Control,
@@ -971,6 +1215,242 @@ func _award_battle_experience() -> void:
 		_battle_log_text += "\nWarning: progress could not be saved (error %d)." % save_error
 
 
+func _set_anchored_rect(control: Control, anchor_center: Vector2, rect_size: Vector2) -> void:
+	control.anchor_left = anchor_center.x
+	control.anchor_right = anchor_center.x
+	control.anchor_top = anchor_center.y
+	control.anchor_bottom = anchor_center.y
+	control.offset_left = -rect_size.x * 0.5
+	control.offset_right = rect_size.x * 0.5
+	control.offset_top = -rect_size.y * 0.5
+	control.offset_bottom = rect_size.y * 0.5
+
+
+func _add_battlefield_sprite(
+	parent: Control,
+	pokemon_id: String,
+	anchor_center: Vector2,
+	sprite_size: Vector2
+) -> void:
+	var shadow := TextureRect.new()
+	shadow.texture = load("res://Assets/Pokemon/Shadows/1.png")
+	shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	shadow.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	shadow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	shadow.modulate = Color(1.0, 1.0, 1.0, 0.65)
+	shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_set_anchored_rect(
+		shadow,
+		Vector2(anchor_center.x, minf(anchor_center.y + 0.13, 0.98)),
+		Vector2(sprite_size.x * 0.76, 46)
+	)
+	parent.add_child(shadow)
+
+	var sprite := _create_pokemon_sprite(pokemon_id, sprite_size)
+	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_set_anchored_rect(sprite, anchor_center, sprite_size)
+	parent.add_child(sprite)
+
+
+func _add_battle_platform(parent: Control, anchor_center: Vector2, platform_size: Vector2) -> void:
+	var platform := TextureRect.new()
+	platform.texture = load(BATTLE_GRASS_PLATFORM)
+	platform.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	platform.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	platform.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	platform.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_set_anchored_rect(platform, anchor_center, platform_size)
+	parent.add_child(platform)
+
+
+func _add_battle_status_panel(
+	parent: Control,
+	battler: Dictionary,
+	anchor_center: Vector2,
+	panel_size: Vector2,
+	is_player: bool
+) -> void:
+	var panel := PanelContainer.new()
+	_set_anchored_rect(panel, anchor_center, panel_size)
+	panel.add_theme_stylebox_override(
+		"panel",
+		_make_flat_style(COLOR_CREAM, Color(0.13, 0.20, 0.20, 1.0), 2, 5)
+	)
+	parent.add_child(panel)
+
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 5)
+	panel.add_child(column)
+
+	var heading := HBoxContainer.new()
+	heading.add_theme_constant_override("separation", 12)
+	column.add_child(heading)
+
+	var name_label := Label.new()
+	name_label.text = str(battler.get("name", "POKÉMON")).to_upper()
+	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name_label.add_theme_font_override("font", FONT_BOLD)
+	name_label.add_theme_font_size_override("font_size", 22)
+	name_label.add_theme_color_override("font_color", COLOR_INK)
+	heading.add_child(name_label)
+
+	var level_label := Label.new()
+	level_label.text = "Lv. %d" % int(battler.get("level", 1))
+	level_label.add_theme_font_override("font", FONT_BOLD)
+	level_label.add_theme_font_size_override("font_size", 17)
+	level_label.add_theme_color_override("font_color", COLOR_INK)
+	heading.add_child(level_label)
+
+	var hp_row := HBoxContainer.new()
+	hp_row.add_theme_constant_override("separation", 9)
+	column.add_child(hp_row)
+
+	var hp_tag := Label.new()
+	hp_tag.text = "HP"
+	hp_tag.add_theme_font_override("font", FONT_BOLD)
+	hp_tag.add_theme_font_size_override("font_size", 13)
+	hp_tag.add_theme_color_override("font_color", COLOR_INK)
+	hp_row.add_child(hp_tag)
+
+	var hp_bar := _create_hp_bar(battler)
+	hp_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hp_row.add_child(hp_bar)
+
+	var hp_label := Label.new()
+	hp_label.text = "%d / %d" % [
+		int(battler.get("current_hp", 0)),
+		int(battler.get("max_hp", 1))
+	]
+	hp_label.add_theme_font_override("font", FONT_BOLD)
+	hp_label.add_theme_font_size_override("font_size", 14)
+	hp_label.add_theme_color_override("font_color", COLOR_INK)
+	hp_row.add_child(hp_label)
+
+	var bottom_row := HBoxContainer.new()
+	bottom_row.add_theme_constant_override("separation", 8)
+	column.add_child(bottom_row)
+	_add_type_badges(bottom_row, battler.get("types", []), Vector2(74, 25))
+
+	var side_label := Label.new()
+	side_label.text = "YOUR PARTNER" if is_player else "OPPONENT"
+	side_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	side_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	side_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	side_label.add_theme_font_size_override("font_size", 11)
+	side_label.add_theme_color_override("font_color", Color(0.28, 0.38, 0.42, 1.0))
+	bottom_row.add_child(side_label)
+
+
+func _create_move_button(move_slot: Dictionary, move: Dictionary) -> Button:
+	var move_id := str(move_slot.get("id", ""))
+	var move_type := str(move.get("type", "Normal"))
+	var move_color := _get_type_color(move_type)
+
+	var move_button := Button.new()
+	move_button.text = ""
+	move_button.custom_minimum_size = Vector2(0, 82)
+	move_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	move_button.focus_mode = Control.FOCUS_ALL
+	move_button.add_theme_stylebox_override(
+		"normal",
+		_make_flat_style(move_color.lightened(0.68), move_color.darkened(0.18), 2, 4)
+	)
+	move_button.add_theme_stylebox_override(
+		"hover",
+		_make_flat_style(move_color.lightened(0.79), move_color.darkened(0.08), 3, 4)
+	)
+	move_button.add_theme_stylebox_override(
+		"pressed",
+		_make_flat_style(move_color.lightened(0.54), move_color.darkened(0.28), 3, 4)
+	)
+	move_button.add_theme_stylebox_override(
+		"disabled",
+		_make_flat_style(Color(0.78, 0.78, 0.73, 1.0), Color(0.62, 0.62, 0.57, 1.0), 1, 4)
+	)
+	move_button.pressed.connect(
+		Callable(self, "_on_battle_move_selected").bind(move_id),
+		CONNECT_DEFERRED
+	)
+	move_button.disabled = int(move_slot.get("pp", 0)) <= 0
+
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	margin.add_theme_constant_override("margin_left", 12)
+	margin.add_theme_constant_override("margin_top", 7)
+	margin.add_theme_constant_override("margin_right", 12)
+	margin.add_theme_constant_override("margin_bottom", 7)
+	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	move_button.add_child(margin)
+
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	margin.add_child(row)
+
+	var type_path := "res://Assets/UI/Types/types%s.png" % move_type.to_upper().replace(" ", "")
+	if ResourceLoader.exists(type_path):
+		var type_icon := TextureRect.new()
+		type_icon.texture = load(type_path)
+		type_icon.custom_minimum_size = Vector2(78, 25)
+		type_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		type_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		type_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		type_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(type_icon)
+	else:
+		var type_label := Label.new()
+		type_label.text = move_type.to_upper()
+		type_label.custom_minimum_size.x = 70
+		type_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		type_label.add_theme_font_size_override("font_size", 11)
+		type_label.add_theme_color_override("font_color", COLOR_INK)
+		type_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(type_label)
+
+	var details := VBoxContainer.new()
+	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	details.alignment = BoxContainer.ALIGNMENT_CENTER
+	details.add_theme_constant_override("separation", 1)
+	details.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(details)
+
+	var name_label := Label.new()
+	name_label.text = str(move.get("name", move_id)).to_upper()
+	name_label.add_theme_font_override("font", FONT_BOLD)
+	name_label.add_theme_font_size_override("font_size", 18)
+	name_label.add_theme_color_override("font_color", COLOR_INK)
+	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	details.add_child(name_label)
+
+	var category := str(move.get("category", "status")).to_upper()
+	var power := int(move.get("power", 0))
+	var detail_text := category
+	if power > 0:
+		detail_text += "   /   POWER %d" % power
+	var detail_label := Label.new()
+	detail_label.text = detail_text
+	detail_label.add_theme_font_size_override("font_size", 11)
+	detail_label.add_theme_color_override("font_color", Color(0.20, 0.25, 0.25, 1.0))
+	detail_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	details.add_child(detail_label)
+
+	var pp_label := Label.new()
+	pp_label.text = "PP  %d/%d" % [
+		int(move_slot.get("pp", 0)),
+		int(move.get("pp", 0))
+	]
+	pp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	pp_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	pp_label.add_theme_font_override("font", FONT_BOLD)
+	pp_label.add_theme_font_size_override("font_size", 14)
+	pp_label.add_theme_color_override("font_color", COLOR_INK)
+	pp_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(pp_label)
+
+	return move_button
+
+
+
 func _show_expedition_screen() -> void:
 	var page := _begin_screen("EXPEDITIONS", "YOUR NEXT ADVENTURE AWAITS")
 	_add_information_panel(
@@ -982,49 +1462,197 @@ func _show_expedition_screen() -> void:
 
 
 func _show_party_screen() -> void:
-	var page := _begin_screen("YOUR POKÉMON", "CURRENT PARTY")
+	var page := _begin_screen("PARTY", "ACTIVE PARTNER   /   BATTLE SUMMARY")
 	var pokemon: Dictionary = PokemonDatabase.get_pokemon(_current_starter)
-	_add_starter_summary(page, pokemon)
+	var pokemon_types: Array = pokemon.get("types", [])
+	var accent := _get_type_color(str(pokemon_types[0]) if not pokemon_types.is_empty() else "Normal")
+
+	var content := HBoxContainer.new()
+	content.add_theme_constant_override("separation", 26)
+	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.add_child(content)
+
+	var portrait_column := VBoxContainer.new()
+	portrait_column.custom_minimum_size.x = 380
+	portrait_column.add_theme_constant_override("separation", 8)
+	content.add_child(portrait_column)
+
+	var sprite_panel := PanelContainer.new()
+	sprite_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sprite_panel.add_theme_stylebox_override(
+		"panel",
+		_make_flat_style(Color(0.075, 0.095, 0.135, 1.0), accent.darkened(0.48), 1, 5)
+	)
+	portrait_column.add_child(sprite_panel)
+
+	var sprite_column := VBoxContainer.new()
+	sprite_column.alignment = BoxContainer.ALIGNMENT_CENTER
+	sprite_column.add_theme_constant_override("separation", 8)
+	sprite_panel.add_child(sprite_column)
+
+	var sprite := _create_pokemon_sprite(_current_starter, Vector2(300, 285))
+	sprite.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sprite_column.add_child(sprite)
+
+	var name_label := Label.new()
+	name_label.text = str(pokemon.get("name", _current_starter)).to_upper()
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.add_theme_font_override("font", FONT_BOLD)
+	name_label.add_theme_font_size_override("font_size", 28)
+	name_label.add_theme_color_override("font_color", COLOR_TEXT)
+	sprite_column.add_child(name_label)
+
+	var species_label := Label.new()
+	species_label.text = str(pokemon.get("species", "")).to_upper()
+	species_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	species_label.add_theme_font_size_override("font_size", 13)
+	species_label.add_theme_color_override("font_color", COLOR_MUTED)
+	sprite_column.add_child(species_label)
+
+	var type_row := HBoxContainer.new()
+	type_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	type_row.add_theme_constant_override("separation", 7)
+	sprite_column.add_child(type_row)
+	_add_type_badges(type_row, pokemon_types, Vector2(82, 29))
+
+	var level_label := Label.new()
+	level_label.text = "LEVEL %02d" % _player_level
+	level_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	level_label.add_theme_font_override("font", FONT_BOLD)
+	level_label.add_theme_font_size_override("font_size", 17)
+	level_label.add_theme_color_override("font_color", COLOR_TEXT)
+	sprite_column.add_child(level_label)
+
+	var details := VBoxContainer.new()
+	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	details.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	details.add_theme_constant_override("separation", 14)
+	content.add_child(details)
 
 	var base_stats: Dictionary = pokemon.get("base_stats", {})
 	var stats: Dictionary = BattleEngineScript.calculate_stats(base_stats, _player_level)
-	var next_level_experience := ExperienceManager.get_total_experience(
-		_get_growth_rate(_current_starter),
-		_player_level + 1
-	) if _player_level < 100 else _player_experience
-	var experience_remaining := maxi(0, next_level_experience - _player_experience)
-	var stat_text := (
-		("Level %d   •   %d EXP to next level\n"
-		+ "HP %d     ATK %d     DEF %d\nSP. ATK %d     SP. DEF %d     SPEED %d\n\nMoves: %s")
-		% [
-			_player_level,
-			experience_remaining,
-			int(stats.get("hp", 0)),
-			int(stats.get("attack", 0)),
-			int(stats.get("defense", 0)),
-			int(stats.get("special_attack", 0)),
-			int(stats.get("special_defense", 0)),
-			int(stats.get("speed", 0)),
-			_get_move_names(_player_moves)
-		]
-	)
+	var stat_heading := Label.new()
+	stat_heading.text = "BATTLE STATS"
+	stat_heading.add_theme_font_override("font", FONT_BOLD)
+	stat_heading.add_theme_font_size_override("font_size", 16)
+	stat_heading.add_theme_color_override("font_color", COLOR_ACCENT)
+	details.add_child(stat_heading)
+
+	var stat_grid := GridContainer.new()
+	stat_grid.columns = 2
+	stat_grid.add_theme_constant_override("h_separation", 26)
+	stat_grid.add_theme_constant_override("v_separation", 12)
+	details.add_child(stat_grid)
+
+	var stat_info := [
+		["HP", "hp"],
+		["ATTACK", "attack"],
+		["DEFENSE", "defense"],
+		["SP. ATK", "special_attack"],
+		["SP. DEF", "special_defense"],
+		["SPEED", "speed"]
+	]
+	var largest_stat := 1
+	for entry in stat_info:
+		largest_stat = maxi(largest_stat, int(stats.get(entry[1], 0)))
+	for entry in stat_info:
+		_add_party_stat(stat_grid, str(entry[0]), int(stats.get(entry[1], 0)), largest_stat)
+
+	var moves_heading := Label.new()
+	moves_heading.text = "KNOWN MOVES"
+	moves_heading.add_theme_font_override("font", FONT_BOLD)
+	moves_heading.add_theme_font_size_override("font_size", 16)
+	moves_heading.add_theme_color_override("font_color", COLOR_ACCENT)
+	details.add_child(moves_heading)
+
+	var moves_list := VBoxContainer.new()
+	moves_list.add_theme_constant_override("separation", 7)
+	details.add_child(moves_list)
+
+	for move_id in _player_moves:
+		var move: Dictionary = MoveDatabase.get_move(move_id)
+		if move.is_empty():
+			continue
+		_add_party_move(moves_list, move)
 
 	var abilities: Dictionary = pokemon.get("abilities", {})
 	var normal_abilities: PackedStringArray = []
 	for ability in abilities.get("normal", []):
 		normal_abilities.append(str(ability))
+	var ability_label := Label.new()
+	ability_label.text = "ABILITIES   /   %s" % ", ".join(normal_abilities)
+	ability_label.add_theme_font_size_override("font_size", 13)
+	ability_label.add_theme_color_override("font_color", COLOR_MUTED)
+	details.add_child(ability_label)
 
-	_add_information_panel(
-		page,
-		"Party: 1 / 6",
-		"%s\n\n%s\nAbility: %s"
-		% [
-			str(pokemon.get("name", _current_starter)),
-			stat_text,
-			", ".join(normal_abilities)
-		]
-	)
 	_add_back_button(page)
+
+func _add_party_stat(parent: GridContainer, label_text: String, value: int, maximum: int) -> void:
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 4)
+	parent.add_child(column)
+
+	var heading := HBoxContainer.new()
+	column.add_child(heading)
+
+	var name_label := Label.new()
+	name_label.text = label_text
+	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name_label.add_theme_font_override("font", FONT_BOLD)
+	name_label.add_theme_font_size_override("font_size", 13)
+	name_label.add_theme_color_override("font_color", COLOR_TEXT)
+	heading.add_child(name_label)
+
+	var value_label := Label.new()
+	value_label.text = str(value)
+	value_label.add_theme_font_override("font", FONT_BOLD)
+	value_label.add_theme_font_size_override("font_size", 14)
+	value_label.add_theme_color_override("font_color", COLOR_ACCENT)
+	heading.add_child(value_label)
+
+	var bar := ProgressBar.new()
+	bar.min_value = 0
+	bar.max_value = maxi(1, maximum)
+	bar.value = value
+	bar.show_percentage = false
+	bar.custom_minimum_size = Vector2(0, 11)
+	bar.add_theme_stylebox_override("background", _make_flat_style(Color(0.025, 0.04, 0.055, 1.0), Color(0.18, 0.24, 0.27, 1.0), 1, 2))
+	bar.add_theme_stylebox_override("fill", _make_flat_style(COLOR_ACCENT, COLOR_ACCENT, 0, 2))
+	column.add_child(bar)
+
+
+func _add_party_move(parent: VBoxContainer, move: Dictionary) -> void:
+	var move_type := str(move.get("type", "Normal"))
+	var accent := _get_type_color(move_type)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	row.custom_minimum_size = Vector2(0, 38)
+	parent.add_child(row)
+
+	var marker := ColorRect.new()
+	marker.color = accent
+	marker.custom_minimum_size = Vector2(5, 0)
+	row.add_child(marker)
+
+	var name_label := Label.new()
+	name_label.text = str(move.get("name", "Unknown Move")).to_upper()
+	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	name_label.add_theme_font_override("font", FONT_BOLD)
+	name_label.add_theme_font_size_override("font_size", 15)
+	name_label.add_theme_color_override("font_color", COLOR_TEXT)
+	row.add_child(name_label)
+
+	var meta_label := Label.new()
+	meta_label.text = "%s   /   %d PP" % [
+		move_type.to_upper(),
+		int(move.get("pp", 0))
+	]
+	meta_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	meta_label.add_theme_font_size_override("font_size", 12)
+	meta_label.add_theme_color_override("font_color", COLOR_MUTED)
+	row.add_child(meta_label)
+
 
 
 func _show_bag_screen() -> void:
@@ -1449,6 +2077,7 @@ func _make_panel_style(
 	style.bg_color = background_color
 	style.border_color = border_color
 	style.set_border_width_all(border_width)
-	style.set_corner_radius_all(14)
-	style.set_content_margin_all(18.0)
+	style.set_corner_radius_all(6)
+	style.set_content_margin_all(16.0)
 	return style
+
