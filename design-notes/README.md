@@ -47,6 +47,10 @@ This folder collects the game's design decisions and mechanics. Treat confirmed 
 * When an array is explicitly provided by a form, that array replaces the inherited array; when omitted, the base form's array is inherited.
 * The resolved form data is the combination of the base form's data and that form's overrides. Do not duplicate unchanged data in every form file.
 
+* A JSON filename without its extension is the stable ID used to look up that Pokémon form.
+* An alternate-form file sets `base_form` to the base form's filename stem (for example, `Charizard`). It may also set `form` to a display label such as `Mega X`.
+* Alternate forms keep the same `nationaldex` number as their species. National Dex lookups return the base form; alternate forms are looked up by their file ID.
+
 ## Special forms and transformations
 
 * Ultra Burst forms are activated using Z-Crystals.

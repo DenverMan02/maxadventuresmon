@@ -1,0 +1,277 @@
+extends Node
+
+const DATA_DIRECTORY := "res://Data/Pokemon"
+const STAT_KEYS := [
+	"hp",
+	"attack",
+	"defense",
+	"special_attack",
+	"special_defense",
+	"speed"
+]
+
+var _pokemon_by_id: Dictionary = {}
+var _pokemon_key_by_lowercase: Dictionary = {}
+var _pokemon_id_by_dex: Dictionary = {}
+var _load_errors: Array[String] = []
+
+
+func _ready() -> void:
+	reload_data()
+
+
+func reload_data() -> bool:
+	_pokemon_by_id.clear()
+	_pokemon_key_by_lowercase.clear()
+	_pokemon_id_by_dex.clear()
+	_load_errors.clear()
+
+	var directory := DirAccess.open(DATA_DIRECTORY)
+	if directory == null:
+		_record_error("Could not open Pokémon data directory: %s" % DATA_DIRECTORY)
+		return false
+
+	var file_names := directory.get_files()
+	file_names.sort()
+
+	for file_name in file_names:
+		if not file_name.to_lower().ends_with(".json"):
+			continue
+
+		var pokemon_id := file_name.get_basename()
+		var lowercase_id := pokemon_id.to_lower()
+		var file_path := DATA_DIRECTORY.path_join(file_name)
+		var file := FileAccess.open(file_path, FileAccess.READ)
+
+		if file == null:
+			_record_error(
+				"Could not open %s (error %s)." % [file_path, FileAccess.get_open_error()]
+			)
+			continue
+
+		var parser := JSON.new()
+		var parse_result := parser.parse(file.get_as_text())
+		file.close()
+
+		if parse_result != OK:
+			_record_error(
+				"Invalid JSON in %s, line %d: %s"
+				% [file_path, parser.get_error_line(), parser.get_error_message()]
+			)
+			continue
+
+		if typeof(parser.data) != TYPE_DICTIONARY:
+			_record_error("%s must contain a JSON object." % file_path)
+			continue
+
+		var pokemon_data: Dictionary = parser.data
+
+		if _pokemon_key_by_lowercase.has(lowercase_id):
+			_record_error("Duplicate Pokémon data ID: %s." % pokemon_id)
+			continue
+
+		if not _validate_pokemon_record(pokemon_id, pokemon_data):
+			continue
+
+		var dex_number := int(pokemon_data["nationaldex"])
+		var is_alternate_form := pokemon_data.has("base_form")
+
+		if not is_alternate_form and _pokemon_id_by_dex.has(dex_number):
+			_record_error(
+				"More than one base Pokémon record uses National Dex number %d." % dex_number
+			)
+			continue
+
+		_pokemon_by_id[pokemon_id] = pokemon_data
+		_pokemon_key_by_lowercase[lowercase_id] = pokemon_id
+
+		if not is_alternate_form:
+			_pokemon_id_by_dex[dex_number] = pokemon_id
+
+	_validate_evolution_references()
+	return _load_errors.is_empty()
+
+
+func get_pokemon(identifier: Variant) -> Dictionary:
+	var pokemon_id := ""
+
+	if typeof(identifier) == TYPE_INT or typeof(identifier) == TYPE_FLOAT:
+		pokemon_id = str(_pokemon_id_by_dex.get(int(identifier), ""))
+	else:
+		pokemon_id = str(
+			_pokemon_key_by_lowercase.get(str(identifier).to_lower(), "")
+		)
+
+	if pokemon_id.is_empty():
+		return {}
+
+	return _resolve_form(pokemon_id, [])
+
+
+func get_all_pokemon() -> Array:
+	var pokemon_ids: Array = _pokemon_by_id.keys()
+	pokemon_ids.sort_custom(_sort_pokemon_ids)
+
+	var results: Array = []
+	for pokemon_id in pokemon_ids:
+		results.append(_resolve_form(str(pokemon_id), []))
+
+	return results
+
+
+func get_loaded_count() -> int:
+	return _pokemon_by_id.size()
+
+
+func get_load_errors() -> Array[String]:
+	return _load_errors.duplicate()
+
+
+func _validate_pokemon_record(pokemon_id: String, data: Dictionary) -> bool:
+	var is_valid := true
+
+	if typeof(data.get("nationaldex")) != TYPE_INT:
+		_record_error("%s is missing an integer nationaldex value." % pokemon_id)
+		is_valid = false
+
+	if typeof(data.get("name")) != TYPE_STRING or str(data.get("name", "")).is_empty():
+		_record_error("%s is missing a Pokémon name." % pokemon_id)
+		is_valid = false
+
+	var types: Variant = data.get("types")
+	if typeof(types) != TYPE_ARRAY or types.is_empty():
+		_record_error("%s must have at least one type." % pokemon_id)
+		is_valid = false
+
+	var base_stats: Variant = data.get("base_stats")
+	if typeof(base_stats) != TYPE_DICTIONARY:
+		_record_error("%s is missing its base_stats object." % pokemon_id)
+		is_valid = false
+	else:
+		for stat_name in STAT_KEYS:
+			if not base_stats.has(stat_name):
+				_record_error("%s is missing base_stats.%s." % [pokemon_id, stat_name])
+				is_valid = false
+			elif (
+				typeof(base_stats[stat_name]) != TYPE_INT
+				and typeof(base_stats[stat_name]) != TYPE_FLOAT
+			):
+				_record_error("%s has a non-numeric %s stat." % [pokemon_id, stat_name])
+				is_valid = false
+
+	var abilities: Variant = data.get("abilities")
+	if typeof(abilities) != TYPE_DICTIONARY:
+		_record_error("%s is missing its abilities object." % pokemon_id)
+		is_valid = false
+	else:
+		for ability_slot in ["normal", "hidden"]:
+			if typeof(abilities.get(ability_slot)) != TYPE_ARRAY:
+				_record_error(
+					"%s abilities.%s must be an array."
+					% [pokemon_id, ability_slot]
+				)
+				is_valid = false
+
+	return is_valid
+
+
+func _validate_evolution_references() -> void:
+	for pokemon_id in _pokemon_by_id:
+		var pokemon_data: Dictionary = _pokemon_by_id[pokemon_id]
+		var evolution_data: Variant = pokemon_data.get("evolutions", {})
+
+		if typeof(evolution_data) != TYPE_DICTIONARY:
+			_record_error("%s has an invalid evolutions object." % pokemon_id)
+			continue
+
+		var targets: Variant = evolution_data.get("to", [])
+		if typeof(targets) != TYPE_ARRAY:
+			_record_error("%s evolutions.to must be an array." % pokemon_id)
+			continue
+
+		for target in targets:
+			if typeof(target) != TYPE_DICTIONARY:
+				_record_error("%s has an invalid evolution target." % pokemon_id)
+				continue
+
+			var target_dex := int(target.get("nationaldex", 0))
+			if target_dex > 0 and not _pokemon_id_by_dex.has(target_dex):
+				push_warning(
+					"[PokemonDatabase] %s evolves to National Dex #%d, "
+					+ "but that Pokémon's base data is not loaded yet."
+					% [pokemon_id, target_dex]
+				)
+
+
+func _resolve_form(pokemon_id: String, resolution_path: Array) -> Dictionary:
+	if not _pokemon_by_id.has(pokemon_id):
+		return {}
+
+	if resolution_path.has(pokemon_id):
+		_record_error("Circular form inheritance detected at %s." % pokemon_id)
+		return {}
+
+	var current_data: Dictionary = _pokemon_by_id[pokemon_id].duplicate(true)
+	var base_reference: Variant = current_data.get("base_form")
+
+	if base_reference == null or str(base_reference).is_empty():
+		return current_data
+
+	var base_id := str(
+		_pokemon_key_by_lowercase.get(str(base_reference).to_lower(), "")
+	)
+	if base_id.is_empty():
+		_record_error(
+			"%s inherits from unknown base form '%s'."
+			% [pokemon_id, str(base_reference)]
+		)
+		return {}
+
+	var next_path: Array = resolution_path.duplicate()
+	next_path.append(pokemon_id)
+
+	var base_data := _resolve_form(base_id, next_path)
+	if base_data.is_empty():
+		return {}
+
+	return _deep_merge(base_data, current_data)
+
+
+func _deep_merge(base_data: Dictionary, override_data: Dictionary) -> Dictionary:
+	var merged: Dictionary = base_data.duplicate(true)
+
+	for key in override_data:
+		var override_value: Variant = override_data[key]
+		var existing_value: Variant = merged.get(key)
+
+		if (
+			typeof(existing_value) == TYPE_DICTIONARY
+			and typeof(override_value) == TYPE_DICTIONARY
+		):
+			merged[key] = _deep_merge(existing_value, override_value)
+		elif typeof(override_value) == TYPE_DICTIONARY:
+			merged[key] = override_value.duplicate(true)
+		elif typeof(override_value) == TYPE_ARRAY:
+			# Explicit arrays replace inherited arrays rather than merging by index.
+			merged[key] = override_value.duplicate(true)
+		else:
+			merged[key] = override_value
+
+	return merged
+
+
+func _sort_pokemon_ids(first_id: String, second_id: String) -> bool:
+	var first_data: Dictionary = _pokemon_by_id[first_id]
+	var second_data: Dictionary = _pokemon_by_id[second_id]
+	var first_dex := int(first_data.get("nationaldex", 0))
+	var second_dex := int(second_data.get("nationaldex", 0))
+
+	if first_dex == second_dex:
+		return first_id.to_lower() < second_id.to_lower()
+
+	return first_dex < second_dex
+
+
+func _record_error(message: String) -> void:
+	_load_errors.append(message)
+	push_error("[PokemonDatabase] " + message)
