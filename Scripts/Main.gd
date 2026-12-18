@@ -292,7 +292,7 @@ func _show_starter_selection() -> void:
 		type_row.alignment = BoxContainer.ALIGNMENT_CENTER
 		type_row.add_theme_constant_override("separation", 8)
 		preview_column.add_child(type_row)
-		_add_type_badges(type_row, pokemon_types, Vector2(64, 32))
+		_add_type_badges(type_row, pokemon_types)
 
 	var footer := HBoxContainer.new()
 	footer.add_theme_constant_override("separation", 16)
@@ -586,7 +586,7 @@ func _build_trainer_profile(pokemon: Dictionary) -> Control:
 	type_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	type_row.alignment = BoxContainer.ALIGNMENT_END
 	bottom_strip.add_child(type_row)
-	_add_type_badges(type_row, pokemon_types, Vector2(64, 32))
+	_add_type_badges(type_row, pokemon_types)
 
 	return stage
 
@@ -1249,7 +1249,7 @@ func _show_party_screen() -> void:
 	var type_row := HBoxContainer.new()
 	type_row.add_theme_constant_override("separation", 7)
 	identity_details.add_child(type_row)
-	_add_type_badges(type_row, pokemon_types, Vector2(64, 32))
+	_add_type_badges(type_row, pokemon_types)
 
 	var level_line := Label.new()
 	level_line.text = "LEVEL %02d     /     %d TOTAL EXP" % [_player_level, _player_experience]
@@ -1724,11 +1724,7 @@ func _create_hp_bar(battler: Dictionary) -> ProgressBar:
 	return hp_bar
 
 
-func _add_type_badges(
-	parent: HBoxContainer,
-	pokemon_types: Array,
-	badge_size: Vector2 = Vector2(64, 32)
-) -> void:
+func _add_type_badges(parent: HBoxContainer, pokemon_types: Array) -> void:
 	for type_value in pokemon_types:
 		var type_name := str(type_value)
 		var type_path := "res://Assets/UI/Types/types%s.png" % type_name.to_upper().replace(" ", "")
