@@ -938,6 +938,19 @@ func _add_battlefield_sprite(
 	if pokemon_texture == null:
 		return
 
+	var shadow_texture := load("res://Assets/Pokemon/Shadows/3.png") as Texture2D
+	if shadow_texture != null:
+		var shadow_size := Vector2(shadow_texture.get_size()) * shadow_pixel_scale
+		var shadow := TextureRect.new()
+		shadow.texture = shadow_texture
+		shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		shadow.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		shadow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		shadow.modulate = Color(1.0, 1.0, 1.0, 0.65)
+		shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_set_anchored_rect(shadow, platform_center, shadow_size)
+		parent.add_child(shadow)
+
 	var sprite_size := Vector2(pokemon_texture.get_size()) * pokemon_pixel_scale
 	var sprite := _create_pokemon_sprite(pokemon_id, sprite_size)
 	sprite.flip_h = faces_right
@@ -946,22 +959,6 @@ func _add_battlefield_sprite(
 	sprite.offset_top = -sprite_size.y
 	sprite.offset_bottom = 0.0
 	parent.add_child(sprite)
-
-	var shadow_texture := load("res://Assets/Pokemon/Shadows/3.png") as Texture2D
-	if shadow_texture == null:
-		return
-
-	var shadow_size := Vector2(shadow_texture.get_size()) * shadow_pixel_scale
-	var shadow := TextureRect.new()
-	shadow.texture = shadow_texture
-	shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	shadow.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	shadow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	shadow.modulate = Color(1.0, 1.0, 1.0, 0.65)
-	shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_set_anchored_rect(shadow, platform_center, shadow_size)
-	parent.add_child(shadow)
-	shadow.z_index = sprite.z_index - 1
 
 func _add_battle_platform(
 	parent: Control,
