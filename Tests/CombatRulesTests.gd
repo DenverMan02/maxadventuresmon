@@ -1,0 +1,105 @@
+extends SceneTree
+
+const BattleRules = preload("res://Scripts/Battle/BattleEngine.gd")
+const ExperienceRules = preload("res://Scripts/Data/ExperienceManager.gd")
+
+
+func _initialize() -> void:
+	call_deferred("_run_tests")
+
+
+func _run_tests() -> void:
+	_test_level_seven_stats()
+	_test_scratch_damage_ranges()
+	_test_growth_curves()
+	_test_base_experience_yields()
+	_test_type_chart()
+	print("All battle rules tests passed.")
+	quit()
+
+
+func _test_level_seven_stats() -> void:
+	var charmander_stats := BattleRules.calculate_stats(
+		{"hp": 39, "attack": 52, "defense": 43, "special_attack": 60, "special_defense": 50, "speed": 65},
+		7
+	)
+	assert(charmander_stats["attack"] == 12)
+	assert(charmander_stats["speed"] == 14)
+
+	var bulbasaur_stats := BattleRules.calculate_stats(
+		{"hp": 45, "attack": 49, "defense": 49, "special_attack": 65, "special_defense": 65, "speed": 45},
+		7
+	)
+	assert(bulbasaur_stats["defense"] == 11)
+
+
+func _test_scratch_damage_ranges() -> void:
+	var charmander := {
+		"level": 7,
+		"types": ["Fire"],
+		"stats": {"attack": 12},
+		"stages": {"attack": 0}
+	}
+	var bulbasaur := {
+		"types": ["Grass", "Poison"],
+		"stats": {"defense": 11},
+		"stages": {"defense": 0}
+	}
+	var scratch := {"power": 40, "category": "physical", "type": "Normal"}
+
+	assert(BattleRules.calculate_damage(charmander, bulbasaur, scratch, 85)["damage"] == 4)
+	assert(BattleRules.calculate_damage(charmander, bulbasaur, scratch, 99)["damage"] == 4)
+	assert(BattleRules.calculate_damage(charmander, bulbasaur, scratch, 100)["damage"] == 5)
+
+	charmander["stages"] = {"attack": -1}
+	assert(BattleRules.calculate_damage(charmander, bulbasaur, scratch, 85)["damage"] == 3)
+	assert(BattleRules.calculate_damage(charmander, bulbasaur, scratch, 99)["damage"] == 3)
+	assert(BattleRules.calculate_damage(charmander, bulbasaur, scratch, 100)["damage"] == 4)
+
+
+func _test_growth_curves() -> void:
+	var growth := ExperienceRules.new()
+	assert(growth.get_total_experience("medium_slow", 7) == 236)
+	assert(growth.get_total_experience("medium_slow", 8) == 314)
+	assert(growth.get_total_experience("medium_slow", 100) == 1059860)
+	assert(growth.get_total_experience("erratic", 100) == 600000)
+	assert(growth.get_total_experience("fast", 100) == 800000)
+	assert(growth.get_total_experience("medium_fast", 100) == 1000000)
+	assert(growth.get_total_experience("slow", 100) == 1250000)
+	assert(growth.get_total_experience("fluctuating", 100) == 1640000)
+
+
+func _test_base_experience_yields() -> void:
+	var bulbasaur := {
+		"base_stats": {"hp": 45, "attack": 49, "defense": 49, "special_attack": 65, "special_defense": 65, "speed": 45},
+		"evolutions": {"from": null, "to": [{"pokemon": "Ivysaur"}]}
+	}
+	var ivysaur := {
+		"base_stats": {"hp": 60, "attack": 62, "defense": 63, "special_attack": 80, "special_defense": 80, "speed": 60},
+		"evolutions": {"from": {"pokemon": "Bulbasaur"}, "to": [{"pokemon": "Venusaur"}]}
+	}
+	var venusaur := {
+		"base_stats": {"hp": 80, "attack": 82, "defense": 83, "special_attack": 100, "special_defense": 100, "speed": 80},
+		"evolutions": {"from": {"pokemon": "Ivysaur"}, "to": []}
+	}
+	var standalone := {
+		"base_stats": {"hp": 100, "attack": 100, "defense": 100, "special_attack": 100, "special_defense": 100, "speed": 100},
+		"evolutions": {"from": null, "to": []}
+	}
+	var enhanced := standalone.duplicate(true)
+	enhanced["form_type"] = "ultra_burst"
+	var boosted := bulbasaur.duplicate(true)
+	boosted["base_experience_multiplier"] = 1.5
+
+	assert(ExperienceRules.calculate_base_experience_from_record(bulbasaur) == 64)
+	assert(ExperienceRules.calculate_base_experience_from_record(ivysaur) == 142)
+	assert(ExperienceRules.calculate_base_experience_from_record(venusaur) == 263)
+	assert(ExperienceRules.calculate_base_experience_from_record(standalone) == 210)
+	assert(ExperienceRules.calculate_base_experience_from_record(enhanced) == 360)
+	assert(ExperienceRules.calculate_base_experience_from_record(boosted) == 95)
+
+
+func _test_type_chart() -> void:
+	assert(BattleRules.get_type_effectiveness("Fire", ["Grass", "Poison"]) == 2.0)
+	assert(BattleRules.get_type_effectiveness("Normal", ["Ghost"]) == 0.0)
+	assert(BattleRules.get_type_effectiveness("Ground", ["Flying"]) == 0.0)

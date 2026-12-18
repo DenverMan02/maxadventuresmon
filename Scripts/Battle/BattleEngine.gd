@@ -303,7 +303,7 @@ static func _apply_stage(value: int, stage: int) -> int:
 	var safe_stage := clampi(stage, -6, 6)
 	if safe_stage >= 0:
 		return maxi(1, floori(float(value) * float(2 + safe_stage) / 2.0))
-	return maxi(1, floori(float(value) * 2.0 / float(2 - safe_stage))
+	return maxi(1, floori(float(value) * 2.0 / float(2 - safe_stage)))
 
 
 static func _round_half_down(value: float) -> int:

@@ -21,7 +21,7 @@ var _starter_cards: Dictionary = {}
 var _starter_buttons: Dictionary = {}
 var _selection_status: Label
 var _player_level: int = STARTING_LEVEL
-var _player_experience: int = STARTING_EXPERIENCE
+var _player_experience: int = 0
 var _player_moves: Array[String] = []
 var _battle_player: Dictionary = {}
 var _battle_enemy: Dictionary = {}
@@ -54,7 +54,10 @@ func _load_player_progress() -> void:
 	var saved_experience := maxi(int(config.get_value("player", "experience", 0)), 0)
 
 	if save_version < SAVE_VERSION:
-		_player_level = _legacy_level_from_experience(saved_experience)
+		var legacy_level := STARTING_LEVEL
+		if config.has_section_key("player", "experience"):
+			legacy_level = _legacy_level_from_experience(saved_experience)
+		_player_level = legacy_level
 		_player_experience = ExperienceManager.get_total_experience(growth_rate, _player_level)
 	else:
 		_player_experience = saved_experience
