@@ -1,6 +1,7 @@
 {
   "nationaldex": 8,
   "name": "Wartortle",
+  "growth_rate": "medium_slow",
   "species": "Turtle Pokémon",
   "types": [
     "Water"

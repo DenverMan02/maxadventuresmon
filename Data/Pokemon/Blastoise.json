@@ -1,6 +1,7 @@
 {
   "nationaldex": 9,
   "name": "Blastoise",
+  "growth_rate": "medium_slow",
   "species": "Shellfish Pokémon",
   "types": [
     "Water"

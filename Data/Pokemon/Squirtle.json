@@ -1,6 +1,7 @@
 {
   "nationaldex": 7,
   "name": "Squirtle",
+  "growth_rate": "medium_slow",
   "species": "Tiny Turtle Pokémon",
   "types": [
     "Water"

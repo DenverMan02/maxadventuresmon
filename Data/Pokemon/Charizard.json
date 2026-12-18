@@ -1,6 +1,7 @@
 {
   "nationaldex": 6,
   "name": "Charizard",
+  "growth_rate": "medium_slow",
   "species": "Flame Pokémon",
   "types": [
     "Fire",
