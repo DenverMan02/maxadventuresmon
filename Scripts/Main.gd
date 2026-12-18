@@ -1697,7 +1697,7 @@ func _show_settings_screen() -> void:
 	_add_settings_action_row(
 		settings_content,
 		"Local save",
-		"DELETE",
+		"Delete",
 		Callable(self, "_show_delete_save_confirmation"),
 		true
 	)
