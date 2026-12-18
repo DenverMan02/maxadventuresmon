@@ -27,6 +27,7 @@ var _selection_return_page := ""
 var _starter_cards: Dictionary = {}
 var _starter_buttons: Dictionary = {}
 var _selection_status: Label
+var _confirm_starter_button: Button
 var _player_level: int = STARTING_LEVEL
 var _player_experience: int = 0
 var _player_moves: Array[String] = []
@@ -171,6 +172,7 @@ func _clear_screen() -> void:
 	_starter_cards.clear()
 	_starter_buttons.clear()
 	_selection_status = null
+	_confirm_starter_button = null
 
 
 func _begin_screen(title_text: String, subtitle_text: String) -> VBoxContainer:
@@ -284,14 +286,14 @@ func _show_starter_selection() -> void:
 		cancel_button.custom_minimum_size.x = 160.0
 		footer.add_child(cancel_button)
 
-	var confirm_button := _make_button(
+	_confirm_starter_button = _make_button(
 		"CONFIRM PARTNER",
 		Callable(self, "_confirm_starter"),
 		54.0
 	)
-	confirm_button.custom_minimum_size.x = 250.0
-	confirm_button.disabled = _selected_starter.is_empty()
-	footer.add_child(confirm_button)
+	_confirm_starter_button.custom_minimum_size.x = 250.0
+	_confirm_starter_button.disabled = _selected_starter.is_empty()
+	footer.add_child(_confirm_starter_button)
 
 	_refresh_starter_cards()
 
@@ -378,27 +380,9 @@ func _on_starter_selected(starter_id: String) -> void:
 	if _selection_status != null:
 		_selection_status.text = "%s is ready to join your team." % starter_id
 
-	var confirm_button := _find_confirm_button()
-	if confirm_button != null:
-		confirm_button.disabled = false
+	if is_instance_valid(_confirm_starter_button):
+		_confirm_starter_button.disabled = false
 	_refresh_starter_cards()
-
-
-func _find_confirm_button() -> Button:
-	for child in get_children():
-		if child is MarginContainer and child.get_child_count() > 0:
-			var page := child.get_child(0) as VBoxContainer
-			if page == null or page.get_child_count() == 0:
-				continue
-
-			var footer := page.get_child(page.get_child_count() - 1) as HBoxContainer
-			if footer == null:
-				continue
-
-			for item in footer.get_children():
-				if item is Button and item.text == "CONFIRM STARTER":
-					return item
-	return null
 
 
 func _refresh_starter_cards() -> void:
