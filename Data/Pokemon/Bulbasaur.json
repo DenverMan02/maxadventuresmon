@@ -1,5 +1,5 @@
 {
-  "national_dex_number": 1,
+  "nationaldex": 1,
   "name": "Bulbasaur",
   "species": "Seed Pokémon",
   "types": [
@@ -20,7 +20,9 @@
     "normal": [
       "Overgrow"
     ],
-    "hidden": "Chlorophyll"
+    "hidden": [
+      "Chlorophyll"
+    ],
   },
   "forms": []
 }
