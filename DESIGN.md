@@ -41,6 +41,19 @@ The current UI direction is a **Generation V-inspired Pokémon game interface**:
 
 This direction should be assessed against screenshots from the running Godot project. Adjust details when real runtime review or confirmed user feedback shows a better solution.
 
+### Current redesign sequence
+
+For the current screen redesign, the implementation order is explicitly:
+1. Starter selection.
+2. Pokémon / party inspection.
+3. Main menu / field camp.
+4. Settings and save management.
+5. **Battle screen last.**
+
+Do not move battle ahead of the other screens. Keep the battle mechanics untouched while the non-battle screens are being designed and validated. Review each screen in the running game before treating it as finished.
+
+For the initial party implementation, show the actual party count (currently 1/6), the owned Pokémon, and clearly empty slots. Never fill empty team slots with fake Pokémon or demo data. The starter screen may use the repository's Poké Ball item sprites as the selection objects, with the selected Pokémon's real sprite and data shown in a separate preview.
+
 ## 3. Reference library and how to use it
 
 These are standing references for UI work in this repository. Read the relevant material when a task calls for it; do not blindly copy framework-specific code.
