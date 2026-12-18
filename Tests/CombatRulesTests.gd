@@ -90,7 +90,10 @@ func _test_base_experience_yields() -> void:
 		"evolutions": {"from": null, "to": []}
 	}
 	var enhanced := standalone.duplicate(true)
-	enhanced["form_type"] = "ultra_burst"
+	enhanced["form_type"] = "custom_mega"
+	var canonical_mega := standalone.duplicate(true)
+	canonical_mega["form_type"] = "mega"
+	canonical_mega["evolutions"] = {"from": {"pokemon": "BaseSpecies"}, "to": []}
 	var boosted := bulbasaur.duplicate(true)
 	boosted["base_experience_multiplier"] = 1.5
 
@@ -99,6 +102,7 @@ func _test_base_experience_yields() -> void:
 	assert(ExperienceRules.calculate_base_experience_from_record(venusaur) == 263)
 	assert(ExperienceRules.calculate_base_experience_from_record(standalone) == 210)
 	assert(ExperienceRules.calculate_base_experience_from_record(enhanced) == 360)
+	assert(ExperienceRules.calculate_base_experience_from_record(canonical_mega) == 300)
 	assert(ExperienceRules.calculate_base_experience_from_record(boosted) == 95)
 
 	var chansey := standalone.duplicate(true)

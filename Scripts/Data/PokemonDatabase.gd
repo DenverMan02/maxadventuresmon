@@ -156,7 +156,7 @@ func _validate_pokemon_record(pokemon_id: String, data: Dictionary) -> bool:
 		is_valid = false
 
 	if data.has("form_type"):
-		var valid_form_types := ["mega", "ultra_burst", "gigantamax", "regional", "other"]
+		var valid_form_types := ["mega", "custom_mega", "ultra_burst", "gigantamax", "regional", "other"]
 		if not valid_form_types.has(str(data["form_type"]).to_lower()):
 			_record_error("%s has an invalid form_type." % pokemon_id)
 			is_valid = false

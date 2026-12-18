@@ -4,7 +4,7 @@ const DEFAULT_GROWTH_RATE := "medium_fast"
 const VALID_GROWTH_RATES := [
 	"erratic", "fast", "medium_fast", "medium_slow", "slow", "fluctuating"
 ]
-const ENHANCED_FORM_TYPES := ["mega", "ultra_burst", "gigantamax"]
+const ENHANCED_FORM_TYPES := ["custom_mega", "ultra_burst", "gigantamax"]
 const HIGH_YIELD_CLASSES := ["legendary", "mythical", "paradox", "ultra_beast"]
 const SPECIES_BASE_EXP_MULTIPLIERS := {
 	"Happiny": 1.5,
