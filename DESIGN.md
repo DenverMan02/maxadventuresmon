@@ -27,6 +27,20 @@ Use visual references from actual Pokémon games and strong game interfaces wher
 
 The final visual identity is not locked to one screenshot or one palette. Improve it through deliberate design choices and rendered review, not by repeatedly applying the same dark panel, rounded-card, and accent-border treatment to every screen.
 
+### Current working art direction
+
+The current UI direction is a **Generation V-inspired Pokémon game interface**: crisp pixel-art content, readable game typography, field scenery, compact parchment/cream status surfaces, and semantic type colors. It is a working direction to validate in-game, not a license to copy a specific Pokémon screen pixel-for-pixel.
+
+- Battle screens prioritize an open battlefield, opposing Pokémon and status HUDs, then a distinct command console along the bottom.
+- Battle HUDs use warm, high-contrast surfaces so the game state remains readable over the field background.
+- Move buttons use restrained tints of their move type and show type, category/power, and remaining PP together.
+- Starter choice is a deliberate list of three meaningful partners, not a generic marketing-card grid.
+- Trainer camp gives the active partner a clear profile area and gives the currently implemented action (training battle) the strongest visual priority. Unimplemented destinations are clearly labelled as in development.
+- Party and settings screens are inspection/task surfaces, with data grouped by meaning instead of being hidden in one large paragraph.
+- Use the project's grass background/platform assets, Pokémon sprites, shadow sprites, type badges, and Power Clear fonts where they suit the screen. Keep sprites and badges on nearest-neighbor filtering.
+
+This direction should be assessed against screenshots from the running Godot project. Adjust details when real runtime review or confirmed user feedback shows a better solution.
+
 ## 3. Reference library and how to use it
 
 These are standing references for UI work in this repository. Read the relevant material when a task calls for it; do not blindly copy framework-specific code.
