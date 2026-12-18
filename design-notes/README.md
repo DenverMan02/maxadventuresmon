@@ -38,6 +38,15 @@ This folder collects the game's design decisions and mechanics. Treat confirmed 
   * Lunala: Moongeist Beam.
   * Necrozma: Photon Geyser and Prismatic Laser.
 
+## Pokémon data and form inheritance
+
+* Every Pokémon form has its own JSON file, including base forms and alternate forms.
+* A form JSON only needs to contain data that differs from its base form. Any omitted field inherits the value from the base form.
+* Form data must identify which base form it inherits from.
+* Inheritance is resolved field by field. Nested objects are merged recursively, so overriding one base stat does not discard the other five stats or unrelated data.
+* When an array is explicitly provided by a form, that array replaces the inherited array; when omitted, the base form's array is inherited.
+* The resolved form data is the combination of the base form's data and that form's overrides. Do not duplicate unchanged data in every form file.
+
 ## Special forms and transformations
 
 * Ultra Burst forms are activated using Z-Crystals.
