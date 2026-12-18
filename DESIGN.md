@@ -37,8 +37,9 @@ The current UI direction is a **Generation V-inspired Pokémon game interface**:
 - Starter choice is a deliberate list of three meaningful partners, not a generic marketing-card grid.
 - Trainer camp gives the active partner a clear profile area and makes the currently implemented action easy to find. Only show destinations that actually work; omit unfinished features instead of adding placeholder buttons or "in development" labels.
 - Party and settings screens are inspection/task surfaces, with data grouped by meaning instead of being hidden in one large paragraph.
-- General UI copy uses the large WenKai font; Power Clear is reserved for level/stat values and similar compact game-state data.
-- Use the project's grass background/platform assets, Pokémon sprites, shadow sprites, and type badges. Keep pixel art on nearest-neighbor filtering and size it from native texture dimensions with explicit scale factors.
+- All interface text uses the existing Power Clear pixel fonts. Use the regular and bold faces to establish hierarchy; do not use WenKai for UI copy.
+- Use the project's grass background/platform assets, Pokémon sprites, shadow sprites, type badges, and party portraits. Keep pixel art on nearest-neighbor filtering and size it from native texture dimensions with explicit integer scale factors. Pokémon type badges use their real badge sprites rather than type-colored text; the 64×32 badge art is normally shown at 128×64 (2×) with tight spacing. Compact type icons inside battle move buttons retain their existing proportions.
+- The party screen prefers `Assets/Pokemon/Portraits/<Pokemon>.png` where a portrait exists, falling back to the normal sprite only when no portrait is available. Keep party art restrained and use whole-number scale factors.
 
 This direction should be assessed against screenshots from the running Godot project. Adjust details when real runtime review or confirmed user feedback shows a better solution.
 
@@ -109,10 +110,10 @@ These are explicit project requirements, not optional polish:
 
 - **No gratuitous control hints.** Do not plaster screens with keyboard shortcuts, controller legends, or instructions such as "press X to attack" when the interaction is already obvious. Show a hint only when it solves a real usability problem, and only in the context where it is needed.
 - **One piece of copy, one job.** Remove repeated explanations, duplicate headings, redundant status labels, and filler subtitles. A title, kicker, subtitle, panel heading, and sentence should not all repeat the same information.
-- **Typography has an explicit two-role system.** Use the very large Fonts/LXGWWenKai-Regular.ttf face for general UI text, descriptions, menu labels, buttons, names, and headings. Use the existing Power Clear pixel fonts only for numeric/game-state data such as stats, HP/PP values, and Lv. N level labels. Do not drift back to using the pixel face for every label.
+- **Typography uses the game's pixel font throughout.** Use the existing Power Clear regular and bold fonts for all interface text, descriptions, menu labels, buttons, names, headings, and game-state data. Establish hierarchy through size and weight rather than switching to a non-pixel UI face.
 - **No arbitrary decoration.** A green rule, accent stripe, divider, border, or glow is not automatically good design. Keep it only when it establishes grouping, hierarchy, state, or another clear purpose.
 - **Use the available space deliberately.** Do not leave huge empty regions because the layout was never composed for the screen. Give important Pokémon art and useful controls room to breathe, scale content appropriately, and arrange related information to fit the viewport. Do not fill blank space with random hints, decorative bars, or extra copy.
-- **Interaction states must not fight.** Selected, checked, expanded, and active states must remain recognizable while hovered or focused. Define combined states such as hover-selected / hover-pressed where applicable. Hover may add feedback, but must not erase the selected state.
+- **Interaction states must not fight.** Selected, checked, expanded, and active states must remain recognizable while hovered or focused. Mouse hover and keyboard focus use the same game-style select visual; hover must not erase a selected state. Arrow keys move selection spatially between nearby controls based on their on-screen positions, rather than following a generic web-style focus order. Show a clear game selection pointer beside the focused control.
 - **Do not add controls to make a screen look busy.** Each button must lead to a real, meaningful action. Do not use separate VIEW buttons, fake availability labels, or disabled placeholder destinations when a simple action or omission is clearer.
 
 ### Purpose before decoration
@@ -142,6 +143,8 @@ Prefer actual Pokémon art, type badges, item artwork, battle backgrounds, and g
 - Derive displayed sprite and platform dimensions from each source texture's native dimensions multiplied by an explicit scale factor. Use a consistent factor for every Pokémon on the same depth plane.
 - Preserve source aspect ratios. Never squash battle bases or Pokémon into arbitrary rectangles to force a layout.
 - Use integer pixel-art scale factors for sprites, platforms, shadows, and type badges wherever practical. Anchor Pokémon feet to the platform surface rather than placing the sprite and base independently by eye.
+- **Type identity is always represented by the matching type badge sprite, not by type-colored text.** Keep badges grouped tightly. Use a 2× scale for general Pokémon type displays, while retaining the established compact battle move-button icon proportions. Unknown type values use the question-mark type badge.
+- In the party screen, prefer `Assets/Pokemon/Portraits/<Pokemon>.png` over full battle sprites when a portrait exists; use the normal Pokémon sprite only as a fallback. Never use the private `Portrait Base.pdn` template.
 - Do not invent stats, items, rewards, testimonials, or available gameplay to fill empty space.
 
 ### Consistent interaction
