@@ -1,0 +1,42 @@
+{
+  "nationaldex": 2,
+  "name": "Ivysaur",
+  "species": "Seed Pokémon",
+  "types": [
+    "Grass",
+    "Poison"
+  ],
+  "height_m": 1,
+  "weight_kg": 13,
+  "base_stats": {
+    "hp": 60,
+    "attack": 62,
+    "defense": 63,
+    "special_attack": 80,
+    "special_defense": 80,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Overgrow"
+    ],
+    "hidden": [
+      "Chlorophyll"
+    ]
+  },
+  "evolutions": {
+    "from": {
+      "nationaldex": 1,
+      "method": "level_up",
+      "level": 16
+    },
+    "to": [
+      {
+        "nationaldex": 3,
+        "method": "level_up",
+        "level": 32
+      }
+    ]
+  },
+  "forms": []
+}
