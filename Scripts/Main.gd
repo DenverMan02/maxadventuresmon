@@ -240,12 +240,13 @@ func _show_starter_selection() -> void:
 	var gift_column := VBoxContainer.new()
 	gift_column.custom_minimum_size.x = 760
 	gift_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	gift_column.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	gift_column.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	gift_column.alignment = BoxContainer.ALIGNMENT_CENTER
 	gift_column.add_theme_constant_override("separation", 14)
 	selection_layout.add_child(gift_column)
 
 	var choices := HBoxContainer.new()
-	choices.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	choices.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	choices.add_theme_constant_override("separation", 18)
 	gift_column.add_child(choices)
 
@@ -253,9 +254,9 @@ func _show_starter_selection() -> void:
 		choices.add_child(_build_starter_choice_button(starter_id))
 
 	var preview := PanelContainer.new()
-	preview.custom_minimum_size.x = 460
+	preview.custom_minimum_size = Vector2(460, 540)
 	preview.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	preview.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	preview.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	preview.add_theme_stylebox_override(
 		"panel",
 		_make_panel_style(Color(0.075, 0.095, 0.135, 1.0), Color(0.27, 0.37, 0.40, 1.0), 1)
@@ -335,7 +336,7 @@ func _build_starter_choice_button(starter_id: String) -> Button:
 	var choice := Button.new()
 	choice.custom_minimum_size = Vector2(220, 245)
 	choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	choice.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	choice.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	choice.focus_mode = Control.FOCUS_ALL
 	choice.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	choice.pressed.connect(
@@ -1425,14 +1426,20 @@ func _show_bag_screen() -> void:
 func _show_settings_screen() -> void:
 	var page := _begin_screen("SETTINGS")
 
+	var settings_content := VBoxContainer.new()
+	settings_content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	settings_content.alignment = BoxContainer.ALIGNMENT_CENTER
+	settings_content.add_theme_constant_override("separation", 18)
+	page.add_child(settings_content)
+
 	var pokemon: Dictionary = PokemonDatabase.get_pokemon(_current_starter)
 
 	var profile_row := HBoxContainer.new()
-	profile_row.custom_minimum_size = Vector2(0, 118)
+	profile_row.custom_minimum_size = Vector2(0, 200)
 	profile_row.add_theme_constant_override("separation", 20)
-	page.add_child(profile_row)
+	settings_content.add_child(profile_row)
 
-	var sprite := _create_pokemon_sprite(_current_starter, Vector2(96, 96))
+	var sprite := _create_pokemon_sprite(_current_starter, Vector2(192, 192))
 	profile_row.add_child(sprite)
 
 	var details := VBoxContainer.new()
@@ -1459,10 +1466,10 @@ func _show_settings_screen() -> void:
 	partner_heading.add_theme_font_override("font", FONT_BOLD)
 	partner_heading.add_theme_font_size_override("font_size", 16)
 	partner_heading.add_theme_color_override("font_color", COLOR_ACCENT)
-	page.add_child(partner_heading)
+	settings_content.add_child(partner_heading)
 
 	_add_settings_action_row(
-		page,
+		settings_content,
 		"CHANGE STARTER",
 		"CHANGE",
 		Callable(self, "_change_starter")
@@ -1473,10 +1480,10 @@ func _show_settings_screen() -> void:
 	save_heading.add_theme_font_override("font", FONT_BOLD)
 	save_heading.add_theme_font_size_override("font_size", 16)
 	save_heading.add_theme_color_override("font_color", COLOR_ACCENT)
-	page.add_child(save_heading)
+	settings_content.add_child(save_heading)
 
 	_add_settings_action_row(
-		page,
+		settings_content,
 		"LOCAL SAVE",
 		"DELETE",
 		Callable(self, "_show_delete_save_confirmation"),
