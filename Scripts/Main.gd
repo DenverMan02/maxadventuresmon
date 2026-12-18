@@ -1325,11 +1325,17 @@ func _show_party_screen() -> void:
 	roster_heading.add_theme_color_override("font_color", COLOR_ACCENT)
 	roster_column.add_child(roster_heading)
 
+	var active_slot_panel := PanelContainer.new()
+	active_slot_panel.custom_minimum_size = Vector2(0, 96)
+	active_slot_panel.add_theme_stylebox_override(
+		"panel",
+		_make_flat_style(Color(0.13, 0.18, 0.19, 1.0), accent, 2, 4)
+	)
+	roster_column.add_child(active_slot_panel)
+
 	var active_slot := HBoxContainer.new()
 	active_slot.add_theme_constant_override("separation", 12)
-	active_slot.custom_minimum_size = Vector2(0, 96)
-	active_slot.add_theme_stylebox_override("panel", _make_flat_style(Color(0.13, 0.18, 0.19, 1.0), accent, 2, 4))
-	roster_column.add_child(active_slot)
+	active_slot_panel.add_child(active_slot)
 
 	var active_sprite := _create_pokemon_sprite(_current_starter, Vector2(82, 82))
 	active_slot.add_child(active_sprite)
