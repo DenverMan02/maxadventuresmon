@@ -48,14 +48,17 @@ This folder collects the game's design decisions and mechanics. Treat confirmed 
 * Settings also provides a confirmed Delete Local Save action. The profile is stored at `user://profile.cfg`; deleting it removes the starter, level, experience, and known moves, then returns to starter selection.
 * Button callbacks that can rebuild the interface are connected with deferred signal delivery, and old screen roots are queued for deletion so a pressed button is not freed while its signal is being emitted.
 
-## Battle prototype
+## Battle rules baseline
 
-* A local training battle is available from the main menu. It is a one-on-one, turn-based fight against another starter selected to give the player's starter a favorable type matchup.
-* Starter records define `starting_moves` and `level_up_moves`. Move definitions are separate JSON files in `Data/Moves`, with the filename stem serving as the stable move ID.
-* The initial move set includes damaging moves and basic Attack/Defense stage-lowering moves. Move data includes type, category, power, accuracy, and PP. Bulbasaur learns Vine Whip at level 7 and Razor Leaf at level 8; Charmander learns Ember and Fire Fang; Squirtle learns Water Gun and Bite.
-* Battle stats are calculated from species base stats and level using the standard neutral baseline formulas, with IVs and EVs treated as zero and neutral natures. IVs, EVs, natures, abilities, held items, critical hits, status conditions, switching, and the full type chart are not implemented in this prototype.
-* Damage supports physical/special categories, STAB, random damage variation, and Fire/Water/Grass type interactions.
-* The prototype starts the selected starter at level 7. Winning a training battle grants 100 experience. Experience uses a cubic total-experience curve (`level^3`); level and known moves are saved in the local profile. Each new battle restores both Pokémon to full HP.
+* The primary battle ruleset is Generation IX. Dynamax/Gigantamax use Generation VIII rules; Z-Moves and Ultra Burst use Generation VII rules. Cross-generation interactions must be explicitly designed rather than inferred.
+* Species data defines a `growth_rate` chosen from the six official growth groups. All six level thresholds are calculated by `ExperienceManager`; total EXP is stored in the local profile.
+* Base EXP yield is generated from base-stat total and evolutionary classification: first stage 4/20, intermediate stage 7/20, fully evolved stage 10/20, and non-legendary standalone stage 7/20. Legendary, Mythical, Paradox, and Ultra Beast species use 10/20. Mega, Ultra Burst, and Gigantamax forms use the project-specific 12/20 coefficient.
+* Base EXP yields are calculated, never individually stored. Species can define `base_experience_multiplier`; the Chansey line and Audino use 1.5. Rounding is to the nearest whole number, with halves rounded upward.
+* Battle EXP uses the Generation VII–IX scaled formula and the Generation VI+ half-share for nonparticipants. The current one-on-one training battle awards its participating Pokémon the full calculated share; held-item, friendship, trade, evolution, and EXP-power modifiers are supported as inputs but default to 1.
+* Battle stats use the Generation III–IX formulas with explicit IVs, EVs, and nature modifiers. The current training battle uses 0 IVs, 0 EVs, and a neutral nature until individual values are assigned.
+* Damage uses the Generation V–IX base-damage floor sequence, Gen IX's 85–100 integer random factor, critical-hit chance/multiplier, STAB, and the complete Generation IX type chart. Physical/special stat stages, accuracy/evasion stages, and Speed stages are supported. Abilities, items, weather, screens, burn, Tera, Dynamax, and Z-Move modifiers remain future modifier passes.
+* The local training battle is a one-on-one rules test. Species move definitions are data-driven; the known starter move lists are not yet complete.
+* The local profile starts at level 7. Existing temporary cubic-XP saves are migrated by preserving their reached level and moving total EXP to that level's Generation IX growth threshold.
 
 ## Pokémon data and form inheritance
 

@@ -1,6 +1,9 @@
 extends Node
 
 const DATA_DIRECTORY := "res://Data/Pokemon"
+const VALID_GROWTH_RATES := [
+	"erratic", "fast", "medium_fast", "medium_slow", "slow", "fluctuating"
+]
 const STAT_KEYS := [
 	"hp",
 	"attack",
@@ -145,6 +148,33 @@ func _validate_pokemon_record(pokemon_id: String, data: Dictionary) -> bool:
 	if typeof(data.get("name")) != TYPE_STRING or str(data.get("name", "")).is_empty():
 		_record_error("%s is missing a Pokémon name." % pokemon_id)
 		is_valid = false
+
+	var is_alternate_form := data.has("base_form")
+	var growth_rate := str(data.get("growth_rate", ""))
+	if (not is_alternate_form or data.has("growth_rate")) and not VALID_GROWTH_RATES.has(growth_rate):
+		_record_error("%s has an invalid or missing growth_rate." % pokemon_id)
+		is_valid = false
+
+	if data.has("form_type"):
+		var valid_form_types := ["mega", "ultra_burst", "gigantamax", "regional", "other"]
+		if not valid_form_types.has(str(data["form_type"]).to_lower()):
+			_record_error("%s has an invalid form_type." % pokemon_id)
+			is_valid = false
+
+	if data.has("base_exp_class"):
+		var valid_exp_classes := [
+			"legendary", "mythical", "paradox", "ultra_beast",
+			"first_stage", "middle_stage", "fully_evolved", "standalone"
+		]
+		if not valid_exp_classes.has(str(data["base_exp_class"]).to_lower()):
+			_record_error("%s has an invalid base_exp_class." % pokemon_id)
+			is_valid = false
+
+	if data.has("base_experience_multiplier"):
+		var exp_multiplier: Variant = data["base_experience_multiplier"]
+		if (typeof(exp_multiplier) != TYPE_INT and typeof(exp_multiplier) != TYPE_FLOAT) or float(exp_multiplier) < 0.0:
+			_record_error("%s base_experience_multiplier must be a non-negative number." % pokemon_id)
+			is_valid = false
 
 	var types: Variant = data.get("types")
 	if typeof(types) != TYPE_ARRAY or types.is_empty():

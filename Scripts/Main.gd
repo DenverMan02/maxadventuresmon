@@ -12,8 +12,7 @@ const COLOR_MUTED := Color(0.62, 0.70, 0.82)
 
 const BattleEngineScript = preload("res://Scripts/Battle/BattleEngine.gd")
 const STARTING_LEVEL := 7
-const STARTING_EXPERIENCE := STARTING_LEVEL * STARTING_LEVEL * STARTING_LEVEL
-const BATTLE_EXPERIENCE_REWARD := 100
+const SAVE_VERSION := 2
 
 var _selected_starter := ""
 var _current_starter := ""
@@ -39,17 +38,27 @@ func _ready() -> void:
 		_show_main_menu()
 
 
+func _get_growth_rate(pokemon_id: String) -> String:
+	var pokemon: Dictionary = PokemonDatabase.get_pokemon(pokemon_id)
+	return str(pokemon.get("growth_rate", ExperienceManager.DEFAULT_GROWTH_RATE))
+
+
 func _load_player_progress() -> void:
 	var config := ConfigFile.new()
 	if config.load(SAVE_PATH) != OK:
 		_reset_player_progress(_current_starter)
 		return
 
-	_player_experience = maxi(
-		int(config.get_value("player", "experience", STARTING_EXPERIENCE)),
-		0
-	)
-	_player_level = _level_from_experience(_player_experience)
+	var growth_rate := _get_growth_rate(_current_starter)
+	var save_version := int(config.get_value("player", "save_version", 0))
+	var saved_experience := maxi(int(config.get_value("player", "experience", 0)), 0)
+
+	if save_version < SAVE_VERSION:
+		_player_level = _legacy_level_from_experience(saved_experience)
+		_player_experience = ExperienceManager.get_total_experience(growth_rate, _player_level)
+	else:
+		_player_experience = saved_experience
+		_player_level = ExperienceManager.get_level_for_experience(growth_rate, _player_experience)
 
 	_player_moves.clear()
 	var saved_moves: Variant = config.get_value("player", "moves", [])
@@ -63,18 +72,28 @@ func _load_player_progress() -> void:
 	if _player_moves.is_empty():
 		_player_moves = _get_moves_for_level(_current_starter, _player_level)
 
+	_save_starter(_current_starter)
+
 
 func _reset_player_progress(pokemon_id: String) -> void:
 	_player_level = STARTING_LEVEL
-	_player_experience = STARTING_EXPERIENCE
+	var growth_rate := _get_growth_rate(pokemon_id) if not pokemon_id.is_empty() else ExperienceManager.DEFAULT_GROWTH_RATE
+	_player_experience = ExperienceManager.get_total_experience(growth_rate, _player_level)
 	_player_moves = _get_moves_for_level(pokemon_id, _player_level)
 
 
 func _level_from_experience(total_experience: int) -> int:
-	var level := 1
-	while level < 100 and total_experience >= (level + 1) * (level + 1) * (level + 1):
-		level += 1
-	return level
+	return ExperienceManager.get_level_for_experience(
+		_get_growth_rate(_current_starter),
+		total_experience
+	)
+
+
+func _legacy_level_from_experience(total_experience: int) -> int:
+	var legacy_level := 1
+	while legacy_level < 100 and total_experience >= (legacy_level + 1) * (legacy_level + 1) * (legacy_level + 1):
+		legacy_level += 1
+	return legacy_level
 
 
 func _get_moves_for_level(pokemon_id: String, level: int) -> Array[String]:
@@ -124,6 +143,7 @@ func _save_starter(starter_id: String):
 	if load_error != OK and load_error != ERR_FILE_NOT_FOUND:
 		return load_error
 
+	config.set_value("player", "save_version", SAVE_VERSION)
 	config.set_value("player", "starter", starter_id)
 	config.set_value("player", "level", _player_level)
 	config.set_value("player", "experience", _player_experience)
@@ -454,7 +474,10 @@ func _add_starter_summary(page: VBoxContainer, pokemon: Dictionary) -> void:
 	details.add_child(name_label)
 
 	var detail_label := Label.new()
-	var next_level_xp := (_player_level + 1) * (_player_level + 1) * (_player_level + 1) if _player_level < 100 else _player_experience
+	var next_level_xp := ExperienceManager.get_total_experience(
+		_get_growth_rate(_current_starter),
+		_player_level + 1
+	) if _player_level < 100 else _player_experience
 	var xp_remaining := maxi(0, next_level_xp - _player_experience)
 	detail_label.text = "Lv. %d  •  %d EXP to next level\n%s  •  %s" % [
 		_player_level,
@@ -664,9 +687,16 @@ func _on_battle_move_selected(move_id: String) -> void:
 		return
 
 	var enemy_move_id := _choose_battle_move(_battle_enemy)
-	var player_speed := int(_battle_player.get("stats", {}).get("speed", 1))
-	var enemy_speed := int(_battle_enemy.get("stats", {}).get("speed", 1))
-	var player_first := player_speed > enemy_speed or (player_speed == enemy_speed and randf() >= 0.5)
+	var player_move := MoveDatabase.get_move(move_id)
+	var enemy_move := MoveDatabase.get_move(enemy_move_id)
+	var player_priority := int(player_move.get("priority", 0))
+	var enemy_priority := int(enemy_move.get("priority", 0))
+	var player_speed := BattleEngineScript.get_effective_stat(_battle_player, "speed")
+	var enemy_speed := BattleEngineScript.get_effective_stat(_battle_enemy, "speed")
+	var player_first := player_priority > enemy_priority or (
+		player_priority == enemy_priority
+		and (player_speed > enemy_speed or (player_speed == enemy_speed and randf() >= 0.5))
+	)
 	var messages: Array[String] = []
 
 	if player_first:
@@ -711,7 +741,15 @@ func _perform_battle_action(attacker: Dictionary, defender: Dictionary, move_id:
 
 func _award_battle_experience() -> void:
 	var previous_level := _player_level
-	_player_experience += BATTLE_EXPERIENCE_REWARD
+	var defeated_id := str(_battle_enemy.get("id", ""))
+	var defeated_level := int(_battle_enemy.get("level", _player_level))
+	var earned_experience := ExperienceManager.calculate_battle_experience(
+		defeated_id,
+		defeated_level,
+		_player_level,
+		true
+	)
+	_player_experience += earned_experience
 	_player_level = _level_from_experience(_player_experience)
 
 	var available_moves := _get_moves_for_level(_current_starter, _player_level)
@@ -719,7 +757,7 @@ func _award_battle_experience() -> void:
 		if not _player_moves.has(move_id) and _player_moves.size() < 4:
 			_player_moves.append(move_id)
 
-	_battle_log_text += "\nVictory! Your Pokémon gained %d EXP." % BATTLE_EXPERIENCE_REWARD
+	_battle_log_text += "\nVictory! Your Pokémon gained %d EXP." % earned_experience
 	if _player_level > previous_level:
 		_battle_log_text += "\n%s grew to level %d!" % [_current_starter, _player_level]
 
@@ -745,7 +783,10 @@ func _show_party_screen() -> void:
 
 	var base_stats: Dictionary = pokemon.get("base_stats", {})
 	var stats: Dictionary = BattleEngineScript.calculate_stats(base_stats, _player_level)
-	var next_level_experience := (_player_level + 1) * (_player_level + 1) * (_player_level + 1) if _player_level < 100 else _player_experience
+	var next_level_experience := ExperienceManager.get_total_experience(
+		_get_growth_rate(_current_starter),
+		_player_level + 1
+	) if _player_level < 100 else _player_experience
 	var experience_remaining := maxi(0, next_level_experience - _player_experience)
 	var stat_text := (
 		("Level %d   •   %d EXP to next level\n"

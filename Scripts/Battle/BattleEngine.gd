@@ -1,40 +1,89 @@
 extends RefCounted
 
 const TYPE_CHART := {
-	"Fire": {"Grass": 2.0, "Water": 0.5},
-	"Water": {"Fire": 2.0, "Grass": 0.5},
-	"Grass": {"Water": 2.0, "Fire": 0.5}
+	"Normal": {"Rock": 0.5, "Ghost": 0.0, "Steel": 0.5},
+	"Fire": {"Fire": 0.5, "Water": 0.5, "Grass": 2.0, "Ice": 2.0, "Bug": 2.0, "Rock": 0.5, "Dragon": 0.5, "Steel": 2.0},
+	"Water": {"Fire": 2.0, "Water": 0.5, "Grass": 0.5, "Ground": 2.0, "Rock": 2.0, "Dragon": 0.5},
+	"Electric": {"Water": 2.0, "Electric": 0.5, "Grass": 0.5, "Ground": 0.0, "Flying": 2.0, "Dragon": 0.5},
+	"Grass": {"Fire": 0.5, "Water": 2.0, "Grass": 0.5, "Poison": 0.5, "Ground": 2.0, "Flying": 0.5, "Bug": 0.5, "Rock": 2.0, "Dragon": 0.5, "Steel": 0.5},
+	"Ice": {"Fire": 0.5, "Water": 0.5, "Grass": 2.0, "Ice": 0.5, "Ground": 2.0, "Flying": 2.0, "Dragon": 2.0, "Steel": 0.5},
+	"Fighting": {"Normal": 2.0, "Ice": 2.0, "Poison": 0.5, "Flying": 0.5, "Psychic": 0.5, "Bug": 0.5, "Rock": 2.0, "Ghost": 0.0, "Dark": 2.0, "Steel": 2.0, "Fairy": 0.5},
+	"Poison": {"Grass": 2.0, "Poison": 0.5, "Ground": 0.5, "Rock": 0.5, "Ghost": 0.5, "Steel": 0.0, "Fairy": 2.0},
+	"Ground": {"Fire": 2.0, "Electric": 2.0, "Grass": 0.5, "Poison": 2.0, "Flying": 0.0, "Bug": 0.5, "Rock": 2.0, "Steel": 2.0},
+	"Flying": {"Electric": 0.5, "Grass": 2.0, "Fighting": 2.0, "Bug": 2.0, "Rock": 0.5, "Steel": 0.5},
+	"Psychic": {"Fighting": 2.0, "Poison": 2.0, "Psychic": 0.5, "Dark": 0.0, "Steel": 0.5},
+	"Bug": {"Fire": 0.5, "Grass": 2.0, "Fighting": 0.5, "Poison": 0.5, "Flying": 0.5, "Psychic": 2.0, "Ghost": 0.5, "Dark": 2.0, "Steel": 0.5, "Fairy": 0.5},
+	"Rock": {"Fire": 2.0, "Ice": 2.0, "Fighting": 0.5, "Ground": 0.5, "Flying": 2.0, "Bug": 2.0, "Steel": 0.5},
+	"Ghost": {"Normal": 0.0, "Psychic": 2.0, "Ghost": 2.0, "Dark": 0.5},
+	"Dragon": {"Dragon": 2.0, "Steel": 0.5, "Fairy": 0.0},
+	"Dark": {"Fighting": 0.5, "Psychic": 2.0, "Ghost": 2.0, "Dark": 0.5, "Fairy": 0.5},
+	"Steel": {"Fire": 0.5, "Water": 0.5, "Electric": 0.5, "Ice": 2.0, "Rock": 2.0, "Steel": 0.5, "Fairy": 2.0},
+	"Fairy": {"Fire": 0.5, "Fighting": 2.0, "Poison": 0.5, "Dragon": 2.0, "Dark": 2.0, "Steel": 0.5}
 }
 
+const STAGE_KEYS := [
+	"attack", "defense", "special_attack", "special_defense",
+	"speed", "accuracy", "evasion"
+]
 
-static func calculate_stats(base_stats: Dictionary, level: int) -> Dictionary:
+
+static func calculate_stats(
+	base_stats: Dictionary,
+	level: int,
+	ivs: Dictionary = {},
+	evs: Dictionary = {},
+	nature_modifiers: Dictionary = {}
+) -> Dictionary:
 	var safe_level := clampi(level, 1, 100)
 	var result: Dictionary = {}
 	var hp_base := int(base_stats.get("hp", 1))
-	result["hp"] = int(floor(2.0 * hp_base * safe_level / 100.0)) + safe_level + 10
+	var hp_iv := clampi(int(ivs.get("hp", 0)), 0, 31)
+	var hp_ev := clampi(int(evs.get("hp", 0)), 0, 252)
+	var hp_inner := 2 * hp_base + hp_iv + floori(float(hp_ev) / 4.0)
+	result["hp"] = floori(float(hp_inner * safe_level) / 100.0) + safe_level + 10
 
 	for stat_name in ["attack", "defense", "special_attack", "special_defense", "speed"]:
 		var base_value := int(base_stats.get(stat_name, 1))
-		result[stat_name] = int(floor(2.0 * base_value * safe_level / 100.0)) + 5
+		var iv_value := clampi(int(ivs.get(stat_name, 0)), 0, 31)
+		var ev_value := clampi(int(evs.get(stat_name, 0)), 0, 252)
+		var inner_value := 2 * base_value + iv_value + floori(float(ev_value) / 4.0)
+		var level_component := floori(float(inner_value * safe_level) / 100.0)
+		var nature_multiplier := float(nature_modifiers.get(stat_name, 1.0))
+		result[stat_name] = maxi(1, floori(float(level_component + 5) * nature_multiplier))
 
 	return result
 
 
-static func create_battler(pokemon_id: String, level: int, move_ids: Array) -> Dictionary:
+static func create_battler(
+	pokemon_id: String,
+	level: int,
+	move_ids: Array,
+	ivs: Dictionary = {},
+	evs: Dictionary = {},
+	nature_modifiers: Dictionary = {}
+) -> Dictionary:
 	var pokemon: Dictionary = PokemonDatabase.get_pokemon(pokemon_id)
 	if pokemon.is_empty():
 		return {}
 
-	var calculated_stats := calculate_stats(pokemon.get("base_stats", {}), level)
+	var calculated_stats := calculate_stats(
+		pokemon.get("base_stats", {}),
+		level,
+		ivs,
+		evs,
+		nature_modifiers
+	)
 	var move_slots: Array = []
-	for move_id in move_ids:
-		var move: Dictionary = MoveDatabase.get_move(str(move_id))
+	for move_value in move_ids:
+		var move_id := str(move_value)
+		var move: Dictionary = MoveDatabase.get_move(move_id)
 		if move.is_empty():
 			continue
-		move_slots.append({
-			"id": str(move_id),
-			"pp": int(move.get("pp", 1))
-		})
+		move_slots.append({"id": move_id, "pp": int(move.get("pp", 1))})
+
+	var stages: Dictionary = {}
+	for stat_name in STAGE_KEYS:
+		stages[stat_name] = 0
 
 	return {
 		"id": pokemon_id,
@@ -42,12 +91,20 @@ static func create_battler(pokemon_id: String, level: int, move_ids: Array) -> D
 		"level": clampi(level, 1, 100),
 		"types": pokemon.get("types", []).duplicate(),
 		"stats": calculated_stats,
+		"ivs": ivs.duplicate(true),
+		"evs": evs.duplicate(true),
+		"nature_modifiers": nature_modifiers.duplicate(true),
 		"current_hp": int(calculated_stats.get("hp", 1)),
 		"max_hp": int(calculated_stats.get("hp", 1)),
 		"moves": move_slots,
-		"attack_stage": 0,
-		"defense_stage": 0
+		"stages": stages
 	}
+
+
+static func get_effective_stat(battler: Dictionary, stat_name: String) -> int:
+	var stats: Dictionary = battler.get("stats", {})
+	var stages: Dictionary = battler.get("stages", {})
+	return _apply_stage(int(stats.get(stat_name, 1)), int(stages.get(stat_name, 0)))
 
 
 static func perform_move(attacker: Dictionary, defender: Dictionary, move_id: String) -> Dictionary:
@@ -76,51 +133,27 @@ static func perform_move(attacker: Dictionary, defender: Dictionary, move_id: St
 	var attacker_name := str(attacker.get("name", "Pokémon"))
 	var defender_name := str(defender.get("name", "the target"))
 	var move_name := str(move.get("name", move_id))
-	if randi_range(1, 100) > int(move.get("accuracy", 100)):
+	var hit_chance := _get_accuracy_chance(attacker, defender, int(move.get("accuracy", 100)))
+	if float(randi_range(1, 100)) > hit_chance:
 		return {"message": "%s used %s, but it missed!" % [attacker_name, move_name], "damage": 0}
 
 	if str(move.get("category", "")) == "status":
-		var target_stat := str(move.get("target_stat", ""))
-		var stage_key := target_stat + "_stage"
-		var stage_change := int(move.get("target_stage_change", 0))
-		var current_stage := int(defender.get(stage_key, 0))
-		var next_stage := clampi(current_stage + stage_change, -6, 6)
-		if next_stage == current_stage:
-			return {"message": "%s used %s, but it had no further effect!" % [attacker_name, move_name], "damage": 0}
-		defender[stage_key] = next_stage
-		var stat_label := "Attack" if target_stat == "attack" else "Defense"
-		var direction := "fell" if stage_change < 0 else "rose"
-		return {
-			"message": "%s used %s! %s's %s %s!" % [attacker_name, move_name, defender_name, stat_label, direction],
-			"damage": 0
-		}
+		return _apply_status_move(attacker, defender, move, attacker_name, defender_name, move_name)
 
-	var category := str(move.get("category", "physical"))
-	var stats: Dictionary = attacker.get("stats", {})
-	var defender_stats: Dictionary = defender.get("stats", {})
-	var attack_key := "attack" if category == "physical" else "special_attack"
-	var defense_key := "defense" if category == "physical" else "special_defense"
-	var attack_value := int(stats.get(attack_key, 1))
-	var defense_value := int(defender_stats.get(defense_key, 1))
-	if category == "physical":
-		attack_value = _apply_stage(attack_value, int(attacker.get("attack_stage", 0)))
-		defense_value = _apply_stage(defense_value, int(defender.get("defense_stage", 0)))
+	var critical_ratio := clampi(int(move.get("crit_ratio", 0)), 0, 3)
+	var critical_denominators := [24, 8, 2, 1]
+	var is_critical := randi_range(1, int(critical_denominators[critical_ratio])) == 1
+	var random_roll := randi_range(85, 100)
+	var result := calculate_damage(attacker, defender, move, random_roll, is_critical)
 
-	var level := int(attacker.get("level", 1))
-	var power := int(move.get("power", 0))
-	var base_damage := int(floor((((2.0 * level / 5.0 + 2.0) * power * attack_value / maxf(1.0, float(defense_value))) / 50.0) + 2.0))
-
-	var move_type := str(move.get("type", "Normal"))
-	var stab := 1.5 if attacker.get("types", []).has(move_type) else 1.0
-	var effectiveness := get_type_effectiveness(move_type, defender.get("types", []))
-	var random_factor := randf_range(0.85, 1.0)
-	var damage := 0
-	if effectiveness > 0.0:
-		damage = maxi(1, int(floor(base_damage * stab * effectiveness * random_factor)))
-
+	var damage := int(result.get("damage", 0))
+	var effectiveness := float(result.get("effectiveness", 1.0))
 	var remaining_hp := maxi(0, int(defender.get("current_hp", 1)) - damage)
 	defender["current_hp"] = remaining_hp
+
 	var message := "%s used %s!" % [attacker_name, move_name]
+	if is_critical:
+		message += " A critical hit!"
 	if effectiveness > 1.0:
 		message += " It's super effective!"
 	elif effectiveness > 0.0 and effectiveness < 1.0:
@@ -132,24 +165,146 @@ static func perform_move(attacker: Dictionary, defender: Dictionary, move_id: St
 	if remaining_hp == 0:
 		message += " %s fainted!" % defender_name
 
+	result["message"] = message
+	result["fainted"] = remaining_hp == 0
+	return result
+
+
+static func calculate_damage(
+	attacker: Dictionary,
+	defender: Dictionary,
+	move: Dictionary,
+	random_roll: int,
+	is_critical: bool = false
+) -> Dictionary:
+	var move_power := int(move.get("power", 0))
+	if move_power <= 0:
+		return {"damage": 0, "base_damage": 0, "effectiveness": 1.0}
+
+	var attacker_stats: Dictionary = attacker.get("stats", {})
+	var defender_stats: Dictionary = defender.get("stats", {})
+	var attacker_stages: Dictionary = attacker.get("stages", {})
+	var defender_stages: Dictionary = defender.get("stages", {})
+	var is_physical := str(move.get("category", "physical")) == "physical"
+	var attack_key := "attack" if is_physical else "special_attack"
+	var defense_key := "defense" if is_physical else "special_defense"
+
+	var attack_stage := int(attacker_stages.get(attack_key, 0))
+	var defense_stage := int(defender_stages.get(defense_key, 0))
+	if is_critical and attack_stage < 0:
+		attack_stage = 0
+	if is_critical and defense_stage > 0:
+		defense_stage = 0
+
+	var attack_value := _apply_stage(int(attacker_stats.get(attack_key, 1)), attack_stage)
+	var defense_value := _apply_stage(int(defender_stats.get(defense_key, 1)), defense_stage)
+
+	var level := clampi(int(attacker.get("level", 1)), 1, 100)
+	var level_factor := floori((2.0 * level) / 5.0) + 2
+	var attack_division := floori(
+		float(level_factor * move_power * attack_value) / maxf(1.0, float(defense_value))
+	)
+	var base_damage := floori(float(attack_division) / 50.0) + 2
+
+	var damage := base_damage
+	if is_critical:
+		damage = _round_half_down(float(damage) * 1.5)
+
+	var safe_random_roll := clampi(random_roll, 85, 100)
+	damage = floori(float(damage * safe_random_roll) / 100.0)
+
+	var move_type := str(move.get("type", "Normal"))
+	var attacker_types: Array = attacker.get("types", [])
+	var stab := 1.5 if attacker_types.has(move_type) else 1.0
+	if stab != 1.0:
+		damage = _round_half_down(float(damage) * stab)
+
+	var effectiveness := get_type_effectiveness(move_type, defender.get("types", []))
+	if effectiveness <= 0.0:
+		return {
+			"damage": 0, "base_damage": base_damage,
+			"effectiveness": 0.0, "critical": is_critical,
+			"random_roll": safe_random_roll
+		}
+
+	var chart_row: Dictionary = TYPE_CHART.get(move_type, {})
+	for defender_type in defender.get("types", []):
+		damage = _round_half_down(float(damage) * float(chart_row.get(str(defender_type), 1.0)))
+
+	damage = maxi(1, damage)
 	return {
-		"message": message,
 		"damage": damage,
+		"base_damage": base_damage,
 		"effectiveness": effectiveness,
-		"fainted": remaining_hp == 0
+		"critical": is_critical,
+		"random_roll": safe_random_roll
 	}
 
 
 static func get_type_effectiveness(move_type: String, defender_types: Array) -> float:
 	var multiplier := 1.0
-	var chart: Dictionary = TYPE_CHART.get(move_type, {})
+	var chart_row: Dictionary = TYPE_CHART.get(move_type, {})
 	for defender_type in defender_types:
-		multiplier *= float(chart.get(str(defender_type), 1.0))
+		multiplier *= float(chart_row.get(str(defender_type), 1.0))
 	return multiplier
+
+
+static func _apply_status_move(
+	attacker: Dictionary,
+	defender: Dictionary,
+	move: Dictionary,
+	attacker_name: String,
+	defender_name: String,
+	move_name: String
+) -> Dictionary:
+	var target_stat := str(move.get("target_stat", ""))
+	if not STAGE_KEYS.has(target_stat):
+		return {"message": "%s used %s, but nothing happened." % [attacker_name, move_name], "damage": 0}
+
+	var target_is_self := str(move.get("target", "opponent")) == "self"
+	var target: Dictionary = attacker if target_is_self else defender
+	var target_name := attacker_name if target_is_self else defender_name
+	var stages: Dictionary = target.get("stages", {}).duplicate(true)
+	var current_stage := int(stages.get(target_stat, 0))
+	var stage_change := int(move.get("target_stage_change", 0))
+	var next_stage := clampi(current_stage + stage_change, -6, 6)
+	if next_stage == current_stage:
+		return {"message": "%s used %s, but it had no further effect!" % [attacker_name, move_name], "damage": 0}
+
+	stages[target_stat] = next_stage
+	target["stages"] = stages
+
+	var stat_label := target_stat.replace("_", " ").capitalize()
+	var direction := "fell" if stage_change < 0 else "rose"
+	return {
+		"message": "%s used %s! %s's %s %s!" % [attacker_name, move_name, target_name, stat_label, direction],
+		"damage": 0,
+		"stage_change": stage_change
+	}
+
+
+static func _get_accuracy_chance(attacker: Dictionary, defender: Dictionary, base_accuracy: int) -> float:
+	var attacker_stages: Dictionary = attacker.get("stages", {})
+	var defender_stages: Dictionary = defender.get("stages", {})
+	var accuracy_stage := clampi(int(attacker_stages.get("accuracy", 0)), -6, 6)
+	var evasion_stage := clampi(int(defender_stages.get("evasion", 0)), -6, 6)
+	var accuracy_multiplier := _accuracy_stage_multiplier(accuracy_stage)
+	var evasion_multiplier := _accuracy_stage_multiplier(evasion_stage)
+	return clampf(float(base_accuracy) * accuracy_multiplier / evasion_multiplier, 1.0, 100.0)
+
+
+static func _accuracy_stage_multiplier(stage: int) -> float:
+	if stage >= 0:
+		return float(3 + stage) / 3.0
+	return 3.0 / float(3 - stage)
 
 
 static func _apply_stage(value: int, stage: int) -> int:
 	var safe_stage := clampi(stage, -6, 6)
 	if safe_stage >= 0:
-		return maxi(1, int(floor(float(value) * (2.0 + safe_stage) / 2.0)))
-	return maxi(1, int(floor(float(value) * 2.0 / (2.0 - safe_stage))))
+		return maxi(1, floori(float(value) * float(2 + safe_stage) / 2.0))
+	return maxi(1, floori(float(value) * 2.0 / float(2 - safe_stage))
+
+
+static func _round_half_down(value: float) -> int:
+	return int(ceil(value - 0.5))
