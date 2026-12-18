@@ -1643,6 +1643,7 @@ func _show_settings_screen() -> void:
 	settings_content.add_child(profile_row)
 
 	var sprite := _create_pokemon_sprite(_current_starter, Vector2(192, 192))
+	sprite.flip_h = true
 	profile_row.add_child(sprite)
 
 	var details := VBoxContainer.new()
