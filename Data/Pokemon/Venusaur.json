@@ -1,0 +1,36 @@
+{
+  "nationaldex": 3,
+  "name": "Venusaur",
+  "species": "Seed Pokémon",
+  "types": [
+    "Grass",
+    "Poison"
+  ],
+  "height_m": 2,
+  "weight_kg": 100,
+  "base_stats": {
+    "hp": 80,
+    "attack": 82,
+    "defense": 83,
+    "special_attack": 100,
+    "special_defense": 100,
+    "speed": 80
+  },
+  "abilities": {
+    "normal": [
+      "Overgrow"
+    ],
+    "hidden": [
+      "Chlorophyll"
+    ]
+  },
+  "evolutions": {
+    "from": {
+      "nationaldex": 2,
+      "method": "level_up",
+      "level": 32
+    },
+    "to": []
+  },
+  "forms": []
+}
