@@ -89,6 +89,7 @@ func reload_data() -> bool:
 			_pokemon_id_by_dex[dex_number] = pokemon_id
 
 	_validate_evolution_references()
+	_validate_form_inheritance()
 	return _load_errors.is_empty()
 
 
@@ -159,6 +160,10 @@ func _validate_pokemon_record(pokemon_id: String, data: Dictionary) -> bool:
 				_record_error("%s has a non-numeric %s stat." % [pokemon_id, stat_name])
 				is_valid = false
 
+	if data.has("base_form") and typeof(data["base_form"]) != TYPE_STRING:
+		_record_error("%s base_form must be a string file ID." % pokemon_id)
+		is_valid = false
+
 	var abilities: Variant = data.get("abilities")
 	if typeof(abilities) != TYPE_DICTIONARY:
 		_record_error("%s is missing its abilities object." % pokemon_id)
@@ -196,11 +201,18 @@ func _validate_evolution_references() -> void:
 
 			var target_dex := int(target.get("nationaldex", 0))
 			if target_dex > 0 and not _pokemon_id_by_dex.has(target_dex):
-				push_warning(
+				var warning_message := (
 					"[PokemonDatabase] %s evolves to National Dex #%d, "
 					+ "but that Pokémon's base data is not loaded yet."
-					% [pokemon_id, target_dex]
-				)
+				) % [pokemon_id, target_dex]
+				push_warning(warning_message)
+
+
+func _validate_form_inheritance() -> void:
+	for pokemon_id in _pokemon_by_id:
+		var pokemon_data: Dictionary = _pokemon_by_id[pokemon_id]
+		if pokemon_data.has("base_form"):
+			_resolve_form(str(pokemon_id), [])
 
 
 func _resolve_form(pokemon_id: String, resolution_path: Array) -> Dictionary:
