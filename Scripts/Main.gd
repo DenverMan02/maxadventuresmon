@@ -1234,7 +1234,7 @@ func _create_move_button(move_slot: Dictionary, move: Dictionary) -> Button:
 
 	var move_button := Button.new()
 	move_button.text = ""
-	move_button.custom_minimum_size = Vector2(0, 92)
+	move_button.custom_minimum_size = Vector2(0, 82)
 	move_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	move_button.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	move_button.focus_mode = Control.FOCUS_ALL
