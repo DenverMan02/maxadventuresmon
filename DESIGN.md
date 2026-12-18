@@ -1,0 +1,153 @@
+# UI & Interaction Design Standard
+
+> **Read this before designing, implementing, or polishing any UI in this project.** This is the durable design brief for future contributors and AI agents. The repository's game rules and code remain the source of truth for behavior; this file governs how the interface should communicate that behavior.
+
+## 1. Product and platform
+
+This is a Pokémon expedition / battle RPG built in **Godot 4.8 with GDScript and Godot Control nodes**. It is not a website, SaaS dashboard, React app, or mobile web app.
+
+- Implement interfaces with Godot scenes, Controls, Containers, Themes, StyleBoxes, Tweens, and AnimationPlayers as appropriate.
+- Do not introduce React, React Native, Expo, Next.js, Tailwind, CSS, browser components, or web UI libraries.
+- Keep the project's GL Compatibility renderer. Do not change the renderer as part of UI work.
+- Preserve game mechanics, battle calculations, save data, navigation, and existing working interactions unless the task explicitly asks to change them.
+- A visual change must not silently change gameplay behavior or invent features that do not exist.
+
+## 2. The product's visual world
+
+The UI should feel like it belongs to a Pokémon adventure game: a coherent game interface with a world, a battle space, a trainer, a party, moves, types, and expedition context. It should not look like a generic AI-generated productivity dashboard wearing Pokémon labels.
+
+Design each screen around its actual job:
+- **Battle:** the battlefield and Pokémon are the stars. HUDs and move controls should support the action without obscuring it.
+- **Starter selection:** make the three partner choices feel like meaningful Pokémon choices, with the sprites, identity, typing, and useful comparison details doing the work.
+- **Main menu:** establish the player's current adventure and make the next meaningful action easy to find. Do not force every destination into identical cards.
+- **Party / Pokédex / move management:** optimize for inspecting Pokémon data and making game decisions.
+- **Settings and save management:** prioritize clear labels, predictable controls, confirmation for destructive actions, and understandable error states.
+
+Use visual references from actual Pokémon games and strong game interfaces where helpful. Research the specific interaction before inventing a generic pattern. The project's existing pixel-art sprites, battle backgrounds, type badges, and fonts are useful source material; use them deliberately rather than as decoration.
+
+The final visual identity is not locked to one screenshot or one palette. Improve it through deliberate design choices and rendered review, not by repeatedly applying the same dark panel, rounded-card, and accent-border treatment to every screen.
+
+## 3. Reference library and how to use it
+
+These are standing references for UI work in this repository. Read the relevant material when a task calls for it; do not blindly copy framework-specific code.
+
+### Impeccable — broad design and anti-slop reference
+
+https://github.com/pbakaus/impeccable
+
+Use its design judgment and workflows for:
+- establishing a clear design direction before implementation;
+- critique, audit, polish, layout, typography, color, UX copy, accessibility, and edge cases;
+- distinguishing refinement of an existing design from a genuine redesign;
+- checking the rendered experience instead of treating source code as proof of quality;
+- finishing the whole interaction path rather than stopping after the first attractive screen.
+
+Its guidance is broader than React, but its CLI/browser tooling may target web workflows. **Adapt the design principles to Godot; do not introduce its web tooling or a web stack into this game.**
+
+### Emil Kowalski's design-engineering skills
+
+https://github.com/emilkowalski/skills
+
+Use the transferable design judgment and workflows:
+- `emil-design-eng`: craft, interaction details, and visual / motion review;
+- `animate` and `review-animations`: decide whether motion is needed, then evaluate whether it feels correct;
+- `prototype`: explore genuinely different design directions in isolation before choosing one;
+- `break-ui`: stress-test interfaces with worst-case data and states;
+- `learn-taste`: turn confirmed user feedback into durable project design rules.
+
+Some entries are specifically for React Native / Expo or web tooling. In particular, do not use `animate-expo`, web-only implementation recipes, or library recommendations as if this project were a React app. Translate concepts to Godot's native UI and animation systems.
+
+### Anti-vibe-coded UI article
+
+https://www.no404.tr/en/blog/30-reasons-your-website-looks-vibe-coded
+
+Use this as a warning against shipping the first generic AI-generated result. Especially watch for:
+- default gradients, neon accents, glow effects, and shadows with no functional purpose;
+- identical rounded cards repeated across a screen;
+- generic three-card / bento layouts used regardless of the content;
+- icons or emojis added to every heading just to fill space;
+- arbitrary rainbow colors instead of semantic color;
+- decorative motion that does not explain state or interaction;
+- generic typography that has no relationship to the game's identity;
+- polished-looking placeholders that hide missing or nonfunctional product behavior.
+
+These are warning signs, not a checklist of absolute bans. A gradient, card, icon, rounded corner, or animation is appropriate when it has a specific reason in this game's visual language. Avoid the pattern of using them everywhere by default.
+
+## 4. Design principles
+
+### Purpose before decoration
+Every visible element should communicate game information, establish hierarchy, or help the player act. If removing an element makes the screen clearer without losing meaning, remove it.
+
+### A distinct composition per screen
+Do not assume every screen needs a centered title, subtitle, separator, and grid of equal cards. Choose a composition that fits the content and interaction. A battle is a battlefield; a party screen is an inspection surface; a settings page is a task-oriented control surface.
+
+### Strong hierarchy and restraint
+Make the primary action and most important game state obvious. Use spacing, alignment, size, contrast, and grouping before adding more borders, colors, icons, or effects. Repeated visual emphasis stops being emphasis.
+
+### Typography with a job
+Use the project's available game-style fonts where they support the Pokémon aesthetic, but keep long-form and small informational text highly legible. Establish a small, consistent type scale. Avoid using a display face for every dense statistic or paragraph. Check real strings and long labels, not just short demo copy.
+
+### Semantic color
+Use type colors when they identify a Pokémon or a move's type, HP colors when they communicate HP state, and other colors only when they convey a defined meaning. Do not assign every menu tile a different accent merely to make a rainbow. Maintain readable contrast on every surface.
+
+### Purposeful shape and depth
+Do not give every panel, button, badge, bar, and container the same oversized rounded corners. Vary shape and grouping when it improves hierarchy. Prefer a clear surface change or meaningful border over a shadow or glow on everything. Use elevation sparingly.
+
+### Real game content
+Prefer actual Pokémon art, type badges, item artwork, battle backgrounds, and game-specific details over generic icons or decorative placeholders. Preserve pixel-art sharpness with nearest-neighbor filtering where appropriate. Never invent stats, items, rewards, testimonials, or available gameplay to fill empty space.
+
+### Consistent interaction
+Controls must look interactive when they are interactive and static when they are not. Provide distinct normal, hover, pressed, focused, and disabled states where relevant. Keyboard/controller focus must remain visible. Destructive actions need confirmation. Errors must explain what happened and what the player can do next.
+
+## 5. Motion and feedback
+
+Motion is optional. A static interface is better than unnecessary animation.
+
+Animate only when motion:
+- communicates a state change (HP loss, selection, fainting, level-up);
+- gives direct feedback to an input;
+- preserves spatial continuity during navigation;
+- helps the player understand an event or gives a rare, meaningful moment extra impact.
+
+Avoid animating every panel on entry, making everything bounce or glow on hover, or delaying common actions for spectacle. Frequently repeated actions should feel immediate. Motion should be brief, purposeful, and interruptible; avoid large scale-from-zero entrances and sluggish ease-in movement. Use Godot Tweens or AnimationPlayers, not CSS or JavaScript examples copied from web skills.
+
+## 6. Godot implementation constraints
+
+- Prefer responsive Containers, anchors, size flags, and theme tokens over hardcoded positions for general UI. Fixed coordinates may be appropriate inside a deliberately composed battlefield, but verify how the scene behaves at different aspect ratios and window sizes.
+- Build reusable helpers only for patterns that are genuinely repeated. Do not turn every distinct screen into the same reusable card.
+- Keep UI presentation code separate from battle rules and save/progression logic as the project grows.
+- Do not replace working navigation or input behavior while changing appearance.
+- Keep pixel-art filtering intentional; do not blur sprites or badges through default texture filtering.
+- Do not add plugins or packages simply to solve a visual problem that Godot can handle natively.
+
+## 7. Required design-review workflow
+
+Treat the first generated implementation as a prototype, not a finished result.
+
+1. **Inspect the product first.** Read this file, inspect the relevant scene and scripts, identify existing assets and patterns, and understand the full interaction path.
+2. **Set the direction.** State the screen's purpose, the player task, hierarchy, and visual concept before writing UI code. For a major redesign, explore genuinely different directions rather than three superficial color variations.
+3. **Implement without changing mechanics.** Keep presentation changes scoped and preserve existing behavior.
+4. **Run the actual Godot project.** Inspect the rendered interface at the intended resolution and at narrower / alternate aspect ratios. A code-only review is not a visual QA pass.
+5. **Review real states.** Check normal, hover, pressed, focused, disabled, empty, error, selected, and completed states as applicable. For battle, check low/empty HP, long Pokémon names, move names, zero PP, and all four move slots.
+6. **Break the layout.** Try long labels, small windows, missing or optional data, unusually large numbers, empty lists, and edge states. Fix clipping, overlap, jitter, unreadable text, and controls that become unreachable.
+7. **Compare screenshots and refine.** Look at the rendered result, not just the code. Batch related improvements, then capture and inspect again. Do not claim the UI is finished if it has not been run and visually reviewed.
+8. **Learn from confirmed feedback.** When the user corrects a design choice, record the rule and its reason here so future work does not repeat the mistake. Do not turn an inferred preference into a permanent rule without confirmation.
+
+## 8. Final ship checklist
+
+Before calling a UI task complete, confirm:
+
+- [ ] The screen has a clear purpose and a visual identity related to the game.
+- [ ] The composition fits its content; it is not a generic repeated card layout.
+- [ ] The primary information and action are immediately clear.
+- [ ] Colors, type, shapes, spacing, and depth are deliberate and consistent.
+- [ ] Actual game assets are used where they add meaning; pixel art remains sharp.
+- [ ] All visible controls work and have appropriate focus / disabled / pressed states.
+- [ ] Destructive actions, errors, and empty states are understandable.
+- [ ] Text, names, bars, and panels do not clip at tested sizes.
+- [ ] Motion has a reason and does not make repeated actions slower.
+- [ ] The project was run and the rendered screen was inspected, or the lack of runtime verification is explicitly disclosed.
+
+---
+
+**Standing instruction:** When asked to build or improve UI for this repository, consult this file and the relevant reference skill first. Do not default to the first familiar AI-generated layout.
