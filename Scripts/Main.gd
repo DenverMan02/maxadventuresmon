@@ -891,7 +891,6 @@ func _render_training_battle() -> void:
 	log_column.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	log_column.custom_minimum_size.x = 500
 	log_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	log_column.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	log_column.size_flags_stretch_ratio = 1.1
 	log_column.add_theme_constant_override("separation", 12)
 	command_row.add_child(log_column)
