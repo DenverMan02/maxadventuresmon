@@ -1,5 +1,21 @@
 extends Control
 
+class GameSelectionCursor extends Control:
+	func _draw() -> void:
+		var outline := PackedVector2Array([
+			Vector2(0, 0),
+			Vector2(18, 10),
+			Vector2(0, 20),
+			Vector2(4, 10)
+		])
+		draw_colored_polygon(outline, Color(0.06, 0.12, 0.10, 1.0))
+		var fill := PackedVector2Array([
+			Vector2(2, 3),
+			Vector2(14, 10),
+			Vector2(2, 17)
+		])
+		draw_colored_polygon(fill, Color(1.0, 0.91, 0.63, 1.0))
+
 const SAVE_PATH := "user://profile.cfg"
 const STARTER_IDS: Array[String] = ["Bulbasaur", "Charmander", "Squirtle"]
 
@@ -12,11 +28,11 @@ const COLOR_MUTED := Color(0.62, 0.70, 0.82)
 const COLOR_INK := Color(0.08, 0.13, 0.18, 1.0)
 const COLOR_CREAM := Color(0.96, 0.97, 0.90, 0.97)
 const COLOR_BORDER := Color(0.13, 0.20, 0.26, 1.0)
-const FONT_BODY = preload("res://Fonts/LXGWWenKai-Regular.ttf")
-const FONT_BOLD = FONT_BODY
-const FONT_TEXT = FONT_BODY
 const FONT_PIXEL = preload("res://Fonts/power clear.ttf")
 const FONT_PIXEL_BOLD = preload("res://Fonts/power clear bold.ttf")
+const FONT_BODY = FONT_PIXEL
+const FONT_BOLD = FONT_PIXEL_BOLD
+const FONT_TEXT = FONT_PIXEL
 const FIELD_POKEMON_PIXEL_SCALE := 9.0
 const FIELD_PLATFORM_PIXEL_SCALE := 3.0
 const FIELD_SHADOW_PIXEL_SCALE := 3.0
@@ -48,6 +64,7 @@ var _battle_enemy: Dictionary = {}
 var _battle_log_text := ""
 var _battle_experience_awarded := 0
 var _battle_active := false
+var _game_selection_cursor: Control
 
 
 func _ready() -> void:
@@ -58,6 +75,145 @@ func _ready() -> void:
 	else:
 		_load_player_progress()
 		_show_main_menu()
+
+func _input(event: InputEvent) -> void:
+	if not event is InputEventKey:
+		return
+	var key_event := event as InputEventKey
+	if not key_event.pressed:
+		return
+
+	var direction := Vector2.ZERO
+	match key_event.keycode:
+		KEY_UP:
+			direction = Vector2.UP
+		KEY_DOWN:
+			direction = Vector2.DOWN
+		KEY_LEFT:
+			direction = Vector2.LEFT
+		KEY_RIGHT:
+			direction = Vector2.RIGHT
+		_:
+			return
+
+	if _move_game_selection(direction):
+		get_viewport().set_input_as_handled()
+
+
+func _move_game_selection(direction: Vector2) -> bool:
+	var controls: Array[Control] = []
+	_collect_game_controls(self, controls)
+	if controls.is_empty():
+		return false
+
+	var current := get_viewport().gui_get_focus_owner()
+	if current == null or not controls.has(current):
+		controls[0].grab_focus()
+		return true
+
+	var direction_normalized := direction.normalized()
+	var current_center := current.get_global_rect().get_center()
+	var best_candidate: Control
+	var best_score := INF
+
+	for candidate in controls:
+		if candidate == current:
+			continue
+		var delta := candidate.get_global_rect().get_center() - current_center
+		var forward_distance := delta.dot(direction_normalized)
+		if forward_distance <= 0.0:
+			continue
+
+		var lateral_distance := absf(
+			delta.x * direction_normalized.y - delta.y * direction_normalized.x
+		)
+		var score := forward_distance + lateral_distance * 1.5
+		if score < best_score:
+			best_score = score
+			best_candidate = candidate
+
+	if best_candidate != null:
+		best_candidate.grab_focus()
+	return true
+
+
+func _collect_game_controls(node: Node, controls: Array[Control]) -> void:
+	for child in node.get_children():
+		if child is Control:
+			var control := child as Control
+			var disabled_button := control is BaseButton and (control as BaseButton).disabled
+			if (
+				control != _game_selection_cursor
+				and control.focus_mode != Control.FOCUS_NONE
+				and control.is_visible_in_tree()
+				and not disabled_button
+				and not control.get_global_rect().size.is_zero_approx()
+			):
+				controls.append(control)
+		_collect_game_controls(child, controls)
+
+
+func _setup_game_navigation() -> void:
+	await get_tree().process_frame
+
+	if is_instance_valid(_game_selection_cursor):
+		_game_selection_cursor.queue_free()
+
+	var cursor := GameSelectionCursor.new()
+	cursor.custom_minimum_size = Vector2(20, 20)
+	cursor.size = Vector2(20, 20)
+	cursor.z_index = 100
+	cursor.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cursor.visible = false
+	add_child(cursor)
+	_game_selection_cursor = cursor
+
+	var controls: Array[Control] = []
+	_collect_game_controls(self, controls)
+	for control in controls:
+		var mouse_callback := Callable(self, "_on_game_control_mouse_entered").bind(control)
+		if not control.mouse_entered.is_connected(mouse_callback):
+			control.mouse_entered.connect(mouse_callback)
+		var focus_callback := Callable(self, "_on_game_control_focus_entered").bind(control)
+		if not control.focus_entered.is_connected(focus_callback):
+			control.focus_entered.connect(focus_callback)
+
+	var first_control: Control
+	for control in controls:
+		if control.is_in_group("game_navigation_primary"):
+			first_control = control
+			break
+	if first_control == null and not controls.is_empty():
+		first_control = controls[0]
+	if first_control != null:
+		first_control.grab_focus()
+		_update_game_selection_cursor(first_control)
+
+
+func _on_game_control_mouse_entered(control: Control) -> void:
+	if is_instance_valid(control) and control.focus_mode != Control.FOCUS_NONE:
+		control.grab_focus()
+
+
+func _on_game_control_focus_entered(control: Control) -> void:
+	_update_game_selection_cursor(control)
+
+
+func _update_game_selection_cursor(control: Control) -> void:
+	if (
+		not is_instance_valid(_game_selection_cursor)
+		or not is_instance_valid(control)
+		or not control.is_visible_in_tree()
+	):
+		return
+
+	var rect := control.get_global_rect()
+	_game_selection_cursor.global_position = Vector2(
+		rect.position.x - _game_selection_cursor.size.x - 5.0,
+		rect.position.y + (rect.size.y - _game_selection_cursor.size.y) * 0.5
+	)
+	_game_selection_cursor.visible = true
+
 
 func _get_growth_rate(pokemon_id: String) -> String:
 	var pokemon: Dictionary = PokemonDatabase.get_pokemon(pokemon_id)
@@ -232,6 +388,7 @@ func _begin_screen(title_text: String, subtitle_text: String = "") -> VBoxContai
 		subtitle.add_theme_color_override("font_color", COLOR_MUTED)
 		header.add_child(subtitle)
 
+	call_deferred("_setup_game_navigation")
 	return page
 
 func _show_starter_selection() -> void:
@@ -342,7 +499,6 @@ func _show_starter_selection() -> void:
 func _build_starter_choice_button(starter_id: String) -> Button:
 	var pokemon: Dictionary = PokemonDatabase.get_pokemon(starter_id)
 	var pokemon_types: Array = pokemon.get("types", [])
-	var primary_type := str(pokemon_types[0]) if not pokemon_types.is_empty() else "Normal"
 
 	var choice := Button.new()
 	choice.custom_minimum_size = Vector2(220, 245)
@@ -350,6 +506,7 @@ func _build_starter_choice_button(starter_id: String) -> Button:
 	choice.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	choice.focus_mode = Control.FOCUS_ALL
 	choice.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	choice.add_to_group("game_navigation_primary")
 	choice.pressed.connect(
 		Callable(self, "_on_starter_selected").bind(starter_id),
 		CONNECT_DEFERRED
@@ -375,13 +532,10 @@ func _build_starter_choice_button(starter_id: String) -> Button:
 	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_child(name_label)
 
-	var type_label := Label.new()
-	type_label.text = primary_type.to_upper()
-	type_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	type_label.add_theme_font_size_override("font_size", 13)
-	type_label.add_theme_color_override("font_color", _get_type_color(primary_type))
-	type_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	column.add_child(type_label)
+	var type_row := HBoxContainer.new()
+	type_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	column.add_child(type_row)
+	_add_type_badges(type_row, pokemon_types)
 
 	_starter_buttons[starter_id] = choice
 	return choice
@@ -403,20 +557,19 @@ func _refresh_starter_cards() -> void:
 		var selected := starter_id == _selected_starter
 
 		var normal_fill := Color(0.12, 0.16, 0.18, 1.0) if selected else Color(0.055, 0.075, 0.105, 0.30)
-		var hover_fill := Color(0.16, 0.20, 0.21, 1.0) if selected else Color(0.09, 0.13, 0.16, 0.95)
+		var select_fill := normal_fill if selected else Color(0.09, 0.13, 0.16, 0.95)
 		var pressed_fill := Color(0.09, 0.13, 0.15, 1.0)
 		var normal_border := accent if selected else Color(0.23, 0.31, 0.36, 1.0)
-		var hover_border := accent if selected else Color(0.43, 0.51, 0.55, 1.0)
+		var select_border := accent if selected else Color(0.91, 0.95, 0.87, 1.0)
 		var pressed_border := accent if selected else Color(0.43, 0.51, 0.55, 1.0)
+		var select_style := _make_flat_style(select_fill, select_border, 3 if selected else 2, 5)
 
 		choice.add_theme_stylebox_override(
 			"normal",
 			_make_flat_style(normal_fill, normal_border, 3 if selected else 1, 5)
 		)
-		choice.add_theme_stylebox_override(
-			"hover",
-			_make_flat_style(hover_fill, hover_border, 3 if selected else 1, 5)
-		)
+		choice.add_theme_stylebox_override("hover", select_style)
+		choice.add_theme_stylebox_override("focus", select_style)
 		choice.add_theme_stylebox_override(
 			"pressed",
 			_make_flat_style(pressed_fill, pressed_border, 3 if selected else 1, 5)
@@ -425,10 +578,7 @@ func _refresh_starter_cards() -> void:
 			"hover_pressed",
 			_make_flat_style(pressed_fill, pressed_border, 3 if selected else 1, 5)
 		)
-		choice.add_theme_stylebox_override(
-			"focus",
-			_make_flat_style(normal_fill, Color(0.91, 0.95, 0.87, 1.0), 2, 5)
-		)
+
 
 func _confirm_starter() -> void:
 	if _selected_starter.is_empty():
@@ -491,10 +641,14 @@ func _show_main_menu() -> void:
 		"normal",
 		_make_flat_style(Color(0.62, 0.86, 0.58, 1.0), Color(0.28, 0.53, 0.34, 1.0), 2, 5)
 	)
-	battle_button.add_theme_stylebox_override(
-		"hover",
-		_make_flat_style(Color(0.74, 0.92, 0.67, 1.0), Color(0.20, 0.45, 0.27, 1.0), 2, 5)
+	var battle_select_style := _make_flat_style(
+		Color(0.74, 0.92, 0.67, 1.0),
+		Color(0.20, 0.45, 0.27, 1.0),
+		2,
+		5
 	)
+	battle_button.add_theme_stylebox_override("hover", battle_select_style)
+	battle_button.add_theme_stylebox_override("focus", battle_select_style)
 	menu.add_child(battle_button)
 
 	var pokemon_button := _make_button(
@@ -707,14 +861,14 @@ func _render_training_battle() -> void:
 		field,
 		_battle_enemy,
 		Vector2(0.22, 0.20),
-		Vector2(560, 126),
+		Vector2(560, 160),
 		false
 	)
 	_add_battle_status_panel(
 		field,
 		_battle_player,
 		Vector2(0.78, 0.79),
-		Vector2(600, 132),
+		Vector2(600, 160),
 		true
 	)
 
@@ -828,6 +982,9 @@ func _render_training_battle() -> void:
 		return_button.custom_minimum_size.x = 220
 		return_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		command_column.add_child(return_button)
+
+	call_deferred("_setup_game_navigation")
+
 
 func _on_battle_move_selected(move_id: String) -> void:
 	if not _battle_active:
@@ -1045,7 +1202,7 @@ func _add_battle_status_panel(
 	var bottom_row := HBoxContainer.new()
 	bottom_row.add_theme_constant_override("separation", 8)
 	column.add_child(bottom_row)
-	_add_type_badges(bottom_row, battler.get("types", []), Vector2(74, 25))
+	_add_type_badges(bottom_row, battler.get("types", []))
 
 	var side_label := Label.new()
 	side_label.text = "YOUR PARTNER" if is_player else "OPPONENT"
@@ -1067,14 +1224,19 @@ func _create_move_button(move_slot: Dictionary, move: Dictionary) -> Button:
 	move_button.custom_minimum_size = Vector2(0, 82)
 	move_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	move_button.focus_mode = Control.FOCUS_ALL
+	move_button.add_to_group("game_navigation_primary")
+	var move_select_style := _make_flat_style(
+		move_color.lightened(0.79),
+		move_color.darkened(0.08),
+		3,
+		4
+	)
 	move_button.add_theme_stylebox_override(
 		"normal",
 		_make_flat_style(move_color.lightened(0.68), move_color.darkened(0.18), 2, 4)
 	)
-	move_button.add_theme_stylebox_override(
-		"hover",
-		_make_flat_style(move_color.lightened(0.79), move_color.darkened(0.08), 3, 4)
-	)
+	move_button.add_theme_stylebox_override("hover", move_select_style)
+	move_button.add_theme_stylebox_override("focus", move_select_style)
 	move_button.add_theme_stylebox_override(
 		"pressed",
 		_make_flat_style(move_color.lightened(0.54), move_color.darkened(0.28), 3, 4)
@@ -1105,23 +1267,9 @@ func _create_move_button(move_slot: Dictionary, move: Dictionary) -> Button:
 
 	var type_path := "res://Assets/UI/Types/types%s.png" % move_type.to_upper().replace(" ", "")
 	if ResourceLoader.exists(type_path):
-		var type_icon := TextureRect.new()
-		type_icon.texture = load(type_path)
-		type_icon.custom_minimum_size = Vector2(78, 25)
-		type_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		type_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		type_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		type_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(type_icon)
+		row.add_child(_create_type_badge(move_type, Vector2(78, 25)))
 	else:
-		var type_label := Label.new()
-		type_label.text = move_type.to_upper()
-		type_label.custom_minimum_size.x = 70
-		type_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		type_label.add_theme_font_size_override("font_size", 11)
-		type_label.add_theme_color_override("font_color", COLOR_INK)
-		type_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(type_label)
+		row.add_child(_create_type_badge("Unknown", Vector2(78, 25)))
 
 	var details := VBoxContainer.new()
 	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1212,7 +1360,7 @@ func _show_party_screen() -> void:
 	roster_column.add_child(roster_heading)
 
 	var active_slot_panel := PanelContainer.new()
-	active_slot_panel.custom_minimum_size = Vector2(0, 96)
+	active_slot_panel.custom_minimum_size = Vector2(0, 144)
 	active_slot_panel.add_theme_stylebox_override(
 		"panel",
 		_make_flat_style(Color(0.13, 0.18, 0.19, 1.0), accent, 2, 4)
@@ -1223,8 +1371,8 @@ func _show_party_screen() -> void:
 	active_slot.add_theme_constant_override("separation", 12)
 	active_slot_panel.add_child(active_slot)
 
-	var active_sprite := _create_pokemon_sprite(_current_starter, Vector2(96, 96))
-	active_slot.add_child(active_sprite)
+	var active_portrait := _create_party_pokemon_image(_current_starter, Vector2(128, 128))
+	active_slot.add_child(active_portrait)
 
 	var active_details := VBoxContainer.new()
 	active_details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1249,6 +1397,7 @@ func _show_party_screen() -> void:
 	for slot_index in range(1, 6):
 		var empty_slot := HBoxContainer.new()
 		empty_slot.custom_minimum_size = Vector2(0, 65)
+		empty_slot.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		empty_slot.add_theme_constant_override("separation", 12)
 		roster_column.add_child(empty_slot)
 
@@ -1276,10 +1425,10 @@ func _show_party_screen() -> void:
 
 	var identity := HBoxContainer.new()
 	identity.add_theme_constant_override("separation", 20)
-	identity.custom_minimum_size = Vector2(0, 200)
+	identity.custom_minimum_size = Vector2(0, 160)
 	inspection.add_child(identity)
 
-	var portrait := _create_pokemon_sprite(_current_starter, Vector2(192, 192))
+	var portrait := _create_party_pokemon_image(_current_starter, Vector2(128, 128))
 	identity.add_child(portrait)
 
 	var identity_details := VBoxContainer.new()
@@ -1431,16 +1580,12 @@ func _add_party_stat(
 
 func _add_party_move(parent: GridContainer, move: Dictionary) -> void:
 	var move_type := str(move.get("type", "Normal"))
-	var accent := _get_type_color(move_type)
 	var row := HBoxContainer.new()
 	row.custom_minimum_size = Vector2(0, 40)
-	row.add_theme_constant_override("separation", 9)
+	row.add_theme_constant_override("separation", 6)
 	parent.add_child(row)
 
-	var marker := ColorRect.new()
-	marker.color = accent
-	marker.custom_minimum_size = Vector2(5, 0)
-	row.add_child(marker)
+	row.add_child(_create_type_badge(move_type, Vector2(64, 32)))
 
 	var details := VBoxContainer.new()
 	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1456,10 +1601,7 @@ func _add_party_move(parent: GridContainer, move: Dictionary) -> void:
 	details.add_child(name_label)
 
 	var meta_label := Label.new()
-	meta_label.text = "%s   /   %d PP" % [
-		move_type.to_upper(),
-		int(move.get("pp", 0))
-	]
+	meta_label.text = "%d PP" % int(move.get("pp", 0))
 	meta_label.add_theme_font_override("font", FONT_PIXEL)
 	meta_label.add_theme_font_size_override("font_size", 11)
 	meta_label.add_theme_color_override("font_color", COLOR_MUTED)
@@ -1574,10 +1716,14 @@ func _add_settings_action_row(
 			"normal",
 			_make_flat_style(Color(0.34, 0.14, 0.15, 1.0), Color(0.70, 0.31, 0.30, 1.0), 1, 4)
 		)
-		action_button.add_theme_stylebox_override(
-			"hover",
-			_make_flat_style(Color(0.48, 0.17, 0.18, 1.0), Color(0.87, 0.40, 0.37, 1.0), 2, 4)
+		var danger_select_style := _make_flat_style(
+			Color(0.48, 0.17, 0.18, 1.0),
+			Color(0.87, 0.40, 0.37, 1.0),
+			2,
+			4
 		)
+		action_button.add_theme_stylebox_override("hover", danger_select_style)
+		action_button.add_theme_stylebox_override("focus", danger_select_style)
 	row.add_child(action_button)
 
 func _show_delete_save_confirmation(error_message: String = "") -> void:
@@ -1619,10 +1765,14 @@ func _show_delete_save_confirmation(error_message: String = "") -> void:
 		"normal",
 		_make_flat_style(Color(0.34, 0.14, 0.15, 1.0), Color(0.70, 0.31, 0.30, 1.0), 1, 4)
 	)
-	confirm_button.add_theme_stylebox_override(
-		"hover",
-		_make_flat_style(Color(0.48, 0.17, 0.18, 1.0), Color(0.87, 0.40, 0.37, 1.0), 2, 4)
+	var danger_select_style := _make_flat_style(
+		Color(0.48, 0.17, 0.18, 1.0),
+		Color(0.87, 0.40, 0.37, 1.0),
+		2,
+		4
 	)
+	confirm_button.add_theme_stylebox_override("hover", danger_select_style)
+	confirm_button.add_theme_stylebox_override("focus", danger_select_style)
 	actions.add_child(confirm_button)
 
 func _confirm_delete_save() -> void:
@@ -1727,6 +1877,34 @@ func _create_pokemon_sprite(pokemon_id: String, target_size: Vector2) -> Texture
 	return sprite
 
 
+func _create_party_pokemon_image(pokemon_id: String, maximum_size: Vector2) -> TextureRect:
+	var portrait_path := "res://Assets/Pokemon/Portraits/%s.png" % pokemon_id
+	var sprite_path := "res://Assets/Pokemon/Normal/%s.png" % pokemon_id.to_upper()
+	var image_path := portrait_path if ResourceLoader.exists(portrait_path) else sprite_path
+	var image := TextureRect.new()
+	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	image.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	image.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	image.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+	if not ResourceLoader.exists(image_path):
+		return image
+	var texture := load(image_path) as Texture2D
+	if texture == null:
+		return image
+
+	var source_size := Vector2(texture.get_size())
+	var fit_ratio := minf(maximum_size.x / source_size.x, maximum_size.y / source_size.y)
+	var integer_scale := maxi(1, floori(fit_ratio))
+	var display_size := source_size * float(integer_scale)
+	image.texture = texture
+	image.custom_minimum_size = display_size
+	image.size = display_size
+	return image
+
+
 func _make_button(
 	label_text: String,
 	action: Callable,
@@ -1737,6 +1915,7 @@ func _make_button(
 	button.custom_minimum_size = Vector2(0, minimum_height)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.focus_mode = Control.FOCUS_ALL
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	button.add_theme_font_override("font", FONT_BOLD)
 	button.add_theme_font_size_override("font_size", 16)
 	button.add_theme_color_override("font_color", COLOR_TEXT)
@@ -1746,18 +1925,18 @@ func _make_button(
 		"normal",
 		_make_panel_style(Color(0.12, 0.17, 0.24, 1.0), Color(0.25, 0.34, 0.46, 1.0), 1)
 	)
-	button.add_theme_stylebox_override(
-		"hover",
-		_make_panel_style(Color(0.16, 0.24, 0.30, 1.0), COLOR_ACCENT, 2)
+	var select_style := _make_panel_style(
+		Color(0.12, 0.17, 0.24, 1.0),
+		Color(0.80, 0.94, 0.87, 1.0),
+		2
 	)
+	button.add_theme_stylebox_override("hover", select_style)
+	button.add_theme_stylebox_override("focus", select_style)
 	button.add_theme_stylebox_override(
 		"pressed",
 		_make_panel_style(Color(0.09, 0.16, 0.18, 1.0), COLOR_ACCENT, 2)
 	)
-	button.add_theme_stylebox_override(
-		"focus",
-		_make_panel_style(Color(0.12, 0.17, 0.24, 1.0), Color(0.80, 0.94, 0.87, 1.0), 2)
-	)
+
 	button.add_theme_stylebox_override(
 		"disabled",
 		_make_panel_style(Color(0.08, 0.10, 0.14, 1.0), Color(0.16, 0.19, 0.25, 1.0), 1)
@@ -1793,30 +1972,30 @@ func _create_hp_bar(battler: Dictionary) -> ProgressBar:
 	return hp_bar
 
 
+func _create_type_badge(type_name: String, badge_size: Vector2 = Vector2(128, 64)) -> TextureRect:
+	var normalized_type := type_name.to_upper().replace(" ", "")
+	var type_path := "res://Assets/UI/Types/types%s.png" % normalized_type
+	if not ResourceLoader.exists(type_path):
+		type_path = "res://Assets/UI/Types/typesQMARKS.png"
+
+	var badge := TextureRect.new()
+	badge.texture = load(type_path) as Texture2D
+	badge.custom_minimum_size = badge_size
+	badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	badge.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return badge
+
+
 func _add_type_badges(
 	parent: HBoxContainer,
 	pokemon_types: Array,
-	badge_size: Vector2 = Vector2(64, 32)
+	badge_size: Vector2 = Vector2(128, 64)
 ) -> void:
+	parent.add_theme_constant_override("separation", 3)
 	for type_value in pokemon_types:
-		var type_name := str(type_value)
-		var type_path := "res://Assets/UI/Types/types%s.png" % type_name.to_upper().replace(" ", "")
-		if ResourceLoader.exists(type_path):
-			var badge := TextureRect.new()
-			badge.texture = load(type_path)
-			# The badge art is 64x32. Keep it at source size to avoid fractional pixel resampling.
-			badge.custom_minimum_size = badge_size
-			badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			badge.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			parent.add_child(badge)
-		else:
-			var fallback := Label.new()
-			fallback.text = type_name.to_upper()
-			fallback.add_theme_font_size_override("font_size", 12)
-			fallback.add_theme_color_override("font_color", COLOR_ACCENT)
-			parent.add_child(fallback)
+		parent.add_child(_create_type_badge(str(type_value), badge_size))
 
 func _get_type_color(type_name: String) -> Color:
 	var colors := {
