@@ -16,6 +16,9 @@ const SPECIES_BASE_EXP_MULTIPLIERS := {
 
 func get_total_experience(growth_rate: String, level: int) -> int:
 	var n := clampi(level, 1, 100)
+	# The post-Generation-II games use an EXP table with level 1 fixed at zero.
+	if n == 1:
+		return 0
 	match growth_rate:
 		"erratic":
 			if n < 50:

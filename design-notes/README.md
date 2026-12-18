@@ -51,7 +51,7 @@ This folder collects the game's design decisions and mechanics. Treat confirmed 
 ## Battle rules baseline
 
 * The primary battle ruleset is Generation IX. Dynamax/Gigantamax use Generation VIII rules; Z-Moves and Ultra Burst use Generation VII rules. Cross-generation interactions must be explicitly designed rather than inferred.
-* Species data defines a `growth_rate` chosen from the six official growth groups. All six level thresholds are calculated by `ExperienceManager`; total EXP is stored in the local profile.
+* Species data defines a `growth_rate` chosen from the six official growth groups. All six level thresholds are calculated by `ExperienceManager`; total EXP is stored in the local profile. Level 1 is explicitly zero EXP, matching the Generation III+ game tables.
 * Base EXP yield is generated from base-stat total and evolutionary classification: first stage 4/20, intermediate stage 7/20, fully evolved stage 10/20, and non-legendary standalone stage 7/20. Legendary, Mythical, Paradox, and Ultra Beast species use 10/20. Mega, Ultra Burst, and Gigantamax forms use the project-specific 12/20 coefficient.
 * Base EXP yields are calculated, never individually stored. Happiny, Chansey, Blissey, and Audino receive a 1.5× species-family multiplier by default; individual species can override this with `base_experience_multiplier`. Rounding is to the nearest whole number, with halves rounded upward.
 * Battle EXP uses the Generation VII–IX scaled formula and the Generation VI+ half-share for nonparticipants. The current one-on-one training battle awards its participating Pokémon the full calculated share; held-item, friendship, trade, evolution, and EXP-power modifiers are supported as inputs but default to 1.

@@ -59,6 +59,9 @@ func _test_scratch_damage_ranges() -> void:
 
 func _test_growth_curves() -> void:
 	var growth := ExperienceRules.new()
+	assert(growth.get_total_experience("erratic", 1) == 0)
+	assert(growth.get_total_experience("medium_fast", 1) == 0)
+	assert(growth.get_total_experience("slow", 1) == 0)
 	assert(growth.get_total_experience("medium_slow", 7) == 236)
 	assert(growth.get_total_experience("medium_slow", 8) == 314)
 	assert(growth.get_total_experience("medium_slow", 100) == 1059860)
