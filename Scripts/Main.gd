@@ -1825,4 +1825,3 @@ func _make_panel_style(
 	style.set_corner_radius_all(6)
 	style.set_content_margin_all(16.0)
 	return style
-
