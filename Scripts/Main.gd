@@ -53,9 +53,10 @@ func _save_starter(starter_id: String):
 
 
 func _clear_screen() -> void:
+	# The previous screen may contain the button whose signal opened the next screen.
+	# queue_free() keeps that emitter alive until the current signal has finished.
 	for child in get_children():
-		remove_child(child)
-		child.free()
+		child.queue_free()
 
 	_starter_cards.clear()
 	_starter_buttons.clear()
@@ -481,7 +482,71 @@ func _show_settings_screen() -> void:
 	)
 	change_button.custom_minimum_size.x = 260.0
 	page.add_child(change_button)
+
+	var delete_button := _make_button(
+		"DELETE LOCAL SAVE",
+		Callable(self, "_show_delete_save_confirmation"),
+		56.0
+	)
+	delete_button.custom_minimum_size.x = 260.0
+	page.add_child(delete_button)
 	_add_back_button(page)
+
+
+func _show_delete_save_confirmation(error_message: String = "") -> void:
+	var page := _begin_screen("DELETE LOCAL SAVE?", "THIS ACTION CANNOT BE UNDONE")
+	_add_information_panel(
+		page,
+		"Start over?",
+		"This deletes your local profile and returns you to starter selection. "
+		+ "Your current save only contains your starter choice."
+	)
+
+	if not error_message.is_empty():
+		var error_label := Label.new()
+		error_label.text = error_message
+		error_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		error_label.add_theme_color_override("font_color", COLOR_MUTED)
+		page.add_child(error_label)
+
+	var actions := HBoxContainer.new()
+	actions.alignment = BoxContainer.ALIGNMENT_CENTER
+	actions.add_theme_constant_override("separation", 16)
+	page.add_child(actions)
+
+	var cancel_button := _make_button(
+		"CANCEL",
+		Callable(self, "_show_settings_screen"),
+		56.0
+	)
+	cancel_button.custom_minimum_size.x = 180.0
+	actions.add_child(cancel_button)
+
+	var confirm_button := _make_button(
+		"DELETE SAVE",
+		Callable(self, "_confirm_delete_save"),
+		56.0
+	)
+	confirm_button.custom_minimum_size.x = 180.0
+	actions.add_child(confirm_button)
+
+
+func _confirm_delete_save() -> void:
+	var save_path := ProjectSettings.globalize_path(SAVE_PATH)
+	var delete_error: int = OK
+	if FileAccess.file_exists(SAVE_PATH):
+		delete_error = DirAccess.remove_absolute(save_path)
+
+	if delete_error != OK:
+		_show_delete_save_confirmation(
+			"Couldn't delete the local save (error %d)." % delete_error
+		)
+		return
+
+	_current_starter = ""
+	_selected_starter = ""
+	_selection_return_page = ""
+	_show_starter_selection()
 
 
 func _change_starter() -> void:
@@ -587,7 +652,8 @@ func _make_button(
 		"disabled",
 		_make_panel_style(Color(0.08, 0.10, 0.14, 1.0), Color(0.16, 0.19, 0.25, 1.0), 1)
 	)
-	button.pressed.connect(action)
+	# Screen-changing callbacks must not free the button during its pressed signal.
+	button.pressed.connect(action, CONNECT_DEFERRED)
 	return button
 
 

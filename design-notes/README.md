@@ -45,6 +45,8 @@ This folder collects the game's design decisions and mechanics. Treat confirmed 
 * After choosing a starter, the player enters the main menu.
 * The main menu provides Expeditions, Pokémon, Bag, and Settings sections. Sections whose gameplay systems are not implemented yet show an explanatory placeholder instead of pretending to be playable.
 * The starter can be changed from Settings.
+* Settings also provides a confirmed Delete Local Save action. The current profile is stored at `user://profile.cfg`; deleting it removes the local starter choice and returns to starter selection.
+* Button callbacks that can rebuild the interface are connected with deferred signal delivery, and old screen roots are queued for deletion so a pressed button is not freed while its signal is being emitted.
 
 ## Pokémon data and form inheritance
 
