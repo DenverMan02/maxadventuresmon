@@ -17,9 +17,15 @@ const FONT_BOLD = preload("res://Fonts/LXGWWenKai-Regular.ttf")
 const FONT_TEXT = preload("res://Fonts/LXGWWenKai-Regular.ttf")
 const FONT_PIXEL = preload("res://Fonts/power clear.ttf")
 const FONT_PIXEL_BOLD = preload("res://Fonts/power clear bold.ttf")
-const FIELD_POKEMON_PIXEL_SCALE := 8.0
-const FIELD_PLATFORM_PIXEL_SCALE := 2.5
-const FIELD_SHADOW_PIXEL_SCALE := 3.5
+const FIELD_POKEMON_PIXEL_SCALE := 9.0
+const FIELD_PLATFORM_PIXEL_SCALE := 3.0
+const FIELD_SHADOW_PIXEL_SCALE := 3.0
+const BATTLE_ENEMY_POKEMON_PIXEL_SCALE := 7.0
+const BATTLE_PLAYER_POKEMON_PIXEL_SCALE := 8.0
+const BATTLE_ENEMY_PLATFORM_PIXEL_SCALE := 1.75
+const BATTLE_PLAYER_PLATFORM_PIXEL_SCALE := 2.0
+const BATTLE_ENEMY_SHADOW_PIXEL_SCALE := 2.5
+const BATTLE_PLAYER_SHADOW_PIXEL_SCALE := 3.0
 const BATTLE_GRASS_BACKGROUND := "res://Assets/Backgrounds/Battles/grass_morning_bg.png"
 const BATTLE_GRASS_PLATFORM := "res://Assets/Backgrounds/Battles/grass_morning_base.png"
 
@@ -509,13 +515,13 @@ func _build_trainer_profile(pokemon: Dictionary) -> Control:
 	var pokemon_types: Array = pokemon.get("types", [])
 	var pokemon_path := "res://Assets/Pokemon/Normal/%s.png" % _current_starter.to_upper()
 	var pokemon_texture := load(pokemon_path) as Texture2D
-	var pokemon_size := pokemon_texture.get_size() * FIELD_POKEMON_PIXEL_SCALE if pokemon_texture != null else Vector2(344, 344)
+	var pokemon_size := Vector2(pokemon_texture.get_size()) * FIELD_POKEMON_PIXEL_SCALE if pokemon_texture != null else Vector2(344, 344)
 
 	var platform_texture := load(BATTLE_GRASS_PLATFORM) as Texture2D
-	var platform_size := platform_texture.get_size() * FIELD_PLATFORM_PIXEL_SCALE if platform_texture != null else Vector2(640, 320)
+	var platform_size := Vector2(platform_texture.get_size()) * FIELD_PLATFORM_PIXEL_SCALE if platform_texture != null else Vector2(640, 320)
 
 	var shadow_texture := load("res://Assets/Pokemon/Shadows/3.png") as Texture2D
-	var shadow_size := shadow_texture.get_size() * FIELD_SHADOW_PIXEL_SCALE if shadow_texture != null else Vector2(350, 70)
+	var shadow_size := Vector2(shadow_texture.get_size()) * FIELD_SHADOW_PIXEL_SCALE if shadow_texture != null else Vector2(350, 70)
 
 	var stage := Control.new()
 	stage.custom_minimum_size.x = 720
@@ -669,21 +675,31 @@ func _render_training_battle() -> void:
 	field.add_child(field_caption)
 
 	# Opponent occupies the far side of the field; the player's partner is closer.
-	_add_battle_platform(field, Vector2(0.70, 0.63), Vector2(500, 145))
-	_add_battle_platform(field, Vector2(0.21, 0.92), Vector2(570, 155))
+	_add_battle_platform(
+		field,
+		Vector2(0.70, 0.61),
+		BATTLE_ENEMY_PLATFORM_PIXEL_SCALE
+	)
+	_add_battle_platform(
+		field,
+		Vector2(0.21, 0.82),
+		BATTLE_PLAYER_PLATFORM_PIXEL_SCALE
+	)
 
 	_add_battlefield_sprite(
 		field,
 		str(_battle_enemy.get("id", "")),
-		Vector2(0.71, 0.42),
-		Vector2(270, 265),
+		Vector2(0.70, 0.61),
+		BATTLE_ENEMY_POKEMON_PIXEL_SCALE,
+		BATTLE_ENEMY_SHADOW_PIXEL_SCALE,
 		false
 	)
 	_add_battlefield_sprite(
 		field,
 		str(_battle_player.get("id", "")),
-		Vector2(0.21, 0.70),
-		Vector2(325, 310),
+		Vector2(0.21, 0.82),
+		BATTLE_PLAYER_POKEMON_PIXEL_SCALE,
+		BATTLE_PLAYER_SHADOW_PIXEL_SCALE,
 		true
 	)
 
@@ -912,36 +928,55 @@ func _set_anchored_rect(control: Control, anchor_center: Vector2, rect_size: Vec
 func _add_battlefield_sprite(
 	parent: Control,
 	pokemon_id: String,
-	anchor_center: Vector2,
-	sprite_size: Vector2,
+	platform_center: Vector2,
+	pokemon_pixel_scale: float,
+	shadow_pixel_scale: float,
 	faces_right: bool = false
 ) -> void:
+	var pokemon_path := "res://Assets/Pokemon/Normal/%s.png" % pokemon_id.to_upper()
+	var pokemon_texture := load(pokemon_path) as Texture2D
+	if pokemon_texture == null:
+		return
+
+	var sprite_size := Vector2(pokemon_texture.get_size()) * pokemon_pixel_scale
+	var sprite := _create_pokemon_sprite(pokemon_id, sprite_size)
+	sprite.flip_h = faces_right
+	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_set_anchored_rect(sprite, platform_center, sprite_size)
+	sprite.offset_top = -sprite_size.y
+	sprite.offset_bottom = 0.0
+	parent.add_child(sprite)
+
+	var shadow_texture := load("res://Assets/Pokemon/Shadows/3.png") as Texture2D
+	if shadow_texture == null:
+		return
+
+	var shadow_size := Vector2(shadow_texture.get_size()) * shadow_pixel_scale
 	var shadow := TextureRect.new()
-	var shadow_file := "3.png" if sprite_size.x >= 300.0 else "2.png"
-	shadow.texture = load("res://Assets/Pokemon/Shadows/%s" % shadow_file)
+	shadow.texture = shadow_texture
 	shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	shadow.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	shadow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	shadow.modulate = Color(1.0, 1.0, 1.0, 0.65)
 	shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_set_anchored_rect(
-		shadow,
-		Vector2(anchor_center.x, minf(anchor_center.y + 0.21, 0.98)),
-		Vector2(sprite_size.x * 0.76, 46)
-	)
+	_set_anchored_rect(shadow, platform_center, shadow_size)
 	parent.add_child(shadow)
+	shadow.z_index = sprite.z_index - 1
 
-	var sprite := _create_pokemon_sprite(pokemon_id, sprite_size)
-	sprite.flip_h = faces_right
-	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_set_anchored_rect(sprite, anchor_center, sprite_size)
-	parent.add_child(sprite)
+func _add_battle_platform(
+	parent: Control,
+	anchor_center: Vector2,
+	pixel_scale: float
+) -> void:
+	var platform_texture := load(BATTLE_GRASS_PLATFORM) as Texture2D
+	if platform_texture == null:
+		return
 
-func _add_battle_platform(parent: Control, anchor_center: Vector2, platform_size: Vector2) -> void:
+	var platform_size := Vector2(platform_texture.get_size()) * pixel_scale
 	var platform := TextureRect.new()
-	platform.texture = load(BATTLE_GRASS_PLATFORM)
+	platform.texture = platform_texture
 	platform.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	platform.stretch_mode = TextureRect.STRETCH_SCALE
+	platform.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	platform.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	platform.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_set_anchored_rect(platform, anchor_center, platform_size)
@@ -980,7 +1015,7 @@ func _add_battle_status_panel(
 
 	var level_label := Label.new()
 	level_label.text = "Lv. %d" % int(battler.get("level", 1))
-	level_label.add_theme_font_override("font", FONT_BOLD)
+	level_label.add_theme_font_override("font", FONT_PIXEL_BOLD)
 	level_label.add_theme_font_size_override("font_size", 17)
 	level_label.add_theme_color_override("font_color", COLOR_INK)
 	heading.add_child(level_label)
@@ -991,7 +1026,7 @@ func _add_battle_status_panel(
 
 	var hp_tag := Label.new()
 	hp_tag.text = "HP"
-	hp_tag.add_theme_font_override("font", FONT_BOLD)
+	hp_tag.add_theme_font_override("font", FONT_PIXEL)
 	hp_tag.add_theme_font_size_override("font_size", 13)
 	hp_tag.add_theme_color_override("font_color", COLOR_INK)
 	hp_row.add_child(hp_tag)
@@ -1005,7 +1040,7 @@ func _add_battle_status_panel(
 		int(battler.get("current_hp", 0)),
 		int(battler.get("max_hp", 1))
 	]
-	hp_label.add_theme_font_override("font", FONT_BOLD)
+	hp_label.add_theme_font_override("font", FONT_PIXEL_BOLD)
 	hp_label.add_theme_font_size_override("font_size", 14)
 	hp_label.add_theme_color_override("font_color", COLOR_INK)
 	hp_row.add_child(hp_label)
@@ -1125,7 +1160,7 @@ func _create_move_button(move_slot: Dictionary, move: Dictionary) -> Button:
 	]
 	pp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pp_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	pp_label.add_theme_font_override("font", FONT_BOLD)
+	pp_label.add_theme_font_override("font", FONT_PIXEL_BOLD)
 	pp_label.add_theme_font_size_override("font_size", 14)
 	pp_label.add_theme_color_override("font_color", COLOR_INK)
 	pp_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1368,7 +1403,7 @@ func _add_party_stat(
 	var name_label := Label.new()
 	name_label.text = label_text
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	name_label.add_theme_font_override("font", FONT_PIXEL_BOLD)
+	name_label.add_theme_font_override("font", FONT_PIXEL)
 	name_label.add_theme_font_size_override("font_size", 13)
 	name_label.add_theme_color_override("font_color", COLOR_TEXT)
 	heading.add_child(name_label)
