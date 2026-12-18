@@ -394,11 +394,11 @@ func _begin_screen(title_text: String, subtitle_text: String = "") -> VBoxContai
 	return page
 
 func _show_starter_selection() -> void:
-	var title_text := "CHOOSE YOUR PARTNER"
+	var title_text := "Choose a starter"
 	var subtitle_text := ""
 	if not _selection_return_page.is_empty():
-		title_text = "CHANGE YOUR PARTNER"
-		subtitle_text = "PROGRESS RESETS WHEN YOU CONFIRM A DIFFERENT PARTNER."
+		title_text = "Choose a different starter"
+		subtitle_text = "Choosing a different starter resets your progress."
 
 	var page := _begin_screen(title_text, subtitle_text)
 
@@ -453,7 +453,7 @@ func _show_starter_selection() -> void:
 		preview_column.add_child(sprite)
 
 		var name_label := Label.new()
-		name_label.text = str(pokemon.get("name", _selected_starter)).to_upper()
+		name_label.text = str(pokemon.get("name", _selected_starter))
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		name_label.add_theme_font_override("font", FONT_BOLD)
 		name_label.add_theme_font_size_override("font_size", 32)
@@ -481,7 +481,7 @@ func _show_starter_selection() -> void:
 
 	if not _selection_return_page.is_empty():
 		var cancel_button := _make_button(
-			"CANCEL",
+			"Cancel",
 			Callable(self, "_cancel_starter_selection"),
 			50.0
 		)
@@ -489,7 +489,7 @@ func _show_starter_selection() -> void:
 		footer.add_child(cancel_button)
 
 	_confirm_starter_button = _make_button(
-		"CONFIRM PARTNER",
+		"Choose starter",
 		Callable(self, "_confirm_starter"),
 		50.0
 	)
@@ -527,7 +527,7 @@ func _build_starter_choice_button(starter_id: String) -> Button:
 	column.add_child(ball)
 
 	var name_label := Label.new()
-	name_label.text = str(pokemon.get("name", starter_id)).to_upper()
+	name_label.text = str(pokemon.get("name", starter_id))
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_label.add_theme_font_override("font", FONT_BOLD)
 	name_label.add_theme_font_size_override("font_size", 24)
@@ -615,7 +615,7 @@ func _show_main_menu() -> void:
 		return
 
 	var starter_data: Dictionary = PokemonDatabase.get_pokemon(_current_starter)
-	var page := _begin_screen("FIELD CAMP")
+	var page := _begin_screen("Field camp")
 
 	var content := HBoxContainer.new()
 	content.add_theme_constant_override("separation", 32)
@@ -634,7 +634,7 @@ func _show_main_menu() -> void:
 	content.add_child(menu)
 
 	var battle_button := _make_button(
-		"TRAINING BATTLE",
+		"Training battle",
 		Callable(self, "_show_training_battle"),
 		78.0
 	)
@@ -660,14 +660,14 @@ func _show_main_menu() -> void:
 	menu.add_child(battle_button)
 
 	var pokemon_button := _make_button(
-		"POKÉMON",
+		"Pokémon",
 		Callable(self, "_show_party_screen"),
 		58.0
 	)
 	menu.add_child(pokemon_button)
 
 	var settings_button := _make_button(
-		"SETTINGS",
+		"Settings",
 		Callable(self, "_show_settings_screen"),
 		58.0
 	)
@@ -753,7 +753,7 @@ func _build_trainer_profile(pokemon: Dictionary) -> Control:
 	profile_strip.add_child(profile_details)
 
 	var name_label := Label.new()
-	name_label.text = str(pokemon.get("name", _current_starter)).to_upper()
+	name_label.text = str(pokemon.get("name", _current_starter))
 	name_label.add_theme_font_size_override("font_size", 32)
 	name_label.add_theme_color_override("font_color", COLOR_TEXT)
 	profile_details.add_child(name_label)
@@ -804,7 +804,7 @@ func _show_training_battle() -> void:
 		_player_level,
 		opponent_moves
 	)
-	_battle_log_text = "A training battle began!\nChoose a move."
+	_battle_log_text = "%s challenged you!\nChoose a move." % str(_battle_enemy.get("name", "A Pokémon"))
 	_battle_active = true
 	_render_training_battle()
 
@@ -816,7 +816,7 @@ func _render_training_battle() -> void:
 	field.anchor_left = 0.0
 	field.anchor_top = 0.0
 	field.anchor_right = 1.0
-	field.anchor_bottom = 0.68
+	field.anchor_bottom = 0.62
 	add_child(field)
 
 	var field_background := TextureRect.new()
@@ -827,14 +827,6 @@ func _render_training_battle() -> void:
 	field_background.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	field_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	field.add_child(field_background)
-
-	var field_caption := Label.new()
-	field_caption.text = "TRAINING GROUNDS     /     PRACTICE MATCH"
-	field_caption.position = Vector2(52, 25)
-	field_caption.add_theme_font_override("font", FONT_BOLD)
-	field_caption.add_theme_font_size_override("font_size", 17)
-	field_caption.add_theme_color_override("font_color", Color(0.15, 0.31, 0.22, 1.0))
-	field.add_child(field_caption)
 
 	# Opponent occupies the far side of the field; the player's partner is closer.
 	_add_battle_platform(
@@ -869,20 +861,18 @@ func _render_training_battle() -> void:
 		field,
 		_battle_enemy,
 		Vector2(0.22, 0.20),
-		Vector2(560, 160),
-		false
+		Vector2(560, 160)
 	)
 	_add_battle_status_panel(
 		field,
 		_battle_player,
 		Vector2(0.78, 0.79),
-		Vector2(600, 160),
-		true
+		Vector2(600, 160)
 	)
 
 	var console := PanelContainer.new()
 	console.anchor_left = 0.0
-	console.anchor_top = 0.68
+	console.anchor_top = 0.62
 	console.anchor_right = 1.0
 	console.anchor_bottom = 1.0
 	console.add_theme_stylebox_override(
@@ -894,36 +884,31 @@ func _render_training_battle() -> void:
 	var command_row := HBoxContainer.new()
 	command_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	command_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	command_row.add_theme_constant_override("separation", 24)
+	command_row.add_theme_constant_override("separation", 28)
 	console.add_child(command_row)
 
 	var log_column := VBoxContainer.new()
 	log_column.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	log_column.custom_minimum_size.x = 410
+	log_column.custom_minimum_size.x = 500
 	log_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	log_column.size_flags_stretch_ratio = 0.85
-	log_column.add_theme_constant_override("separation", 10)
+	log_column.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	log_column.size_flags_stretch_ratio = 1.1
+	log_column.add_theme_constant_override("separation", 12)
 	command_row.add_child(log_column)
-
-	var log_heading := Label.new()
-	log_heading.text = "BATTLE MESSAGE"
-	log_heading.add_theme_font_override("font", FONT_BOLD)
-	log_heading.add_theme_font_size_override("font_size", 17)
-	log_heading.add_theme_color_override("font_color", Color(0.16, 0.31, 0.29, 1.0))
-	log_column.add_child(log_heading)
 
 	var log_label := Label.new()
 	log_label.text = _battle_log_text
 	log_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	log_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	log_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	log_label.custom_minimum_size = Vector2(0, 105)
-	log_label.add_theme_font_size_override("font_size", 21)
+	log_label.custom_minimum_size = Vector2(0, 170)
+	log_label.add_theme_font_size_override("font_size", 26)
 	log_label.add_theme_color_override("font_color", COLOR_INK)
 	log_column.add_child(log_label)
 
 	if _battle_active:
 		var back_button := _make_button(
-			"BACK TO CAMP",
+			"Back to camp",
 			Callable(self, "_show_main_menu"),
 			46.0
 		)
@@ -934,14 +919,14 @@ func _render_training_battle() -> void:
 	var command_column := VBoxContainer.new()
 	command_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	command_column.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	command_column.size_flags_stretch_ratio = 1.65
+	command_column.size_flags_stretch_ratio = 1.35
 	command_column.add_theme_constant_override("separation", 9)
 	command_row.add_child(command_column)
 
 	var command_heading := Label.new()
-	command_heading.text = "WHAT WILL %s DO?" % str(_battle_player.get("name", "YOUR POKÉMON")).to_upper() if _battle_active else "MATCH RESULT"
+	command_heading.text = "Choose a move" if _battle_active else "Match result"
 	command_heading.add_theme_font_override("font", FONT_BOLD)
-	command_heading.add_theme_font_size_override("font_size", 17)
+	command_heading.add_theme_font_size_override("font_size", 23)
 	command_heading.add_theme_color_override("font_color", COLOR_INK)
 	command_column.add_child(command_heading)
 
@@ -963,7 +948,8 @@ func _render_training_battle() -> void:
 	else:
 		var won := int(_battle_enemy.get("current_hp", 0)) <= 0
 		var result_label := Label.new()
-		result_label.text = "VICTORY!  Your partner won the match." if won else "DEFEAT.  Your partner fainted."
+		var player_name := str(_battle_player.get("name", "Your Pokémon"))
+		result_label.text = "%s won the match!" % player_name if won else "%s fainted." % player_name
 		result_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		result_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		result_label.add_theme_font_override("font", FONT_BOLD)
@@ -973,13 +959,13 @@ func _render_training_battle() -> void:
 
 		if won:
 			var reward_label := Label.new()
-			reward_label.text = "REWARD   /   %d EXP     •     LEVEL %d" % [_battle_experience_awarded, _player_level]
+			reward_label.text = "Earned %d EXP · Level %d" % [_battle_experience_awarded, _player_level]
 			reward_label.add_theme_font_size_override("font_size", 17)
 			reward_label.add_theme_color_override("font_color", COLOR_INK)
 			command_column.add_child(reward_label)
 
 		var battle_again := _make_button(
-			"BATTLE AGAIN",
+			"Battle again",
 			Callable(self, "_show_training_battle"),
 			52.0
 		)
@@ -988,7 +974,7 @@ func _render_training_battle() -> void:
 		command_column.add_child(battle_again)
 
 		var return_button := _make_button(
-			"BACK TO CAMP",
+			"Back to camp",
 			Callable(self, "_show_main_menu"),
 			52.0
 		)
@@ -1153,8 +1139,7 @@ func _add_battle_status_panel(
 	parent: Control,
 	battler: Dictionary,
 	anchor_center: Vector2,
-	panel_size: Vector2,
-	is_player: bool
+	panel_size: Vector2
 ) -> void:
 	var panel := PanelContainer.new()
 	_set_anchored_rect(panel, anchor_center, panel_size)
@@ -1173,7 +1158,7 @@ func _add_battle_status_panel(
 	column.add_child(heading)
 
 	var name_label := Label.new()
-	name_label.text = str(battler.get("name", "POKÉMON")).to_upper()
+	name_label.text = str(battler.get("name", "Pokémon"))
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name_label.add_theme_font_override("font", FONT_BOLD)
 	name_label.add_theme_font_size_override("font_size", 24)
@@ -1217,14 +1202,6 @@ func _add_battle_status_panel(
 	column.add_child(bottom_row)
 	_add_type_badges(bottom_row, battler.get("types", []))
 
-	var side_label := Label.new()
-	side_label.text = "YOUR PARTNER" if is_player else "OPPONENT"
-	side_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	side_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	side_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	side_label.add_theme_font_size_override("font_size", 13)
-	side_label.add_theme_color_override("font_color", Color(0.28, 0.38, 0.42, 1.0))
-	bottom_row.add_child(side_label)
 
 
 func _create_move_button(move_slot: Dictionary, move: Dictionary) -> Button:
@@ -1234,7 +1211,7 @@ func _create_move_button(move_slot: Dictionary, move: Dictionary) -> Button:
 
 	var move_button := Button.new()
 	move_button.text = ""
-	move_button.custom_minimum_size = Vector2(0, 82)
+	move_button.custom_minimum_size = Vector2(0, 116)
 	move_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	move_button.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	move_button.focus_mode = Control.FOCUS_ALL
@@ -1268,23 +1245,23 @@ func _create_move_button(move_slot: Dictionary, move: Dictionary) -> Button:
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 12)
-	margin.add_theme_constant_override("margin_top", 7)
-	margin.add_theme_constant_override("margin_right", 12)
-	margin.add_theme_constant_override("margin_bottom", 7)
+	margin.add_theme_constant_override("margin_left", 16)
+	margin.add_theme_constant_override("margin_top", 10)
+	margin.add_theme_constant_override("margin_right", 16)
+	margin.add_theme_constant_override("margin_bottom", 10)
 	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	move_button.add_child(margin)
 
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	row.add_theme_constant_override("separation", 16)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margin.add_child(row)
 
 	var type_path := "res://Assets/UI/Types/types%s.png" % move_type.to_upper().replace(" ", "")
 	if ResourceLoader.exists(type_path):
-		row.add_child(_create_type_badge(move_type, Vector2(78, 25)))
+		row.add_child(_create_type_badge(move_type, Vector2(128, 64)))
 	else:
-		row.add_child(_create_type_badge("Unknown", Vector2(78, 25)))
+		row.add_child(_create_type_badge("Unknown", Vector2(128, 64)))
 
 	var details := VBoxContainer.new()
 	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1294,22 +1271,22 @@ func _create_move_button(move_slot: Dictionary, move: Dictionary) -> Button:
 	row.add_child(details)
 
 	var name_label := Label.new()
-	name_label.text = str(move.get("name", move_id)).to_upper()
+	name_label.text = str(move.get("name", move_id))
 	name_label.add_theme_font_override("font", FONT_BOLD)
-	name_label.add_theme_font_size_override("font_size", 20)
+	name_label.add_theme_font_size_override("font_size", 26)
 	name_label.add_theme_color_override("font_color", COLOR_INK)
 	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	details.add_child(name_label)
 
-	var category := str(move.get("category", "status")).to_upper()
+	var category := str(move.get("category", "status")).capitalize()
 	var power := int(move.get("power", 0))
 	var detail_text := category
 	if power > 0:
-		detail_text += "   /   POWER %d" % power
+		detail_text += " · Power %d" % power
 	var detail_label := Label.new()
 	detail_label.text = detail_text
 	detail_label.add_theme_font_override("font", FONT_PIXEL)
-	detail_label.add_theme_font_size_override("font_size", 13)
+	detail_label.add_theme_font_size_override("font_size", 17)
 	detail_label.add_theme_color_override("font_color", Color(0.20, 0.25, 0.25, 1.0))
 	detail_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	details.add_child(detail_label)
@@ -1322,7 +1299,7 @@ func _create_move_button(move_slot: Dictionary, move: Dictionary) -> Button:
 	pp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pp_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	pp_label.add_theme_font_override("font", FONT_PIXEL_BOLD)
-	pp_label.add_theme_font_size_override("font_size", 16)
+	pp_label.add_theme_font_size_override("font_size", 20)
 	pp_label.add_theme_color_override("font_color", COLOR_INK)
 	pp_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(pp_label)
@@ -1332,7 +1309,7 @@ func _create_move_button(move_slot: Dictionary, move: Dictionary) -> Button:
 
 
 func _show_expedition_screen() -> void:
-	var page := _begin_screen("EXPEDITIONS", "YOUR NEXT ADVENTURE AWAITS")
+	var page := _begin_screen("Expeditions")
 	_add_information_panel(
 		page,
 		"Expeditions are coming soon",
@@ -1342,7 +1319,7 @@ func _show_expedition_screen() -> void:
 
 
 func _show_party_screen() -> void:
-	var page := _begin_screen("POKÉMON")
+	var page := _begin_screen("Pokémon")
 
 	var pokemon: Dictionary = PokemonDatabase.get_pokemon(_current_starter)
 	var pokemon_types: Array = pokemon.get("types", [])
@@ -1350,13 +1327,14 @@ func _show_party_screen() -> void:
 	var accent := _get_type_color(primary_type)
 
 	var content := HBoxContainer.new()
-	content.add_theme_constant_override("separation", 24)
+	content.add_theme_constant_override("separation", 28)
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_child(content)
 
 	var roster := PanelContainer.new()
-	roster.custom_minimum_size.x = 355
+	roster.custom_minimum_size.x = 360
+	roster.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	roster.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	roster.add_theme_stylebox_override(
 		"panel",
@@ -1365,18 +1343,20 @@ func _show_party_screen() -> void:
 	content.add_child(roster)
 
 	var roster_column := VBoxContainer.new()
+	roster_column.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	roster_column.add_theme_constant_override("separation", 10)
 	roster.add_child(roster_column)
 
 	var roster_heading := Label.new()
-	roster_heading.text = "PARTY   /   1 OF 6"
+	roster_heading.text = "Party · 1 of 6"
 	roster_heading.add_theme_font_override("font", FONT_BOLD)
-	roster_heading.add_theme_font_size_override("font_size", 18)
+	roster_heading.add_theme_font_size_override("font_size", 20)
 	roster_heading.add_theme_color_override("font_color", COLOR_ACCENT)
 	roster_column.add_child(roster_heading)
 
 	var active_slot_panel := PanelContainer.new()
-	active_slot_panel.custom_minimum_size = Vector2(0, 144)
+	active_slot_panel.custom_minimum_size = Vector2(0, 148)
+	active_slot_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	active_slot_panel.add_theme_stylebox_override(
 		"panel",
 		_make_flat_style(Color(0.13, 0.18, 0.19, 1.0), accent, 2, 4)
@@ -1397,22 +1377,23 @@ func _show_party_screen() -> void:
 	active_slot.add_child(active_details)
 
 	var active_name := Label.new()
-	active_name.text = str(pokemon.get("name", _current_starter)).to_upper()
+	active_name.text = str(pokemon.get("name", _current_starter))
 	active_name.add_theme_font_override("font", FONT_BOLD)
-	active_name.add_theme_font_size_override("font_size", 19)
+	active_name.add_theme_font_size_override("font_size", 22)
 	active_name.add_theme_color_override("font_color", COLOR_TEXT)
 	active_details.add_child(active_name)
 
 	var active_level := Label.new()
 	active_level.text = "Lv. %d" % _player_level
 	active_level.add_theme_font_override("font", FONT_PIXEL_BOLD)
-	active_level.add_theme_font_size_override("font_size", 16)
+	active_level.add_theme_font_size_override("font_size", 18)
 	active_level.add_theme_color_override("font_color", COLOR_MUTED)
 	active_details.add_child(active_level)
 
 	for slot_index in range(1, 6):
 		var empty_slot := HBoxContainer.new()
 		empty_slot.custom_minimum_size = Vector2(0, 65)
+		empty_slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		empty_slot.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		empty_slot.add_theme_constant_override("separation", 12)
 		roster_column.add_child(empty_slot)
@@ -1427,21 +1408,21 @@ func _show_party_screen() -> void:
 		empty_slot.add_child(empty_icon)
 
 		var empty_label := Label.new()
-		empty_label.text = "EMPTY SLOT %d" % (slot_index + 1)
+		empty_label.text = "Empty slot %d" % (slot_index + 1)
 		empty_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		empty_label.add_theme_font_size_override("font_size", 15)
+		empty_label.add_theme_font_size_override("font_size", 17)
 		empty_label.add_theme_color_override("font_color", Color(0.42, 0.49, 0.53, 1.0))
 		empty_slot.add_child(empty_label)
 
 	var inspection := VBoxContainer.new()
 	inspection.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	inspection.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	inspection.add_theme_constant_override("separation", 13)
+	inspection.add_theme_constant_override("separation", 18)
 	content.add_child(inspection)
 
 	var identity := HBoxContainer.new()
 	identity.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	identity.custom_minimum_size = Vector2(0, 120)
+	identity.custom_minimum_size = Vector2(0, 138)
 	inspection.add_child(identity)
 
 	var identity_details := VBoxContainer.new()
@@ -1451,15 +1432,15 @@ func _show_party_screen() -> void:
 	identity.add_child(identity_details)
 
 	var name_label := Label.new()
-	name_label.text = str(pokemon.get("name", _current_starter)).to_upper()
+	name_label.text = str(pokemon.get("name", _current_starter))
 	name_label.add_theme_font_override("font", FONT_BOLD)
-	name_label.add_theme_font_size_override("font_size", 32)
+	name_label.add_theme_font_size_override("font_size", 40)
 	name_label.add_theme_color_override("font_color", COLOR_TEXT)
 	identity_details.add_child(name_label)
 
 	var species_label := Label.new()
-	species_label.text = str(pokemon.get("species", "")).to_upper()
-	species_label.add_theme_font_size_override("font_size", 16)
+	species_label.text = str(pokemon.get("species", ""))
+	species_label.add_theme_font_size_override("font_size", 19)
 	species_label.add_theme_color_override("font_color", COLOR_MUTED)
 	identity_details.add_child(species_label)
 
@@ -1469,35 +1450,49 @@ func _show_party_screen() -> void:
 	_add_type_badges(type_row, pokemon_types)
 
 	var level_line := Label.new()
-	level_line.text = "Lv. %02d     /     %d EXP" % [_player_level, _player_experience]
+	level_line.text = "Lv. %d · %d EXP" % [_player_level, _player_experience]
 	level_line.add_theme_font_override("font", FONT_PIXEL_BOLD)
-	level_line.add_theme_font_size_override("font_size", 17)
+	level_line.add_theme_font_size_override("font_size", 19)
 	level_line.add_theme_color_override("font_color", COLOR_TEXT)
 	identity_details.add_child(level_line)
 
+	var data_row := HBoxContainer.new()
+	data_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	data_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	data_row.add_theme_constant_override("separation", 36)
+	inspection.add_child(data_row)
+
+	var stat_section := VBoxContainer.new()
+	stat_section.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stat_section.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	stat_section.size_flags_stretch_ratio = 1.0
+	stat_section.add_theme_constant_override("separation", 16)
+	data_row.add_child(stat_section)
+
+	var stat_heading := Label.new()
+	stat_heading.text = "Battle stats"
+	stat_heading.add_theme_font_override("font", FONT_BOLD)
+	stat_heading.add_theme_font_size_override("font_size", 22)
+	stat_heading.add_theme_color_override("font_color", COLOR_ACCENT)
+	stat_section.add_child(stat_heading)
+
 	var base_stats: Dictionary = pokemon.get("base_stats", {})
 	var stats: Dictionary = BattleEngineScript.calculate_stats(base_stats, _player_level)
-	var stat_heading := Label.new()
-	stat_heading.text = "BATTLE STATS"
-	stat_heading.add_theme_font_override("font", FONT_BOLD)
-	stat_heading.add_theme_font_size_override("font_size", 17)
-	stat_heading.add_theme_color_override("font_color", COLOR_ACCENT)
-	inspection.add_child(stat_heading)
-
 	var stat_grid := GridContainer.new()
 	stat_grid.columns = 3
 	stat_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	stat_grid.add_theme_constant_override("h_separation", 28)
-	stat_grid.add_theme_constant_override("v_separation", 10)
-	inspection.add_child(stat_grid)
+	stat_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	stat_grid.add_theme_constant_override("h_separation", 24)
+	stat_grid.add_theme_constant_override("v_separation", 24)
+	stat_section.add_child(stat_grid)
 
 	var stat_info := [
 		["HP", "hp", Color(0.37, 0.77, 0.42, 1.0)],
-		["ATTACK", "attack", Color(0.87, 0.39, 0.32, 1.0)],
-		["DEFENSE", "defense", Color(0.83, 0.66, 0.32, 1.0)],
-		["SP. ATK", "special_attack", Color(0.70, 0.48, 0.83, 1.0)],
-		["SP. DEF", "special_defense", Color(0.34, 0.70, 0.78, 1.0)],
-		["SPEED", "speed", Color(0.88, 0.73, 0.30, 1.0)]
+		["Attack", "attack", Color(0.87, 0.39, 0.32, 1.0)],
+		["Defense", "defense", Color(0.83, 0.66, 0.32, 1.0)],
+		["Sp. Atk", "special_attack", Color(0.70, 0.48, 0.83, 1.0)],
+		["Sp. Def", "special_defense", Color(0.34, 0.70, 0.78, 1.0)],
+		["Speed", "speed", Color(0.88, 0.73, 0.30, 1.0)]
 	]
 	var largest_stat := 1
 	for entry in stat_info:
@@ -1511,19 +1506,27 @@ func _show_party_screen() -> void:
 			entry[2]
 		)
 
+	var moves_section := VBoxContainer.new()
+	moves_section.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	moves_section.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	moves_section.size_flags_stretch_ratio = 1.1
+	moves_section.add_theme_constant_override("separation", 16)
+	data_row.add_child(moves_section)
+
 	var moves_heading := Label.new()
-	moves_heading.text = "KNOWN MOVES"
+	moves_heading.text = "Known moves"
 	moves_heading.add_theme_font_override("font", FONT_BOLD)
-	moves_heading.add_theme_font_size_override("font_size", 17)
+	moves_heading.add_theme_font_size_override("font_size", 22)
 	moves_heading.add_theme_color_override("font_color", COLOR_ACCENT)
-	inspection.add_child(moves_heading)
+	moves_section.add_child(moves_heading)
 
 	var moves_grid := GridContainer.new()
 	moves_grid.columns = 2
 	moves_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	moves_grid.add_theme_constant_override("h_separation", 18)
-	moves_grid.add_theme_constant_override("v_separation", 5)
-	inspection.add_child(moves_grid)
+	moves_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	moves_grid.add_theme_constant_override("h_separation", 24)
+	moves_grid.add_theme_constant_override("v_separation", 18)
+	moves_section.add_child(moves_grid)
 
 	for move_id in _player_moves:
 		var move: Dictionary = MoveDatabase.get_move(move_id)
@@ -1535,12 +1538,13 @@ func _show_party_screen() -> void:
 	for ability in abilities.get("normal", []):
 		normal_abilities.append(str(ability))
 	var ability_label := Label.new()
-	ability_label.text = "ABILITY   /   %s" % ", ".join(normal_abilities)
-	ability_label.add_theme_font_size_override("font_size", 15)
+	ability_label.text = "Ability: %s" % ", ".join(normal_abilities)
+	ability_label.add_theme_font_size_override("font_size", 18)
 	ability_label.add_theme_color_override("font_color", COLOR_MUTED)
 	inspection.add_child(ability_label)
 
 	_add_back_button(page)
+
 
 func _add_party_stat(
 	parent: GridContainer,
@@ -1550,6 +1554,7 @@ func _add_party_stat(
 	bar_color: Color = COLOR_ACCENT
 ) -> void:
 	var column := VBoxContainer.new()
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_theme_constant_override("separation", 4)
 	parent.add_child(column)
 
@@ -1576,7 +1581,8 @@ func _add_party_stat(
 	bar.max_value = maxi(1, maximum)
 	bar.value = value
 	bar.show_percentage = false
-	bar.custom_minimum_size = Vector2(0, 11)
+	bar.custom_minimum_size = Vector2(0, 13)
+	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_theme_stylebox_override(
 		"background",
 		_make_flat_style(Color(0.025, 0.04, 0.055, 1.0), Color(0.18, 0.24, 0.27, 1.0), 1, 2)
@@ -1590,7 +1596,8 @@ func _add_party_stat(
 func _add_party_move(parent: GridContainer, move: Dictionary) -> void:
 	var move_type := str(move.get("type", "Normal"))
 	var row := HBoxContainer.new()
-	row.custom_minimum_size = Vector2(0, 40)
+	row.custom_minimum_size = Vector2(0, 44)
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_theme_constant_override("separation", 6)
 	parent.add_child(row)
 
@@ -1603,9 +1610,9 @@ func _add_party_move(parent: GridContainer, move: Dictionary) -> void:
 	row.add_child(details)
 
 	var name_label := Label.new()
-	name_label.text = str(move.get("name", "Unknown Move")).to_upper()
+	name_label.text = str(move.get("name", "Unknown Move"))
 	name_label.add_theme_font_override("font", FONT_BOLD)
-	name_label.add_theme_font_size_override("font_size", 16)
+	name_label.add_theme_font_size_override("font_size", 18)
 	name_label.add_theme_color_override("font_color", COLOR_TEXT)
 	details.add_child(name_label)
 
@@ -1617,7 +1624,7 @@ func _add_party_move(parent: GridContainer, move: Dictionary) -> void:
 	details.add_child(meta_label)
 
 func _show_bag_screen() -> void:
-	var page := _begin_screen("BAG")
+	var page := _begin_screen("Bag")
 	_add_information_panel(
 		page,
 		"Your bag is empty",
@@ -1627,7 +1634,7 @@ func _show_bag_screen() -> void:
 
 
 func _show_settings_screen() -> void:
-	var page := _begin_screen("SETTINGS")
+	var page := _begin_screen("Settings")
 
 	var settings_content := VBoxContainer.new()
 	settings_content.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -1653,21 +1660,21 @@ func _show_settings_screen() -> void:
 	profile_row.add_child(details)
 
 	var name_label := Label.new()
-	name_label.text = str(pokemon.get("name", _current_starter)).to_upper()
+	name_label.text = str(pokemon.get("name", _current_starter))
 	name_label.add_theme_font_override("font", FONT_BOLD)
 	name_label.add_theme_font_size_override("font_size", 30)
 	name_label.add_theme_color_override("font_color", COLOR_TEXT)
 	details.add_child(name_label)
 
 	var profile_details := Label.new()
-	profile_details.text = "Lv. %02d   /   %d EXP" % [_player_level, _player_experience]
+	profile_details.text = "Lv. %d · %d EXP" % [_player_level, _player_experience]
 	profile_details.add_theme_font_override("font", FONT_PIXEL_BOLD)
 	profile_details.add_theme_font_size_override("font_size", 16)
 	profile_details.add_theme_color_override("font_color", COLOR_MUTED)
 	details.add_child(profile_details)
 
 	var partner_heading := Label.new()
-	partner_heading.text = "PARTNER"
+	partner_heading.text = "Starter"
 	partner_heading.add_theme_font_override("font", FONT_BOLD)
 	partner_heading.add_theme_font_size_override("font_size", 18)
 	partner_heading.add_theme_color_override("font_color", COLOR_ACCENT)
@@ -1675,13 +1682,13 @@ func _show_settings_screen() -> void:
 
 	_add_settings_action_row(
 		settings_content,
-		"CHANGE STARTER",
-		"CHANGE",
+		"Choose a different starter",
+		"Change",
 		Callable(self, "_change_starter")
 	)
 
 	var save_heading := Label.new()
-	save_heading.text = "SAVE DATA"
+	save_heading.text = "Save data"
 	save_heading.add_theme_font_override("font", FONT_BOLD)
 	save_heading.add_theme_font_size_override("font_size", 18)
 	save_heading.add_theme_color_override("font_color", COLOR_ACCENT)
@@ -1689,7 +1696,7 @@ func _show_settings_screen() -> void:
 
 	_add_settings_action_row(
 		settings_content,
-		"LOCAL SAVE",
+		"Local save",
 		"DELETE",
 		Callable(self, "_show_delete_save_confirmation"),
 		true
@@ -1737,10 +1744,10 @@ func _add_settings_action_row(
 	row.add_child(action_button)
 
 func _show_delete_save_confirmation(error_message: String = "") -> void:
-	var page := _begin_screen("DELETE SAVE?", "THIS CANNOT BE UNDONE")
+	var page := _begin_screen("Delete save?", "This cannot be undone.")
 
 	var warning_label := Label.new()
-	warning_label.text = "Your partner, level, experience, and known moves will be erased from this device."
+	warning_label.text = "Your starter, level, experience, and known moves will be erased from this device."
 	warning_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	warning_label.add_theme_font_size_override("font_size", 19)
 	warning_label.add_theme_color_override("font_color", COLOR_TEXT)
@@ -1758,7 +1765,7 @@ func _show_delete_save_confirmation(error_message: String = "") -> void:
 	page.add_child(actions)
 
 	var cancel_button := _make_button(
-		"CANCEL",
+		"Cancel",
 		Callable(self, "_show_settings_screen"),
 		52.0
 	)
@@ -1766,7 +1773,7 @@ func _show_delete_save_confirmation(error_message: String = "") -> void:
 	actions.add_child(cancel_button)
 
 	var confirm_button := _make_button(
-		"DELETE SAVE",
+		"Delete save",
 		Callable(self, "_confirm_delete_save"),
 		52.0
 	)
@@ -1846,7 +1853,7 @@ func _add_information_panel(
 
 func _add_back_button(page: VBoxContainer) -> void:
 	var back_button := _make_button(
-		"BACK",
+		"Back",
 		Callable(self, "_show_main_menu"),
 		48.0
 	)
