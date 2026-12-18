@@ -38,6 +38,14 @@ This folder collects the game's design decisions and mechanics. Treat confirmed 
   * Lunala: Moongeist Beam.
   * Necrozma: Photon Geyser and Prismatic Laser.
 
+## Startup flow and main menu
+
+* A new local profile starts at the starter selection screen and chooses Bulbasaur, Charmander, or Squirtle.
+* The selected starter is saved locally in the Godot user data directory and is loaded on later launches.
+* After choosing a starter, the player enters the main menu.
+* The main menu provides Expeditions, Pokémon, Bag, and Settings sections. Sections whose gameplay systems are not implemented yet show an explanatory placeholder instead of pretending to be playable.
+* The starter can be changed from Settings.
+
 ## Pokémon data and form inheritance
 
 * Every Pokémon form has its own JSON file, including base forms and alternate forms.
