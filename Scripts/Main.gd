@@ -12,9 +12,14 @@ const COLOR_MUTED := Color(0.62, 0.70, 0.82)
 const COLOR_INK := Color(0.08, 0.13, 0.18, 1.0)
 const COLOR_CREAM := Color(0.96, 0.97, 0.90, 0.97)
 const COLOR_BORDER := Color(0.13, 0.20, 0.26, 1.0)
-const FONT_BODY = preload("res://Fonts/power clear.ttf")
-const FONT_BOLD = preload("res://Fonts/power clear bold.ttf")
-const FONT_TEXT = preload("res://Fonts/liberation.ttf")
+const FONT_BODY = preload("res://Fonts/LXGWWenKai-Regular.ttf")
+const FONT_BOLD = preload("res://Fonts/LXGWWenKai-Regular.ttf")
+const FONT_TEXT = preload("res://Fonts/LXGWWenKai-Regular.ttf")
+const FONT_PIXEL = preload("res://Fonts/power clear.ttf")
+const FONT_PIXEL_BOLD = preload("res://Fonts/power clear bold.ttf")
+const FIELD_POKEMON_PIXEL_SCALE := 8.0
+const FIELD_PLATFORM_PIXEL_SCALE := 2.5
+const FIELD_SHADOW_PIXEL_SCALE := 3.5
 const BATTLE_GRASS_BACKGROUND := "res://Assets/Backgrounds/Battles/grass_morning_bg.png"
 const BATTLE_GRASS_PLATFORM := "res://Assets/Backgrounds/Battles/grass_morning_base.png"
 
@@ -502,6 +507,15 @@ func _show_main_menu() -> void:
 
 func _build_trainer_profile(pokemon: Dictionary) -> Control:
 	var pokemon_types: Array = pokemon.get("types", [])
+	var pokemon_path := "res://Assets/Pokemon/Normal/%s.png" % _current_starter.to_upper()
+	var pokemon_texture := load(pokemon_path) as Texture2D
+	var pokemon_size := pokemon_texture.get_size() * FIELD_POKEMON_PIXEL_SCALE if pokemon_texture != null else Vector2(344, 344)
+
+	var platform_texture := load(BATTLE_GRASS_PLATFORM) as Texture2D
+	var platform_size := platform_texture.get_size() * FIELD_PLATFORM_PIXEL_SCALE if platform_texture != null else Vector2(640, 320)
+
+	var shadow_texture := load("res://Assets/Pokemon/Shadows/3.png") as Texture2D
+	var shadow_size := shadow_texture.get_size() * FIELD_SHADOW_PIXEL_SCALE if shadow_texture != null else Vector2(350, 70)
 
 	var stage := Control.new()
 	stage.custom_minimum_size.x = 720
@@ -510,7 +524,7 @@ func _build_trainer_profile(pokemon: Dictionary) -> Control:
 	stage.clip_contents = true
 
 	var backdrop := TextureRect.new()
-	backdrop.texture = load("res://Assets/Backgrounds/Battles/grass_morning_bg.png")
+	backdrop.texture = load(BATTLE_GRASS_BACKGROUND)
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	backdrop.stretch_mode = TextureRect.STRETCH_SCALE
@@ -525,27 +539,31 @@ func _build_trainer_profile(pokemon: Dictionary) -> Control:
 	stage.add_child(tint)
 
 	var platform := TextureRect.new()
-	platform.texture = load("res://Assets/Backgrounds/Battles/grass_morning_base.png")
+	platform.texture = platform_texture
 	platform.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	platform.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	platform.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	platform.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_set_anchored_rect(platform, Vector2(0.50, 0.88), Vector2(540, 160))
+	_set_anchored_rect(platform, Vector2(0.50, 0.85), platform_size)
 	stage.add_child(platform)
 
 	var shadow := TextureRect.new()
-	shadow.texture = load("res://Assets/Pokemon/Shadows/3.png")
+	shadow.texture = shadow_texture
 	shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	shadow.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	shadow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shadow.modulate = Color(1.0, 1.0, 1.0, 0.62)
-	_set_anchored_rect(shadow, Vector2(0.50, 0.82), Vector2(300, 54))
+	_set_anchored_rect(shadow, Vector2(0.50, 0.85), shadow_size)
 	stage.add_child(shadow)
 
-	var sprite := _create_pokemon_sprite(_current_starter, Vector2(480, 480))
+	var sprite := _create_pokemon_sprite(_current_starter, pokemon_size)
 	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_set_anchored_rect(sprite, Vector2(0.50, 0.58), Vector2(480, 480))
+	sprite.flip_h = _current_starter == "Squirtle"
+	_set_anchored_rect(sprite, Vector2(0.50, 0.85), pokemon_size)
+	# The sprite's bottom edge is aligned to the center of the platform.
+	sprite.offset_top = -pokemon_size.y
+	sprite.offset_bottom = 0.0
 	stage.add_child(sprite)
 
 	var profile_strip := PanelContainer.new()
@@ -568,7 +586,6 @@ func _build_trainer_profile(pokemon: Dictionary) -> Control:
 
 	var name_label := Label.new()
 	name_label.text = str(pokemon.get("name", _current_starter)).to_upper()
-	name_label.add_theme_font_override("font", FONT_BOLD)
 	name_label.add_theme_font_size_override("font_size", 30)
 	name_label.add_theme_color_override("font_color", COLOR_TEXT)
 	profile_details.add_child(name_label)
@@ -585,7 +602,7 @@ func _build_trainer_profile(pokemon: Dictionary) -> Control:
 
 	var level_label := Label.new()
 	level_label.text = "Lv. %d" % _player_level
-	level_label.add_theme_font_override("font", FONT_BOLD)
+	level_label.add_theme_font_override("font", FONT_PIXEL_BOLD)
 	level_label.add_theme_font_size_override("font_size", 18)
 	level_label.add_theme_color_override("font_color", Color(0.07, 0.15, 0.12, 1.0))
 	level_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -1190,8 +1207,9 @@ func _show_party_screen() -> void:
 	active_details.add_child(active_name)
 
 	var active_level := Label.new()
-	active_level.text = "LEVEL %02d" % _player_level
-	active_level.add_theme_font_size_override("font_size", 12)
+	active_level.text = "Lv. %d" % _player_level
+	active_level.add_theme_font_override("font", FONT_PIXEL_BOLD)
+	active_level.add_theme_font_size_override("font_size", 14)
 	active_level.add_theme_color_override("font_color", COLOR_MUTED)
 	active_details.add_child(active_level)
 
@@ -1262,8 +1280,8 @@ func _show_party_screen() -> void:
 	_add_type_badges(type_row, pokemon_types)
 
 	var level_line := Label.new()
-	level_line.text = "LEVEL %02d     /     %d TOTAL EXP" % [_player_level, _player_experience]
-	level_line.add_theme_font_override("font", FONT_BOLD)
+	level_line.text = "Lv. %02d     /     %d EXP" % [_player_level, _player_experience]
+	level_line.add_theme_font_override("font", FONT_PIXEL_BOLD)
 	level_line.add_theme_font_size_override("font_size", 15)
 	level_line.add_theme_color_override("font_color", COLOR_TEXT)
 	identity_details.add_child(level_line)
@@ -1350,14 +1368,14 @@ func _add_party_stat(
 	var name_label := Label.new()
 	name_label.text = label_text
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	name_label.add_theme_font_override("font", FONT_BOLD)
+	name_label.add_theme_font_override("font", FONT_PIXEL_BOLD)
 	name_label.add_theme_font_size_override("font_size", 13)
 	name_label.add_theme_color_override("font_color", COLOR_TEXT)
 	heading.add_child(name_label)
 
 	var value_label := Label.new()
 	value_label.text = str(value)
-	value_label.add_theme_font_override("font", FONT_BOLD)
+	value_label.add_theme_font_override("font", FONT_PIXEL_BOLD)
 	value_label.add_theme_font_size_override("font_size", 14)
 	value_label.add_theme_color_override("font_color", bar_color)
 	heading.add_child(value_label)
@@ -1456,7 +1474,8 @@ func _show_settings_screen() -> void:
 	details.add_child(name_label)
 
 	var profile_details := Label.new()
-	profile_details.text = "LEVEL %02d   /   %d EXP" % [_player_level, _player_experience]
+	profile_details.text = "Lv. %02d   /   %d EXP" % [_player_level, _player_experience]
+	profile_details.add_theme_font_override("font", FONT_PIXEL_BOLD)
 	profile_details.add_theme_font_size_override("font_size", 14)
 	profile_details.add_theme_color_override("font_color", COLOR_MUTED)
 	details.add_child(profile_details)
