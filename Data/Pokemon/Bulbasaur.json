@@ -24,5 +24,15 @@
       "Chlorophyll"
     ]
   },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "nationaldex": 2,
+        "method": "level_up",
+        "level": 16
+      }
+    ]
+  },
   "forms": []
 }
