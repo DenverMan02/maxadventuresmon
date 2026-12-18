@@ -10,12 +10,24 @@ const COLOR_ACCENT := Color(0.38, 0.86, 0.68, 1.0)
 const COLOR_TEXT := Color(0.93, 0.96, 1.0)
 const COLOR_MUTED := Color(0.62, 0.70, 0.82)
 
+const BattleEngineScript = preload("res://Scripts/Battle/BattleEngine.gd")
+const STARTING_LEVEL := 7
+const STARTING_EXPERIENCE := STARTING_LEVEL * STARTING_LEVEL * STARTING_LEVEL
+const BATTLE_EXPERIENCE_REWARD := 100
+
 var _selected_starter := ""
 var _current_starter := ""
 var _selection_return_page := ""
 var _starter_cards: Dictionary = {}
 var _starter_buttons: Dictionary = {}
 var _selection_status: Label
+var _player_level: int = STARTING_LEVEL
+var _player_experience: int = STARTING_EXPERIENCE
+var _player_moves: Array[String] = []
+var _battle_player: Dictionary = {}
+var _battle_enemy: Dictionary = {}
+var _battle_log_text := ""
+var _battle_active := false
 
 
 func _ready() -> void:
@@ -23,7 +35,71 @@ func _ready() -> void:
 	if _current_starter.is_empty():
 		_show_starter_selection()
 	else:
+		_load_player_progress()
 		_show_main_menu()
+
+
+func _load_player_progress() -> void:
+	var config := ConfigFile.new()
+	if config.load(SAVE_PATH) != OK:
+		_reset_player_progress(_current_starter)
+		return
+
+	_player_experience = maxi(
+		int(config.get_value("player", "experience", STARTING_EXPERIENCE)),
+		0
+	)
+	_player_level = _level_from_experience(_player_experience)
+
+	_player_moves.clear()
+	var saved_moves: Variant = config.get_value("player", "moves", [])
+	if typeof(saved_moves) == TYPE_ARRAY:
+		for move_value in saved_moves:
+			var move_id := str(move_value)
+			if not move_id.is_empty() and not MoveDatabase.get_move(move_id).is_empty():
+				if not _player_moves.has(move_id):
+					_player_moves.append(move_id)
+
+	if _player_moves.is_empty():
+		_player_moves = _get_moves_for_level(_current_starter, _player_level)
+
+
+func _reset_player_progress(pokemon_id: String) -> void:
+	_player_level = STARTING_LEVEL
+	_player_experience = STARTING_EXPERIENCE
+	_player_moves = _get_moves_for_level(pokemon_id, _player_level)
+
+
+func _level_from_experience(total_experience: int) -> int:
+	var level := 1
+	while level < 100 and total_experience >= (level + 1) * (level + 1) * (level + 1):
+		level += 1
+	return level
+
+
+func _get_moves_for_level(pokemon_id: String, level: int) -> Array[String]:
+	var pokemon: Dictionary = PokemonDatabase.get_pokemon(pokemon_id)
+	var result: Array[String] = []
+
+	for move_value in pokemon.get("starting_moves", []):
+		var move_id := str(move_value)
+		if not move_id.is_empty() and not MoveDatabase.get_move(move_id).is_empty():
+			if not result.has(move_id):
+				result.append(move_id)
+
+	for learn_entry in pokemon.get("level_up_moves", []):
+		if typeof(learn_entry) != TYPE_DICTIONARY:
+			continue
+		if int(learn_entry.get("level", 101)) > level:
+			continue
+		var move_id := str(learn_entry.get("move", ""))
+		if not move_id.is_empty() and not MoveDatabase.get_move(move_id).is_empty():
+			if not result.has(move_id):
+				result.append(move_id)
+
+	while result.size() > 4:
+		result.remove_at(0)
+	return result
 
 
 func _load_saved_starter() -> String:
@@ -49,6 +125,9 @@ func _save_starter(starter_id: String):
 		return load_error
 
 	config.set_value("player", "starter", starter_id)
+	config.set_value("player", "level", _player_level)
+	config.set_value("player", "experience", _player_experience)
+	config.set_value("player", "moves", _player_moves)
 	return config.save(SAVE_PATH)
 
 
@@ -271,6 +350,9 @@ func _confirm_starter() -> void:
 	if _selected_starter.is_empty():
 		return
 
+	if _selected_starter != _current_starter:
+		_reset_player_progress(_selected_starter)
+
 	var save_error: int = _save_starter(_selected_starter)
 	if save_error != OK:
 		if _selection_status != null:
@@ -305,6 +387,11 @@ func _show_main_menu() -> void:
 	menu_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_child(menu_grid)
 
+	menu_grid.add_child(_create_menu_tile(
+		"TRAINING BATTLE",
+		"Fight a one-on-one practice match, use moves, and earn experience.",
+		Callable(self, "_show_training_battle")
+	))
 	menu_grid.add_child(_create_menu_tile(
 		"EXPEDITIONS",
 		"Explore routes, encounter wild Pokémon, and challenge bosses.",
@@ -367,7 +454,11 @@ func _add_starter_summary(page: VBoxContainer, pokemon: Dictionary) -> void:
 	details.add_child(name_label)
 
 	var detail_label := Label.new()
-	detail_label.text = "%s  •  %s" % [
+	var next_level_xp := (_player_level + 1) * (_player_level + 1) * (_player_level + 1) if _player_level < 100 else _player_experience
+	var xp_remaining := maxi(0, next_level_xp - _player_experience)
+	detail_label.text = "Lv. %d  •  %d EXP to next level\n%s  •  %s" % [
+		_player_level,
+		xp_remaining,
 		str(pokemon.get("species", "")),
 		_get_type_text(pokemon)
 	]
@@ -411,6 +502,232 @@ func _create_menu_tile(
 	return panel
 
 
+func _get_move_names(move_ids: Array[String]) -> String:
+	var names: PackedStringArray = []
+	for move_id in move_ids:
+		var move: Dictionary = MoveDatabase.get_move(move_id)
+		if not move.is_empty():
+			names.append(str(move.get("name", move_id)))
+	return ", ".join(names)
+
+
+func _show_training_battle() -> void:
+	var opponent_by_starter := {
+		"Bulbasaur": "Squirtle",
+		"Charmander": "Bulbasaur",
+		"Squirtle": "Charmander"
+	}
+	var opponent_id := str(opponent_by_starter.get(_current_starter, "Bulbasaur"))
+	_battle_player = BattleEngineScript.create_battler(
+		_current_starter,
+		_player_level,
+		_player_moves
+	)
+	var opponent_moves := _get_moves_for_level(opponent_id, _player_level)
+	_battle_enemy = BattleEngineScript.create_battler(
+		opponent_id,
+		_player_level,
+		opponent_moves
+	)
+	_battle_log_text = "A training battle began!\nChoose a move."
+	_battle_active = true
+	_render_training_battle()
+
+
+func _render_training_battle() -> void:
+	var subtitle := "LEVEL %d TRAINING MATCH" % _player_level
+	if not _battle_active:
+		subtitle = "BATTLE COMPLETE"
+	var page := _begin_screen("TRAINING BATTLE", subtitle)
+
+	var combatants := HBoxContainer.new()
+	combatants.add_theme_constant_override("separation", 28)
+	combatants.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.add_child(combatants)
+	_add_battle_combatant(combatants, _battle_player, true)
+	_add_battle_combatant(combatants, _battle_enemy, false)
+
+	var log_panel := PanelContainer.new()
+	log_panel.add_theme_stylebox_override(
+		"panel",
+		_make_panel_style(COLOR_PANEL, Color(0.20, 0.27, 0.37, 1.0), 1)
+	)
+	page.add_child(log_panel)
+
+	var log_label := Label.new()
+	log_label.text = _battle_log_text
+	log_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	log_label.custom_minimum_size = Vector2(0, 68)
+	log_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	log_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	log_label.add_theme_color_override("font_color", COLOR_TEXT)
+	log_panel.add_child(log_label)
+
+	if _battle_active:
+		var move_grid := GridContainer.new()
+		move_grid.columns = 3
+		move_grid.add_theme_constant_override("h_separation", 12)
+		move_grid.add_theme_constant_override("v_separation", 12)
+		page.add_child(move_grid)
+
+		for move_slot in _battle_player.get("moves", []):
+			var move_id := str(move_slot.get("id", ""))
+			var move: Dictionary = MoveDatabase.get_move(move_id)
+			if move.is_empty():
+				continue
+			var move_button := _make_button(
+				"%s\nPP %d / %d" % [
+					str(move.get("name", move_id)),
+					int(move_slot.get("pp", 0)),
+					int(move.get("pp", 0))
+				],
+				Callable(self, "_on_battle_move_selected").bind(move_id),
+				68.0
+			)
+			move_button.disabled = int(move_slot.get("pp", 0)) <= 0
+			move_grid.add_child(move_button)
+	else:
+		var won := int(_battle_enemy.get("current_hp", 0)) <= 0
+		var result_label := Label.new()
+		result_label.text = "You won the training battle!" if won else "Your Pokémon fainted. Try again!"
+		result_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		result_label.add_theme_color_override("font_color", COLOR_ACCENT if won else COLOR_MUTED)
+		page.add_child(result_label)
+
+		if won:
+			var reward_label := Label.new()
+			reward_label.text = "Gained %d EXP. Current level: %d" % [BATTLE_EXPERIENCE_REWARD, _player_level]
+			reward_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			reward_label.add_theme_color_override("font_color", COLOR_MUTED)
+			page.add_child(reward_label)
+
+		page.add_child(_make_button("BATTLE AGAIN", Callable(self, "_show_training_battle"), 52.0))
+
+	_add_back_button(page)
+
+
+func _add_battle_combatant(parent: HBoxContainer, battler: Dictionary, is_player: bool) -> void:
+	var panel := PanelContainer.new()
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	panel.add_theme_stylebox_override(
+		"panel",
+		_make_panel_style(COLOR_PANEL, COLOR_ACCENT if is_player else Color(0.55, 0.32, 0.36, 1.0), 2)
+	)
+	parent.add_child(panel)
+
+	var column := VBoxContainer.new()
+	column.alignment = BoxContainer.ALIGNMENT_CENTER
+	column.add_theme_constant_override("separation", 10)
+	panel.add_child(column)
+
+	var sprite := _create_pokemon_sprite(str(battler.get("id", "")), Vector2(260, 240))
+	sprite.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	column.add_child(sprite)
+
+	var name_label := Label.new()
+	name_label.text = "%s   Lv. %d" % [
+		str(battler.get("name", "Pokémon")),
+		int(battler.get("level", 1))
+	]
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.add_theme_font_size_override("font_size", 22)
+	name_label.add_theme_color_override("font_color", COLOR_TEXT)
+	column.add_child(name_label)
+
+	var hp_label := Label.new()
+	hp_label.text = "HP %d / %d" % [
+		int(battler.get("current_hp", 0)),
+		int(battler.get("max_hp", 1))
+	]
+	hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hp_label.add_theme_color_override("font_color", COLOR_MUTED)
+	column.add_child(hp_label)
+
+	var hp_bar := ProgressBar.new()
+	hp_bar.min_value = 0
+	hp_bar.max_value = maxf(1.0, float(battler.get("max_hp", 1)))
+	hp_bar.value = int(battler.get("current_hp", 0))
+	hp_bar.show_percentage = false
+	hp_bar.custom_minimum_size = Vector2(0, 24)
+	column.add_child(hp_bar)
+
+	var type_label := Label.new()
+	type_label.text = _get_type_text({"types": battler.get("types", [])})
+	type_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	type_label.add_theme_color_override("font_color", COLOR_ACCENT)
+	column.add_child(type_label)
+
+
+func _on_battle_move_selected(move_id: String) -> void:
+	if not _battle_active:
+		return
+
+	var enemy_move_id := _choose_battle_move(_battle_enemy)
+	var player_speed := int(_battle_player.get("stats", {}).get("speed", 1))
+	var enemy_speed := int(_battle_enemy.get("stats", {}).get("speed", 1))
+	var player_first := player_speed > enemy_speed or (player_speed == enemy_speed and randf() >= 0.5)
+	var messages: Array[String] = []
+
+	if player_first:
+		messages.append(_perform_battle_action(_battle_player, _battle_enemy, move_id))
+		if int(_battle_enemy.get("current_hp", 0)) > 0:
+			messages.append(_perform_battle_action(_battle_enemy, _battle_player, enemy_move_id))
+	else:
+		messages.append(_perform_battle_action(_battle_enemy, _battle_player, enemy_move_id))
+		if int(_battle_player.get("current_hp", 0)) > 0:
+			messages.append(_perform_battle_action(_battle_player, _battle_enemy, move_id))
+
+	_battle_log_text = "\n".join(messages)
+	if int(_battle_enemy.get("current_hp", 0)) <= 0:
+		_battle_active = false
+		_award_battle_experience()
+	elif int(_battle_player.get("current_hp", 0)) <= 0:
+		_battle_active = false
+		_battle_log_text += "\nYou lost the training battle. No experience was earned."
+
+	_render_training_battle()
+
+
+func _choose_battle_move(battler: Dictionary) -> String:
+	var available: Array[String] = []
+	for move_slot in battler.get("moves", []):
+		if int(move_slot.get("pp", 0)) > 0:
+			available.append(str(move_slot.get("id", "")))
+	if available.is_empty():
+		for move_slot in battler.get("moves", []):
+			available.append(str(move_slot.get("id", "")))
+	if available.is_empty():
+		return ""
+	return available[randi_range(0, available.size() - 1)]
+
+
+func _perform_battle_action(attacker: Dictionary, defender: Dictionary, move_id: String) -> String:
+	if move_id.is_empty():
+		return "%s couldn't use a move!" % str(attacker.get("name", "Pokémon"))
+	var result: Dictionary = BattleEngineScript.perform_move(attacker, defender, move_id)
+	return str(result.get("message", "A move was used."))
+
+
+func _award_battle_experience() -> void:
+	var previous_level := _player_level
+	_player_experience += BATTLE_EXPERIENCE_REWARD
+	_player_level = _level_from_experience(_player_experience)
+
+	var available_moves := _get_moves_for_level(_current_starter, _player_level)
+	for move_id in available_moves:
+		if not _player_moves.has(move_id) and _player_moves.size() < 4:
+			_player_moves.append(move_id)
+
+	_battle_log_text += "\nVictory! Your Pokémon gained %d EXP." % BATTLE_EXPERIENCE_REWARD
+	if _player_level > previous_level:
+		_battle_log_text += "\n%s grew to level %d!" % [_current_starter, _player_level]
+
+	var save_error: int = _save_starter(_current_starter)
+	if save_error != OK:
+		_battle_log_text += "\nWarning: progress could not be saved (error %d)." % save_error
+
+
 func _show_expedition_screen() -> void:
 	var page := _begin_screen("EXPEDITIONS", "YOUR NEXT ADVENTURE AWAITS")
 	_add_information_panel(
@@ -426,16 +743,23 @@ func _show_party_screen() -> void:
 	var pokemon: Dictionary = PokemonDatabase.get_pokemon(_current_starter)
 	_add_starter_summary(page, pokemon)
 
-	var stats: Dictionary = pokemon.get("base_stats", {})
+	var base_stats: Dictionary = pokemon.get("base_stats", {})
+	var stats: Dictionary = BattleEngineScript.calculate_stats(base_stats, _player_level)
+	var next_level_experience := (_player_level + 1) * (_player_level + 1) * (_player_level + 1) if _player_level < 100 else _player_experience
+	var experience_remaining := maxi(0, next_level_experience - _player_experience)
 	var stat_text := (
-		"HP %d     ATK %d     DEF %d\nSP. ATK %d     SP. DEF %d     SPEED %d"
+		"Level %d   •   %d EXP to next level\n"
+		+ "HP %d     ATK %d     DEF %d\nSP. ATK %d     SP. DEF %d     SPEED %d\n\nMoves: %s"
 		% [
+			_player_level,
+			experience_remaining,
 			int(stats.get("hp", 0)),
 			int(stats.get("attack", 0)),
 			int(stats.get("defense", 0)),
 			int(stats.get("special_attack", 0)),
 			int(stats.get("special_defense", 0)),
-			int(stats.get("speed", 0))
+			int(stats.get("speed", 0)),
+			_get_move_names(_player_moves)
 		]
 	)
 
@@ -472,7 +796,7 @@ func _show_settings_screen() -> void:
 	_add_information_panel(
 		page,
 		"Your current starter: %s" % _current_starter,
-		"Your starter choice is saved locally on this device."
+		"Your starter, level, experience, and known moves are saved locally on this device."
 	)
 
 	var change_button := _make_button(
@@ -499,7 +823,7 @@ func _show_delete_save_confirmation(error_message: String = "") -> void:
 		page,
 		"Start over?",
 		"This deletes your local profile and returns you to starter selection. "
-		+ "Your current save only contains your starter choice."
+		+ "Your local profile, including your starter, level, experience, and moves, will be erased."
 	)
 
 	if not error_message.is_empty():
@@ -546,6 +870,7 @@ func _confirm_delete_save() -> void:
 	_current_starter = ""
 	_selected_starter = ""
 	_selection_return_page = ""
+	_reset_player_progress("")
 	_show_starter_selection()
 
 

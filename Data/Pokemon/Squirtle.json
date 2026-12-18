@@ -33,7 +33,6 @@
       }
     ]
   },
-  "forms": [],
   "starting_moves": [
     "Tackle",
     "Tail Whip"
@@ -43,5 +42,6 @@
       "level": 7,
       "move": "Water Gun"
     }
-  ]
+  ],
+  "forms": []
 }

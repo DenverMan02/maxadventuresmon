@@ -61,13 +61,15 @@ func get_move(identifier: String) -> Dictionary:
 	var key := identifier.to_lower()
 	if not _moves_by_id.has(key):
 		return {}
-	return (_moves_by_id[key] as Dictionary).duplicate(true)
+	var move_data: Dictionary = _moves_by_id[key]
+	return move_data.duplicate(true)
 
 
 func get_all_moves() -> Array:
 	var results: Array = []
 	for move_id in _moves_by_id.keys():
-		results.append((_moves_by_id[move_id] as Dictionary).duplicate(true))
+		var move_data: Dictionary = _moves_by_id[move_id]
+		results.append(move_data.duplicate(true))
 	results.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return str(a.get("name", "")).to_lower() < str(b.get("name", "")).to_lower()
 	)

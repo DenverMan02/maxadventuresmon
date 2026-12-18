@@ -33,7 +33,6 @@
       }
     ]
   },
-  "forms": [],
   "starting_moves": [
     "Scratch",
     "Growl"
@@ -43,5 +42,6 @@
       "level": 7,
       "move": "Ember"
     }
-  ]
+  ],
+  "forms": []
 }
