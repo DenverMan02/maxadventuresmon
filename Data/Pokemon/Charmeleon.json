@@ -1,6 +1,7 @@
 {
   "nationaldex": 5,
   "name": "Charmeleon",
+  "growth_rate": "medium_slow",
   "species": "Flame Pokémon",
   "types": [
     "Fire"

@@ -1,6 +1,7 @@
 {
   "nationaldex": 2,
   "name": "Ivysaur",
+  "growth_rate": "medium_slow",
   "species": "Seed Pokémon",
   "types": [
     "Grass",

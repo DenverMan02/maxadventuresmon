@@ -1,6 +1,7 @@
 {
   "nationaldex": 3,
   "name": "Venusaur",
+  "growth_rate": "medium_slow",
   "species": "Seed Pokémon",
   "types": [
     "Grass",

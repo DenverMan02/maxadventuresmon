@@ -1,6 +1,7 @@
 {
   "nationaldex": 4,
   "name": "Charmander",
+  "growth_rate": "medium_slow",
   "species": "Lizard Pokémon",
   "types": [
     "Fire"
