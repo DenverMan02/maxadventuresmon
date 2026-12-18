@@ -1145,6 +1145,7 @@ func _create_move_button(move_slot: Dictionary, move: Dictionary) -> Button:
 		detail_text += "   /   POWER %d" % power
 	var detail_label := Label.new()
 	detail_label.text = detail_text
+	detail_label.add_theme_font_override("font", FONT_PIXEL)
 	detail_label.add_theme_font_size_override("font_size", 11)
 	detail_label.add_theme_color_override("font_color", Color(0.20, 0.25, 0.25, 1.0))
 	detail_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1459,6 +1460,7 @@ func _add_party_move(parent: GridContainer, move: Dictionary) -> void:
 		move_type.to_upper(),
 		int(move.get("pp", 0))
 	]
+	meta_label.add_theme_font_override("font", FONT_PIXEL)
 	meta_label.add_theme_font_size_override("font_size", 11)
 	meta_label.add_theme_color_override("font_color", COLOR_MUTED)
 	details.add_child(meta_label)
