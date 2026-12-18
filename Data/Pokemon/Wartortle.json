@@ -1,0 +1,41 @@
+{
+  "nationaldex": 8,
+  "name": "Wartortle",
+  "species": "Turtle Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 1,
+  "weight_kg": 22.5,
+  "base_stats": {
+    "hp": 59,
+    "attack": 63,
+    "defense": 80,
+    "special_attack": 65,
+    "special_defense": 80,
+    "speed": 58
+  },
+  "abilities": {
+    "normal": [
+      "Torrent"
+    ],
+    "hidden": [
+      "Rain Dish"
+    ]
+  },
+  "evolutions": {
+    "from": {
+      "nationaldex": 7,
+      "method": "level_up",
+      "level": 16
+    },
+    "to": [
+      {
+        "nationaldex": 9,
+        "method": "level_up",
+        "level": 36
+      }
+    ]
+  },
+  "forms": []
+}

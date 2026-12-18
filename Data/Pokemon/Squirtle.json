@@ -1,0 +1,37 @@
+{
+  "nationaldex": 7,
+  "name": "Squirtle",
+  "species": "Tiny Turtle Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 9,
+  "base_stats": {
+    "hp": 44,
+    "attack": 48,
+    "defense": 65,
+    "special_attack": 50,
+    "special_defense": 64,
+    "speed": 43
+  },
+  "abilities": {
+    "normal": [
+      "Torrent"
+    ],
+    "hidden": [
+      "Rain Dish"
+    ]
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "nationaldex": 8,
+        "method": "level_up",
+        "level": 16
+      }
+    ]
+  },
+  "forms": []
+}

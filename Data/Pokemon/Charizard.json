@@ -1,0 +1,36 @@
+{
+  "nationaldex": 6,
+  "name": "Charizard",
+  "species": "Flame Pokémon",
+  "types": [
+    "Fire",
+    "Flying"
+  ],
+  "height_m": 1.7,
+  "weight_kg": 90.5,
+  "base_stats": {
+    "hp": 78,
+    "attack": 84,
+    "defense": 78,
+    "special_attack": 109,
+    "special_defense": 85,
+    "speed": 100
+  },
+  "abilities": {
+    "normal": [
+      "Blaze"
+    ],
+    "hidden": [
+      "Solar Power"
+    ]
+  },
+  "evolutions": {
+    "from": {
+      "nationaldex": 5,
+      "method": "level_up",
+      "level": 36
+    },
+    "to": []
+  },
+  "forms": []
+}

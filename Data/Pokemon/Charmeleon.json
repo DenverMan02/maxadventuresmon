@@ -1,0 +1,41 @@
+{
+  "nationaldex": 5,
+  "name": "Charmeleon",
+  "species": "Flame Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "height_m": 1.1,
+  "weight_kg": 19,
+  "base_stats": {
+    "hp": 58,
+    "attack": 64,
+    "defense": 58,
+    "special_attack": 80,
+    "special_defense": 65,
+    "speed": 80
+  },
+  "abilities": {
+    "normal": [
+      "Blaze"
+    ],
+    "hidden": [
+      "Solar Power"
+    ]
+  },
+  "evolutions": {
+    "from": {
+      "nationaldex": 4,
+      "method": "level_up",
+      "level": 16
+    },
+    "to": [
+      {
+        "nationaldex": 6,
+        "method": "level_up",
+        "level": 36
+      }
+    ]
+  },
+  "forms": []
+}

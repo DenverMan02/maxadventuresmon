@@ -1,0 +1,35 @@
+{
+  "nationaldex": 9,
+  "name": "Blastoise",
+  "species": "Shellfish Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 1.6,
+  "weight_kg": 85.5,
+  "base_stats": {
+    "hp": 79,
+    "attack": 83,
+    "defense": 100,
+    "special_attack": 85,
+    "special_defense": 105,
+    "speed": 78
+  },
+  "abilities": {
+    "normal": [
+      "Torrent"
+    ],
+    "hidden": [
+      "Rain Dish"
+    ]
+  },
+  "evolutions": {
+    "from": {
+      "nationaldex": 8,
+      "method": "level_up",
+      "level": 36
+    },
+    "to": []
+  },
+  "forms": []
+}
