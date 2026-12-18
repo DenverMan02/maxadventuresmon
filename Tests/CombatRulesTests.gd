@@ -98,6 +98,10 @@ func _test_base_experience_yields() -> void:
 	assert(ExperienceRules.calculate_base_experience_from_record(enhanced) == 360)
 	assert(ExperienceRules.calculate_base_experience_from_record(boosted) == 95)
 
+	var chansey := standalone.duplicate(true)
+	chansey["name"] = "Chansey"
+	assert(ExperienceRules.calculate_base_experience_from_record(chansey) == 315)
+
 
 func _test_type_chart() -> void:
 	assert(BattleRules.get_type_effectiveness("Fire", ["Grass", "Poison"]) == 2.0)

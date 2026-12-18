@@ -26,6 +26,7 @@ var _player_moves: Array[String] = []
 var _battle_player: Dictionary = {}
 var _battle_enemy: Dictionary = {}
 var _battle_log_text := ""
+var _battle_experience_awarded := 0
 var _battle_active := false
 
 
@@ -538,6 +539,7 @@ func _get_move_names(move_ids: Array[String]) -> String:
 
 
 func _show_training_battle() -> void:
+	_battle_experience_awarded = 0
 	var opponent_by_starter := {
 		"Bulbasaur": "Squirtle",
 		"Charmander": "Bulbasaur",
@@ -622,7 +624,7 @@ func _render_training_battle() -> void:
 
 		if won:
 			var reward_label := Label.new()
-			reward_label.text = "Gained %d EXP. Current level: %d" % [BATTLE_EXPERIENCE_REWARD, _player_level]
+			reward_label.text = "Gained %d EXP. Current level: %d" % [_battle_experience_awarded, _player_level]
 			reward_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			reward_label.add_theme_color_override("font_color", COLOR_MUTED)
 			page.add_child(reward_label)
@@ -752,6 +754,7 @@ func _award_battle_experience() -> void:
 		_player_level,
 		true
 	)
+	_battle_experience_awarded = earned_experience
 	_player_experience += earned_experience
 	_player_level = _level_from_experience(_player_experience)
 

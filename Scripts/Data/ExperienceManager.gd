@@ -6,6 +6,12 @@ const VALID_GROWTH_RATES := [
 ]
 const ENHANCED_FORM_TYPES := ["mega", "ultra_burst", "gigantamax"]
 const HIGH_YIELD_CLASSES := ["legendary", "mythical", "paradox", "ultra_beast"]
+const SPECIES_BASE_EXP_MULTIPLIERS := {
+	"Happiny": 1.5,
+	"Chansey": 1.5,
+	"Blissey": 1.5,
+	"Audino": 1.5
+}
 
 
 func get_total_experience(growth_rate: String, level: int) -> int:
@@ -97,7 +103,12 @@ static func calculate_base_experience_from_record(pokemon: Dictionary) -> int:
 		else:
 			coefficient = 0.35
 
-	var special_multiplier := maxf(0.0, float(pokemon.get("base_experience_multiplier", 1.0)))
+	var species_id := str(pokemon.get("base_form", pokemon.get("name", "")))
+	var default_multiplier := float(SPECIES_BASE_EXP_MULTIPLIERS.get(species_id, 1.0))
+	var special_multiplier := maxf(
+		0.0,
+		float(pokemon.get("base_experience_multiplier", default_multiplier))
+	)
 	return floori(float(base_stat_total) * coefficient * special_multiplier + 0.5)
 
 
