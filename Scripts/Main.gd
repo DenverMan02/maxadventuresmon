@@ -299,6 +299,14 @@ func _show_starter_selection() -> void:
 	footer.alignment = BoxContainer.ALIGNMENT_END
 	page.add_child(footer)
 
+	_selection_status = Label.new()
+	_selection_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_selection_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_selection_status.visible = false
+	_selection_status.add_theme_font_size_override("font_size", 14)
+	_selection_status.add_theme_color_override("font_color", Color(0.95, 0.48, 0.42, 1.0))
+	footer.add_child(_selection_status)
+
 	if not _selection_return_page.is_empty():
 		var cancel_button := _make_button(
 			"CANCEL",
@@ -421,6 +429,7 @@ func _confirm_starter() -> void:
 	if save_error != OK:
 		if _selection_status != null:
 			_selection_status.text = "Couldn't save your choice (error %d)." % save_error
+			_selection_status.visible = true
 		return
 
 	_current_starter = _selected_starter
@@ -1163,7 +1172,7 @@ func _show_party_screen() -> void:
 	active_slot.add_theme_constant_override("separation", 12)
 	active_slot_panel.add_child(active_slot)
 
-	var active_sprite := _create_pokemon_sprite(_current_starter, Vector2(82, 82))
+	var active_sprite := _create_pokemon_sprite(_current_starter, Vector2(96, 96))
 	active_slot.add_child(active_sprite)
 
 	var active_details := VBoxContainer.new()
@@ -1215,10 +1224,10 @@ func _show_party_screen() -> void:
 
 	var identity := HBoxContainer.new()
 	identity.add_theme_constant_override("separation", 20)
-	identity.custom_minimum_size = Vector2(0, 178)
+	identity.custom_minimum_size = Vector2(0, 200)
 	inspection.add_child(identity)
 
-	var portrait := _create_pokemon_sprite(_current_starter, Vector2(180, 170))
+	var portrait := _create_pokemon_sprite(_current_starter, Vector2(192, 192))
 	identity.add_child(portrait)
 
 	var identity_details := VBoxContainer.new()
