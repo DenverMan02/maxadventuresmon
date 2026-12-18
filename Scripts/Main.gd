@@ -311,7 +311,7 @@ func _build_starter_card(starter_id: String) -> Control:
 	card.size_flags_vertical = Control.SIZE_FILL
 	card.add_theme_stylebox_override(
 		"panel",
-		_make_flat_style(Color(0.075, 0.095, 0.135, 1.0), accent.darkened(0.48), 1, 5)
+		_make_panel_style(Color(0.075, 0.095, 0.135, 1.0), accent.darkened(0.48), 1)
 	)
 	_starter_cards[starter_id] = card
 
@@ -475,7 +475,7 @@ func _show_main_menu() -> void:
 	featured.custom_minimum_size = Vector2(0, 220)
 	featured.add_theme_stylebox_override(
 		"panel",
-		_make_flat_style(Color(0.09, 0.14, 0.16, 1.0), Color(0.34, 0.55, 0.42, 1.0), 2, 6)
+		_make_panel_style(Color(0.09, 0.14, 0.16, 1.0), Color(0.34, 0.55, 0.42, 1.0), 2)
 	)
 	destinations.add_child(featured)
 
@@ -950,7 +950,7 @@ func _render_training_battle() -> void:
 	console.anchor_bottom = 1.0
 	console.add_theme_stylebox_override(
 		"panel",
-		_make_flat_style(COLOR_CREAM, Color(0.13, 0.20, 0.20, 1.0), 3, 0)
+		_make_panel_style(COLOR_CREAM, Color(0.13, 0.20, 0.20, 1.0), 3)
 	)
 	add_child(console)
 
@@ -1053,82 +1053,6 @@ func _render_training_battle() -> void:
 		return_button.custom_minimum_size.x = 220
 		return_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		command_column.add_child(return_button)
-
-func _add_battle_status_panel(
-	parent: Control,
-	battler: Dictionary,
-	panel_position: Vector2,
-	panel_size: Vector2,
-	is_player: bool
-) -> void:
-	var panel := PanelContainer.new()
-	panel.position = panel_position
-	panel.size = panel_size
-	panel.add_theme_stylebox_override(
-		"panel",
-		_make_panel_style(COLOR_CREAM, COLOR_BORDER, 2)
-	)
-	parent.add_child(panel)
-
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 5)
-	panel.add_child(column)
-
-	var heading := HBoxContainer.new()
-	heading.add_theme_constant_override("separation", 12)
-	column.add_child(heading)
-
-	var name_label := Label.new()
-	name_label.text = str(battler.get("name", "POKÉMON")).to_upper()
-	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	name_label.add_theme_font_override("font", FONT_BOLD)
-	name_label.add_theme_font_size_override("font_size", 22)
-	name_label.add_theme_color_override("font_color", COLOR_INK)
-	heading.add_child(name_label)
-
-	var level_label := Label.new()
-	level_label.text = "Lv. %d" % int(battler.get("level", 1))
-	level_label.add_theme_font_override("font", FONT_BOLD)
-	level_label.add_theme_font_size_override("font_size", 18)
-	level_label.add_theme_color_override("font_color", COLOR_INK)
-	heading.add_child(level_label)
-
-	var hp_row := HBoxContainer.new()
-	hp_row.add_theme_constant_override("separation", 10)
-	column.add_child(hp_row)
-
-	var hp_tag := Label.new()
-	hp_tag.text = "HP"
-	hp_tag.add_theme_font_override("font", FONT_BOLD)
-	hp_tag.add_theme_font_size_override("font_size", 14)
-	hp_tag.add_theme_color_override("font_color", COLOR_INK)
-	hp_row.add_child(hp_tag)
-
-	var hp_bar := _create_hp_bar(battler)
-	hp_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hp_row.add_child(hp_bar)
-
-	var hp_label := Label.new()
-	hp_label.text = "%d / %d" % [
-		int(battler.get("current_hp", 0)),
-		int(battler.get("max_hp", 1))
-	]
-	hp_label.add_theme_font_override("font", FONT_BOLD)
-	hp_label.add_theme_font_size_override("font_size", 15)
-	hp_label.add_theme_color_override("font_color", COLOR_INK)
-	hp_row.add_child(hp_label)
-
-	var type_row := HBoxContainer.new()
-	type_row.add_theme_constant_override("separation", 6)
-	column.add_child(type_row)
-	_add_type_badges(type_row, battler.get("types", []), Vector2(76, 27))
-
-	var side_label := Label.new()
-	side_label.text = "YOUR PARTNER" if is_player else "OPPONENT"
-	side_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	side_label.add_theme_font_size_override("font_size", 11)
-	side_label.add_theme_color_override("font_color", Color(0.28, 0.38, 0.42, 1.0))
-	column.add_child(side_label)
 
 func _on_battle_move_selected(move_id: String) -> void:
 	if not _battle_active:
@@ -1274,7 +1198,7 @@ func _add_battle_status_panel(
 	_set_anchored_rect(panel, anchor_center, panel_size)
 	panel.add_theme_stylebox_override(
 		"panel",
-		_make_flat_style(COLOR_CREAM, Color(0.13, 0.20, 0.20, 1.0), 2, 5)
+		_make_panel_style(COLOR_CREAM, Color(0.13, 0.20, 0.20, 1.0), 2)
 	)
 	parent.add_child(panel)
 
@@ -1481,7 +1405,7 @@ func _show_party_screen() -> void:
 	sprite_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sprite_panel.add_theme_stylebox_override(
 		"panel",
-		_make_flat_style(Color(0.075, 0.095, 0.135, 1.0), accent.darkened(0.48), 1, 5)
+		_make_panel_style(Color(0.075, 0.095, 0.135, 1.0), accent.darkened(0.48), 1)
 	)
 	portrait_column.add_child(sprite_panel)
 
@@ -1859,18 +1783,6 @@ func _make_button(
 	button.pressed.connect(action, CONNECT_DEFERRED)
 	return button
 
-func _add_battle_platform(parent: Control, platform_position: Vector2, platform_size: Vector2) -> void:
-	var platform := TextureRect.new()
-	platform.texture = load(BATTLE_GRASS_PLATFORM)
-	platform.position = platform_position
-	platform.size = platform_size
-	platform.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	platform.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	platform.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	platform.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(platform)
-
-
 func _create_hp_bar(battler: Dictionary) -> ProgressBar:
 	var hp_bar := ProgressBar.new()
 	var max_hp := maxi(1, int(battler.get("max_hp", 1)))
@@ -1896,107 +1808,6 @@ func _create_hp_bar(battler: Dictionary) -> ProgressBar:
 		_make_flat_style(fill_color, fill_color, 0, 8)
 	)
 	return hp_bar
-
-
-func _create_move_button(move_slot: Dictionary, move: Dictionary) -> Button:
-	var move_id := str(move_slot.get("id", ""))
-	var move_type := str(move.get("type", "Normal"))
-	var move_color := _get_type_color(move_type)
-	var move_button := Button.new()
-	move_button.text = ""
-	move_button.custom_minimum_size = Vector2(0, 86)
-	move_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	move_button.focus_mode = Control.FOCUS_ALL
-	move_button.add_theme_stylebox_override(
-		"normal",
-		_make_panel_style(Color(0.10, 0.13, 0.18, 1.0), move_color.darkened(0.25), 2)
-	)
-	move_button.add_theme_stylebox_override(
-		"hover",
-		_make_panel_style(Color(0.15, 0.19, 0.24, 1.0), move_color, 2)
-	)
-	move_button.add_theme_stylebox_override(
-		"pressed",
-		_make_panel_style(Color(0.08, 0.12, 0.16, 1.0), move_color, 3)
-	)
-	move_button.add_theme_stylebox_override(
-		"disabled",
-		_make_panel_style(Color(0.07, 0.08, 0.11, 1.0), Color(0.20, 0.23, 0.27, 1.0), 1)
-	)
-	move_button.add_theme_color_override("font_color", COLOR_TEXT)
-	move_button.add_theme_color_override("font_disabled_color", COLOR_MUTED)
-	move_button.pressed.connect(
-		Callable(self, "_on_battle_move_selected").bind(move_id),
-		CONNECT_DEFERRED
-	)
-	move_button.disabled = int(move_slot.get("pp", 0)) <= 0
-
-	var margin := MarginContainer.new()
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 12)
-	margin.add_theme_constant_override("margin_top", 8)
-	margin.add_theme_constant_override("margin_right", 12)
-	margin.add_theme_constant_override("margin_bottom", 8)
-	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	move_button.add_child(margin)
-
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	margin.add_child(row)
-
-	var type_path := "res://Assets/UI/Types/types%s.png" % move_type.to_upper().replace(" ", "")
-	if ResourceLoader.exists(type_path):
-		var type_icon := TextureRect.new()
-		type_icon.texture = load(type_path)
-		type_icon.custom_minimum_size = Vector2(76, 38)
-		type_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		type_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		type_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		type_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(type_icon)
-
-	var details := VBoxContainer.new()
-	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	details.alignment = BoxContainer.ALIGNMENT_CENTER
-	details.add_theme_constant_override("separation", 2)
-	details.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(details)
-
-	var name_label := Label.new()
-	name_label.text = str(move.get("name", move_id)).to_upper()
-	name_label.add_theme_font_override("font", FONT_BOLD)
-	name_label.add_theme_font_size_override("font_size", 19)
-	name_label.add_theme_color_override("font_color", COLOR_TEXT)
-	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	details.add_child(name_label)
-
-	var category := str(move.get("category", "status")).to_upper()
-	var power := int(move.get("power", 0))
-	var detail_text := category
-	if power > 0:
-		detail_text += "   /   POWER %d" % power
-	var detail_label := Label.new()
-	detail_label.text = detail_text
-	detail_label.add_theme_font_size_override("font_size", 12)
-	detail_label.add_theme_color_override("font_color", COLOR_MUTED)
-	detail_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	details.add_child(detail_label)
-
-	var pp_label := Label.new()
-	pp_label.text = "PP\n%d/%d" % [
-		int(move_slot.get("pp", 0)),
-		int(move.get("pp", 0))
-	]
-	pp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	pp_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	pp_label.add_theme_font_override("font", FONT_BOLD)
-	pp_label.add_theme_font_size_override("font_size", 15)
-	pp_label.add_theme_color_override("font_color", COLOR_TEXT)
-	pp_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(pp_label)
-
-	return move_button
 
 
 func _add_type_badges(parent: HBoxContainer, pokemon_types: Array, badge_size: Vector2 = Vector2(86, 32)) -> void:
