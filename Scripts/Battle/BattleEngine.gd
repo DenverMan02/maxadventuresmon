@@ -67,7 +67,7 @@ static func perform_move(attacker: Dictionary, defender: Dictionary, move_id: St
 	var slot: Dictionary = move_slots[slot_index]
 	var current_pp := int(slot.get("pp", 0))
 	if current_pp <= 0:
-		return {"message": "%s has no PP left for %s!" % [move.get("name", move_id), move.get("name", move_id)], "damage": 0}
+		return {"message": "%s has no PP left!" % move.get("name", move_id), "damage": 0}
 
 	slot["pp"] = current_pp - 1
 	move_slots[slot_index] = slot

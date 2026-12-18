@@ -822,8 +822,7 @@ func _show_delete_save_confirmation(error_message: String = "") -> void:
 	_add_information_panel(
 		page,
 		"Start over?",
-		"This deletes your local profile and returns you to starter selection. "
-		+ "Your local profile, including your starter, level, experience, and moves, will be erased."
+		"This permanently erases your local profile, including your starter, level, experience, and known moves."
 	)
 
 	if not error_message.is_empty():
