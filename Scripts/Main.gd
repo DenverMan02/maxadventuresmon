@@ -1724,7 +1724,11 @@ func _create_hp_bar(battler: Dictionary) -> ProgressBar:
 	return hp_bar
 
 
-func _add_type_badges(parent: HBoxContainer, pokemon_types: Array) -> void:
+func _add_type_badges(
+	parent: HBoxContainer,
+	pokemon_types: Array,
+	badge_size: Vector2 = Vector2(64, 32)
+) -> void:
 	for type_value in pokemon_types:
 		var type_name := str(type_value)
 		var type_path := "res://Assets/UI/Types/types%s.png" % type_name.to_upper().replace(" ", "")
@@ -1732,7 +1736,7 @@ func _add_type_badges(parent: HBoxContainer, pokemon_types: Array) -> void:
 			var badge := TextureRect.new()
 			badge.texture = load(type_path)
 			# The badge art is 64x32. Keep it at source size to avoid fractional pixel resampling.
-			badge.custom_minimum_size = Vector2(64, 32)
+			badge.custom_minimum_size = badge_size
 			badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			badge.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
