@@ -270,7 +270,7 @@ func _confirm_starter() -> void:
 	if _selected_starter.is_empty():
 		return
 
-	var save_error := _save_starter(_selected_starter)
+	var save_error: int = _save_starter(_selected_starter)
 	if save_error != OK:
 		if _selection_status != null:
 			_selection_status.text = "Couldn't save your choice (error %d)." % save_error
