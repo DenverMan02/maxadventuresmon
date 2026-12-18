@@ -35,9 +35,10 @@ The current UI direction is a **Generation V-inspired Pokémon game interface**:
 - Battle HUDs use warm, high-contrast surfaces so the game state remains readable over the field background.
 - Move buttons use restrained tints of their move type and show type, category/power, and remaining PP together.
 - Starter choice is a deliberate list of three meaningful partners, not a generic marketing-card grid.
-- Trainer camp gives the active partner a clear profile area and gives the currently implemented action (training battle) the strongest visual priority. Unimplemented destinations are clearly labelled as in development.
+- Trainer camp gives the active partner a clear profile area and makes the currently implemented action easy to find. Only show destinations that actually work; omit unfinished features instead of adding placeholder buttons or "in development" labels.
 - Party and settings screens are inspection/task surfaces, with data grouped by meaning instead of being hidden in one large paragraph.
-- Use the project's grass background/platform assets, Pokémon sprites, shadow sprites, type badges, and Power Clear fonts where they suit the screen. Keep sprites and badges on nearest-neighbor filtering.
+- General UI copy uses the large WenKai font; Power Clear is reserved for level/stat values and similar compact game-state data.
+- Use the project's grass background/platform assets, Pokémon sprites, shadow sprites, and type badges. Keep pixel art on nearest-neighbor filtering and size it from native texture dimensions with explicit scale factors.
 
 This direction should be assessed against screenshots from the running Godot project. Adjust details when real runtime review or confirmed user feedback shows a better solution.
 
@@ -107,43 +108,44 @@ These are warning signs, not a checklist of absolute bans. A gradient, card, ico
 These are explicit project requirements, not optional polish:
 
 - **No gratuitous control hints.** Do not plaster screens with keyboard shortcuts, controller legends, or instructions such as "press X to attack" when the interaction is already obvious. Show a hint only when it solves a real usability problem, and only in the context where it is needed.
-- **One piece of copy, one job.** Remove repeated explanations, duplicate headings, redundant status labels, and filler subtitles. A screen title, a kicker, a subtitle, a panel heading, and a sentence should not all say the same thing. Prefer the smallest amount of text that gives the player genuinely new information.
-- **Typography must have hierarchy.** Do not apply one font to every label and call it a style. Choose complementary display and reading faces from the project's fonts; use the display face for titles and important game labels, and a legible reading face for descriptions and dense data. Vary size and weight with purpose.
+- **One piece of copy, one job.** Remove repeated explanations, duplicate headings, redundant status labels, and filler subtitles. A title, kicker, subtitle, panel heading, and sentence should not all repeat the same information.
+- **Typography has an explicit two-role system.** Use the very large Fonts/LXGWWenKai-Regular.ttf face for general UI text, descriptions, menu labels, buttons, names, and headings. Use the existing Power Clear pixel fonts only for numeric/game-state data such as stats, HP/PP values, and Lv. N level labels. Do not drift back to using the pixel face for every label.
 - **No arbitrary decoration.** A green rule, accent stripe, divider, border, or glow is not automatically good design. Keep it only when it establishes grouping, hierarchy, state, or another clear purpose.
 - **Use the available space deliberately.** Do not leave huge empty regions because the layout was never composed for the screen. Give important Pokémon art and useful controls room to breathe, scale content appropriately, and arrange related information to fit the viewport. Do not fill blank space with random hints, decorative bars, or extra copy.
 - **Interaction states must not fight.** Selected, checked, expanded, and active states must remain recognizable while hovered or focused. Define combined states such as hover-selected / hover-pressed where applicable. Hover may add feedback, but must not erase the selected state.
-- **Do not add controls to make a screen look busy.** Each button must lead to a real, meaningful action. Do not use separate "VIEW" buttons, fake availability labels, or disabled placeholder destinations when a simple action or omission is clearer.
+- **Do not add controls to make a screen look busy.** Each button must lead to a real, meaningful action. Do not use separate VIEW buttons, fake availability labels, or disabled placeholder destinations when a simple action or omission is clearer.
 
 ### Purpose before decoration
+
 Every visible element should communicate game information, establish hierarchy, or help the player act. If removing an element makes the screen clearer without losing meaning, remove it.
 
 ### A distinct composition per screen
+
 Do not assume every screen needs a centered title, subtitle, separator, and grid of equal cards. Choose a composition that fits the content and interaction. A battle is a battlefield; a party screen is an inspection surface; a settings page is a task-oriented control surface.
 
 ### Strong hierarchy and restraint
+
 Make the primary action and most important game state obvious. Use spacing, alignment, size, contrast, and grouping before adding more borders, colors, icons, or effects. Repeated visual emphasis stops being emphasis.
-### Purpose before decoration
-Every visible element should communicate game information, establish hierarchy, or help the player act. If removing an element makes the screen clearer without losing meaning, remove it.
-
-### A distinct composition per screen
-Do not assume every screen needs a centered title, subtitle, separator, and grid of equal cards. Choose a composition that fits the content and interaction. A battle is a battlefield; a party screen is an inspection surface; a settings page is a task-oriented control surface.
-
-### Strong hierarchy and restraint
-Make the primary action and most important game state obvious. Use spacing, alignment, size, contrast, and grouping before adding more borders, colors, icons, or effects. Repeated visual emphasis stops being emphasis.
-
-### Typography with a job
-Use the project's available game-style fonts where they support the Pokémon aesthetic, but keep long-form and small informational text highly legible. Establish a small, consistent type scale. Avoid using a display face for every dense statistic or paragraph. Check real strings and long labels, not just short demo copy.
 
 ### Semantic color
+
 Use type colors when they identify a Pokémon or a move's type, HP colors when they communicate HP state, and other colors only when they convey a defined meaning. Do not assign every menu tile a different accent merely to make a rainbow. Maintain readable contrast on every surface.
 
 ### Purposeful shape and depth
+
 Do not give every panel, button, badge, bar, and container the same oversized rounded corners. Vary shape and grouping when it improves hierarchy. Prefer a clear surface change or meaningful border over a shadow or glow on everything. Use elevation sparingly.
 
-### Real game content
-Prefer actual Pokémon art, type badges, item artwork, battle backgrounds, and game-specific details over generic icons or decorative placeholders. Preserve pixel-art sharpness with nearest-neighbor filtering where appropriate. Never invent stats, items, rewards, testimonials, or available gameplay to fill empty space.
+### Real game content and pixel-art scale
+
+Prefer actual Pokémon art, type badges, item artwork, battle backgrounds, and game-specific details over generic icons or decorative placeholders. Preserve pixel-art sharpness with nearest-neighbor filtering.
+
+- Derive displayed sprite and platform dimensions from each source texture's native dimensions multiplied by an explicit scale factor. Use a consistent factor for every Pokémon on the same depth plane.
+- Preserve source aspect ratios. Never squash battle bases or Pokémon into arbitrary rectangles to force a layout.
+- Use integer pixel-art scale factors for sprites, platforms, shadows, and type badges wherever practical. Anchor Pokémon feet to the platform surface rather than placing the sprite and base independently by eye.
+- Do not invent stats, items, rewards, testimonials, or available gameplay to fill empty space.
 
 ### Consistent interaction
+
 Controls must look interactive when they are interactive and static when they are not. Provide distinct normal, hover, pressed, focused, and disabled states where relevant. Keyboard/controller focus must remain visible. Destructive actions need confirmation. Errors must explain what happened and what the player can do next.
 
 ## 5. Motion and feedback
@@ -164,7 +166,8 @@ Avoid animating every panel on entry, making everything bounce or glow on hover,
 - Build reusable helpers only for patterns that are genuinely repeated. Do not turn every distinct screen into the same reusable card.
 - Keep UI presentation code separate from battle rules and save/progression logic as the project grows.
 - Do not replace working navigation or input behavior while changing appearance.
-- Keep pixel-art filtering intentional; do not blur sprites or badges through default texture filtering.
+- Keep pixel-art filtering intentional; use nearest-neighbor filtering and native-size-derived integer scaling for pixel assets.
+- Never load, import, reference, or otherwise use Assets/Pokemon/Portraits/Portrait Base.pdn in the game or its UI. It is the user's private portrait-authoring template, like a seed-packet design sheet, not a runtime asset or a source for generated game textures. Leave the .pdn file untouched.
 - Do not add plugins or packages simply to solve a visual problem that Godot can handle natively.
 
 ## 7. Required design-review workflow
