@@ -25,13 +25,13 @@
   },
   "evolutions": {
     "from": {
-      "nationaldex": 7,
+      "pokemon": "Squirtle",
       "method": "level_up",
       "level": 16
     },
     "to": [
       {
-        "nationaldex": 9,
+        "pokemon": "Blastoise",
         "method": "level_up",
         "level": 36
       }

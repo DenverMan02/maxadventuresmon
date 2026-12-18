@@ -27,7 +27,7 @@
     "from": null,
     "to": [
       {
-        "nationaldex": 8,
+        "pokemon": "Wartortle",
         "method": "level_up",
         "level": 16
       }

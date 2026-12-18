@@ -25,7 +25,7 @@
   },
   "evolutions": {
     "from": {
-      "nationaldex": 8,
+      "pokemon": "Wartortle",
       "method": "level_up",
       "level": 36
     },

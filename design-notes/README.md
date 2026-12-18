@@ -51,6 +51,13 @@ This folder collects the game's design decisions and mechanics. Treat confirmed 
 * An alternate-form file sets `base_form` to the base form's filename stem (for example, `Charizard`). It may also set `form` to a display label such as `Mega X`.
 * Alternate forms keep the same `nationaldex` number as their species. National Dex lookups return the base form; alternate forms are looked up by their file ID.
 
+## Evolution references
+
+* Evolution links use Pokémon file IDs/names rather than National Dex numbers.
+* Each `evolutions.to` entry and non-null `evolutions.from` object identifies the species using a `pokemon` field containing the target Pokémon's JSON filename stem (for example, `"Ivysaur"`).
+* Evolution references also store the evolution `method` and any conditions such as `level`.
+* National Dex numbers remain identity and display data; they are not foreign keys for evolution links.
+
 ## Special forms and transformations
 
 * Ultra Burst forms are activated using Z-Crystals.

@@ -25,13 +25,13 @@
   },
   "evolutions": {
     "from": {
-      "nationaldex": 4,
+      "pokemon": "Charmander",
       "method": "level_up",
       "level": 16
     },
     "to": [
       {
-        "nationaldex": 6,
+        "pokemon": "Charizard",
         "method": "level_up",
         "level": 36
       }

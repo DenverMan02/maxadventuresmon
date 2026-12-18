@@ -26,13 +26,13 @@
   },
   "evolutions": {
     "from": {
-      "nationaldex": 1,
+      "pokemon": "Bulbasaur",
       "method": "level_up",
       "level": 16
     },
     "to": [
       {
-        "nationaldex": 3,
+        "pokemon": "Venusaur",
         "method": "level_up",
         "level": 32
       }

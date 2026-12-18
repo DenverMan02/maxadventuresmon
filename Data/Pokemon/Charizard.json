@@ -26,7 +26,7 @@
   },
   "evolutions": {
     "from": {
-      "nationaldex": 5,
+      "pokemon": "Charmeleon",
       "method": "level_up",
       "level": 36
     },

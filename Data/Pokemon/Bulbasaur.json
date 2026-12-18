@@ -28,7 +28,7 @@
     "from": null,
     "to": [
       {
-        "nationaldex": 2,
+        "pokemon": "Ivysaur",
         "method": "level_up",
         "level": 16
       }

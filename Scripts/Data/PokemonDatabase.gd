@@ -189,23 +189,47 @@ func _validate_evolution_references() -> void:
 			_record_error("%s has an invalid evolutions object." % pokemon_id)
 			continue
 
+		var previous: Variant = evolution_data.get("from")
+		if previous != null:
+			_validate_evolution_reference(pokemon_id, previous, "from")
+
 		var targets: Variant = evolution_data.get("to", [])
 		if typeof(targets) != TYPE_ARRAY:
 			_record_error("%s evolutions.to must be an array." % pokemon_id)
 			continue
 
 		for target in targets:
-			if typeof(target) != TYPE_DICTIONARY:
-				_record_error("%s has an invalid evolution target." % pokemon_id)
-				continue
+			_validate_evolution_reference(pokemon_id, target, "to")
 
-			var target_dex := int(target.get("nationaldex", 0))
-			if target_dex > 0 and not _pokemon_id_by_dex.has(target_dex):
-				var warning_message := (
-					"[PokemonDatabase] %s evolves to National Dex #%d, "
-					+ "but that Pokémon's base data is not loaded yet."
-				) % [pokemon_id, target_dex]
-				push_warning(warning_message)
+
+func _validate_evolution_reference(
+	source_id: String,
+	reference: Variant,
+	direction: String
+) -> void:
+	if typeof(reference) != TYPE_DICTIONARY:
+		_record_error(
+			"%s has an invalid evolutions.%s reference." % [source_id, direction]
+		)
+		return
+
+	var target_id: Variant = reference.get("pokemon", "")
+	if typeof(target_id) != TYPE_STRING or str(target_id).is_empty():
+		_record_error(
+			"%s evolutions.%s must identify a Pokémon by its file ID/name."
+			% [source_id, direction]
+		)
+		return
+
+	var target_key := str(
+		_pokemon_key_by_lowercase.get(str(target_id).to_lower(), "")
+	)
+	if target_key.is_empty():
+		var warning_message := (
+			"[PokemonDatabase] %s evolutions.%s references '%s', "
+			+ "but that Pokémon's data file is not loaded yet."
+		) % [source_id, direction, str(target_id)]
+		push_warning(warning_message)
 
 
 func _validate_form_inheritance() -> void:
