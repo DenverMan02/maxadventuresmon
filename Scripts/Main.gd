@@ -77,7 +77,7 @@ func _ready() -> void:
 		_show_main_menu()
 
 func _input(event: InputEvent) -> void:
-	if not event is InputEventKey:
+	if not (event is InputEventKey):
 		return
 	var key_event := event as InputEventKey
 	if not key_event.pressed:
@@ -106,14 +106,14 @@ func _move_game_selection(direction: Vector2) -> bool:
 	if controls.is_empty():
 		return false
 
-	var current := get_viewport().gui_get_focus_owner()
+	var current: Control = get_viewport().gui_get_focus_owner()
 	if current == null or not controls.has(current):
 		controls[0].grab_focus()
 		return true
 
 	var direction_normalized := direction.normalized()
 	var current_center := current.get_global_rect().get_center()
-	var best_candidate: Control
+	var best_candidate: Control = null
 	var best_score := INF
 
 	for candidate in controls:
@@ -178,7 +178,7 @@ func _setup_game_navigation() -> void:
 		if not control.focus_entered.is_connected(focus_callback):
 			control.focus_entered.connect(focus_callback)
 
-	var first_control: Control
+	var first_control: Control = null
 	for control in controls:
 		if control.is_in_group("game_navigation_primary"):
 			first_control = control
