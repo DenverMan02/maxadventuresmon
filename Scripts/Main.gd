@@ -1224,6 +1224,7 @@ func _create_move_button(move_slot: Dictionary, move: Dictionary) -> Button:
 	move_button.custom_minimum_size = Vector2(0, 82)
 	move_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	move_button.focus_mode = Control.FOCUS_ALL
+	move_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	move_button.add_to_group("game_navigation_primary")
 	var move_select_style := _make_flat_style(
 		move_color.lightened(0.79),
