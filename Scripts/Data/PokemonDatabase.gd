@@ -131,9 +131,16 @@ func get_load_errors() -> Array[String]:
 func _validate_pokemon_record(pokemon_id: String, data: Dictionary) -> bool:
 	var is_valid := true
 
-	if typeof(data.get("nationaldex")) != TYPE_INT:
-		_record_error("%s is missing an integer nationaldex value." % pokemon_id)
+	var nationaldex: Variant = data.get("nationaldex")
+	if typeof(nationaldex) != TYPE_INT and typeof(nationaldex) != TYPE_FLOAT:
+		_record_error("%s is missing a numeric nationaldex value." % pokemon_id)
 		is_valid = false
+	elif float(nationaldex) != floor(float(nationaldex)):
+		_record_error("%s nationaldex value must be a whole number." % pokemon_id)
+		is_valid = false
+	else:
+		# Godot parses every JSON number as a float, so normalize whole Dex IDs.
+		data["nationaldex"] = int(nationaldex)
 
 	if typeof(data.get("name")) != TYPE_STRING or str(data.get("name", "")).is_empty():
 		_record_error("%s is missing a Pokémon name." % pokemon_id)
