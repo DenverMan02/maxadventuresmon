@@ -1,0 +1,10 @@
+{
+  "name": "Tail Whip",
+  "type": "Normal",
+  "category": "status",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 30,
+  "target_stat": "defense",
+  "target_stage_change": -1
+}

@@ -25,6 +25,7 @@ buses/default_bus_layout="uid://cb6d6wlvil1ko"
 [autoload]
 
 PokemonDatabase="*res://Scripts/Data/PokemonDatabase.gd"
+MoveDatabase="*res://Scripts/Data/MoveDatabase.gd"
 
 [display]
 

@@ -1,0 +1,8 @@
+{
+  "name": "Tackle",
+  "type": "Normal",
+  "category": "physical",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 35
+}

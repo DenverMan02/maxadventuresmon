@@ -34,5 +34,15 @@
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "starting_moves": [
+    "Tackle",
+    "Growl"
+  ],
+  "level_up_moves": [
+    {
+      "level": 7,
+      "move": "Vine Whip"
+    }
+  ]
 }

@@ -1,0 +1,10 @@
+{
+  "name": "Growl",
+  "type": "Normal",
+  "category": "status",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 40,
+  "target_stat": "attack",
+  "target_stage_change": -1
+}
