@@ -102,6 +102,26 @@ These are warning signs, not a checklist of absolute bans. A gradient, card, ico
 
 ## 4. Design principles
 
+### Anti-AI-UI rules from hands-on critique
+
+These are explicit project requirements, not optional polish:
+
+- **No gratuitous control hints.** Do not plaster screens with keyboard shortcuts, controller legends, or instructions such as "press X to attack" when the interaction is already obvious. Show a hint only when it solves a real usability problem, and only in the context where it is needed.
+- **One piece of copy, one job.** Remove repeated explanations, duplicate headings, redundant status labels, and filler subtitles. A screen title, a kicker, a subtitle, a panel heading, and a sentence should not all say the same thing. Prefer the smallest amount of text that gives the player genuinely new information.
+- **Typography must have hierarchy.** Do not apply one font to every label and call it a style. Choose complementary display and reading faces from the project's fonts; use the display face for titles and important game labels, and a legible reading face for descriptions and dense data. Vary size and weight with purpose.
+- **No arbitrary decoration.** A green rule, accent stripe, divider, border, or glow is not automatically good design. Keep it only when it establishes grouping, hierarchy, state, or another clear purpose.
+- **Use the available space deliberately.** Do not leave huge empty regions because the layout was never composed for the screen. Give important Pokémon art and useful controls room to breathe, scale content appropriately, and arrange related information to fit the viewport. Do not fill blank space with random hints, decorative bars, or extra copy.
+- **Interaction states must not fight.** Selected, checked, expanded, and active states must remain recognizable while hovered or focused. Define combined states such as hover-selected / hover-pressed where applicable. Hover may add feedback, but must not erase the selected state.
+- **Do not add controls to make a screen look busy.** Each button must lead to a real, meaningful action. Do not use separate "VIEW" buttons, fake availability labels, or disabled placeholder destinations when a simple action or omission is clearer.
+
+### Purpose before decoration
+Every visible element should communicate game information, establish hierarchy, or help the player act. If removing an element makes the screen clearer without losing meaning, remove it.
+
+### A distinct composition per screen
+Do not assume every screen needs a centered title, subtitle, separator, and grid of equal cards. Choose a composition that fits the content and interaction. A battle is a battlefield; a party screen is an inspection surface; a settings page is a task-oriented control surface.
+
+### Strong hierarchy and restraint
+Make the primary action and most important game state obvious. Use spacing, alignment, size, contrast, and grouping before adding more borders, colors, icons, or effects. Repeated visual emphasis stops being emphasis.
 ### Purpose before decoration
 Every visible element should communicate game information, establish hierarchy, or help the player act. If removing an element makes the screen clearer without losing meaning, remove it.
 
