@@ -42,7 +42,7 @@ func _load_saved_starter() -> String:
 	return str(pokemon.get("name", saved_id))
 
 
-func _save_starter(starter_id: String) -> Error:
+func _save_starter(starter_id: String):
 	var config := ConfigFile.new()
 	var load_error := config.load(SAVE_PATH)
 	if load_error != OK and load_error != ERR_FILE_NOT_FOUND:
