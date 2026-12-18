@@ -550,7 +550,7 @@ func _build_trainer_profile(pokemon: Dictionary) -> Control:
 	platform.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	platform.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	platform.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_set_anchored_rect(platform, Vector2(0.50, 0.85), platform_size)
+	_set_anchored_rect(platform, Vector2(0.50, 0.78), platform_size)
 	stage.add_child(platform)
 
 	var shadow := TextureRect.new()
@@ -560,13 +560,13 @@ func _build_trainer_profile(pokemon: Dictionary) -> Control:
 	shadow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shadow.modulate = Color(1.0, 1.0, 1.0, 0.62)
-	_set_anchored_rect(shadow, Vector2(0.50, 0.85), shadow_size)
+	_set_anchored_rect(shadow, Vector2(0.50, 0.78), shadow_size)
 	stage.add_child(shadow)
 
 	var sprite := _create_pokemon_sprite(_current_starter, pokemon_size)
 	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sprite.flip_h = _current_starter == "Squirtle"
-	_set_anchored_rect(sprite, Vector2(0.50, 0.85), pokemon_size)
+	_set_anchored_rect(sprite, Vector2(0.50, 0.78), pokemon_size)
 	# The sprite's bottom edge is aligned to the center of the platform.
 	sprite.offset_top = -pokemon_size.y
 	sprite.offset_bottom = 0.0
