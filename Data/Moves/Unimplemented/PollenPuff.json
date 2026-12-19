@@ -1,0 +1,9 @@
+{
+  "name": "Pollen Puff",
+  "type": "Bug",
+  "category": "special",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+}

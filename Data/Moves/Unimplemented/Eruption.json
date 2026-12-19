@@ -1,0 +1,9 @@
+{
+  "name": "Eruption",
+  "type": "Fire",
+  "category": "special",
+  "power": 150,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0
+}

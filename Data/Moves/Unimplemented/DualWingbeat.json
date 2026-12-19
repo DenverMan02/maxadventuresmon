@@ -1,0 +1,9 @@
+{
+  "name": "Dual Wingbeat",
+  "type": "Flying",
+  "category": "physical",
+  "power": 40,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": 0
+}

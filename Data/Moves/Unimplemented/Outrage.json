@@ -1,0 +1,9 @@
+{
+  "name": "Outrage",
+  "type": "Dragon",
+  "category": "physical",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+}

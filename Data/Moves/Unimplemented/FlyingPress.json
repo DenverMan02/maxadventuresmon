@@ -1,0 +1,9 @@
+{
+  "name": "Flying Press",
+  "type": "Fighting",
+  "category": "physical",
+  "power": 100,
+  "accuracy": 95,
+  "pp": 10,
+  "priority": 0
+}

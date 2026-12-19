@@ -1,0 +1,9 @@
+{
+  "name": "Sky Attack",
+  "type": "Flying",
+  "category": "physical",
+  "power": 140,
+  "accuracy": 90,
+  "pp": 5,
+  "priority": 0
+}

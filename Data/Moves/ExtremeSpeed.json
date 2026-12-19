@@ -1,0 +1,9 @@
+{
+  "name": "Extreme Speed",
+  "type": "Normal",
+  "category": "physical",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 2
+}

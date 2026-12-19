@@ -1,0 +1,9 @@
+{
+  "name": "Mud Shot",
+  "type": "Ground",
+  "category": "special",
+  "power": 55,
+  "accuracy": 95,
+  "pp": 15,
+  "priority": 0
+}

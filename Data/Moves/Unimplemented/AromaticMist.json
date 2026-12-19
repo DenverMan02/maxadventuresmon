@@ -1,0 +1,9 @@
+{
+  "name": "Aromatic Mist",
+  "type": "Fairy",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 0
+}

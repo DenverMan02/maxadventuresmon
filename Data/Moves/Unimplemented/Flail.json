@@ -1,0 +1,9 @@
+{
+  "name": "Flail",
+  "type": "Normal",
+  "category": "physical",
+  "power": null,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+}

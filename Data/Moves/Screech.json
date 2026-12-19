@@ -1,0 +1,12 @@
+{
+  "name": "Screech",
+  "type": "Normal",
+  "category": "status",
+  "power": 0,
+  "accuracy": 85,
+  "pp": 40,
+  "priority": 0,
+  "target_stat": "defense",
+  "target_stage_change": -2,
+  "target": "opponent"
+}

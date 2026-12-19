@@ -1,0 +1,9 @@
+{
+  "name": "Magical Leaf",
+  "type": "Grass",
+  "category": "special",
+  "power": 60,
+  "accuracy": 101,
+  "pp": 20,
+  "priority": 0
+}

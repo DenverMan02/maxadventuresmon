@@ -1,0 +1,9 @@
+{
+  "name": "Searing Sunraze Smash",
+  "type": "Steel",
+  "category": "physical",
+  "power": 200,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0
+}

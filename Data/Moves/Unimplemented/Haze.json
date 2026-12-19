@@ -1,0 +1,9 @@
+{
+  "name": "Haze",
+  "type": "Ice",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 30,
+  "priority": 0
+}

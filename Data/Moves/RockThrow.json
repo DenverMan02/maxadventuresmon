@@ -1,0 +1,9 @@
+{
+  "name": "Rock Throw",
+  "type": "Rock",
+  "category": "physical",
+  "power": 50,
+  "accuracy": 90,
+  "pp": 15,
+  "priority": 0
+}

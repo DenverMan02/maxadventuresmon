@@ -67,6 +67,16 @@ This folder collects the game's design decisions and mechanics. Treat confirmed 
 * Any move JSON stored inside a folder named `Unimplemented` (including nested folders beneath it; folder matching is case-insensitive) is loaded with `is_implemented: false`. The folder is for moves whose battle effects are not fully implemented.
 * Attempting to use one of these moves produces a battle-log message explaining that its effect has not been implemented. The move does not execute and does not consume PP. Moves outside an `Unimplemented` folder are treated as implemented unless their battle logic says otherwise.
 
+## Move data coverage
+
+* Move JSON files use the filename stem as their stable ID and are loaded recursively from `Data/Moves`.
+* Move records preserve the source move name, type, category, base power, accuracy, PP, and priority.
+* Status moves use zero power. A null accuracy or accuracy value of 101 means the move bypasses the ordinary accuracy/evasion check.
+* `crit_ratio` uses the battle engine's supported critical-hit stages: 1 for an increased critical-hit rate and 3 for guaranteed critical hits.
+* The currently implemented move effects are limited to ordinary damage, supported critical-hit behavior, guaranteed-hit behavior, and a single stat-stage change targeting the user or opponent.
+* Any other move effect or battle-mode-specific behavior remains in `Data/Moves/Unimplemented`. Its basic data is retained, but the move is blocked from executing until its complete effect is implemented.
+* The current import excludes the 157 user-approved Dexit moves. Basic data comes from PokémonDB's move database; PokeAPI effect descriptions are used to identify effects that the current engine can safely represent.
+
 ## Pokémon data and form inheritance
 
 * Every Pokémon form has its own JSON file, including base forms and alternate forms.

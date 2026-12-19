@@ -1,0 +1,9 @@
+{
+  "name": "Zap Cannon",
+  "type": "Electric",
+  "category": "special",
+  "power": 120,
+  "accuracy": 50,
+  "pp": 5,
+  "priority": 0
+}

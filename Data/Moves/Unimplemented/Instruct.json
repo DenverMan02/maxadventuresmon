@@ -1,0 +1,9 @@
+{
+  "name": "Instruct",
+  "type": "Psychic",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 15,
+  "priority": 0
+}

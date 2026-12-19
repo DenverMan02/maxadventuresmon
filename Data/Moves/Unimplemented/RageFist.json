@@ -1,0 +1,9 @@
+{
+  "name": "Rage Fist",
+  "type": "Ghost",
+  "category": "physical",
+  "power": 50,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+}

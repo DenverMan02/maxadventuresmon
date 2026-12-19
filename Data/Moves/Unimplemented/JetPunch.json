@@ -1,0 +1,9 @@
+{
+  "name": "Jet Punch",
+  "type": "Water",
+  "category": "physical",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 1
+}

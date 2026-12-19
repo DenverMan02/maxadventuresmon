@@ -1,0 +1,9 @@
+{
+  "name": "Hyperspace Fury",
+  "type": "Dark",
+  "category": "physical",
+  "power": 100,
+  "accuracy": 101,
+  "pp": 5,
+  "priority": 0
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Speed Swap",
+  "type": "Psychic",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 0
+}

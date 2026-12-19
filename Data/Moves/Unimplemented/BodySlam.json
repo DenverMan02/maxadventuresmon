@@ -1,0 +1,9 @@
+{
+  "name": "Body Slam",
+  "type": "Normal",
+  "category": "physical",
+  "power": 85,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Breaking Swipe",
+  "type": "Dragon",
+  "category": "physical",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Seed Flare",
+  "type": "Grass",
+  "category": "special",
+  "power": 120,
+  "accuracy": 85,
+  "pp": 5,
+  "priority": 0
+}

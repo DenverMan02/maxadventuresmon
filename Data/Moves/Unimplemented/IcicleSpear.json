@@ -1,0 +1,9 @@
+{
+  "name": "Icicle Spear",
+  "type": "Ice",
+  "category": "physical",
+  "power": 25,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 0
+}

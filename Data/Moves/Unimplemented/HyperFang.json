@@ -1,0 +1,9 @@
+{
+  "name": "Hyper Fang",
+  "type": "Normal",
+  "category": "physical",
+  "power": 80,
+  "accuracy": 90,
+  "pp": 15,
+  "priority": 0
+}

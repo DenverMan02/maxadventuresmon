@@ -1,0 +1,9 @@
+{
+  "name": "Power Gem",
+  "type": "Rock",
+  "category": "special",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+}

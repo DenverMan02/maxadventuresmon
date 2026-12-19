@@ -1,0 +1,9 @@
+{
+  "name": "Psychic Noise",
+  "type": "Psychic",
+  "category": "special",
+  "power": 75,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+}

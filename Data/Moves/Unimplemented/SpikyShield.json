@@ -1,0 +1,9 @@
+{
+  "name": "Spiky Shield",
+  "type": "Grass",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 4
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Eternabeam",
+  "type": "Dragon",
+  "category": "special",
+  "power": 160,
+  "accuracy": 90,
+  "pp": 5,
+  "priority": 0
+}

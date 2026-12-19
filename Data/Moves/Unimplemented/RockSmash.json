@@ -1,0 +1,9 @@
+{
+  "name": "Rock Smash",
+  "type": "Fighting",
+  "category": "physical",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+}

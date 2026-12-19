@@ -1,0 +1,9 @@
+{
+  "name": "Shadow Bone",
+  "type": "Ghost",
+  "category": "physical",
+  "power": 85,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+}

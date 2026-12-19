@@ -1,0 +1,9 @@
+{
+  "name": "Brave Bird",
+  "type": "Flying",
+  "category": "physical",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+}

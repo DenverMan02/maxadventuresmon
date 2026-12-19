@@ -1,0 +1,9 @@
+{
+  "name": "Shift Gear",
+  "type": "Steel",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 0
+}

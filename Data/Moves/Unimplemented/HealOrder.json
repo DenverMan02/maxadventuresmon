@@ -1,0 +1,9 @@
+{
+  "name": "Heal Order",
+  "type": "Bug",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 0
+}

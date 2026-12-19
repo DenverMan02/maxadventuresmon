@@ -1,0 +1,9 @@
+{
+  "name": "Triple Dive",
+  "type": "Water",
+  "category": "physical",
+  "power": 30,
+  "accuracy": 95,
+  "pp": 10,
+  "priority": 0
+}

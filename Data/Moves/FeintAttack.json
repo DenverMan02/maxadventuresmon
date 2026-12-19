@@ -1,0 +1,9 @@
+{
+  "name": "Feint Attack",
+  "type": "Dark",
+  "category": "physical",
+  "power": 60,
+  "accuracy": 101,
+  "pp": 20,
+  "priority": 0
+}

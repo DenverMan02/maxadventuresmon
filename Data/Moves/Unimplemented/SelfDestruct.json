@@ -1,0 +1,9 @@
+{
+  "name": "Self-Destruct",
+  "type": "Normal",
+  "category": "physical",
+  "power": 200,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0
+}

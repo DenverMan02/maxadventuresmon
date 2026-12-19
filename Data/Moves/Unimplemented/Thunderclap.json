@@ -1,0 +1,9 @@
+{
+  "name": "Thunderclap",
+  "type": "Electric",
+  "category": "special",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 1
+}

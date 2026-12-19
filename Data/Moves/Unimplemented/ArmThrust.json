@@ -1,0 +1,9 @@
+{
+  "name": "Arm Thrust",
+  "type": "Fighting",
+  "category": "physical",
+  "power": 15,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+}

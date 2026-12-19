@@ -1,0 +1,9 @@
+{
+  "name": "Force Palm",
+  "type": "Fighting",
+  "category": "physical",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+}

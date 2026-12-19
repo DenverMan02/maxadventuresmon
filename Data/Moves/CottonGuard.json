@@ -1,0 +1,12 @@
+{
+  "name": "Cotton Guard",
+  "type": "Grass",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 0,
+  "target_stat": "defense",
+  "target_stage_change": 3,
+  "target": "self"
+}

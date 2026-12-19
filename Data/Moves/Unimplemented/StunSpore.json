@@ -1,0 +1,9 @@
+{
+  "name": "Stun Spore",
+  "type": "Grass",
+  "category": "status",
+  "power": 0,
+  "accuracy": 75,
+  "pp": 30,
+  "priority": 0
+}

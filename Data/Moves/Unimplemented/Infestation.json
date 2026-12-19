@@ -1,0 +1,9 @@
+{
+  "name": "Infestation",
+  "type": "Bug",
+  "category": "special",
+  "power": 20,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+}

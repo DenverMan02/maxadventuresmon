@@ -1,0 +1,9 @@
+{
+  "name": "Fury Cutter",
+  "type": "Bug",
+  "category": "physical",
+  "power": 40,
+  "accuracy": 95,
+  "pp": 20,
+  "priority": 0
+}

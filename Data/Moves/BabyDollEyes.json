@@ -1,0 +1,12 @@
+{
+  "name": "Baby-Doll Eyes",
+  "type": "Fairy",
+  "category": "status",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 1,
+  "target_stat": "attack",
+  "target_stage_change": -1,
+  "target": "opponent"
+}

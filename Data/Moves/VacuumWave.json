@@ -1,0 +1,9 @@
+{
+  "name": "Vacuum Wave",
+  "type": "Fighting",
+  "category": "special",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 1
+}

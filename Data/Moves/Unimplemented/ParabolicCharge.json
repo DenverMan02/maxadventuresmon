@@ -1,0 +1,9 @@
+{
+  "name": "Parabolic Charge",
+  "type": "Electric",
+  "category": "special",
+  "power": 65,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+}

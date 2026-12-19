@@ -1,0 +1,9 @@
+{
+  "name": "Aura Wheel",
+  "type": "Electric",
+  "category": "physical",
+  "power": 110,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+}

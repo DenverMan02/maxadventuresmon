@@ -1,0 +1,12 @@
+{
+  "name": "Fake Tears",
+  "type": "Dark",
+  "category": "status",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "target_stat": "special_defense",
+  "target_stage_change": -2,
+  "target": "opponent"
+}

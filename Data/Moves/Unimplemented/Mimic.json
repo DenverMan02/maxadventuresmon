@@ -1,0 +1,9 @@
+{
+  "name": "Mimic",
+  "type": "Normal",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 0
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Stone Axe",
+  "type": "Rock",
+  "category": "physical",
+  "power": 65,
+  "accuracy": 90,
+  "pp": 15,
+  "priority": 0
+}

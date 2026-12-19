@@ -1,0 +1,9 @@
+{
+  "name": "Bullet Punch",
+  "type": "Steel",
+  "category": "physical",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 1
+}

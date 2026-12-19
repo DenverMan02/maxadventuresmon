@@ -1,0 +1,9 @@
+{
+  "name": "Defense Curl",
+  "type": "Normal",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 40,
+  "priority": 0
+}

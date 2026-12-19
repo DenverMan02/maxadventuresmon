@@ -1,0 +1,9 @@
+{
+  "name": "Mach Punch",
+  "type": "Fighting",
+  "category": "physical",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 1
+}

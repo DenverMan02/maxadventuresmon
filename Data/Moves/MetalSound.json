@@ -1,0 +1,12 @@
+{
+  "name": "Metal Sound",
+  "type": "Steel",
+  "category": "status",
+  "power": 0,
+  "accuracy": 85,
+  "pp": 40,
+  "priority": 0,
+  "target_stat": "special_defense",
+  "target_stage_change": -2,
+  "target": "opponent"
+}

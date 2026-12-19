@@ -1,0 +1,9 @@
+{
+  "name": "Axe Kick",
+  "type": "Fighting",
+  "category": "physical",
+  "power": 120,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": 0
+}

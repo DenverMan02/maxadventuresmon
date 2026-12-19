@@ -1,0 +1,9 @@
+{
+  "name": "Fire Pledge",
+  "type": "Fire",
+  "category": "special",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+}

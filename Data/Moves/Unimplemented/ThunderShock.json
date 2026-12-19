@@ -1,0 +1,9 @@
+{
+  "name": "Thunder Shock",
+  "type": "Electric",
+  "category": "special",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 0
+}

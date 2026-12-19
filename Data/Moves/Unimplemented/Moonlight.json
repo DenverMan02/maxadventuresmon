@@ -1,0 +1,9 @@
+{
+  "name": "Moonlight",
+  "type": "Fairy",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 5,
+  "priority": 0
+}

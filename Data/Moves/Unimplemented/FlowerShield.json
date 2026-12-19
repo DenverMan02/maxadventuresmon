@@ -1,0 +1,9 @@
+{
+  "name": "Flower Shield",
+  "type": "Fairy",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 0
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Karate Chop",
+  "type": "Fighting",
+  "category": "physical",
+  "power": 50,
+  "accuracy": 100,
+  "pp": 25,
+  "priority": 0,
+  "crit_ratio": 1
+}

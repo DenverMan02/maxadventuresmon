@@ -1,0 +1,9 @@
+{
+  "name": "Poison Powder",
+  "type": "Poison",
+  "category": "status",
+  "power": 0,
+  "accuracy": 75,
+  "pp": 35,
+  "priority": 0
+}

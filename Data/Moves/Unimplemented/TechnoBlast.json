@@ -1,0 +1,9 @@
+{
+  "name": "Techno Blast",
+  "type": "Normal",
+  "category": "special",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0
+}

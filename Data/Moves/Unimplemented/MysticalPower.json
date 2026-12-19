@@ -1,0 +1,9 @@
+{
+  "name": "Mystical Power",
+  "type": "Psychic",
+  "category": "special",
+  "power": 70,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": 0
+}

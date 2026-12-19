@@ -1,0 +1,9 @@
+{
+  "name": "Twin Beam",
+  "type": "Psychic",
+  "category": "special",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+}

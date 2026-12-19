@@ -1,0 +1,9 @@
+{
+  "name": "Aerial Ace",
+  "type": "Flying",
+  "category": "physical",
+  "power": 60,
+  "accuracy": 101,
+  "pp": 20,
+  "priority": 0
+}

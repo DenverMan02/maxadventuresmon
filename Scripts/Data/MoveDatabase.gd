@@ -45,7 +45,7 @@ func reload_data(data_directory: String = DATA_DIRECTORY) -> bool:
 			continue
 
 		var move_data: Dictionary = parser.data
-		if not _validate_move(move_id, move_data):
+		if not _validate_move(move_id, move_data, bool(file_entry["is_unimplemented"])):
 			continue
 
 		move_data["id"] = move_id
@@ -115,7 +115,11 @@ func get_load_errors() -> Array[String]:
 	return _load_errors.duplicate()
 
 
-func _validate_move(move_id: String, data: Dictionary) -> bool:
+func _validate_move(
+	move_id: String,
+	data: Dictionary,
+	allow_unimplemented: bool = false
+) -> bool:
 	var valid := true
 	if typeof(data.get("name")) != TYPE_STRING or str(data.get("name", "")).is_empty():
 		_record_error("%s is missing its name." % move_id)
@@ -123,40 +127,90 @@ func _validate_move(move_id: String, data: Dictionary) -> bool:
 	if typeof(data.get("type")) != TYPE_STRING or str(data.get("type", "")).is_empty():
 		_record_error("%s is missing its type." % move_id)
 		valid = false
-	if not VALID_CATEGORIES.has(str(data.get("category", ""))):
-		_record_error("%s has an invalid category." % move_id)
+
+	var category: Variant = data.get("category")
+	if not VALID_CATEGORIES.has(str(category)):
+		if not (allow_unimplemented and category == null):
+			_record_error("%s has an invalid category." % move_id)
+			valid = false
+
+	var power: Variant = data.get("power")
+	if typeof(power) != TYPE_INT and typeof(power) != TYPE_FLOAT:
+		if not (allow_unimplemented and power == null):
+			_record_error("%s is missing numeric power." % move_id)
+			valid = false
+	elif float(power) != floor(float(power)) or float(power) < 0.0:
+		_record_error("%s has invalid power." % move_id)
+		valid = false
+	else:
+		data["power"] = int(power)
+
+	var accuracy: Variant = data.get("accuracy")
+	if accuracy != null:
+		if typeof(accuracy) != TYPE_INT and typeof(accuracy) != TYPE_FLOAT:
+			_record_error("%s has non-numeric accuracy." % move_id)
+			valid = false
+		elif (
+			float(accuracy) != floor(float(accuracy))
+			or float(accuracy) < 1.0
+			or float(accuracy) > 101.0
+		):
+			_record_error("%s accuracy must be between 1 and 101, or null for moves that bypass accuracy checks." % move_id)
+			valid = false
+		else:
+			data["accuracy"] = int(accuracy)
+
+	var pp: Variant = data.get("pp")
+	if typeof(pp) != TYPE_INT and typeof(pp) != TYPE_FLOAT:
+		if not (allow_unimplemented and pp == null):
+			_record_error("%s is missing numeric PP." % move_id)
+			valid = false
+	elif float(pp) != floor(float(pp)) or float(pp) < 1.0:
+		_record_error("%s has invalid PP." % move_id)
+		valid = false
+	else:
+		data["pp"] = int(pp)
+
+	var priority: Variant = data.get("priority", 0)
+	if typeof(priority) != TYPE_INT and typeof(priority) != TYPE_FLOAT:
+		_record_error("%s has non-numeric priority." % move_id)
+		valid = false
+	elif float(priority) != floor(float(priority)):
+		_record_error("%s priority must be a whole number." % move_id)
+		valid = false
+	else:
+		data["priority"] = int(priority)
+
+	if data.has("crit_ratio"):
+		var crit_ratio: Variant = data["crit_ratio"]
+		if typeof(crit_ratio) != TYPE_INT or int(crit_ratio) < 0 or int(crit_ratio) > 3:
+			_record_error("%s has an invalid crit_ratio." % move_id)
+			valid = false
+
+	if category == "status" and (typeof(power) == TYPE_INT or typeof(power) == TYPE_FLOAT) and int(power) != 0:
+		_record_error("%s is a status move and must have zero power." % move_id)
 		valid = false
 
-	for numeric_key in ["power", "accuracy", "pp"]:
-		var value: Variant = data.get(numeric_key)
-		if typeof(value) != TYPE_INT and typeof(value) != TYPE_FLOAT:
-			_record_error("%s is missing numeric %s." % [move_id, numeric_key])
+	if category == "status" and not allow_unimplemented:
+		var valid_stage_stats := [
+			"attack", "defense", "special_attack", "special_defense",
+			"speed", "accuracy", "evasion"
+		]
+		if (
+			not data.has("target_stat")
+			or not valid_stage_stats.has(str(data.get("target_stat", "")))
+			or not data.has("target_stage_change")
+			or typeof(data.get("target_stage_change")) != TYPE_INT
+			or int(data.get("target_stage_change")) == 0
+			or abs(int(data.get("target_stage_change"))) > 6
+		):
+			_record_error("%s status move needs a supported stat-stage effect." % move_id)
 			valid = false
-		elif float(value) != floor(float(value)):
-			_record_error("%s %s must be a whole number." % [move_id, numeric_key])
-			valid = false
-
-	if valid:
-		var power := int(data["power"])
-		var accuracy := int(data["accuracy"])
-		var pp := int(data["pp"])
-		if power < 0 or accuracy < 1 or accuracy > 100 or pp < 1:
-			_record_error("%s has out-of-range battle values." % move_id)
-			valid = false
-		if str(data["category"]) == "status" and power != 0:
-			_record_error("%s is a status move and must have zero power." % move_id)
-			valid = false
-		data["power"] = power
-		data["accuracy"] = accuracy
-		data["pp"] = pp
-
-	if str(data.get("category", "")) == "status":
-		if not data.has("target_stat") or not data.has("target_stage_change"):
-			_record_error("%s status move needs a stat-stage effect." % move_id)
+		if not ["self", "opponent"].has(str(data.get("target", "opponent"))):
+			_record_error("%s has an invalid status-move target." % move_id)
 			valid = false
 
 	return valid
-
 
 func _record_error(message: String) -> void:
 	_load_errors.append(message)

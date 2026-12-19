@@ -1,0 +1,9 @@
+{
+  "name": "Mountain Gale",
+  "type": "Ice",
+  "category": "physical",
+  "power": 100,
+  "accuracy": 85,
+  "pp": 10,
+  "priority": 0
+}

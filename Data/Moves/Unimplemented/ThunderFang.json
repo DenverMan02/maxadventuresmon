@@ -1,0 +1,9 @@
+{
+  "name": "Thunder Fang",
+  "type": "Electric",
+  "category": "physical",
+  "power": 65,
+  "accuracy": 95,
+  "pp": 15,
+  "priority": 0
+}

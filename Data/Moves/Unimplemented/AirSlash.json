@@ -1,0 +1,9 @@
+{
+  "name": "Air Slash",
+  "type": "Flying",
+  "category": "special",
+  "power": 75,
+  "accuracy": 95,
+  "pp": 15,
+  "priority": 0
+}

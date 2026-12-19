@@ -1,0 +1,9 @@
+{
+  "name": "Spectral Thief",
+  "type": "Ghost",
+  "category": "physical",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+}

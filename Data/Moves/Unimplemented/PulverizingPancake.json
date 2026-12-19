@@ -1,0 +1,9 @@
+{
+  "name": "Pulverizing Pancake",
+  "type": "Normal",
+  "category": "physical",
+  "power": 210,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0
+}

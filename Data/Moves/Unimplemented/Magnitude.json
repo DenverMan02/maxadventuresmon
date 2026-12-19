@@ -1,0 +1,9 @@
+{
+  "name": "Magnitude",
+  "type": "Ground",
+  "category": "physical",
+  "power": null,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 0
+}

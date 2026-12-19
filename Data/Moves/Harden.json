@@ -1,0 +1,12 @@
+{
+  "name": "Harden",
+  "type": "Normal",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 30,
+  "priority": 0,
+  "target_stat": "defense",
+  "target_stage_change": 1,
+  "target": "self"
+}

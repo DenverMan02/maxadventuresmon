@@ -1,0 +1,9 @@
+{
+  "name": "Frenzy Plant",
+  "type": "Grass",
+  "category": "special",
+  "power": 150,
+  "accuracy": 90,
+  "pp": 5,
+  "priority": 0
+}

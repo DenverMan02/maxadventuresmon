@@ -1,0 +1,12 @@
+{
+  "name": "Tail Glow",
+  "type": "Bug",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 0,
+  "target_stat": "special_attack",
+  "target_stage_change": 3,
+  "target": "self"
+}

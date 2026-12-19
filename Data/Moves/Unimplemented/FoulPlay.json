@@ -1,0 +1,9 @@
+{
+  "name": "Foul Play",
+  "type": "Dark",
+  "category": "physical",
+  "power": 95,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+}

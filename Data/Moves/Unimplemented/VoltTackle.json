@@ -1,0 +1,9 @@
+{
+  "name": "Volt Tackle",
+  "type": "Electric",
+  "category": "physical",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+}

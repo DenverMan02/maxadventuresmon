@@ -1,0 +1,9 @@
+{
+  "name": "Terrain Pulse",
+  "type": "Normal",
+  "category": "special",
+  "power": 50,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Sucker Punch",
+  "type": "Dark",
+  "category": "physical",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 1
+}

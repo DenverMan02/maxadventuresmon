@@ -1,0 +1,9 @@
+{
+  "name": "Trump Card",
+  "type": "Normal",
+  "category": "special",
+  "power": null,
+  "accuracy": 101,
+  "pp": 5,
+  "priority": 0
+}

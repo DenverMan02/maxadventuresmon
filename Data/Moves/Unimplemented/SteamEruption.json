@@ -1,0 +1,9 @@
+{
+  "name": "Steam Eruption",
+  "type": "Water",
+  "category": "special",
+  "power": 110,
+  "accuracy": 95,
+  "pp": 5,
+  "priority": 0
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Toxic Spikes",
+  "type": "Poison",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 0
+}

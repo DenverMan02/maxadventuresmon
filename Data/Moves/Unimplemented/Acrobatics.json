@@ -1,0 +1,9 @@
+{
+  "name": "Acrobatics",
+  "type": "Flying",
+  "category": "physical",
+  "power": 55,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+}

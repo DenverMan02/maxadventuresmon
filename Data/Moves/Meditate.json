@@ -1,0 +1,12 @@
+{
+  "name": "Meditate",
+  "type": "Psychic",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 40,
+  "priority": 0,
+  "target_stat": "attack",
+  "target_stage_change": 1,
+  "target": "self"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Brine",
+  "type": "Water",
+  "category": "special",
+  "power": 65,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+}

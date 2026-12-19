@@ -1,0 +1,9 @@
+{
+  "name": "Giga Impact",
+  "type": "Normal",
+  "category": "physical",
+  "power": 150,
+  "accuracy": 90,
+  "pp": 5,
+  "priority": 0
+}

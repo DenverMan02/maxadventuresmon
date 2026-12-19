@@ -1,0 +1,9 @@
+{
+  "name": "Splintered Stormshards",
+  "type": "Rock",
+  "category": "physical",
+  "power": 190,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0
+}

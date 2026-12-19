@@ -1,0 +1,9 @@
+{
+  "name": "Clanging Scales",
+  "type": "Dragon",
+  "category": "special",
+  "power": 110,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Triple Axel",
+  "type": "Ice",
+  "category": "physical",
+  "power": 20,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": 0
+}

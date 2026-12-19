@@ -1,0 +1,9 @@
+{
+  "name": "Rage Powder",
+  "type": "Bug",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 2
+}

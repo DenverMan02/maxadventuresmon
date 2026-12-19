@@ -1,0 +1,9 @@
+{
+  "name": "Wing Attack",
+  "type": "Flying",
+  "category": "physical",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 35,
+  "priority": 0
+}

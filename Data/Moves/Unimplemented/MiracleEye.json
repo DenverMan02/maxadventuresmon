@@ -1,0 +1,9 @@
+{
+  "name": "Miracle Eye",
+  "type": "Psychic",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 40,
+  "priority": 0
+}

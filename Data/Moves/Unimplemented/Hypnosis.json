@@ -1,0 +1,9 @@
+{
+  "name": "Hypnosis",
+  "type": "Psychic",
+  "category": "status",
+  "power": 0,
+  "accuracy": 60,
+  "pp": 20,
+  "priority": 0
+}

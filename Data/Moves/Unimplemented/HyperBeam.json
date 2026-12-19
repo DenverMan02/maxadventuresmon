@@ -1,0 +1,9 @@
+{
+  "name": "Hyper Beam",
+  "type": "Normal",
+  "category": "special",
+  "power": 150,
+  "accuracy": 90,
+  "pp": 5,
+  "priority": 0
+}

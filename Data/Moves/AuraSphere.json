@@ -1,0 +1,9 @@
+{
+  "name": "Aura Sphere",
+  "type": "Fighting",
+  "category": "special",
+  "power": 80,
+  "accuracy": 101,
+  "pp": 20,
+  "priority": 0
+}

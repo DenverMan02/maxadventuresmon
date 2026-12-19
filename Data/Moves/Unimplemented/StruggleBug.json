@@ -1,0 +1,9 @@
+{
+  "name": "Struggle Bug",
+  "type": "Bug",
+  "category": "special",
+  "power": 50,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+}

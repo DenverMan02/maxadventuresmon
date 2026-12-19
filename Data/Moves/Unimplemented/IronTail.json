@@ -1,0 +1,9 @@
+{
+  "name": "Iron Tail",
+  "type": "Steel",
+  "category": "physical",
+  "power": 100,
+  "accuracy": 75,
+  "pp": 15,
+  "priority": 0
+}

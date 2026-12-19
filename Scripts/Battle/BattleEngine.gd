@@ -141,9 +141,11 @@ static func perform_move(attacker: Dictionary, defender: Dictionary, move_id: St
 	var attacker_name := str(attacker.get("name", "Pokémon"))
 	var defender_name := str(defender.get("name", "the target"))
 	var move_name := str(move.get("name", move_id))
-	var hit_chance := _get_accuracy_chance(attacker, defender, int(move.get("accuracy", 100)))
-	if float(randi_range(1, 100)) > hit_chance:
-		return {"message": "%s used %s, but it missed!" % [attacker_name, move_name], "damage": 0}
+	var move_accuracy: Variant = move.get("accuracy", 100)
+	if move_accuracy != null and int(move_accuracy) < 101:
+		var hit_chance := _get_accuracy_chance(attacker, defender, int(move_accuracy))
+		if float(randi_range(1, 100)) > hit_chance:
+			return {"message": "%s used %s, but it missed!" % [attacker_name, move_name], "damage": 0}
 
 	if str(move.get("category", "")) == "status":
 		return _apply_status_move(attacker, defender, move, attacker_name, defender_name, move_name)

@@ -1,0 +1,9 @@
+{
+  "name": "Quick Guard",
+  "type": "Fighting",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 15,
+  "priority": 3
+}

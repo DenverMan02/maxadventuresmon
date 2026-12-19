@@ -1,0 +1,9 @@
+{
+  "name": "Toxic",
+  "type": "Poison",
+  "category": "status",
+  "power": 0,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": 0
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Feather Dance",
+  "type": "Flying",
+  "category": "status",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "target_stat": "attack",
+  "target_stage_change": -2,
+  "target": "opponent"
+}

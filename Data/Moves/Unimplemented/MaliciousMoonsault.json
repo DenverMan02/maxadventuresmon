@@ -1,0 +1,9 @@
+{
+  "name": "Malicious Moonsault",
+  "type": "Dark",
+  "category": "physical",
+  "power": 180,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0
+}

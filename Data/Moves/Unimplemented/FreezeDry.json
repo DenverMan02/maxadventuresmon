@@ -1,0 +1,9 @@
+{
+  "name": "Freeze-Dry",
+  "type": "Ice",
+  "category": "special",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+}

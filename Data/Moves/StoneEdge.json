@@ -1,0 +1,10 @@
+{
+  "name": "Stone Edge",
+  "type": "Rock",
+  "category": "physical",
+  "power": 100,
+  "accuracy": 80,
+  "pp": 5,
+  "priority": 0,
+  "crit_ratio": 1
+}

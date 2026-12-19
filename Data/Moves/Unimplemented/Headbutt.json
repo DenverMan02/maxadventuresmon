@@ -1,0 +1,9 @@
+{
+  "name": "Headbutt",
+  "type": "Normal",
+  "category": "physical",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+}

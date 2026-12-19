@@ -1,0 +1,9 @@
+{
+  "name": "Steel Wing",
+  "type": "Steel",
+  "category": "physical",
+  "power": 70,
+  "accuracy": 90,
+  "pp": 25,
+  "priority": 0
+}

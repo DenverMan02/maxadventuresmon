@@ -1,0 +1,9 @@
+{
+  "name": "Ivy Cudgel",
+  "type": "Grass",
+  "category": "physical",
+  "power": 100,
+  "accuracy": null,
+  "pp": null,
+  "priority": 0
+}

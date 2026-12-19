@@ -1,0 +1,9 @@
+{
+  "name": "Dragon Pulse",
+  "type": "Dragon",
+  "category": "special",
+  "power": 85,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+}

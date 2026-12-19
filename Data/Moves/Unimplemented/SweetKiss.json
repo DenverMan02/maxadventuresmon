@@ -1,0 +1,9 @@
+{
+  "name": "Sweet Kiss",
+  "type": "Fairy",
+  "category": "status",
+  "power": 0,
+  "accuracy": 75,
+  "pp": 10,
+  "priority": 0
+}

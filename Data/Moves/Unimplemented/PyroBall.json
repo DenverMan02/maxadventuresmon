@@ -1,0 +1,9 @@
+{
+  "name": "Pyro Ball",
+  "type": "Fire",
+  "category": "physical",
+  "power": 120,
+  "accuracy": 90,
+  "pp": 5,
+  "priority": 0
+}

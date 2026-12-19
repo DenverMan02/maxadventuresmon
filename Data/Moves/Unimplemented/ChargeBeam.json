@@ -1,0 +1,9 @@
+{
+  "name": "Charge Beam",
+  "type": "Electric",
+  "category": "special",
+  "power": 50,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": 0
+}

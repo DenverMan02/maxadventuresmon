@@ -1,0 +1,9 @@
+{
+  "name": "Tail Slap",
+  "type": "Normal",
+  "category": "physical",
+  "power": 25,
+  "accuracy": 85,
+  "pp": 10,
+  "priority": 0
+}

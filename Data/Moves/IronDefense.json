@@ -1,0 +1,12 @@
+{
+  "name": "Iron Defense",
+  "type": "Steel",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 15,
+  "priority": 0,
+  "target_stat": "defense",
+  "target_stage_change": 2,
+  "target": "self"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Double Hit",
+  "type": "Normal",
+  "category": "physical",
+  "power": 35,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": 0
+}

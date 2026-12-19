@@ -1,0 +1,10 @@
+{
+  "name": "Shadow Claw",
+  "type": "Ghost",
+  "category": "physical",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "crit_ratio": 1
+}

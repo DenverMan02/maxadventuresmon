@@ -1,0 +1,9 @@
+{
+  "name": "Dragon Dance",
+  "type": "Dragon",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 0
+}

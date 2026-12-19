@@ -1,0 +1,9 @@
+{
+  "name": "Hyperspace Hole",
+  "type": "Psychic",
+  "category": "special",
+  "power": 80,
+  "accuracy": 101,
+  "pp": 5,
+  "priority": 0
+}

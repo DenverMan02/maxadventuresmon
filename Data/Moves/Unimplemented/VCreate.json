@@ -1,0 +1,9 @@
+{
+  "name": "V-create",
+  "type": "Fire",
+  "category": "physical",
+  "power": 180,
+  "accuracy": 95,
+  "pp": 5,
+  "priority": 0
+}

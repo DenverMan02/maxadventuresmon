@@ -1,0 +1,9 @@
+{
+  "name": "Solar Blade",
+  "type": "Grass",
+  "category": "physical",
+  "power": 125,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+}

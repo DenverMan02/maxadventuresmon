@@ -1,0 +1,9 @@
+{
+  "name": "Meteor Mash",
+  "type": "Steel",
+  "category": "physical",
+  "power": 90,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": 0
+}

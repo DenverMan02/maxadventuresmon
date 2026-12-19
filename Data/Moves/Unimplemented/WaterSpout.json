@@ -1,0 +1,9 @@
+{
+  "name": "Water Spout",
+  "type": "Water",
+  "category": "special",
+  "power": 150,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0
+}

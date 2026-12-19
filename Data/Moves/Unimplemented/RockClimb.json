@@ -1,0 +1,9 @@
+{
+  "name": "Rock Climb",
+  "type": "Normal",
+  "category": "physical",
+  "power": 90,
+  "accuracy": 85,
+  "pp": 20,
+  "priority": 0
+}

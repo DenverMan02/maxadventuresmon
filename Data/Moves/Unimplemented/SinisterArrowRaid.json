@@ -1,0 +1,9 @@
+{
+  "name": "Sinister Arrow Raid",
+  "type": "Ghost",
+  "category": "physical",
+  "power": 180,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0
+}

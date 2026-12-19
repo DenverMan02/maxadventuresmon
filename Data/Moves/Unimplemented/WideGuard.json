@@ -1,0 +1,9 @@
+{
+  "name": "Wide Guard",
+  "type": "Rock",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 3
+}

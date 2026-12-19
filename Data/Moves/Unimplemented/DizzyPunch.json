@@ -1,0 +1,9 @@
+{
+  "name": "Dizzy Punch",
+  "type": "Normal",
+  "category": "physical",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Knock Off",
+  "type": "Dark",
+  "category": "physical",
+  "power": 65,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+}

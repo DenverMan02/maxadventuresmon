@@ -1,0 +1,9 @@
+{
+  "name": "Grassy Glide",
+  "type": "Grass",
+  "category": "physical",
+  "power": 55,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+}

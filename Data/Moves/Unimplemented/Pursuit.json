@@ -1,0 +1,9 @@
+{
+  "name": "Pursuit",
+  "type": "Dark",
+  "category": "physical",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+}

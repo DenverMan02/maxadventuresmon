@@ -1,0 +1,9 @@
+{
+  "name": "Avalanche",
+  "type": "Ice",
+  "category": "physical",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": -4
+}

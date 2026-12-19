@@ -1,0 +1,9 @@
+{
+  "name": "Surging Strikes",
+  "type": "Water",
+  "category": "physical",
+  "power": 25,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0
+}

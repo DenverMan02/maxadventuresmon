@@ -1,0 +1,9 @@
+{
+  "name": "Night Daze",
+  "type": "Dark",
+  "category": "special",
+  "power": 85,
+  "accuracy": 95,
+  "pp": 10,
+  "priority": 0
+}

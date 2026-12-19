@@ -1,0 +1,9 @@
+{
+  "name": "Bug Bite",
+  "type": "Bug",
+  "category": "physical",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+}

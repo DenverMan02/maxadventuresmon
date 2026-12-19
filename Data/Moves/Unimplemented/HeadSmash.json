@@ -1,0 +1,9 @@
+{
+  "name": "Head Smash",
+  "type": "Rock",
+  "category": "physical",
+  "power": 150,
+  "accuracy": 80,
+  "pp": 5,
+  "priority": 0
+}

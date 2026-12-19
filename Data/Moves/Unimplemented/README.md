@@ -1,9 +1,9 @@
 # Unimplemented moves
 
-Place move JSON files here when their battle effects are not fully implemented.
+Move JSON files in this folder are loaded recursively, but the move database marks them as unimplemented based on their folder location.
 
-The move database scans this folder recursively. Every move found inside this folder, including its nested subfolders, is still loaded as data but receives `is_implemented: false`.
+These moves retain their basic game data, including name, type, category, power, accuracy, PP, and priority where available. They are blocked from executing in battle until their complete effects can be represented accurately.
 
-When one of these moves is attempted in battle, the battle log reports that its effect has not been implemented. The move has no battle effect and does not consume PP.
+The current battle engine supports ordinary damage, critical-hit ratios, guaranteed-hit accuracy, and one-stat stage changes. Moves requiring other behavior (such as status conditions, flinching, healing, recoil, multi-hit attacks, variable power, field effects, transformations, Dynamax, or Z-Move logic) remain here.
 
-Move IDs are still based on the JSON filename (without `.json`), so keep move IDs unique across all of `Data/Moves`.
+Subfolders under this directory inherit the unimplemented status. Move IDs remain based on the JSON filename without its extension and must be unique across all of `Data/Moves`.

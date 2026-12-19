@@ -1,0 +1,9 @@
+{
+  "name": "Poison Gas",
+  "type": "Poison",
+  "category": "status",
+  "power": 0,
+  "accuracy": 90,
+  "pp": 40,
+  "priority": 0
+}

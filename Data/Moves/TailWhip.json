@@ -5,6 +5,8 @@
   "power": 0,
   "accuracy": 100,
   "pp": 30,
+  "priority": 0,
   "target_stat": "defense",
-  "target_stage_change": -1
+  "target_stage_change": -1,
+  "target": "opponent"
 }

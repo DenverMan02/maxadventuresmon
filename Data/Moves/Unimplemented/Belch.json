@@ -1,0 +1,9 @@
+{
+  "name": "Belch",
+  "type": "Poison",
+  "category": "special",
+  "power": 120,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": 0
+}

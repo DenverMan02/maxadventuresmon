@@ -1,0 +1,9 @@
+{
+  "name": "Bounce",
+  "type": "Flying",
+  "category": "physical",
+  "power": 85,
+  "accuracy": 85,
+  "pp": 5,
+  "priority": 0
+}

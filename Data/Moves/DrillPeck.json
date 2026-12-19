@@ -1,0 +1,9 @@
+{
+  "name": "Drill Peck",
+  "type": "Flying",
+  "category": "physical",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+}

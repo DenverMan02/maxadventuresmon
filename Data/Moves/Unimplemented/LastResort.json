@@ -1,0 +1,9 @@
+{
+  "name": "Last Resort",
+  "type": "Normal",
+  "category": "physical",
+  "power": 140,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0
+}

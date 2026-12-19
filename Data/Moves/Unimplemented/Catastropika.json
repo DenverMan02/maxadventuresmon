@@ -1,0 +1,9 @@
+{
+  "name": "Catastropika",
+  "type": "Electric",
+  "category": "physical",
+  "power": 210,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0
+}

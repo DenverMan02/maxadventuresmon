@@ -1,0 +1,10 @@
+{
+  "name": "Aeroblast",
+  "type": "Flying",
+  "category": "special",
+  "power": 100,
+  "accuracy": 95,
+  "pp": 5,
+  "priority": 0,
+  "crit_ratio": 1
+}

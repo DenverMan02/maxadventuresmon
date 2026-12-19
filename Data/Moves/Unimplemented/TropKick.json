@@ -1,0 +1,9 @@
+{
+  "name": "Trop Kick",
+  "type": "Grass",
+  "category": "physical",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+}

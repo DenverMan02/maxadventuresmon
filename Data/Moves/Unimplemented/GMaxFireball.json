@@ -1,0 +1,9 @@
+{
+  "name": "G-Max Fireball",
+  "type": "Fire",
+  "category": null,
+  "power": 160,
+  "accuracy": 101,
+  "pp": 5,
+  "priority": 0
+}

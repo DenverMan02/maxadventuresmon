@@ -1,0 +1,9 @@
+{
+  "name": "Poltergeist",
+  "type": "Ghost",
+  "category": "physical",
+  "power": 110,
+  "accuracy": 90,
+  "pp": 5,
+  "priority": 0
+}

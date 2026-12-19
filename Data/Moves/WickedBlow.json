@@ -1,0 +1,10 @@
+{
+  "name": "Wicked Blow",
+  "type": "Dark",
+  "category": "physical",
+  "power": 75,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "crit_ratio": 3
+}

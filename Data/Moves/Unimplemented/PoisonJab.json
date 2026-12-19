@@ -1,0 +1,9 @@
+{
+  "name": "Poison Jab",
+  "type": "Poison",
+  "category": "physical",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+}

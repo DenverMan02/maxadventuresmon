@@ -1,0 +1,9 @@
+{
+  "name": "Flower Trick",
+  "type": "Grass",
+  "category": "physical",
+  "power": 70,
+  "accuracy": 101,
+  "pp": 10,
+  "priority": 0
+}

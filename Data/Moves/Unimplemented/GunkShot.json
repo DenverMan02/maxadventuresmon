@@ -1,0 +1,9 @@
+{
+  "name": "Gunk Shot",
+  "type": "Poison",
+  "category": "physical",
+  "power": 120,
+  "accuracy": 80,
+  "pp": 5,
+  "priority": 0
+}

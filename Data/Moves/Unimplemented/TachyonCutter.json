@@ -1,0 +1,9 @@
+{
+  "name": "Tachyon Cutter",
+  "type": "Steel",
+  "category": "special",
+  "power": 50,
+  "accuracy": 101,
+  "pp": 10,
+  "priority": 0
+}

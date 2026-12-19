@@ -1,0 +1,12 @@
+{
+  "name": "Eerie Impulse",
+  "type": "Electric",
+  "category": "status",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "target_stat": "special_attack",
+  "target_stage_change": -2,
+  "target": "opponent"
+}

@@ -33,6 +33,25 @@ func _run_tests() -> void:
 		"accuracy": 100,
 		"pp": 10
 	})
+
+	_write_json(moves_root.path_join("Nested/AlwaysHitMove.json"), {
+		"name": "Always Hit Move",
+		"type": "Normal",
+		"category": "physical",
+		"power": 40,
+		"accuracy": 101,
+		"pp": 10,
+		"priority": 0
+	})
+	_write_json(moves_root.path_join("Unimplemented/Nested/IncompleteMove.json"), {
+		"name": "Incomplete Move",
+		"type": "Normal",
+		"category": null,
+		"power": null,
+		"accuracy": null,
+		"pp": null,
+		"priority": 0
+	})
 	_write_json(pokemon_root.path_join("Generation999/Nested/RecursiveMon.json"), {
 		"nationaldex": 999,
 		"name": "RecursiveMon",
@@ -51,9 +70,12 @@ func _run_tests() -> void:
 	})
 
 	assert(MoveDatabase.reload_data(moves_root))
-	assert(MoveDatabase.get_loaded_count() == 2)
+	assert(MoveDatabase.get_loaded_count() == 4)
 	assert(bool(MoveDatabase.get_move("RecursiveMove").get("is_implemented", false)))
+	assert(bool(MoveDatabase.get_move("AlwaysHitMove").get("is_implemented", false)))
 	assert(not bool(MoveDatabase.get_move("UnfinishedMove").get("is_implemented", true)))
+	assert(not bool(MoveDatabase.get_move("IncompleteMove").get("is_implemented", true)))
+	assert(MoveDatabase.get_move("IncompleteMove").get("category") == null)
 
 	var attacker := {
 		"name": "Testmon",
@@ -65,6 +87,26 @@ func _run_tests() -> void:
 	assert(str(battle_result.get("message", "")).contains("has not been implemented yet"))
 	assert(int(attacker["moves"][0]["pp"]) == 5)
 	assert(int(defender["current_hp"]) == 30)
+
+	var accurate_attacker := {
+		"name": "Testmon",
+		"level": 10,
+		"types": ["Normal"],
+		"stats": {"attack": 50, "defense": 20, "special_attack": 20, "special_defense": 20, "speed": 20},
+		"stages": {"attack": 0, "defense": 0, "special_attack": 0, "special_defense": 0, "speed": 0, "accuracy": -6, "evasion": 0},
+		"moves": [{"id": "AlwaysHitMove", "pp": 5}]
+	}
+	var evasive_defender := {
+		"name": "Target",
+		"level": 10,
+		"types": ["Normal"],
+		"stats": {"hp": 20, "attack": 20, "defense": 20, "special_attack": 20, "special_defense": 20, "speed": 20},
+		"stages": {"attack": 0, "defense": 0, "special_attack": 0, "special_defense": 0, "speed": 0, "accuracy": 0, "evasion": 6},
+		"current_hp": 20
+	}
+	var accuracy_result := BattleRules.perform_move(accurate_attacker, evasive_defender, "AlwaysHitMove")
+	assert(int(accuracy_result.get("damage", 0)) > 0)
+	assert(int(evasive_defender.get("current_hp", 20)) < 20)
 
 	assert(PokemonDatabase.reload_data(pokemon_root))
 	assert(PokemonDatabase.get_loaded_count() == 1)

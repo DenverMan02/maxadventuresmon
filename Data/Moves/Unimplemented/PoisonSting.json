@@ -1,0 +1,9 @@
+{
+  "name": "Poison Sting",
+  "type": "Poison",
+  "category": "physical",
+  "power": 15,
+  "accuracy": 100,
+  "pp": 35,
+  "priority": 0
+}

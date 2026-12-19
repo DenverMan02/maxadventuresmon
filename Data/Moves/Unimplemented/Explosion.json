@@ -1,0 +1,9 @@
+{
+  "name": "Explosion",
+  "type": "Normal",
+  "category": "physical",
+  "power": 250,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0
+}

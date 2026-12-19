@@ -4,5 +4,6 @@
   "category": "physical",
   "power": 40,
   "accuracy": 100,
-  "pp": 35
+  "pp": 35,
+  "priority": 0
 }

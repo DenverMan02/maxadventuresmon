@@ -1,0 +1,9 @@
+{
+  "name": "Dragon Tail",
+  "type": "Dragon",
+  "category": "physical",
+  "power": 60,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": -6
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Power-Up Punch",
+  "type": "Fighting",
+  "category": "physical",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+}

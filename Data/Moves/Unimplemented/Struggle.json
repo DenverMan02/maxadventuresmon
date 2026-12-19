@@ -1,0 +1,9 @@
+{
+  "name": "Struggle",
+  "type": "Normal",
+  "category": "physical",
+  "power": 50,
+  "accuracy": null,
+  "pp": 0,
+  "priority": 0
+}

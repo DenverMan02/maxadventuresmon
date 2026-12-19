@@ -1,0 +1,9 @@
+{
+  "name": "Light That Burns the Sky",
+  "type": "Psychic",
+  "category": "special",
+  "power": 200,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0
+}

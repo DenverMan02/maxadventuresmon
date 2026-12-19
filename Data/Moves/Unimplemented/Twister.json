@@ -1,0 +1,9 @@
+{
+  "name": "Twister",
+  "type": "Dragon",
+  "category": "special",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+}

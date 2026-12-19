@@ -1,0 +1,12 @@
+{
+  "name": "Rock Polish",
+  "type": "Rock",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 0,
+  "target_stat": "speed",
+  "target_stage_change": 2,
+  "target": "self"
+}

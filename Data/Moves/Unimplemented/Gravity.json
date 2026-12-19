@@ -1,0 +1,9 @@
+{
+  "name": "Gravity",
+  "type": "Psychic",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 5,
+  "priority": 0
+}

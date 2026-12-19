@@ -1,0 +1,9 @@
+{
+  "name": "Gust",
+  "type": "Flying",
+  "category": "special",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 35,
+  "priority": 0
+}

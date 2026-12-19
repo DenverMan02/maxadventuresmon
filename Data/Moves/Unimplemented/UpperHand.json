@@ -1,0 +1,9 @@
+{
+  "name": "Upper Hand",
+  "type": "Fighting",
+  "category": "physical",
+  "power": 65,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 3
+}

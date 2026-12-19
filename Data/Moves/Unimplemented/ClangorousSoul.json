@@ -1,0 +1,9 @@
+{
+  "name": "Clangorous Soul",
+  "type": "Dragon",
+  "category": "status",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Mystical Fire",
+  "type": "Fire",
+  "category": "special",
+  "power": 75,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+}
