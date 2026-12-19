@@ -126,6 +126,14 @@ static func perform_move(attacker: Dictionary, defender: Dictionary, move_id: St
 	if current_pp <= 0:
 		return {"message": "%s has no PP left!" % move.get("name", move_id), "damage": 0}
 
+	if not bool(move.get("is_implemented", true)):
+		return {
+			"message": "%s tried to use %s, but its effect has not been implemented yet."
+			% [attacker.get("name", "Pokémon"), move.get("name", move_id)],
+			"damage": 0,
+			"unimplemented": true
+		}
+
 	slot["pp"] = current_pp - 1
 	move_slots[slot_index] = slot
 	attacker["moves"] = move_slots
