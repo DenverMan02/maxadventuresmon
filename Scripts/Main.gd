@@ -2598,11 +2598,11 @@ func _save_pokemon_editor_graphics() -> void:
 		"offset_x": int(round(_pokemon_editor_offset_x_input.value)),
 		"offset_y": int(round(_pokemon_editor_offset_y_input.value))
 	}
-	_update_pokemon_editor_preview()
 	if PokemonDatabase.save_graphics_settings(_pokemon_editor_selected_id, settings):
 		_update_pokemon_editor_status("Saved · %s" % PokemonDatabase.get_data_path(_pokemon_editor_selected_id))
 	else:
 		_update_pokemon_editor_status(PokemonDatabase.get_last_save_error(), true)
+	_update_pokemon_editor_preview()
 
 
 func _update_pokemon_editor_status(message: String, is_error: bool = false) -> void:
