@@ -60,6 +60,13 @@ This folder collects the game's design decisions and mechanics. Treat confirmed 
 * The local training battle is a one-on-one rules test. Species move definitions are data-driven; the known starter move lists are not yet complete.
 * The local profile starts at level 7. Existing temporary cubic-XP saves are migrated by preserving their reached level and moving total EXP to that level's Generation IX growth threshold.
 
+## Recursive data loading and unfinished moves
+
+* Pokémon and move JSON data is loaded recursively from `Data/Pokemon` and `Data/Moves`, including nested subfolders.
+* A Pokémon or move's stable ID remains the JSON filename stem, regardless of its subfolder. IDs must therefore remain unique across each entire data root.
+* Any move JSON stored inside a folder named `Unimplemented` (including nested folders beneath it; folder matching is case-insensitive) is loaded with `is_implemented: false`. The folder is for moves whose battle effects are not fully implemented.
+* Attempting to use one of these moves produces a battle-log message explaining that its effect has not been implemented. The move does not execute and does not consume PP. Moves outside an `Unimplemented` folder are treated as implemented unless their battle logic says otherwise.
+
 ## Pokémon data and form inheritance
 
 * Every Pokémon form has its own JSON file, including base forms and alternate forms.
