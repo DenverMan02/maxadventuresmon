@@ -1433,14 +1433,6 @@ func _show_party_screen(section: String = "Summary") -> void:
 		empty_slot.add_theme_constant_override("separation", 12)
 		roster_column.add_child(empty_slot)
 
-		var empty_icon := Label.new()
-		empty_icon.text = "—"
-		empty_icon.custom_minimum_size.x = 72
-		empty_icon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		empty_icon.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		empty_icon.add_theme_font_size_override("font_size", 26)
-		empty_icon.add_theme_color_override("font_color", Color(0.32, 0.39, 0.43, 1.0))
-		empty_slot.add_child(empty_icon)
 
 	var inspection := VBoxContainer.new()
 	inspection.size_flags_horizontal = Control.SIZE_EXPAND_FILL
