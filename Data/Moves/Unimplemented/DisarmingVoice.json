@@ -1,0 +1,9 @@
+{
+  "name": "Disarming Voice",
+  "type": "Fairy",
+  "category": "special",
+  "power": 40,
+  "accuracy": 101,
+  "pp": 15,
+  "priority": 0
+}
