@@ -1,0 +1,40 @@
+{
+  "nationaldex": 902,
+  "name": "Basculegion",
+  "generation": 8,
+  "growth_rate": "medium_fast",
+  "species": "Big Fish Pokémon",
+  "types": [
+    "Water",
+    "Ghost"
+  ],
+  "height_m": 3,
+  "weight_kg": 110,
+  "base_stats": {
+    "hp": 120,
+    "attack": 112,
+    "defense": 65,
+    "special_attack": 80,
+    "special_defense": 75,
+    "speed": 78
+  },
+  "abilities": {
+    "normal": [
+      "Swift Swim",
+      "Adaptability"
+    ],
+    "hidden": [
+      "Mold Breaker"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Basculin",
+      "method": "recoil_damage"
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,42 @@
+{
+  "nationaldex": 901,
+  "name": "Ursaluna",
+  "generation": 8,
+  "growth_rate": "medium_fast",
+  "species": "Peat Pokémon",
+  "types": [
+    "Ground",
+    "Normal"
+  ],
+  "height_m": 2.4,
+  "weight_kg": 290,
+  "base_stats": {
+    "hp": 130,
+    "attack": 140,
+    "defense": 105,
+    "special_attack": 45,
+    "special_defense": 80,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Guts",
+      "Bulletproof"
+    ],
+    "hidden": [
+      "Unnerve"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Ursaring",
+      "method": "use_item",
+      "item": "Peat Block",
+      "time_of_day": "full-moon"
+    },
+    "to": []
+  },
+  "forms": []
+}

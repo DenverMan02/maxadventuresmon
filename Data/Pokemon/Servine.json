@@ -1,0 +1,45 @@
+{
+  "nationaldex": 496,
+  "name": "Servine",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Grass Snake Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 16,
+  "base_stats": {
+    "hp": 60,
+    "attack": 60,
+    "defense": 75,
+    "special_attack": 60,
+    "special_defense": 75,
+    "speed": 83
+  },
+  "abilities": {
+    "normal": [
+      "Overgrow"
+    ],
+    "hidden": [
+      "Contrary"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Snivy",
+      "method": "level_up",
+      "level": 17
+    },
+    "to": [
+      {
+        "pokemon": "Serperior",
+        "method": "level_up",
+        "level": 36
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,36 @@
+{
+  "nationaldex": 235,
+  "name": "Smeargle",
+  "generation": 2,
+  "growth_rate": "fast",
+  "species": "Painter Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 58,
+  "base_stats": {
+    "hp": 55,
+    "attack": 20,
+    "defense": 35,
+    "special_attack": 20,
+    "special_defense": 45,
+    "speed": 75
+  },
+  "abilities": {
+    "normal": [
+      "Own Tempo",
+      "Technician"
+    ],
+    "hidden": [
+      "Moody"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

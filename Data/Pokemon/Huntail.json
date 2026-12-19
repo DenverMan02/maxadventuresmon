@@ -1,0 +1,39 @@
+{
+  "nationaldex": 367,
+  "name": "Huntail",
+  "generation": 3,
+  "growth_rate": "fluctuating",
+  "species": "Deep Sea Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 1.7,
+  "weight_kg": 27,
+  "base_stats": {
+    "hp": 55,
+    "attack": 104,
+    "defense": 105,
+    "special_attack": 94,
+    "special_defense": 75,
+    "speed": 52
+  },
+  "abilities": {
+    "normal": [
+      "Swift Swim"
+    ],
+    "hidden": [
+      "Water Veil"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Clamperl",
+      "method": "trade",
+      "held_item": "Deep Sea Tooth"
+    },
+    "to": []
+  },
+  "forms": []
+}

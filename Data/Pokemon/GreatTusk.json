@@ -1,0 +1,35 @@
+{
+  "nationaldex": 984,
+  "name": "Great Tusk",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Paradox Pokémon",
+  "types": [
+    "Ground",
+    "Fighting"
+  ],
+  "height_m": 2.2,
+  "weight_kg": 320,
+  "base_stats": {
+    "hp": 115,
+    "attack": 131,
+    "defense": 131,
+    "special_attack": 53,
+    "special_defense": 53,
+    "speed": 87
+  },
+  "abilities": {
+    "normal": [
+      "Protosynthesis"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "paradox"
+}

@@ -1,0 +1,43 @@
+{
+  "nationaldex": 731,
+  "name": "Pikipek",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Woodpecker Pokémon",
+  "types": [
+    "Normal",
+    "Flying"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 1.2,
+  "base_stats": {
+    "hp": 35,
+    "attack": 75,
+    "defense": 30,
+    "special_attack": 30,
+    "special_defense": 30,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Keen Eye",
+      "Skill Link"
+    ],
+    "hidden": [
+      "Pickup"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Trumbeak",
+        "method": "level_up",
+        "level": 14
+      }
+    ]
+  },
+  "forms": []
+}

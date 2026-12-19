@@ -1,0 +1,43 @@
+{
+  "nationaldex": 944,
+  "name": "Shroodle",
+  "generation": 9,
+  "growth_rate": "medium_slow",
+  "species": "Toxic Mouse Pokémon",
+  "types": [
+    "Poison",
+    "Normal"
+  ],
+  "height_m": 0.2,
+  "weight_kg": 0.7,
+  "base_stats": {
+    "hp": 40,
+    "attack": 65,
+    "defense": 35,
+    "special_attack": 40,
+    "special_defense": 35,
+    "speed": 75
+  },
+  "abilities": {
+    "normal": [
+      "Unburden",
+      "Pickpocket"
+    ],
+    "hidden": [
+      "Prankster"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Grafaiai",
+        "method": "level_up",
+        "level": 28
+      }
+    ]
+  },
+  "forms": []
+}

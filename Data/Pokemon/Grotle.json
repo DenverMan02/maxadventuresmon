@@ -1,0 +1,45 @@
+{
+  "nationaldex": 388,
+  "name": "Grotle",
+  "generation": 4,
+  "growth_rate": "medium_slow",
+  "species": "Grove Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "height_m": 1.1,
+  "weight_kg": 97,
+  "base_stats": {
+    "hp": 75,
+    "attack": 89,
+    "defense": 85,
+    "special_attack": 55,
+    "special_defense": 65,
+    "speed": 36
+  },
+  "abilities": {
+    "normal": [
+      "Overgrow"
+    ],
+    "hidden": [
+      "Shell Armor"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Turtwig",
+      "method": "level_up",
+      "level": 18
+    },
+    "to": [
+      {
+        "pokemon": "Torterra",
+        "method": "level_up",
+        "level": 32
+      }
+    ]
+  },
+  "forms": []
+}

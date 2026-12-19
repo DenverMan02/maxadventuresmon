@@ -1,0 +1,41 @@
+{
+  "nationaldex": 823,
+  "name": "Corviknight",
+  "generation": 8,
+  "growth_rate": "medium_slow",
+  "species": "Raven Pokémon",
+  "types": [
+    "Flying",
+    "Steel"
+  ],
+  "height_m": 2.2,
+  "weight_kg": 75,
+  "base_stats": {
+    "hp": 98,
+    "attack": 87,
+    "defense": 105,
+    "special_attack": 53,
+    "special_defense": 85,
+    "speed": 67
+  },
+  "abilities": {
+    "normal": [
+      "Pressure",
+      "Unnerve"
+    ],
+    "hidden": [
+      "Mirror Armor"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Corvisquire",
+      "method": "level_up",
+      "level": 38
+    },
+    "to": []
+  },
+  "forms": []
+}

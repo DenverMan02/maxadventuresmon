@@ -1,0 +1,37 @@
+{
+  "nationaldex": 357,
+  "name": "Tropius",
+  "generation": 3,
+  "growth_rate": "slow",
+  "species": "Fruit Pokémon",
+  "types": [
+    "Grass",
+    "Flying"
+  ],
+  "height_m": 2,
+  "weight_kg": 100,
+  "base_stats": {
+    "hp": 99,
+    "attack": 68,
+    "defense": 83,
+    "special_attack": 72,
+    "special_defense": 87,
+    "speed": 51
+  },
+  "abilities": {
+    "normal": [
+      "Chlorophyll",
+      "Solar Power"
+    ],
+    "hidden": [
+      "Harvest"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

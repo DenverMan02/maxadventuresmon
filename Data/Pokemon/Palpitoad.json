@@ -1,0 +1,47 @@
+{
+  "nationaldex": 536,
+  "name": "Palpitoad",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Vibration Pokémon",
+  "types": [
+    "Water",
+    "Ground"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 17,
+  "base_stats": {
+    "hp": 75,
+    "attack": 65,
+    "defense": 55,
+    "special_attack": 65,
+    "special_defense": 55,
+    "speed": 69
+  },
+  "abilities": {
+    "normal": [
+      "Swift Swim",
+      "Hydration"
+    ],
+    "hidden": [
+      "Water Absorb"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Tympole",
+      "method": "level_up",
+      "level": 25
+    },
+    "to": [
+      {
+        "pokemon": "Seismitoad",
+        "method": "level_up",
+        "level": 36
+      }
+    ]
+  },
+  "forms": []
+}

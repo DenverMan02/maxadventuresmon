@@ -18,6 +18,7 @@ func _run_tests() -> void:
 	_make_directory(moves_root.path_join("Dexited/Nested"))
 	_make_directory(moves_root.path_join("Debug/Nested"))
 	_make_directory(pokemon_root.path_join("Generation999/Nested"))
+	_make_directory(pokemon_root.path_join("dExItEd/Nested"))
 
 	_write_json(moves_root.path_join("Nested/RecursiveMove.json"), {
 		"name": "Recursive Move",
@@ -95,6 +96,19 @@ func _run_tests() -> void:
 			"special_attack": 50,
 			"special_defense": 50,
 			"speed": 50
+		},
+		"abilities": {"normal": [], "hidden": []},
+		"evolutions": {"from": null, "to": []}
+	})
+
+	_write_json(pokemon_root.path_join("dExItEd/Nested/DexitedMon.json"), {
+		"nationaldex": 1000,
+		"name": "DexitedMon",
+		"growth_rate": "medium_fast",
+		"types": ["Normal"],
+		"base_stats": {
+			"hp": 50, "attack": 50, "defense": 50,
+			"special_attack": 50, "special_defense": 50, "speed": 50
 		},
 		"abilities": {"normal": [], "hidden": []},
 		"evolutions": {"from": null, "to": []}
@@ -195,8 +209,13 @@ func _run_tests() -> void:
 	assert(int(evasive_defender.get("current_hp", 20)) < 20)
 
 	assert(PokemonDatabase.reload_data(pokemon_root))
-	assert(PokemonDatabase.get_loaded_count() == 1)
+	assert(PokemonDatabase.get_loaded_count() == 2)
 	assert(str(PokemonDatabase.get_pokemon("RecursiveMon").get("name", "")) == "RecursiveMon")
+	assert(not PokemonDatabase.is_pokemon_banned_from_pool("RecursiveMon"))
+	assert(bool(PokemonDatabase.get_pokemon("DexitedMon").get("is_dexited", false)))
+	assert(PokemonDatabase.is_pokemon_banned_from_pool("DexitedMon"))
+	assert(PokemonDatabase.get_all_pokemon().size() == 2)
+	assert(PokemonDatabase.get_all_pokemon(false).size() == 1)
 	var unfinished_battler := BattleRules.create_battler("RecursiveMon", 10, [])
 	assert(unfinished_battler.get("moves", []).size() == 1)
 	assert(str(unfinished_battler["moves"][0].get("id", "")) == "EverybodyMove")

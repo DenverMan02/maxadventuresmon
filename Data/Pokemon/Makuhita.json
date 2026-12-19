@@ -1,0 +1,42 @@
+{
+  "nationaldex": 296,
+  "name": "Makuhita",
+  "generation": 3,
+  "growth_rate": "erratic",
+  "species": "Guts Pokémon",
+  "types": [
+    "Fighting"
+  ],
+  "height_m": 1,
+  "weight_kg": 86.4,
+  "base_stats": {
+    "hp": 72,
+    "attack": 60,
+    "defense": 30,
+    "special_attack": 20,
+    "special_defense": 30,
+    "speed": 25
+  },
+  "abilities": {
+    "normal": [
+      "Thick Fat",
+      "Guts"
+    ],
+    "hidden": [
+      "Sheer Force"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Hariyama",
+        "method": "level_up",
+        "level": 24
+      }
+    ]
+  },
+  "forms": []
+}

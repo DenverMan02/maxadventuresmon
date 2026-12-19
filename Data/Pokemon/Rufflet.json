@@ -1,0 +1,43 @@
+{
+  "nationaldex": 627,
+  "name": "Rufflet",
+  "generation": 5,
+  "growth_rate": "slow",
+  "species": "Eaglet Pokémon",
+  "types": [
+    "Normal",
+    "Flying"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 10.5,
+  "base_stats": {
+    "hp": 70,
+    "attack": 83,
+    "defense": 50,
+    "special_attack": 37,
+    "special_defense": 50,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Keen Eye",
+      "Sheer Force"
+    ],
+    "hidden": [
+      "Hustle"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Braviary",
+        "method": "level_up",
+        "level": 54
+      }
+    ]
+  },
+  "forms": []
+}

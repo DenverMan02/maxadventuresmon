@@ -1,0 +1,35 @@
+{
+  "nationaldex": 1021,
+  "name": "Raging Bolt",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Paradox Pokémon",
+  "types": [
+    "Electric",
+    "Dragon"
+  ],
+  "height_m": 5.2,
+  "weight_kg": 480,
+  "base_stats": {
+    "hp": 125,
+    "attack": 73,
+    "defense": 91,
+    "special_attack": 137,
+    "special_defense": 89,
+    "speed": 75
+  },
+  "abilities": {
+    "normal": [
+      "Protosynthesis"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "paradox"
+}

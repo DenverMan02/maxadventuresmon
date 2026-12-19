@@ -1,0 +1,55 @@
+{
+  "nationaldex": 236,
+  "name": "Tyrogue",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Scuffle Pokémon",
+  "types": [
+    "Fighting"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 21,
+  "base_stats": {
+    "hp": 35,
+    "attack": 35,
+    "defense": 35,
+    "special_attack": 35,
+    "special_defense": 35,
+    "speed": 35
+  },
+  "abilities": {
+    "normal": [
+      "Guts",
+      "Steadfast"
+    ],
+    "hidden": [
+      "Vital Spirit"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Hitmonlee",
+        "method": "level_up",
+        "level": 20,
+        "relative_physical_stats": 1
+      },
+      {
+        "pokemon": "Hitmonchan",
+        "method": "level_up",
+        "level": 20,
+        "relative_physical_stats": -1
+      },
+      {
+        "pokemon": "Hitmontop",
+        "method": "level_up",
+        "level": 20,
+        "relative_physical_stats": 0
+      }
+    ]
+  },
+  "forms": []
+}

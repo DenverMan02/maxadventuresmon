@@ -1,0 +1,37 @@
+{
+  "nationaldex": 571,
+  "name": "Zoroark",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Illusion Fox Pokémon",
+  "types": [
+    "Dark"
+  ],
+  "height_m": 1.6,
+  "weight_kg": 81.1,
+  "base_stats": {
+    "hp": 60,
+    "attack": 105,
+    "defense": 60,
+    "special_attack": 120,
+    "special_defense": 60,
+    "speed": 105
+  },
+  "abilities": {
+    "normal": [
+      "Illusion"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Zorua",
+      "method": "level_up",
+      "level": 30
+    },
+    "to": []
+  },
+  "forms": []
+}

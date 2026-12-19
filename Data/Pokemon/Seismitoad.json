@@ -1,0 +1,41 @@
+{
+  "nationaldex": 537,
+  "name": "Seismitoad",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Vibration Pokémon",
+  "types": [
+    "Water",
+    "Ground"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 62,
+  "base_stats": {
+    "hp": 105,
+    "attack": 95,
+    "defense": 75,
+    "special_attack": 85,
+    "special_defense": 75,
+    "speed": 74
+  },
+  "abilities": {
+    "normal": [
+      "Swift Swim",
+      "Poison Touch"
+    ],
+    "hidden": [
+      "Water Absorb"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Palpitoad",
+      "method": "level_up",
+      "level": 36
+    },
+    "to": []
+  },
+  "forms": []
+}

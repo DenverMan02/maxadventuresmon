@@ -1,0 +1,42 @@
+{
+  "nationaldex": 529,
+  "name": "Drilbur",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Mole Pokémon",
+  "types": [
+    "Ground"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 8.5,
+  "base_stats": {
+    "hp": 60,
+    "attack": 85,
+    "defense": 40,
+    "special_attack": 30,
+    "special_defense": 45,
+    "speed": 68
+  },
+  "abilities": {
+    "normal": [
+      "Sand Rush",
+      "Sand Force"
+    ],
+    "hidden": [
+      "Mold Breaker"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Excadrill",
+        "method": "level_up",
+        "level": 31
+      }
+    ]
+  },
+  "forms": []
+}

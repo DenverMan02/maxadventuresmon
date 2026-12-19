@@ -1,0 +1,43 @@
+{
+  "nationaldex": 562,
+  "name": "Yamask",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Spirit Pokémon",
+  "types": [
+    "Ghost"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 1.5,
+  "base_stats": {
+    "hp": 38,
+    "attack": 30,
+    "defense": 85,
+    "special_attack": 55,
+    "special_defense": 65,
+    "speed": 30
+  },
+  "abilities": {
+    "normal": [
+      "Mummy"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Cofagrigus",
+        "method": "level_up",
+        "level": 34
+      },
+      {
+        "pokemon": "Runerigus",
+        "method": "take_damage"
+      }
+    ]
+  },
+  "forms": []
+}

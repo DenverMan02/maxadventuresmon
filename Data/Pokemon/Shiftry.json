@@ -1,0 +1,41 @@
+{
+  "nationaldex": 275,
+  "name": "Shiftry",
+  "generation": 3,
+  "growth_rate": "medium_slow",
+  "species": "Wicked Pokémon",
+  "types": [
+    "Grass",
+    "Dark"
+  ],
+  "height_m": 1.3,
+  "weight_kg": 59.6,
+  "base_stats": {
+    "hp": 90,
+    "attack": 100,
+    "defense": 60,
+    "special_attack": 90,
+    "special_defense": 60,
+    "speed": 80
+  },
+  "abilities": {
+    "normal": [
+      "Chlorophyll",
+      "Wind Rider"
+    ],
+    "hidden": [
+      "Pickpocket"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Nuzleaf",
+      "method": "use_item",
+      "item": "Leaf Stone"
+    },
+    "to": []
+  },
+  "forms": []
+}

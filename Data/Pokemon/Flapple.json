@@ -1,0 +1,41 @@
+{
+  "nationaldex": 841,
+  "name": "Flapple",
+  "generation": 8,
+  "growth_rate": "fluctuating",
+  "species": "Apple Wing Pokémon",
+  "types": [
+    "Grass",
+    "Dragon"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 1,
+  "base_stats": {
+    "hp": 70,
+    "attack": 110,
+    "defense": 80,
+    "special_attack": 95,
+    "special_defense": 60,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Ripen",
+      "Gluttony"
+    ],
+    "hidden": [
+      "Hustle"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Applin",
+      "method": "use_item",
+      "item": "Tart Apple"
+    },
+    "to": []
+  },
+  "forms": []
+}

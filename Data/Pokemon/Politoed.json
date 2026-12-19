@@ -1,0 +1,40 @@
+{
+  "nationaldex": 186,
+  "name": "Politoed",
+  "generation": 2,
+  "growth_rate": "medium_slow",
+  "species": "Frog Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 1.1,
+  "weight_kg": 33.9,
+  "base_stats": {
+    "hp": 90,
+    "attack": 75,
+    "defense": 75,
+    "special_attack": 90,
+    "special_defense": 100,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Water Absorb",
+      "Damp"
+    ],
+    "hidden": [
+      "Drizzle"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Poliwhirl",
+      "method": "trade",
+      "held_item": "King’s Rock"
+    },
+    "to": []
+  },
+  "forms": []
+}

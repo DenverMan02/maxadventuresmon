@@ -1,0 +1,42 @@
+{
+  "nationaldex": 88,
+  "name": "Grimer",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Sludge Pokémon",
+  "types": [
+    "Poison"
+  ],
+  "height_m": 0.9,
+  "weight_kg": 30,
+  "base_stats": {
+    "hp": 80,
+    "attack": 80,
+    "defense": 50,
+    "special_attack": 40,
+    "special_defense": 50,
+    "speed": 25
+  },
+  "abilities": {
+    "normal": [
+      "Stench",
+      "Sticky Hold"
+    ],
+    "hidden": [
+      "Poison Touch"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Muk",
+        "method": "level_up",
+        "level": 38
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,40 @@
+{
+  "nationaldex": 754,
+  "name": "Lurantis",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Bloom Sickle Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "height_m": 0.9,
+  "weight_kg": 18.5,
+  "base_stats": {
+    "hp": 70,
+    "attack": 105,
+    "defense": 90,
+    "special_attack": 80,
+    "special_defense": 90,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Leaf Guard"
+    ],
+    "hidden": [
+      "Contrary"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Fomantis",
+      "method": "level_up",
+      "level": 34,
+      "time_of_day": "day"
+    },
+    "to": []
+  },
+  "forms": []
+}

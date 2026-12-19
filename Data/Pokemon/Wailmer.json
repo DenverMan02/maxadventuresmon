@@ -1,0 +1,42 @@
+{
+  "nationaldex": 320,
+  "name": "Wailmer",
+  "generation": 3,
+  "growth_rate": "erratic",
+  "species": "Ball Whale Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 2,
+  "weight_kg": 130,
+  "base_stats": {
+    "hp": 130,
+    "attack": 70,
+    "defense": 35,
+    "special_attack": 70,
+    "special_defense": 35,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Water Veil",
+      "Oblivious"
+    ],
+    "hidden": [
+      "Pressure"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Wailord",
+        "method": "level_up",
+        "level": 40
+      }
+    ]
+  },
+  "forms": []
+}

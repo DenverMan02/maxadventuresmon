@@ -1,0 +1,39 @@
+{
+  "nationaldex": 671,
+  "name": "Florges",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Garden Pokémon",
+  "types": [
+    "Fairy"
+  ],
+  "height_m": 1.1,
+  "weight_kg": 10,
+  "base_stats": {
+    "hp": 78,
+    "attack": 65,
+    "defense": 68,
+    "special_attack": 112,
+    "special_defense": 154,
+    "speed": 75
+  },
+  "abilities": {
+    "normal": [
+      "Flower Veil"
+    ],
+    "hidden": [
+      "Symbiosis"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Floette",
+      "method": "use_item",
+      "item": "Shiny Stone"
+    },
+    "to": []
+  },
+  "forms": []
+}

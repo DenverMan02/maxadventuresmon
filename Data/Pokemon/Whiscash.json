@@ -1,0 +1,41 @@
+{
+  "nationaldex": 340,
+  "name": "Whiscash",
+  "generation": 3,
+  "growth_rate": "medium_fast",
+  "species": "Whiskers Pokémon",
+  "types": [
+    "Water",
+    "Ground"
+  ],
+  "height_m": 0.9,
+  "weight_kg": 23.6,
+  "base_stats": {
+    "hp": 110,
+    "attack": 78,
+    "defense": 73,
+    "special_attack": 76,
+    "special_defense": 71,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Oblivious",
+      "Anticipation"
+    ],
+    "hidden": [
+      "Hydration"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Barboach",
+      "method": "level_up",
+      "level": 30
+    },
+    "to": []
+  },
+  "forms": []
+}

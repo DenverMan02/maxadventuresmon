@@ -1,0 +1,40 @@
+{
+  "nationaldex": 257,
+  "name": "Blaziken",
+  "generation": 3,
+  "growth_rate": "medium_slow",
+  "species": "Blaze Pokémon",
+  "types": [
+    "Fire",
+    "Fighting"
+  ],
+  "height_m": 1.9,
+  "weight_kg": 52,
+  "base_stats": {
+    "hp": 80,
+    "attack": 120,
+    "defense": 70,
+    "special_attack": 110,
+    "special_defense": 70,
+    "speed": 80
+  },
+  "abilities": {
+    "normal": [
+      "Blaze"
+    ],
+    "hidden": [
+      "Speed Boost"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Combusken",
+      "method": "level_up",
+      "level": 36
+    },
+    "to": []
+  },
+  "forms": []
+}

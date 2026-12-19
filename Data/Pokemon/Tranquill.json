@@ -1,0 +1,47 @@
+{
+  "nationaldex": 520,
+  "name": "Tranquill",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Wild Pigeon Pokémon",
+  "types": [
+    "Normal",
+    "Flying"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 15,
+  "base_stats": {
+    "hp": 62,
+    "attack": 77,
+    "defense": 62,
+    "special_attack": 50,
+    "special_defense": 42,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Big Pecks",
+      "Super Luck"
+    ],
+    "hidden": [
+      "Rivalry"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Pidove",
+      "method": "level_up",
+      "level": 21
+    },
+    "to": [
+      {
+        "pokemon": "Unfezant",
+        "method": "level_up",
+        "level": 32
+      }
+    ]
+  },
+  "forms": []
+}

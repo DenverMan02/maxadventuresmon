@@ -1,0 +1,35 @@
+{
+  "nationaldex": 992,
+  "name": "Iron Hands",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Paradox Pokémon",
+  "types": [
+    "Fighting",
+    "Electric"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 380.7,
+  "base_stats": {
+    "hp": 154,
+    "attack": 140,
+    "defense": 108,
+    "special_attack": 50,
+    "special_defense": 68,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Quark Drive"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "paradox"
+}

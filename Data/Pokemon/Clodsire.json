@@ -1,0 +1,41 @@
+{
+  "nationaldex": 980,
+  "name": "Clodsire",
+  "generation": 9,
+  "growth_rate": "medium_fast",
+  "species": "Spiny Fish Pokémon",
+  "types": [
+    "Poison",
+    "Ground"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 223,
+  "base_stats": {
+    "hp": 130,
+    "attack": 75,
+    "defense": 60,
+    "special_attack": 45,
+    "special_defense": 100,
+    "speed": 20
+  },
+  "abilities": {
+    "normal": [
+      "Poison Point",
+      "Water Absorb"
+    ],
+    "hidden": [
+      "Unaware"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Wooper",
+      "method": "level_up",
+      "level": 20
+    },
+    "to": []
+  },
+  "forms": []
+}

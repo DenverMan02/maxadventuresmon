@@ -1,0 +1,42 @@
+{
+  "nationaldex": 333,
+  "name": "Swablu",
+  "generation": 3,
+  "growth_rate": "fluctuating",
+  "species": "Cotton Bird Pokémon",
+  "types": [
+    "Normal",
+    "Flying"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 1.2,
+  "base_stats": {
+    "hp": 45,
+    "attack": 40,
+    "defense": 60,
+    "special_attack": 40,
+    "special_defense": 75,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Natural Cure"
+    ],
+    "hidden": [
+      "Cloud Nine"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Altaria",
+        "method": "level_up",
+        "level": 35
+      }
+    ]
+  },
+  "forms": []
+}

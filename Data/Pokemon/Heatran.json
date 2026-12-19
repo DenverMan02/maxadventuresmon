@@ -1,0 +1,37 @@
+{
+  "nationaldex": 485,
+  "name": "Heatran",
+  "generation": 4,
+  "growth_rate": "slow",
+  "species": "Lava Dome Pokémon",
+  "types": [
+    "Fire",
+    "Steel"
+  ],
+  "height_m": 1.7,
+  "weight_kg": 430,
+  "base_stats": {
+    "hp": 91,
+    "attack": 90,
+    "defense": 106,
+    "special_attack": 130,
+    "special_defense": 106,
+    "speed": 77
+  },
+  "abilities": {
+    "normal": [
+      "Flash Fire"
+    ],
+    "hidden": [
+      "Flame Body"
+    ]
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

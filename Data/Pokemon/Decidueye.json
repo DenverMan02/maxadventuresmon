@@ -1,0 +1,40 @@
+{
+  "nationaldex": 724,
+  "name": "Decidueye",
+  "generation": 7,
+  "growth_rate": "medium_slow",
+  "species": "Arrow Quill Pokémon",
+  "types": [
+    "Grass",
+    "Ghost"
+  ],
+  "height_m": 1.6,
+  "weight_kg": 36.6,
+  "base_stats": {
+    "hp": 78,
+    "attack": 107,
+    "defense": 75,
+    "special_attack": 100,
+    "special_defense": 100,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Overgrow"
+    ],
+    "hidden": [
+      "Long Reach"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Dartrix",
+      "method": "level_up",
+      "level": 34
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,40 @@
+{
+  "nationaldex": 979,
+  "name": "Annihilape",
+  "generation": 9,
+  "growth_rate": "medium_fast",
+  "species": "Rage Monkey Pokémon",
+  "types": [
+    "Fighting",
+    "Ghost"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 56,
+  "base_stats": {
+    "hp": 110,
+    "attack": 115,
+    "defense": 80,
+    "special_attack": 50,
+    "special_defense": 90,
+    "speed": 90
+  },
+  "abilities": {
+    "normal": [
+      "Vital Spirit",
+      "Inner Focus"
+    ],
+    "hidden": [
+      "Defiant"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Primeape",
+      "method": "use_move"
+    },
+    "to": []
+  },
+  "forms": []
+}

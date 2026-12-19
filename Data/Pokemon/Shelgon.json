@@ -1,0 +1,45 @@
+{
+  "nationaldex": 372,
+  "name": "Shelgon",
+  "generation": 3,
+  "growth_rate": "slow",
+  "species": "Endurance Pokémon",
+  "types": [
+    "Dragon"
+  ],
+  "height_m": 1.1,
+  "weight_kg": 110.5,
+  "base_stats": {
+    "hp": 65,
+    "attack": 95,
+    "defense": 100,
+    "special_attack": 60,
+    "special_defense": 50,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Rock Head"
+    ],
+    "hidden": [
+      "Overcoat"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Bagon",
+      "method": "level_up",
+      "level": 30
+    },
+    "to": [
+      {
+        "pokemon": "Salamence",
+        "method": "level_up",
+        "level": 50
+      }
+    ]
+  },
+  "forms": []
+}

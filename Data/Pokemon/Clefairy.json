@@ -1,0 +1,46 @@
+{
+  "nationaldex": 35,
+  "name": "Clefairy",
+  "generation": 1,
+  "growth_rate": "fast",
+  "species": "Fairy Pokémon",
+  "types": [
+    "Fairy"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 7.5,
+  "base_stats": {
+    "hp": 70,
+    "attack": 45,
+    "defense": 48,
+    "special_attack": 60,
+    "special_defense": 65,
+    "speed": 35
+  },
+  "abilities": {
+    "normal": [
+      "Cute Charm",
+      "Magic Guard"
+    ],
+    "hidden": [
+      "Friend Guard"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Cleffa",
+      "method": "level_up",
+      "happiness": 160
+    },
+    "to": [
+      {
+        "pokemon": "Clefable",
+        "method": "use_item",
+        "item": "Moon Stone"
+      }
+    ]
+  },
+  "forms": []
+}

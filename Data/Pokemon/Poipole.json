@@ -1,0 +1,39 @@
+{
+  "nationaldex": 803,
+  "name": "Poipole",
+  "generation": 7,
+  "growth_rate": "slow",
+  "species": "Poison Pin Pokémon",
+  "types": [
+    "Poison"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 1.8,
+  "base_stats": {
+    "hp": 67,
+    "attack": 73,
+    "defense": 67,
+    "special_attack": 73,
+    "special_defense": 67,
+    "speed": 73
+  },
+  "abilities": {
+    "normal": [
+      "Beast Boost"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Naganadel",
+        "method": "level_up"
+      }
+    ]
+  },
+  "forms": [],
+  "base_exp_class": "ultra_beast"
+}

@@ -1,0 +1,40 @@
+{
+  "nationaldex": 943,
+  "name": "Mabosstiff",
+  "generation": 9,
+  "growth_rate": "medium_slow",
+  "species": "Boss Pokémon",
+  "types": [
+    "Dark"
+  ],
+  "height_m": 1.1,
+  "weight_kg": 61,
+  "base_stats": {
+    "hp": 80,
+    "attack": 120,
+    "defense": 90,
+    "special_attack": 60,
+    "special_defense": 70,
+    "speed": 85
+  },
+  "abilities": {
+    "normal": [
+      "Intimidate",
+      "Guard Dog"
+    ],
+    "hidden": [
+      "Stakeout"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Maschiff",
+      "method": "level_up",
+      "level": 30
+    },
+    "to": []
+  },
+  "forms": []
+}

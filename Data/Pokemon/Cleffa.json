@@ -1,0 +1,42 @@
+{
+  "nationaldex": 173,
+  "name": "Cleffa",
+  "generation": 2,
+  "growth_rate": "fast",
+  "species": "Star Shape Pokémon",
+  "types": [
+    "Fairy"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 3,
+  "base_stats": {
+    "hp": 50,
+    "attack": 25,
+    "defense": 28,
+    "special_attack": 45,
+    "special_defense": 55,
+    "speed": 15
+  },
+  "abilities": {
+    "normal": [
+      "Cute Charm",
+      "Magic Guard"
+    ],
+    "hidden": [
+      "Friend Guard"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Clefairy",
+        "method": "level_up",
+        "happiness": 160
+      }
+    ]
+  },
+  "forms": []
+}

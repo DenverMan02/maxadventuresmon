@@ -1,0 +1,35 @@
+{
+  "nationaldex": 991,
+  "name": "Iron Bundle",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Paradox Pokémon",
+  "types": [
+    "Ice",
+    "Water"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 11,
+  "base_stats": {
+    "hp": 56,
+    "attack": 80,
+    "defense": 114,
+    "special_attack": 124,
+    "special_defense": 60,
+    "speed": 136
+  },
+  "abilities": {
+    "normal": [
+      "Quark Drive"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "paradox"
+}

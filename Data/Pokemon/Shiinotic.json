@@ -1,0 +1,41 @@
+{
+  "nationaldex": 756,
+  "name": "Shiinotic",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Illuminating Pokémon",
+  "types": [
+    "Grass",
+    "Fairy"
+  ],
+  "height_m": 1,
+  "weight_kg": 11.5,
+  "base_stats": {
+    "hp": 60,
+    "attack": 45,
+    "defense": 80,
+    "special_attack": 90,
+    "special_defense": 100,
+    "speed": 30
+  },
+  "abilities": {
+    "normal": [
+      "Illuminate",
+      "Effect Spore"
+    ],
+    "hidden": [
+      "Rain Dish"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Morelull",
+      "method": "level_up",
+      "level": 24
+    },
+    "to": []
+  },
+  "forms": []
+}

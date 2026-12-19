@@ -1,0 +1,41 @@
+{
+  "nationaldex": 919,
+  "name": "Nymble",
+  "generation": 9,
+  "growth_rate": "medium_fast",
+  "species": "Grasshopper Pokémon",
+  "types": [
+    "Bug"
+  ],
+  "height_m": 0.2,
+  "weight_kg": 1,
+  "base_stats": {
+    "hp": 33,
+    "attack": 46,
+    "defense": 40,
+    "special_attack": 21,
+    "special_defense": 25,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Swarm"
+    ],
+    "hidden": [
+      "Tinted Lens"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Lokix",
+        "method": "level_up",
+        "level": 24
+      }
+    ]
+  },
+  "forms": []
+}

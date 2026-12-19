@@ -1,0 +1,47 @@
+{
+  "nationaldex": 608,
+  "name": "Lampent",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Lamp Pokémon",
+  "types": [
+    "Ghost",
+    "Fire"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 13,
+  "base_stats": {
+    "hp": 60,
+    "attack": 40,
+    "defense": 60,
+    "special_attack": 95,
+    "special_defense": 60,
+    "speed": 55
+  },
+  "abilities": {
+    "normal": [
+      "Flash Fire",
+      "Flame Body"
+    ],
+    "hidden": [
+      "Infiltrator"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Litwick",
+      "method": "level_up",
+      "level": 41
+    },
+    "to": [
+      {
+        "pokemon": "Chandelure",
+        "method": "use_item",
+        "item": "Dusk Stone"
+      }
+    ]
+  },
+  "forms": []
+}

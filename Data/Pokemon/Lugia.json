@@ -1,0 +1,37 @@
+{
+  "nationaldex": 249,
+  "name": "Lugia",
+  "generation": 2,
+  "growth_rate": "slow",
+  "species": "Diving Pokémon",
+  "types": [
+    "Psychic",
+    "Flying"
+  ],
+  "height_m": 5.2,
+  "weight_kg": 216,
+  "base_stats": {
+    "hp": 106,
+    "attack": 90,
+    "defense": 130,
+    "special_attack": 90,
+    "special_defense": 154,
+    "speed": 110
+  },
+  "abilities": {
+    "normal": [
+      "Pressure"
+    ],
+    "hidden": [
+      "Multiscale"
+    ]
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

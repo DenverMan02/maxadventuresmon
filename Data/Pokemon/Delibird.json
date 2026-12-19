@@ -1,0 +1,37 @@
+{
+  "nationaldex": 225,
+  "name": "Delibird",
+  "generation": 2,
+  "growth_rate": "fast",
+  "species": "Delivery Pokémon",
+  "types": [
+    "Ice",
+    "Flying"
+  ],
+  "height_m": 0.9,
+  "weight_kg": 16,
+  "base_stats": {
+    "hp": 45,
+    "attack": 55,
+    "defense": 45,
+    "special_attack": 65,
+    "special_defense": 45,
+    "speed": 75
+  },
+  "abilities": {
+    "normal": [
+      "Vital Spirit",
+      "Hustle"
+    ],
+    "hidden": [
+      "Insomnia"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

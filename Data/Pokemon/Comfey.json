@@ -1,0 +1,36 @@
+{
+  "nationaldex": 764,
+  "name": "Comfey",
+  "generation": 7,
+  "growth_rate": "fast",
+  "species": "Posy Picker Pokémon",
+  "types": [
+    "Fairy"
+  ],
+  "height_m": 0.1,
+  "weight_kg": 0.3,
+  "base_stats": {
+    "hp": 51,
+    "attack": 52,
+    "defense": 90,
+    "special_attack": 82,
+    "special_defense": 110,
+    "speed": 100
+  },
+  "abilities": {
+    "normal": [
+      "Flower Veil",
+      "Triage"
+    ],
+    "hidden": [
+      "Natural Cure"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

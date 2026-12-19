@@ -1,0 +1,40 @@
+{
+  "nationaldex": 354,
+  "name": "Banette",
+  "generation": 3,
+  "growth_rate": "fast",
+  "species": "Marionette Pokémon",
+  "types": [
+    "Ghost"
+  ],
+  "height_m": 1.1,
+  "weight_kg": 12.5,
+  "base_stats": {
+    "hp": 64,
+    "attack": 115,
+    "defense": 65,
+    "special_attack": 83,
+    "special_defense": 63,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Insomnia",
+      "Frisk"
+    ],
+    "hidden": [
+      "Cursed Body"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Shuppet",
+      "method": "level_up",
+      "level": 37
+    },
+    "to": []
+  },
+  "forms": []
+}

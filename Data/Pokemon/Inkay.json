@@ -1,0 +1,44 @@
+{
+  "nationaldex": 686,
+  "name": "Inkay",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Revolving Pokémon",
+  "types": [
+    "Dark",
+    "Psychic"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 3.5,
+  "base_stats": {
+    "hp": 53,
+    "attack": 54,
+    "defense": 53,
+    "special_attack": 37,
+    "special_defense": 46,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Contrary",
+      "Suction Cups"
+    ],
+    "hidden": [
+      "Infiltrator"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Malamar",
+        "method": "level_up",
+        "level": 30,
+        "turn_upside_down": true
+      }
+    ]
+  },
+  "forms": []
+}

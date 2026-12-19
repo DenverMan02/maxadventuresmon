@@ -1,0 +1,35 @@
+{
+  "nationaldex": 986,
+  "name": "Brute Bonnet",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Paradox Pokémon",
+  "types": [
+    "Grass",
+    "Dark"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 21,
+  "base_stats": {
+    "hp": 111,
+    "attack": 127,
+    "defense": 99,
+    "special_attack": 79,
+    "special_defense": 99,
+    "speed": 55
+  },
+  "abilities": {
+    "normal": [
+      "Protosynthesis"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "paradox"
+}

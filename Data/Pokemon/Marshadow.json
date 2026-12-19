@@ -1,0 +1,35 @@
+{
+  "nationaldex": 802,
+  "name": "Marshadow",
+  "generation": 7,
+  "growth_rate": "slow",
+  "species": "Gloomdweller Pokémon",
+  "types": [
+    "Fighting",
+    "Ghost"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 22.2,
+  "base_stats": {
+    "hp": 90,
+    "attack": 125,
+    "defense": 80,
+    "special_attack": 90,
+    "special_defense": 90,
+    "speed": 125
+  },
+  "abilities": {
+    "normal": [
+      "Technician"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": true,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "mythical"
+}

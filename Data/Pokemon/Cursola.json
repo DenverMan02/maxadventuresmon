@@ -1,0 +1,39 @@
+{
+  "nationaldex": 864,
+  "name": "Cursola",
+  "generation": 8,
+  "growth_rate": "fast",
+  "species": "Coral Pokémon",
+  "types": [
+    "Ghost"
+  ],
+  "height_m": 1,
+  "weight_kg": 0.4,
+  "base_stats": {
+    "hp": 60,
+    "attack": 95,
+    "defense": 50,
+    "special_attack": 145,
+    "special_defense": 130,
+    "speed": 30
+  },
+  "abilities": {
+    "normal": [
+      "Weak Armor"
+    ],
+    "hidden": [
+      "Perish Body"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Corsola",
+      "method": "level_up",
+      "level": 38
+    },
+    "to": []
+  },
+  "forms": []
+}

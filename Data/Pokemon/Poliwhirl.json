@@ -1,0 +1,51 @@
+{
+  "nationaldex": 61,
+  "name": "Poliwhirl",
+  "generation": 1,
+  "growth_rate": "medium_slow",
+  "species": "Tadpole Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 1,
+  "weight_kg": 20,
+  "base_stats": {
+    "hp": 65,
+    "attack": 65,
+    "defense": 65,
+    "special_attack": 50,
+    "special_defense": 50,
+    "speed": 90
+  },
+  "abilities": {
+    "normal": [
+      "Water Absorb",
+      "Damp"
+    ],
+    "hidden": [
+      "Swift Swim"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Poliwag",
+      "method": "level_up",
+      "level": 25
+    },
+    "to": [
+      {
+        "pokemon": "Poliwrath",
+        "method": "use_item",
+        "item": "Water Stone"
+      },
+      {
+        "pokemon": "Politoed",
+        "method": "trade",
+        "held_item": "King’s Rock"
+      }
+    ]
+  },
+  "forms": []
+}

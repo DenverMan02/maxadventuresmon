@@ -1,0 +1,41 @@
+{
+  "nationaldex": 106,
+  "name": "Hitmonlee",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Kicking Pokémon",
+  "types": [
+    "Fighting"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 49.8,
+  "base_stats": {
+    "hp": 50,
+    "attack": 120,
+    "defense": 53,
+    "special_attack": 35,
+    "special_defense": 110,
+    "speed": 87
+  },
+  "abilities": {
+    "normal": [
+      "Limber",
+      "Reckless"
+    ],
+    "hidden": [
+      "Unburden"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Tyrogue",
+      "method": "level_up",
+      "level": 20,
+      "relative_physical_stats": 1
+    },
+    "to": []
+  },
+  "forms": []
+}

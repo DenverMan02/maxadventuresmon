@@ -1,0 +1,41 @@
+{
+  "nationaldex": 743,
+  "name": "Ribombee",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Bee Fly Pokémon",
+  "types": [
+    "Bug",
+    "Fairy"
+  ],
+  "height_m": 0.2,
+  "weight_kg": 0.5,
+  "base_stats": {
+    "hp": 60,
+    "attack": 55,
+    "defense": 60,
+    "special_attack": 95,
+    "special_defense": 70,
+    "speed": 124
+  },
+  "abilities": {
+    "normal": [
+      "Honey Gather",
+      "Shield Dust"
+    ],
+    "hidden": [
+      "Sweet Veil"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Cutiefly",
+      "method": "level_up",
+      "level": 25
+    },
+    "to": []
+  },
+  "forms": []
+}

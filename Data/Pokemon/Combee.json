@@ -1,0 +1,42 @@
+{
+  "nationaldex": 415,
+  "name": "Combee",
+  "generation": 4,
+  "growth_rate": "medium_slow",
+  "species": "Tiny Bee Pokémon",
+  "types": [
+    "Bug",
+    "Flying"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 5.5,
+  "base_stats": {
+    "hp": 30,
+    "attack": 30,
+    "defense": 42,
+    "special_attack": 30,
+    "special_defense": 42,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Honey Gather"
+    ],
+    "hidden": [
+      "Hustle"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Vespiquen",
+        "method": "level_up",
+        "level": 21
+      }
+    ]
+  },
+  "forms": []
+}

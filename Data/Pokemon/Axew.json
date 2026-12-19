@@ -1,0 +1,42 @@
+{
+  "nationaldex": 610,
+  "name": "Axew",
+  "generation": 5,
+  "growth_rate": "slow",
+  "species": "Tusk Pokémon",
+  "types": [
+    "Dragon"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 18,
+  "base_stats": {
+    "hp": 46,
+    "attack": 87,
+    "defense": 60,
+    "special_attack": 30,
+    "special_defense": 40,
+    "speed": 57
+  },
+  "abilities": {
+    "normal": [
+      "Rivalry",
+      "Mold Breaker"
+    ],
+    "hidden": [
+      "Unnerve"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Fraxure",
+        "method": "level_up",
+        "level": 38
+      }
+    ]
+  },
+  "forms": []
+}

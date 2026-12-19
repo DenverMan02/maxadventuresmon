@@ -1,0 +1,37 @@
+{
+  "nationaldex": 809,
+  "name": "Melmetal",
+  "generation": 7,
+  "growth_rate": "slow",
+  "species": "Hex Nut Pokémon",
+  "types": [
+    "Steel"
+  ],
+  "height_m": 2.5,
+  "weight_kg": 800,
+  "base_stats": {
+    "hp": 135,
+    "attack": 143,
+    "defense": 143,
+    "special_attack": 80,
+    "special_defense": 65,
+    "speed": 34
+  },
+  "abilities": {
+    "normal": [
+      "Iron Fist"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": true,
+  "evolutions": {
+    "from": {
+      "pokemon": "Meltan",
+      "method": "meltan_candies"
+    },
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "mythical"
+}

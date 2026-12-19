@@ -1,0 +1,40 @@
+{
+  "nationaldex": 105,
+  "name": "Marowak",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Bone Keeper Pokémon",
+  "types": [
+    "Ground"
+  ],
+  "height_m": 1,
+  "weight_kg": 45,
+  "base_stats": {
+    "hp": 60,
+    "attack": 80,
+    "defense": 110,
+    "special_attack": 50,
+    "special_defense": 80,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Rock Head",
+      "Lightning Rod"
+    ],
+    "hidden": [
+      "Battle Armor"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Cubone",
+      "method": "level_up",
+      "level": 28
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,38 @@
+{
+  "nationaldex": 635,
+  "name": "Hydreigon",
+  "generation": 5,
+  "growth_rate": "slow",
+  "species": "Brutal Pokémon",
+  "types": [
+    "Dark",
+    "Dragon"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 160,
+  "base_stats": {
+    "hp": 92,
+    "attack": 105,
+    "defense": 90,
+    "special_attack": 125,
+    "special_defense": 90,
+    "speed": 98
+  },
+  "abilities": {
+    "normal": [
+      "Levitate"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Zweilous",
+      "method": "level_up",
+      "level": 64
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,41 @@
+{
+  "nationaldex": 49,
+  "name": "Venomoth",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Poison Moth Pokémon",
+  "types": [
+    "Bug",
+    "Poison"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 12.5,
+  "base_stats": {
+    "hp": 70,
+    "attack": 65,
+    "defense": 60,
+    "special_attack": 90,
+    "special_defense": 75,
+    "speed": 90
+  },
+  "abilities": {
+    "normal": [
+      "Shield Dust",
+      "Tinted Lens"
+    ],
+    "hidden": [
+      "Wonder Skin"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Venonat",
+      "method": "level_up",
+      "level": 31
+    },
+    "to": []
+  },
+  "forms": []
+}

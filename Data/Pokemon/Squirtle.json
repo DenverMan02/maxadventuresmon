@@ -1,6 +1,7 @@
 {
   "nationaldex": 7,
   "name": "Squirtle",
+  "generation": 1,
   "growth_rate": "medium_slow",
   "species": "Tiny Turtle Pokémon",
   "types": [
@@ -24,6 +25,8 @@
       "Rain Dish"
     ]
   },
+  "is_legendary": false,
+  "is_mythical": false,
   "evolutions": {
     "from": null,
     "to": [
@@ -34,19 +37,5 @@
       }
     ]
   },
-  "starting_moves": [
-    "Tackle",
-    "TailWhip"
-  ],
-  "level_up_moves": [
-    {
-      "level": 7,
-      "move": "WaterGun"
-    },
-    {
-      "level": 8,
-      "move": "Bite"
-    }
-  ],
   "forms": []
 }

@@ -1,0 +1,42 @@
+{
+  "nationaldex": 782,
+  "name": "Jangmo-o",
+  "generation": 7,
+  "growth_rate": "slow",
+  "species": "Scaly Pokémon",
+  "types": [
+    "Dragon"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 29.7,
+  "base_stats": {
+    "hp": 45,
+    "attack": 55,
+    "defense": 65,
+    "special_attack": 45,
+    "special_defense": 45,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Bulletproof",
+      "Soundproof"
+    ],
+    "hidden": [
+      "Overcoat"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "HakamoO",
+        "method": "level_up",
+        "level": 35
+      }
+    ]
+  },
+  "forms": []
+}

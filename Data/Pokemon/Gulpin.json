@@ -1,0 +1,42 @@
+{
+  "nationaldex": 316,
+  "name": "Gulpin",
+  "generation": 3,
+  "growth_rate": "erratic",
+  "species": "Stomach Pokémon",
+  "types": [
+    "Poison"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 10.3,
+  "base_stats": {
+    "hp": 70,
+    "attack": 43,
+    "defense": 53,
+    "special_attack": 43,
+    "special_defense": 53,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Liquid Ooze",
+      "Sticky Hold"
+    ],
+    "hidden": [
+      "Gluttony"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Swalot",
+        "method": "level_up",
+        "level": 26
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,41 @@
+{
+  "nationaldex": 190,
+  "name": "Aipom",
+  "generation": 2,
+  "growth_rate": "fast",
+  "species": "Long Tail Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 11.5,
+  "base_stats": {
+    "hp": 55,
+    "attack": 70,
+    "defense": 55,
+    "special_attack": 40,
+    "special_defense": 55,
+    "speed": 85
+  },
+  "abilities": {
+    "normal": [
+      "Run Away",
+      "Pickup"
+    ],
+    "hidden": [
+      "Skill Link"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Ambipom",
+        "method": "level_up"
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,40 @@
+{
+  "nationaldex": 395,
+  "name": "Empoleon",
+  "generation": 4,
+  "growth_rate": "medium_slow",
+  "species": "Emperor Pokémon",
+  "types": [
+    "Water",
+    "Steel"
+  ],
+  "height_m": 1.7,
+  "weight_kg": 84.5,
+  "base_stats": {
+    "hp": 84,
+    "attack": 86,
+    "defense": 88,
+    "special_attack": 111,
+    "special_defense": 101,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Torrent"
+    ],
+    "hidden": [
+      "Competitive"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Prinplup",
+      "method": "level_up",
+      "level": 36
+    },
+    "to": []
+  },
+  "forms": []
+}

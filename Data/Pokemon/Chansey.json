@@ -1,0 +1,47 @@
+{
+  "nationaldex": 113,
+  "name": "Chansey",
+  "generation": 1,
+  "growth_rate": "fast",
+  "species": "Egg Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 1.1,
+  "weight_kg": 34.6,
+  "base_stats": {
+    "hp": 250,
+    "attack": 5,
+    "defense": 5,
+    "special_attack": 35,
+    "special_defense": 105,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Natural Cure",
+      "Serene Grace"
+    ],
+    "hidden": [
+      "Healer"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Happiny",
+      "method": "level_up",
+      "held_item": "Oval Stone",
+      "time_of_day": "day"
+    },
+    "to": [
+      {
+        "pokemon": "Blissey",
+        "method": "level_up",
+        "happiness": 160
+      }
+    ]
+  },
+  "forms": []
+}

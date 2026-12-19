@@ -1,0 +1,37 @@
+{
+  "nationaldex": 787,
+  "name": "Tapu Bulu",
+  "generation": 7,
+  "growth_rate": "slow",
+  "species": "Land Spirit Pokémon",
+  "types": [
+    "Grass",
+    "Fairy"
+  ],
+  "height_m": 1.9,
+  "weight_kg": 45.5,
+  "base_stats": {
+    "hp": 70,
+    "attack": 130,
+    "defense": 115,
+    "special_attack": 85,
+    "special_defense": 95,
+    "speed": 75
+  },
+  "abilities": {
+    "normal": [
+      "Grassy Surge"
+    ],
+    "hidden": [
+      "Telepathy"
+    ]
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

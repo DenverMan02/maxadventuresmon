@@ -1,0 +1,42 @@
+{
+  "nationaldex": 90,
+  "name": "Shellder",
+  "generation": 1,
+  "growth_rate": "slow",
+  "species": "Bivalve Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 4,
+  "base_stats": {
+    "hp": 30,
+    "attack": 65,
+    "defense": 100,
+    "special_attack": 45,
+    "special_defense": 25,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Shell Armor",
+      "Skill Link"
+    ],
+    "hidden": [
+      "Overcoat"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Cloyster",
+        "method": "use_item",
+        "item": "Water Stone"
+      }
+    ]
+  },
+  "forms": []
+}

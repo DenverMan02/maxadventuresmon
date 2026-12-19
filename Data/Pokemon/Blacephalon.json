@@ -1,0 +1,35 @@
+{
+  "nationaldex": 806,
+  "name": "Blacephalon",
+  "generation": 7,
+  "growth_rate": "slow",
+  "species": "Fireworks Pokémon",
+  "types": [
+    "Fire",
+    "Ghost"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 13,
+  "base_stats": {
+    "hp": 53,
+    "attack": 127,
+    "defense": 53,
+    "special_attack": 151,
+    "special_defense": 79,
+    "speed": 107
+  },
+  "abilities": {
+    "normal": [
+      "Beast Boost"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "ultra_beast"
+}

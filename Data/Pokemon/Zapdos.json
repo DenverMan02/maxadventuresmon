@@ -1,0 +1,37 @@
+{
+  "nationaldex": 145,
+  "name": "Zapdos",
+  "generation": 1,
+  "growth_rate": "slow",
+  "species": "Electric Pokémon",
+  "types": [
+    "Electric",
+    "Flying"
+  ],
+  "height_m": 1.6,
+  "weight_kg": 52.6,
+  "base_stats": {
+    "hp": 90,
+    "attack": 90,
+    "defense": 85,
+    "special_attack": 125,
+    "special_defense": 90,
+    "speed": 100
+  },
+  "abilities": {
+    "normal": [
+      "Pressure"
+    ],
+    "hidden": [
+      "Static"
+    ]
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

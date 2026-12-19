@@ -1,0 +1,41 @@
+{
+  "nationaldex": 286,
+  "name": "Breloom",
+  "generation": 3,
+  "growth_rate": "erratic",
+  "species": "Mushroom Pokémon",
+  "types": [
+    "Grass",
+    "Fighting"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 39.2,
+  "base_stats": {
+    "hp": 60,
+    "attack": 130,
+    "defense": 80,
+    "special_attack": 60,
+    "special_defense": 60,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Effect Spore",
+      "Poison Heal"
+    ],
+    "hidden": [
+      "Technician"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Shroomish",
+      "method": "level_up",
+      "level": 23
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,41 @@
+{
+  "nationaldex": 656,
+  "name": "Froakie",
+  "generation": 6,
+  "growth_rate": "medium_slow",
+  "species": "Bubble Frog Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 7,
+  "base_stats": {
+    "hp": 41,
+    "attack": 56,
+    "defense": 40,
+    "special_attack": 62,
+    "special_defense": 44,
+    "speed": 71
+  },
+  "abilities": {
+    "normal": [
+      "Torrent"
+    ],
+    "hidden": [
+      "Protean"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Frogadier",
+        "method": "level_up",
+        "level": 16
+      }
+    ]
+  },
+  "forms": []
+}

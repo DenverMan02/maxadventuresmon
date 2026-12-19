@@ -1,0 +1,45 @@
+{
+  "nationaldex": 148,
+  "name": "Dragonair",
+  "generation": 1,
+  "growth_rate": "slow",
+  "species": "Dragon Pokémon",
+  "types": [
+    "Dragon"
+  ],
+  "height_m": 4,
+  "weight_kg": 16.5,
+  "base_stats": {
+    "hp": 61,
+    "attack": 84,
+    "defense": 65,
+    "special_attack": 70,
+    "special_defense": 70,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Shed Skin"
+    ],
+    "hidden": [
+      "Marvel Scale"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Dratini",
+      "method": "level_up",
+      "level": 30
+    },
+    "to": [
+      {
+        "pokemon": "Dragonite",
+        "method": "level_up",
+        "level": 55
+      }
+    ]
+  },
+  "forms": []
+}

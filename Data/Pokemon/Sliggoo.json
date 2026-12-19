@@ -1,0 +1,47 @@
+{
+  "nationaldex": 705,
+  "name": "Sliggoo",
+  "generation": 6,
+  "growth_rate": "slow",
+  "species": "Soft Tissue Pokémon",
+  "types": [
+    "Dragon"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 17.5,
+  "base_stats": {
+    "hp": 68,
+    "attack": 75,
+    "defense": 53,
+    "special_attack": 83,
+    "special_defense": 113,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Sap Sipper",
+      "Hydration"
+    ],
+    "hidden": [
+      "Gooey"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Goomy",
+      "method": "level_up",
+      "level": 40
+    },
+    "to": [
+      {
+        "pokemon": "Goodra",
+        "method": "level_up",
+        "level": 50,
+        "needs_overworld_rain": true
+      }
+    ]
+  },
+  "forms": []
+}

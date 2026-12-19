@@ -1,0 +1,42 @@
+{
+  "nationaldex": 21,
+  "name": "Spearow",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Tiny Bird Pokémon",
+  "types": [
+    "Normal",
+    "Flying"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 2,
+  "base_stats": {
+    "hp": 40,
+    "attack": 60,
+    "defense": 30,
+    "special_attack": 31,
+    "special_defense": 31,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Keen Eye"
+    ],
+    "hidden": [
+      "Sniper"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Fearow",
+        "method": "level_up",
+        "level": 20
+      }
+    ]
+  },
+  "forms": []
+}

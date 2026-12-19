@@ -1,0 +1,41 @@
+{
+  "nationaldex": 171,
+  "name": "Lanturn",
+  "generation": 2,
+  "growth_rate": "slow",
+  "species": "Light Pokémon",
+  "types": [
+    "Water",
+    "Electric"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 22.5,
+  "base_stats": {
+    "hp": 125,
+    "attack": 58,
+    "defense": 58,
+    "special_attack": 76,
+    "special_defense": 76,
+    "speed": 67
+  },
+  "abilities": {
+    "normal": [
+      "Volt Absorb",
+      "Illuminate"
+    ],
+    "hidden": [
+      "Water Absorb"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Chinchou",
+      "method": "level_up",
+      "level": 27
+    },
+    "to": []
+  },
+  "forms": []
+}

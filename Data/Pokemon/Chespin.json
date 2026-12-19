@@ -1,0 +1,41 @@
+{
+  "nationaldex": 650,
+  "name": "Chespin",
+  "generation": 6,
+  "growth_rate": "medium_slow",
+  "species": "Spiny Nut Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 9,
+  "base_stats": {
+    "hp": 56,
+    "attack": 61,
+    "defense": 65,
+    "special_attack": 48,
+    "special_defense": 45,
+    "speed": 38
+  },
+  "abilities": {
+    "normal": [
+      "Overgrow"
+    ],
+    "hidden": [
+      "Bulletproof"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Quilladin",
+        "method": "level_up",
+        "level": 16
+      }
+    ]
+  },
+  "forms": []
+}

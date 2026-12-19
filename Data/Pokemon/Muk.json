@@ -1,0 +1,40 @@
+{
+  "nationaldex": 89,
+  "name": "Muk",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Sludge Pokémon",
+  "types": [
+    "Poison"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 30,
+  "base_stats": {
+    "hp": 105,
+    "attack": 105,
+    "defense": 75,
+    "special_attack": 65,
+    "special_defense": 100,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Stench",
+      "Sticky Hold"
+    ],
+    "hidden": [
+      "Poison Touch"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Grimer",
+      "method": "level_up",
+      "level": 38
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,36 @@
+{
+  "nationaldex": 243,
+  "name": "Raikou",
+  "generation": 2,
+  "growth_rate": "slow",
+  "species": "Thunder Pokémon",
+  "types": [
+    "Electric"
+  ],
+  "height_m": 1.9,
+  "weight_kg": 178,
+  "base_stats": {
+    "hp": 90,
+    "attack": 85,
+    "defense": 75,
+    "special_attack": 115,
+    "special_defense": 100,
+    "speed": 115
+  },
+  "abilities": {
+    "normal": [
+      "Pressure"
+    ],
+    "hidden": [
+      "Inner Focus"
+    ]
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

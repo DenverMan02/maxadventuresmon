@@ -1,0 +1,42 @@
+{
+  "nationaldex": 677,
+  "name": "Espurr",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Restraint Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 3.5,
+  "base_stats": {
+    "hp": 62,
+    "attack": 48,
+    "defense": 54,
+    "special_attack": 63,
+    "special_defense": 60,
+    "speed": 68
+  },
+  "abilities": {
+    "normal": [
+      "Keen Eye",
+      "Infiltrator"
+    ],
+    "hidden": [
+      "Own Tempo"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Meowstic",
+        "method": "level_up",
+        "level": 25
+      }
+    ]
+  },
+  "forms": []
+}

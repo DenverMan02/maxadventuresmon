@@ -1,0 +1,47 @@
+{
+  "nationaldex": 39,
+  "name": "Jigglypuff",
+  "generation": 1,
+  "growth_rate": "fast",
+  "species": "Balloon Pokémon",
+  "types": [
+    "Normal",
+    "Fairy"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 5.5,
+  "base_stats": {
+    "hp": 115,
+    "attack": 45,
+    "defense": 20,
+    "special_attack": 45,
+    "special_defense": 25,
+    "speed": 20
+  },
+  "abilities": {
+    "normal": [
+      "Cute Charm",
+      "Competitive"
+    ],
+    "hidden": [
+      "Friend Guard"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Igglybuff",
+      "method": "level_up",
+      "happiness": 160
+    },
+    "to": [
+      {
+        "pokemon": "Wigglytuff",
+        "method": "use_item",
+        "item": "Moon Stone"
+      }
+    ]
+  },
+  "forms": []
+}

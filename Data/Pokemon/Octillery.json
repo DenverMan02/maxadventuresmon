@@ -1,0 +1,40 @@
+{
+  "nationaldex": 224,
+  "name": "Octillery",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Jet Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 0.9,
+  "weight_kg": 28.5,
+  "base_stats": {
+    "hp": 75,
+    "attack": 105,
+    "defense": 75,
+    "special_attack": 105,
+    "special_defense": 75,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Suction Cups",
+      "Sniper"
+    ],
+    "hidden": [
+      "Moody"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Remoraid",
+      "method": "level_up",
+      "level": 25
+    },
+    "to": []
+  },
+  "forms": []
+}

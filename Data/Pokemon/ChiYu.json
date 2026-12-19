@@ -1,0 +1,35 @@
+{
+  "nationaldex": 1004,
+  "name": "Chi-Yu",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Ruinous Pokémon",
+  "types": [
+    "Dark",
+    "Fire"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 4.9,
+  "base_stats": {
+    "hp": 55,
+    "attack": 80,
+    "defense": 80,
+    "special_attack": 135,
+    "special_defense": 120,
+    "speed": 100
+  },
+  "abilities": {
+    "normal": [
+      "Beads of Ruin"
+    ],
+    "hidden": []
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

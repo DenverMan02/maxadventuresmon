@@ -1,0 +1,40 @@
+{
+  "nationaldex": 658,
+  "name": "Greninja",
+  "generation": 6,
+  "growth_rate": "medium_slow",
+  "species": "Ninja Pokémon",
+  "types": [
+    "Water",
+    "Dark"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 40,
+  "base_stats": {
+    "hp": 72,
+    "attack": 95,
+    "defense": 67,
+    "special_attack": 103,
+    "special_defense": 71,
+    "speed": 122
+  },
+  "abilities": {
+    "normal": [
+      "Torrent"
+    ],
+    "hidden": [
+      "Protean"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Frogadier",
+      "method": "level_up",
+      "level": 36
+    },
+    "to": []
+  },
+  "forms": []
+}

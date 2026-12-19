@@ -1,0 +1,42 @@
+{
+  "nationaldex": 903,
+  "name": "Sneasler",
+  "generation": 8,
+  "growth_rate": "medium_slow",
+  "species": "Free Climb Pokémon",
+  "types": [
+    "Fighting",
+    "Poison"
+  ],
+  "height_m": 1.3,
+  "weight_kg": 43,
+  "base_stats": {
+    "hp": 80,
+    "attack": 130,
+    "defense": 60,
+    "special_attack": 40,
+    "special_defense": 80,
+    "speed": 120
+  },
+  "abilities": {
+    "normal": [
+      "Pressure",
+      "Unburden"
+    ],
+    "hidden": [
+      "Poison Touch"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Sneasel",
+      "method": "level_up",
+      "held_item": "Razor Claw",
+      "time_of_day": "day"
+    },
+    "to": []
+  },
+  "forms": []
+}

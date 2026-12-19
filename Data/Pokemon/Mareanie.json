@@ -1,0 +1,43 @@
+{
+  "nationaldex": 747,
+  "name": "Mareanie",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Brutal Star Pokémon",
+  "types": [
+    "Poison",
+    "Water"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 8,
+  "base_stats": {
+    "hp": 50,
+    "attack": 53,
+    "defense": 62,
+    "special_attack": 43,
+    "special_defense": 52,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Merciless",
+      "Limber"
+    ],
+    "hidden": [
+      "Regenerator"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Toxapex",
+        "method": "level_up",
+        "level": 38
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,42 @@
+{
+  "nationaldex": 856,
+  "name": "Hatenna",
+  "generation": 8,
+  "growth_rate": "slow",
+  "species": "Calm Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 3.4,
+  "base_stats": {
+    "hp": 42,
+    "attack": 30,
+    "defense": 45,
+    "special_attack": 56,
+    "special_defense": 53,
+    "speed": 39
+  },
+  "abilities": {
+    "normal": [
+      "Healer",
+      "Anticipation"
+    ],
+    "hidden": [
+      "Magic Bounce"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Hattrem",
+        "method": "level_up",
+        "level": 32
+      }
+    ]
+  },
+  "forms": []
+}

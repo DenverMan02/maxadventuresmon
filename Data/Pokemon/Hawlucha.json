@@ -1,0 +1,37 @@
+{
+  "nationaldex": 701,
+  "name": "Hawlucha",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Wrestling Pokémon",
+  "types": [
+    "Fighting",
+    "Flying"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 21.5,
+  "base_stats": {
+    "hp": 78,
+    "attack": 92,
+    "defense": 75,
+    "special_attack": 74,
+    "special_defense": 63,
+    "speed": 118
+  },
+  "abilities": {
+    "normal": [
+      "Limber",
+      "Unburden"
+    ],
+    "hidden": [
+      "Mold Breaker"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

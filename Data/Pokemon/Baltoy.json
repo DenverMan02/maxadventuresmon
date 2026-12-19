@@ -1,0 +1,40 @@
+{
+  "nationaldex": 343,
+  "name": "Baltoy",
+  "generation": 3,
+  "growth_rate": "medium_fast",
+  "species": "Clay Doll Pokémon",
+  "types": [
+    "Ground",
+    "Psychic"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 21.5,
+  "base_stats": {
+    "hp": 40,
+    "attack": 40,
+    "defense": 55,
+    "special_attack": 40,
+    "special_defense": 70,
+    "speed": 55
+  },
+  "abilities": {
+    "normal": [
+      "Levitate"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Claydol",
+        "method": "level_up",
+        "level": 36
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,41 @@
+{
+  "nationaldex": 240,
+  "name": "Magby",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Live Coal Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 21.4,
+  "base_stats": {
+    "hp": 45,
+    "attack": 75,
+    "defense": 37,
+    "special_attack": 70,
+    "special_defense": 55,
+    "speed": 83
+  },
+  "abilities": {
+    "normal": [
+      "Flame Body"
+    ],
+    "hidden": [
+      "Vital Spirit"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Magmar",
+        "method": "level_up",
+        "level": 30
+      }
+    ]
+  },
+  "forms": []
+}

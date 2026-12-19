@@ -1,0 +1,35 @@
+{
+  "nationaldex": 380,
+  "name": "Latias",
+  "generation": 3,
+  "growth_rate": "slow",
+  "species": "Eon Pokémon",
+  "types": [
+    "Dragon",
+    "Psychic"
+  ],
+  "height_m": 1.4,
+  "weight_kg": 40,
+  "base_stats": {
+    "hp": 80,
+    "attack": 80,
+    "defense": 90,
+    "special_attack": 110,
+    "special_defense": 130,
+    "speed": 110
+  },
+  "abilities": {
+    "normal": [
+      "Levitate"
+    ],
+    "hidden": []
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

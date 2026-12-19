@@ -1,0 +1,46 @@
+{
+  "nationaldex": 391,
+  "name": "Monferno",
+  "generation": 4,
+  "growth_rate": "medium_slow",
+  "species": "Playful Pokémon",
+  "types": [
+    "Fire",
+    "Fighting"
+  ],
+  "height_m": 0.9,
+  "weight_kg": 22,
+  "base_stats": {
+    "hp": 64,
+    "attack": 78,
+    "defense": 52,
+    "special_attack": 78,
+    "special_defense": 52,
+    "speed": 81
+  },
+  "abilities": {
+    "normal": [
+      "Blaze"
+    ],
+    "hidden": [
+      "Iron Fist"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Chimchar",
+      "method": "level_up",
+      "level": 14
+    },
+    "to": [
+      {
+        "pokemon": "Infernape",
+        "method": "level_up",
+        "level": 36
+      }
+    ]
+  },
+  "forms": []
+}

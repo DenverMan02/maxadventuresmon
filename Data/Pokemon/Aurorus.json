@@ -1,0 +1,41 @@
+{
+  "nationaldex": 699,
+  "name": "Aurorus",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Tundra Pokémon",
+  "types": [
+    "Rock",
+    "Ice"
+  ],
+  "height_m": 2.7,
+  "weight_kg": 225,
+  "base_stats": {
+    "hp": 123,
+    "attack": 77,
+    "defense": 72,
+    "special_attack": 99,
+    "special_defense": 92,
+    "speed": 58
+  },
+  "abilities": {
+    "normal": [
+      "Refrigerate"
+    ],
+    "hidden": [
+      "Snow Warning"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Amaura",
+      "method": "level_up",
+      "level": 39,
+      "time_of_day": "night"
+    },
+    "to": []
+  },
+  "forms": []
+}

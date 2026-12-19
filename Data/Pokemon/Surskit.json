@@ -1,0 +1,42 @@
+{
+  "nationaldex": 283,
+  "name": "Surskit",
+  "generation": 3,
+  "growth_rate": "medium_fast",
+  "species": "Pond Skater Pokémon",
+  "types": [
+    "Bug",
+    "Water"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 1.7,
+  "base_stats": {
+    "hp": 40,
+    "attack": 30,
+    "defense": 32,
+    "special_attack": 50,
+    "special_defense": 52,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Swift Swim"
+    ],
+    "hidden": [
+      "Rain Dish"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Masquerain",
+        "method": "level_up",
+        "level": 22
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,36 @@
+{
+  "nationaldex": 379,
+  "name": "Registeel",
+  "generation": 3,
+  "growth_rate": "slow",
+  "species": "Iron Pokémon",
+  "types": [
+    "Steel"
+  ],
+  "height_m": 1.9,
+  "weight_kg": 205,
+  "base_stats": {
+    "hp": 80,
+    "attack": 75,
+    "defense": 150,
+    "special_attack": 75,
+    "special_defense": 150,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Clear Body"
+    ],
+    "hidden": [
+      "Light Metal"
+    ]
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

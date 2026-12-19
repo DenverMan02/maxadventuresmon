@@ -1,0 +1,40 @@
+{
+  "nationaldex": 398,
+  "name": "Staraptor",
+  "generation": 4,
+  "growth_rate": "medium_slow",
+  "species": "Predator Pokémon",
+  "types": [
+    "Normal",
+    "Flying"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 24.9,
+  "base_stats": {
+    "hp": 85,
+    "attack": 120,
+    "defense": 70,
+    "special_attack": 50,
+    "special_defense": 60,
+    "speed": 100
+  },
+  "abilities": {
+    "normal": [
+      "Intimidate"
+    ],
+    "hidden": [
+      "Reckless"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Staravia",
+      "method": "level_up",
+      "level": 34
+    },
+    "to": []
+  },
+  "forms": []
+}

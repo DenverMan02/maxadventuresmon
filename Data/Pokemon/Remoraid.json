@@ -1,0 +1,42 @@
+{
+  "nationaldex": 223,
+  "name": "Remoraid",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Jet Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 12,
+  "base_stats": {
+    "hp": 35,
+    "attack": 65,
+    "defense": 35,
+    "special_attack": 65,
+    "special_defense": 35,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Hustle",
+      "Sniper"
+    ],
+    "hidden": [
+      "Moody"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Octillery",
+        "method": "level_up",
+        "level": 25
+      }
+    ]
+  },
+  "forms": []
+}

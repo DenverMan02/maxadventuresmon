@@ -1,0 +1,41 @@
+{
+  "nationaldex": 547,
+  "name": "Whimsicott",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Windveiled Pokémon",
+  "types": [
+    "Grass",
+    "Fairy"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 6.6,
+  "base_stats": {
+    "hp": 60,
+    "attack": 67,
+    "defense": 85,
+    "special_attack": 77,
+    "special_defense": 75,
+    "speed": 116
+  },
+  "abilities": {
+    "normal": [
+      "Prankster",
+      "Infiltrator"
+    ],
+    "hidden": [
+      "Chlorophyll"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Cottonee",
+      "method": "use_item",
+      "item": "Sun Stone"
+    },
+    "to": []
+  },
+  "forms": []
+}

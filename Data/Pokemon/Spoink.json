@@ -1,0 +1,42 @@
+{
+  "nationaldex": 325,
+  "name": "Spoink",
+  "generation": 3,
+  "growth_rate": "fast",
+  "species": "Bounce Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 30.6,
+  "base_stats": {
+    "hp": 60,
+    "attack": 25,
+    "defense": 35,
+    "special_attack": 70,
+    "special_defense": 80,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Thick Fat",
+      "Own Tempo"
+    ],
+    "hidden": [
+      "Gluttony"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Grumpig",
+        "method": "level_up",
+        "level": 32
+      }
+    ]
+  },
+  "forms": []
+}

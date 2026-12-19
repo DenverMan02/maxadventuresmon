@@ -1,0 +1,40 @@
+{
+  "nationaldex": 606,
+  "name": "Beheeyem",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Cerebral Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "height_m": 1,
+  "weight_kg": 34.5,
+  "base_stats": {
+    "hp": 75,
+    "attack": 75,
+    "defense": 75,
+    "special_attack": 125,
+    "special_defense": 95,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Telepathy",
+      "Synchronize"
+    ],
+    "hidden": [
+      "Analytic"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Elgyem",
+      "method": "level_up",
+      "level": 42
+    },
+    "to": []
+  },
+  "forms": []
+}

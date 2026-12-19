@@ -1,0 +1,47 @@
+{
+  "nationaldex": 544,
+  "name": "Whirlipede",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Curlipede Pokémon",
+  "types": [
+    "Bug",
+    "Poison"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 58.5,
+  "base_stats": {
+    "hp": 40,
+    "attack": 55,
+    "defense": 99,
+    "special_attack": 40,
+    "special_defense": 79,
+    "speed": 47
+  },
+  "abilities": {
+    "normal": [
+      "Poison Point",
+      "Swarm"
+    ],
+    "hidden": [
+      "Speed Boost"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Venipede",
+      "method": "level_up",
+      "level": 22
+    },
+    "to": [
+      {
+        "pokemon": "Scolipede",
+        "method": "level_up",
+        "level": 30
+      }
+    ]
+  },
+  "forms": []
+}

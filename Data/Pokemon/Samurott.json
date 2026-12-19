@@ -1,0 +1,39 @@
+{
+  "nationaldex": 503,
+  "name": "Samurott",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Formidable Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 94.6,
+  "base_stats": {
+    "hp": 95,
+    "attack": 100,
+    "defense": 85,
+    "special_attack": 108,
+    "special_defense": 70,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Torrent"
+    ],
+    "hidden": [
+      "Shell Armor"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Dewott",
+      "method": "level_up",
+      "level": 36
+    },
+    "to": []
+  },
+  "forms": []
+}

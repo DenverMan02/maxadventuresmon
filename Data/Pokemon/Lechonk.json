@@ -1,0 +1,42 @@
+{
+  "nationaldex": 915,
+  "name": "Lechonk",
+  "generation": 9,
+  "growth_rate": "medium_fast",
+  "species": "Hog Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 10.2,
+  "base_stats": {
+    "hp": 54,
+    "attack": 45,
+    "defense": 40,
+    "special_attack": 35,
+    "special_defense": 45,
+    "speed": 35
+  },
+  "abilities": {
+    "normal": [
+      "Aroma Veil",
+      "Gluttony"
+    ],
+    "hidden": [
+      "Thick Fat"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Oinkologne",
+        "method": "level_up",
+        "level": 18
+      }
+    ]
+  },
+  "forms": []
+}

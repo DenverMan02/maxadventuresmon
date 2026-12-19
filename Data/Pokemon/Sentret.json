@@ -1,0 +1,42 @@
+{
+  "nationaldex": 161,
+  "name": "Sentret",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Scout Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 6,
+  "base_stats": {
+    "hp": 35,
+    "attack": 46,
+    "defense": 34,
+    "special_attack": 35,
+    "special_defense": 45,
+    "speed": 20
+  },
+  "abilities": {
+    "normal": [
+      "Run Away",
+      "Keen Eye"
+    ],
+    "hidden": [
+      "Frisk"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Furret",
+        "method": "level_up",
+        "level": 15
+      }
+    ]
+  },
+  "forms": []
+}

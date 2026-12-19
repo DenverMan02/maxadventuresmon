@@ -1,0 +1,43 @@
+{
+  "nationaldex": 165,
+  "name": "Ledyba",
+  "generation": 2,
+  "growth_rate": "fast",
+  "species": "Five Star Pokémon",
+  "types": [
+    "Bug",
+    "Flying"
+  ],
+  "height_m": 1,
+  "weight_kg": 10.8,
+  "base_stats": {
+    "hp": 40,
+    "attack": 20,
+    "defense": 30,
+    "special_attack": 40,
+    "special_defense": 80,
+    "speed": 55
+  },
+  "abilities": {
+    "normal": [
+      "Swarm",
+      "Early Bird"
+    ],
+    "hidden": [
+      "Rattled"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Ledian",
+        "method": "level_up",
+        "level": 18
+      }
+    ]
+  },
+  "forms": []
+}

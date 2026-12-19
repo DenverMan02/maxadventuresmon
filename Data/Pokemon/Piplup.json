@@ -1,0 +1,41 @@
+{
+  "nationaldex": 393,
+  "name": "Piplup",
+  "generation": 4,
+  "growth_rate": "medium_slow",
+  "species": "Penguin Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 5.2,
+  "base_stats": {
+    "hp": 53,
+    "attack": 51,
+    "defense": 53,
+    "special_attack": 61,
+    "special_defense": 56,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Torrent"
+    ],
+    "hidden": [
+      "Competitive"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Prinplup",
+        "method": "level_up",
+        "level": 16
+      }
+    ]
+  },
+  "forms": []
+}

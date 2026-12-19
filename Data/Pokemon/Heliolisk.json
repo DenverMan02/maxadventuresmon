@@ -1,0 +1,41 @@
+{
+  "nationaldex": 695,
+  "name": "Heliolisk",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Generator Pokémon",
+  "types": [
+    "Electric",
+    "Normal"
+  ],
+  "height_m": 1,
+  "weight_kg": 21,
+  "base_stats": {
+    "hp": 62,
+    "attack": 55,
+    "defense": 52,
+    "special_attack": 109,
+    "special_defense": 94,
+    "speed": 109
+  },
+  "abilities": {
+    "normal": [
+      "Dry Skin",
+      "Sand Veil"
+    ],
+    "hidden": [
+      "Solar Power"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Helioptile",
+      "method": "use_item",
+      "item": "Sun Stone"
+    },
+    "to": []
+  },
+  "forms": []
+}

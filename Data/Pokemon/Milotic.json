@@ -1,0 +1,40 @@
+{
+  "nationaldex": 350,
+  "name": "Milotic",
+  "generation": 3,
+  "growth_rate": "fluctuating",
+  "species": "Tender Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 6.2,
+  "weight_kg": 162,
+  "base_stats": {
+    "hp": 95,
+    "attack": 60,
+    "defense": 79,
+    "special_attack": 100,
+    "special_defense": 125,
+    "speed": 81
+  },
+  "abilities": {
+    "normal": [
+      "Marvel Scale",
+      "Competitive"
+    ],
+    "hidden": [
+      "Cute Charm"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Feebas",
+      "method": "trade",
+      "held_item": "Prism Scale"
+    },
+    "to": []
+  },
+  "forms": []
+}

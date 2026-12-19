@@ -1,0 +1,42 @@
+{
+  "nationaldex": 193,
+  "name": "Yanma",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Clear Wing Pokémon",
+  "types": [
+    "Bug",
+    "Flying"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 38,
+  "base_stats": {
+    "hp": 65,
+    "attack": 65,
+    "defense": 45,
+    "special_attack": 75,
+    "special_defense": 45,
+    "speed": 95
+  },
+  "abilities": {
+    "normal": [
+      "Speed Boost",
+      "Compound Eyes"
+    ],
+    "hidden": [
+      "Frisk"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Yanmega",
+        "method": "level_up"
+      }
+    ]
+  },
+  "forms": []
+}

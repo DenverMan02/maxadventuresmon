@@ -1,0 +1,45 @@
+{
+  "nationaldex": 156,
+  "name": "Quilava",
+  "generation": 2,
+  "growth_rate": "medium_slow",
+  "species": "Volcano Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "height_m": 0.9,
+  "weight_kg": 19,
+  "base_stats": {
+    "hp": 58,
+    "attack": 64,
+    "defense": 58,
+    "special_attack": 80,
+    "special_defense": 65,
+    "speed": 80
+  },
+  "abilities": {
+    "normal": [
+      "Blaze"
+    ],
+    "hidden": [
+      "Flash Fire"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Cyndaquil",
+      "method": "level_up",
+      "level": 14
+    },
+    "to": [
+      {
+        "pokemon": "Typhlosion",
+        "method": "level_up",
+        "level": 36
+      }
+    ]
+  },
+  "forms": []
+}

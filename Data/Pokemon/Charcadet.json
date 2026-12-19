@@ -1,0 +1,46 @@
+{
+  "nationaldex": 935,
+  "name": "Charcadet",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Fire Child Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 10.5,
+  "base_stats": {
+    "hp": 40,
+    "attack": 50,
+    "defense": 40,
+    "special_attack": 50,
+    "special_defense": 40,
+    "speed": 35
+  },
+  "abilities": {
+    "normal": [
+      "Flash Fire"
+    ],
+    "hidden": [
+      "Flame Body"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Armarouge",
+        "method": "use_item",
+        "item": "Auspicious Armor"
+      },
+      {
+        "pokemon": "Ceruledge",
+        "method": "use_item",
+        "item": "Malicious Armor"
+      }
+    ]
+  },
+  "forms": []
+}

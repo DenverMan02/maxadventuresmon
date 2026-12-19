@@ -1,0 +1,40 @@
+{
+  "nationaldex": 713,
+  "name": "Avalugg",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Iceberg Pokémon",
+  "types": [
+    "Ice"
+  ],
+  "height_m": 2,
+  "weight_kg": 505,
+  "base_stats": {
+    "hp": 95,
+    "attack": 117,
+    "defense": 184,
+    "special_attack": 44,
+    "special_defense": 46,
+    "speed": 28
+  },
+  "abilities": {
+    "normal": [
+      "Own Tempo",
+      "Ice Body"
+    ],
+    "hidden": [
+      "Sturdy"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Bergmite",
+      "method": "level_up",
+      "level": 37
+    },
+    "to": []
+  },
+  "forms": []
+}

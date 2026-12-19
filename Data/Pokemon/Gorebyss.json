@@ -1,0 +1,39 @@
+{
+  "nationaldex": 368,
+  "name": "Gorebyss",
+  "generation": 3,
+  "growth_rate": "fluctuating",
+  "species": "South Sea Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 22.6,
+  "base_stats": {
+    "hp": 55,
+    "attack": 84,
+    "defense": 105,
+    "special_attack": 114,
+    "special_defense": 75,
+    "speed": 52
+  },
+  "abilities": {
+    "normal": [
+      "Swift Swim"
+    ],
+    "hidden": [
+      "Hydration"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Clamperl",
+      "method": "trade",
+      "held_item": "Deep Sea Scale"
+    },
+    "to": []
+  },
+  "forms": []
+}

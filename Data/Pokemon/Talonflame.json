@@ -1,0 +1,40 @@
+{
+  "nationaldex": 663,
+  "name": "Talonflame",
+  "generation": 6,
+  "growth_rate": "medium_slow",
+  "species": "Scorching Pokémon",
+  "types": [
+    "Fire",
+    "Flying"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 24.5,
+  "base_stats": {
+    "hp": 78,
+    "attack": 81,
+    "defense": 71,
+    "special_attack": 74,
+    "special_defense": 69,
+    "speed": 126
+  },
+  "abilities": {
+    "normal": [
+      "Flame Body"
+    ],
+    "hidden": [
+      "Gale Wings"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Fletchinder",
+      "method": "level_up",
+      "level": 35
+    },
+    "to": []
+  },
+  "forms": []
+}

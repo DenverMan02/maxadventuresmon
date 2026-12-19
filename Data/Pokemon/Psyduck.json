@@ -1,0 +1,42 @@
+{
+  "nationaldex": 54,
+  "name": "Psyduck",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Duck Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 19.6,
+  "base_stats": {
+    "hp": 50,
+    "attack": 52,
+    "defense": 48,
+    "special_attack": 65,
+    "special_defense": 50,
+    "speed": 55
+  },
+  "abilities": {
+    "normal": [
+      "Damp",
+      "Cloud Nine"
+    ],
+    "hidden": [
+      "Swift Swim"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Golduck",
+        "method": "level_up",
+        "level": 33
+      }
+    ]
+  },
+  "forms": []
+}

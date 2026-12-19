@@ -1,0 +1,39 @@
+{
+  "nationaldex": 38,
+  "name": "Ninetales",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Fox Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "height_m": 1.1,
+  "weight_kg": 19.9,
+  "base_stats": {
+    "hp": 73,
+    "attack": 76,
+    "defense": 75,
+    "special_attack": 81,
+    "special_defense": 100,
+    "speed": 100
+  },
+  "abilities": {
+    "normal": [
+      "Flash Fire"
+    ],
+    "hidden": [
+      "Drought"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Vulpix",
+      "method": "use_item",
+      "item": "Fire Stone"
+    },
+    "to": []
+  },
+  "forms": []
+}

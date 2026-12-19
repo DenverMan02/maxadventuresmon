@@ -1,0 +1,38 @@
+{
+  "nationaldex": 738,
+  "name": "Vikavolt",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Stag Beetle Pokémon",
+  "types": [
+    "Bug",
+    "Electric"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 45,
+  "base_stats": {
+    "hp": 77,
+    "attack": 70,
+    "defense": 90,
+    "special_attack": 145,
+    "special_defense": 75,
+    "speed": 43
+  },
+  "abilities": {
+    "normal": [
+      "Levitate"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Charjabug",
+      "method": "use_item",
+      "item": "Thunder Stone"
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,43 @@
+{
+  "nationaldex": 187,
+  "name": "Hoppip",
+  "generation": 2,
+  "growth_rate": "medium_slow",
+  "species": "Cottonweed Pokémon",
+  "types": [
+    "Grass",
+    "Flying"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 0.5,
+  "base_stats": {
+    "hp": 35,
+    "attack": 35,
+    "defense": 40,
+    "special_attack": 35,
+    "special_defense": 55,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Chlorophyll",
+      "Leaf Guard"
+    ],
+    "hidden": [
+      "Infiltrator"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Skiploom",
+        "method": "level_up",
+        "level": 18
+      }
+    ]
+  },
+  "forms": []
+}

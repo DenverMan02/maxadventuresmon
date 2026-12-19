@@ -1,0 +1,42 @@
+{
+  "nationaldex": 403,
+  "name": "Shinx",
+  "generation": 4,
+  "growth_rate": "medium_slow",
+  "species": "Flash Pokémon",
+  "types": [
+    "Electric"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 9.5,
+  "base_stats": {
+    "hp": 45,
+    "attack": 65,
+    "defense": 34,
+    "special_attack": 40,
+    "special_defense": 34,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Rivalry",
+      "Intimidate"
+    ],
+    "hidden": [
+      "Guts"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Luxio",
+        "method": "level_up",
+        "level": 15
+      }
+    ]
+  },
+  "forms": []
+}

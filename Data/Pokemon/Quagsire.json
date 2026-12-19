@@ -1,0 +1,41 @@
+{
+  "nationaldex": 195,
+  "name": "Quagsire",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Water Fish Pokémon",
+  "types": [
+    "Water",
+    "Ground"
+  ],
+  "height_m": 1.4,
+  "weight_kg": 75,
+  "base_stats": {
+    "hp": 95,
+    "attack": 85,
+    "defense": 85,
+    "special_attack": 65,
+    "special_defense": 65,
+    "speed": 35
+  },
+  "abilities": {
+    "normal": [
+      "Damp",
+      "Water Absorb"
+    ],
+    "hidden": [
+      "Unaware"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Wooper",
+      "method": "level_up",
+      "level": 20
+    },
+    "to": []
+  },
+  "forms": []
+}

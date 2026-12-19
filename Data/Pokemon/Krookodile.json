@@ -1,0 +1,41 @@
+{
+  "nationaldex": 553,
+  "name": "Krookodile",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Intimidation Pokémon",
+  "types": [
+    "Ground",
+    "Dark"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 96.3,
+  "base_stats": {
+    "hp": 95,
+    "attack": 117,
+    "defense": 80,
+    "special_attack": 65,
+    "special_defense": 70,
+    "speed": 92
+  },
+  "abilities": {
+    "normal": [
+      "Intimidate",
+      "Moxie"
+    ],
+    "hidden": [
+      "Anger Point"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Krokorok",
+      "method": "level_up",
+      "level": 40
+    },
+    "to": []
+  },
+  "forms": []
+}

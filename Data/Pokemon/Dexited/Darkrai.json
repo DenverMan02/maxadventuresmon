@@ -1,0 +1,34 @@
+{
+  "nationaldex": 491,
+  "name": "Darkrai",
+  "generation": 4,
+  "growth_rate": "slow",
+  "species": "Pitch-Black Pokémon",
+  "types": [
+    "Dark"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 50.5,
+  "base_stats": {
+    "hp": 70,
+    "attack": 90,
+    "defense": 90,
+    "special_attack": 135,
+    "special_defense": 90,
+    "speed": 125
+  },
+  "abilities": {
+    "normal": [
+      "Bad Dreams"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": true,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "mythical"
+}

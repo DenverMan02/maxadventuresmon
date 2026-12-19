@@ -1,0 +1,43 @@
+{
+  "nationaldex": 298,
+  "name": "Azurill",
+  "generation": 3,
+  "growth_rate": "fast",
+  "species": "Polka Dot Pokémon",
+  "types": [
+    "Normal",
+    "Fairy"
+  ],
+  "height_m": 0.2,
+  "weight_kg": 2,
+  "base_stats": {
+    "hp": 50,
+    "attack": 20,
+    "defense": 40,
+    "special_attack": 20,
+    "special_defense": 40,
+    "speed": 20
+  },
+  "abilities": {
+    "normal": [
+      "Thick Fat",
+      "Huge Power"
+    ],
+    "hidden": [
+      "Sap Sipper"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Marill",
+        "method": "level_up",
+        "happiness": 160
+      }
+    ]
+  },
+  "forms": []
+}

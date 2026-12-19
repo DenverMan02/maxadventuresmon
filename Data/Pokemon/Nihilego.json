@@ -1,0 +1,35 @@
+{
+  "nationaldex": 793,
+  "name": "Nihilego",
+  "generation": 7,
+  "growth_rate": "slow",
+  "species": "Parasite Pokémon",
+  "types": [
+    "Rock",
+    "Poison"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 55.5,
+  "base_stats": {
+    "hp": 109,
+    "attack": 53,
+    "defense": 47,
+    "special_attack": 127,
+    "special_defense": 131,
+    "speed": 103
+  },
+  "abilities": {
+    "normal": [
+      "Beast Boost"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "ultra_beast"
+}

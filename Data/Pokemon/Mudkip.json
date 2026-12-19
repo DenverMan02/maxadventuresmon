@@ -1,0 +1,41 @@
+{
+  "nationaldex": 258,
+  "name": "Mudkip",
+  "generation": 3,
+  "growth_rate": "medium_slow",
+  "species": "Mud Fish Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 7.6,
+  "base_stats": {
+    "hp": 50,
+    "attack": 70,
+    "defense": 50,
+    "special_attack": 50,
+    "special_defense": 50,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Torrent"
+    ],
+    "hidden": [
+      "Damp"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Marshtomp",
+        "method": "level_up",
+        "level": 16
+      }
+    ]
+  },
+  "forms": []
+}

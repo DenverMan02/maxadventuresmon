@@ -1,0 +1,43 @@
+{
+  "nationaldex": 174,
+  "name": "Igglybuff",
+  "generation": 2,
+  "growth_rate": "fast",
+  "species": "Balloon Pokémon",
+  "types": [
+    "Normal",
+    "Fairy"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 1,
+  "base_stats": {
+    "hp": 90,
+    "attack": 30,
+    "defense": 15,
+    "special_attack": 40,
+    "special_defense": 20,
+    "speed": 15
+  },
+  "abilities": {
+    "normal": [
+      "Cute Charm",
+      "Competitive"
+    ],
+    "hidden": [
+      "Friend Guard"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Jigglypuff",
+        "method": "level_up",
+        "happiness": 160
+      }
+    ]
+  },
+  "forms": []
+}

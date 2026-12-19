@@ -1,0 +1,40 @@
+{
+  "nationaldex": 998,
+  "name": "Baxcalibur",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Ice Dragon Pokémon",
+  "types": [
+    "Dragon",
+    "Ice"
+  ],
+  "height_m": 2.1,
+  "weight_kg": 210,
+  "base_stats": {
+    "hp": 115,
+    "attack": 145,
+    "defense": 92,
+    "special_attack": 75,
+    "special_defense": 86,
+    "speed": 87
+  },
+  "abilities": {
+    "normal": [
+      "Thermal Exchange"
+    ],
+    "hidden": [
+      "Ice Body"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Arctibax",
+      "method": "level_up",
+      "level": 54
+    },
+    "to": []
+  },
+  "forms": []
+}

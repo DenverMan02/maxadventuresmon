@@ -1,0 +1,35 @@
+{
+  "nationaldex": 721,
+  "name": "Volcanion",
+  "generation": 6,
+  "growth_rate": "slow",
+  "species": "Steam Pokémon",
+  "types": [
+    "Fire",
+    "Water"
+  ],
+  "height_m": 1.7,
+  "weight_kg": 195,
+  "base_stats": {
+    "hp": 80,
+    "attack": 110,
+    "defense": 120,
+    "special_attack": 130,
+    "special_defense": 90,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Water Absorb"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": true,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "mythical"
+}

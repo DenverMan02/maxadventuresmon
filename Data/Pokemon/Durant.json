@@ -1,0 +1,37 @@
+{
+  "nationaldex": 632,
+  "name": "Durant",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Iron Ant Pokémon",
+  "types": [
+    "Bug",
+    "Steel"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 33,
+  "base_stats": {
+    "hp": 58,
+    "attack": 109,
+    "defense": 112,
+    "special_attack": 48,
+    "special_defense": 48,
+    "speed": 109
+  },
+  "abilities": {
+    "normal": [
+      "Swarm",
+      "Hustle"
+    ],
+    "hidden": [
+      "Truant"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

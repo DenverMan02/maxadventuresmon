@@ -1,0 +1,40 @@
+{
+  "nationaldex": 205,
+  "name": "Forretress",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Bagworm Pokémon",
+  "types": [
+    "Bug",
+    "Steel"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 125.8,
+  "base_stats": {
+    "hp": 75,
+    "attack": 90,
+    "defense": 140,
+    "special_attack": 60,
+    "special_defense": 60,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Sturdy"
+    ],
+    "hidden": [
+      "Overcoat"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Pineco",
+      "method": "level_up",
+      "level": 31
+    },
+    "to": []
+  },
+  "forms": []
+}

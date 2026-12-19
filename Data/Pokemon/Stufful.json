@@ -1,0 +1,43 @@
+{
+  "nationaldex": 759,
+  "name": "Stufful",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Flailing Pokémon",
+  "types": [
+    "Normal",
+    "Fighting"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 6.8,
+  "base_stats": {
+    "hp": 70,
+    "attack": 75,
+    "defense": 50,
+    "special_attack": 45,
+    "special_defense": 50,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Fluffy",
+      "Klutz"
+    ],
+    "hidden": [
+      "Cute Charm"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Bewear",
+        "method": "level_up",
+        "level": 27
+      }
+    ]
+  },
+  "forms": []
+}

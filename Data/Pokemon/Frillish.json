@@ -1,0 +1,43 @@
+{
+  "nationaldex": 592,
+  "name": "Frillish",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Floating Pokémon",
+  "types": [
+    "Water",
+    "Ghost"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 33,
+  "base_stats": {
+    "hp": 55,
+    "attack": 40,
+    "defense": 50,
+    "special_attack": 65,
+    "special_defense": 85,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Water Absorb",
+      "Cursed Body"
+    ],
+    "hidden": [
+      "Damp"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Jellicent",
+        "method": "level_up",
+        "level": 40
+      }
+    ]
+  },
+  "forms": []
+}

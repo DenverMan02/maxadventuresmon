@@ -1,0 +1,47 @@
+{
+  "nationaldex": 732,
+  "name": "Trumbeak",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Bugle Beak Pokémon",
+  "types": [
+    "Normal",
+    "Flying"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 14.8,
+  "base_stats": {
+    "hp": 55,
+    "attack": 85,
+    "defense": 50,
+    "special_attack": 40,
+    "special_defense": 50,
+    "speed": 75
+  },
+  "abilities": {
+    "normal": [
+      "Keen Eye",
+      "Skill Link"
+    ],
+    "hidden": [
+      "Pickup"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Pikipek",
+      "method": "level_up",
+      "level": 14
+    },
+    "to": [
+      {
+        "pokemon": "Toucannon",
+        "method": "level_up",
+        "level": 28
+      }
+    ]
+  },
+  "forms": []
+}

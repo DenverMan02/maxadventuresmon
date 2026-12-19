@@ -1,0 +1,41 @@
+{
+  "nationaldex": 675,
+  "name": "Pangoro",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Daunting Pokémon",
+  "types": [
+    "Fighting",
+    "Dark"
+  ],
+  "height_m": 2.1,
+  "weight_kg": 136,
+  "base_stats": {
+    "hp": 95,
+    "attack": 124,
+    "defense": 78,
+    "special_attack": 69,
+    "special_defense": 71,
+    "speed": 58
+  },
+  "abilities": {
+    "normal": [
+      "Iron Fist",
+      "Mold Breaker"
+    ],
+    "hidden": [
+      "Scrappy"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Pancham",
+      "method": "level_up",
+      "level": 32
+    },
+    "to": []
+  },
+  "forms": []
+}

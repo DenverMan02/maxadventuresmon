@@ -1,0 +1,41 @@
+{
+  "nationaldex": 748,
+  "name": "Toxapex",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Brutal Star Pokémon",
+  "types": [
+    "Poison",
+    "Water"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 14.5,
+  "base_stats": {
+    "hp": 50,
+    "attack": 63,
+    "defense": 152,
+    "special_attack": 53,
+    "special_defense": 142,
+    "speed": 35
+  },
+  "abilities": {
+    "normal": [
+      "Merciless",
+      "Limber"
+    ],
+    "hidden": [
+      "Regenerator"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Mareanie",
+      "method": "level_up",
+      "level": 38
+    },
+    "to": []
+  },
+  "forms": []
+}

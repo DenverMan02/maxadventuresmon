@@ -1,0 +1,42 @@
+{
+  "nationaldex": 661,
+  "name": "Fletchling",
+  "generation": 6,
+  "growth_rate": "medium_slow",
+  "species": "Tiny Robin Pokémon",
+  "types": [
+    "Normal",
+    "Flying"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 1.7,
+  "base_stats": {
+    "hp": 45,
+    "attack": 50,
+    "defense": 43,
+    "special_attack": 40,
+    "special_defense": 38,
+    "speed": 62
+  },
+  "abilities": {
+    "normal": [
+      "Big Pecks"
+    ],
+    "hidden": [
+      "Gale Wings"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Fletchinder",
+        "method": "level_up",
+        "level": 17
+      }
+    ]
+  },
+  "forms": []
+}

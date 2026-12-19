@@ -1,0 +1,46 @@
+{
+  "nationaldex": 1011,
+  "name": "Dipplin",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Candy Apple Pokémon",
+  "types": [
+    "Grass",
+    "Dragon"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 4.4,
+  "base_stats": {
+    "hp": 80,
+    "attack": 80,
+    "defense": 110,
+    "special_attack": 95,
+    "special_defense": 80,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Supersweet Syrup",
+      "Gluttony"
+    ],
+    "hidden": [
+      "Sticky Hold"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Applin",
+      "method": "use_item",
+      "item": "Syrupy Apple"
+    },
+    "to": [
+      {
+        "pokemon": "Hydrapple",
+        "method": "level_up"
+      }
+    ]
+  },
+  "forms": []
+}

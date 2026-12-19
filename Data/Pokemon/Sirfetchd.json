@@ -1,0 +1,38 @@
+{
+  "nationaldex": 865,
+  "name": "Sirfetch’d",
+  "generation": 8,
+  "growth_rate": "medium_fast",
+  "species": "Wild Duck Pokémon",
+  "types": [
+    "Fighting"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 117,
+  "base_stats": {
+    "hp": 62,
+    "attack": 135,
+    "defense": 95,
+    "special_attack": 68,
+    "special_defense": 82,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Steadfast"
+    ],
+    "hidden": [
+      "Scrappy"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Farfetchd",
+      "method": "three_critical_hits"
+    },
+    "to": []
+  },
+  "forms": []
+}

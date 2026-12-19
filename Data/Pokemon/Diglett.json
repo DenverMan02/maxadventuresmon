@@ -1,0 +1,42 @@
+{
+  "nationaldex": 50,
+  "name": "Diglett",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Mole Pokémon",
+  "types": [
+    "Ground"
+  ],
+  "height_m": 0.2,
+  "weight_kg": 0.8,
+  "base_stats": {
+    "hp": 10,
+    "attack": 55,
+    "defense": 25,
+    "special_attack": 35,
+    "special_defense": 45,
+    "speed": 95
+  },
+  "abilities": {
+    "normal": [
+      "Sand Veil",
+      "Arena Trap"
+    ],
+    "hidden": [
+      "Sand Force"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Dugtrio",
+        "method": "level_up",
+        "level": 26
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,40 @@
+{
+  "nationaldex": 445,
+  "name": "Garchomp",
+  "generation": 4,
+  "growth_rate": "slow",
+  "species": "Mach Pokémon",
+  "types": [
+    "Dragon",
+    "Ground"
+  ],
+  "height_m": 1.9,
+  "weight_kg": 95,
+  "base_stats": {
+    "hp": 108,
+    "attack": 130,
+    "defense": 95,
+    "special_attack": 80,
+    "special_defense": 85,
+    "speed": 102
+  },
+  "abilities": {
+    "normal": [
+      "Sand Veil"
+    ],
+    "hidden": [
+      "Rough Skin"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Gabite",
+      "method": "level_up",
+      "level": 48
+    },
+    "to": []
+  },
+  "forms": []
+}

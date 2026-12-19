@@ -1,0 +1,43 @@
+{
+  "nationaldex": 163,
+  "name": "Hoothoot",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Owl Pokémon",
+  "types": [
+    "Normal",
+    "Flying"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 21.2,
+  "base_stats": {
+    "hp": 60,
+    "attack": 30,
+    "defense": 30,
+    "special_attack": 36,
+    "special_defense": 56,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Insomnia",
+      "Keen Eye"
+    ],
+    "hidden": [
+      "Tinted Lens"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Noctowl",
+        "method": "level_up",
+        "level": 20
+      }
+    ]
+  },
+  "forms": []
+}

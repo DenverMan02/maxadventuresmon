@@ -1,0 +1,48 @@
+{
+  "nationaldex": 265,
+  "name": "Wurmple",
+  "generation": 3,
+  "growth_rate": "medium_fast",
+  "species": "Worm Pokémon",
+  "types": [
+    "Bug"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 3.6,
+  "base_stats": {
+    "hp": 45,
+    "attack": 45,
+    "defense": 35,
+    "special_attack": 20,
+    "special_defense": 30,
+    "speed": 20
+  },
+  "abilities": {
+    "normal": [
+      "Shield Dust"
+    ],
+    "hidden": [
+      "Run Away"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Silcoon",
+        "method": "level_up",
+        "level": 7,
+        "chance": 50
+      },
+      {
+        "pokemon": "Cascoon",
+        "method": "level_up",
+        "level": 7,
+        "chance": 50
+      }
+    ]
+  },
+  "forms": []
+}

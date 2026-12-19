@@ -1,0 +1,38 @@
+{
+  "nationaldex": 681,
+  "name": "Aegislash",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Royal Sword Pokémon",
+  "types": [
+    "Steel",
+    "Ghost"
+  ],
+  "height_m": 1.7,
+  "weight_kg": 53,
+  "base_stats": {
+    "hp": 60,
+    "attack": 50,
+    "defense": 140,
+    "special_attack": 50,
+    "special_defense": 140,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Stance Change"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Doublade",
+      "method": "use_item",
+      "item": "Dusk Stone"
+    },
+    "to": []
+  },
+  "forms": []
+}

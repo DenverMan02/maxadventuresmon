@@ -1,0 +1,40 @@
+{
+  "nationaldex": 110,
+  "name": "Weezing",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Poison Gas Pokémon",
+  "types": [
+    "Poison"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 9.5,
+  "base_stats": {
+    "hp": 65,
+    "attack": 90,
+    "defense": 120,
+    "special_attack": 85,
+    "special_defense": 70,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Levitate",
+      "Neutralizing Gas"
+    ],
+    "hidden": [
+      "Stench"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Koffing",
+      "method": "level_up",
+      "level": 35
+    },
+    "to": []
+  },
+  "forms": []
+}

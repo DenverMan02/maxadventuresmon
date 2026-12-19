@@ -1,0 +1,37 @@
+{
+  "nationaldex": 645,
+  "name": "Landorus",
+  "generation": 5,
+  "growth_rate": "slow",
+  "species": "Abundance Pokémon",
+  "types": [
+    "Ground",
+    "Flying"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 68,
+  "base_stats": {
+    "hp": 89,
+    "attack": 125,
+    "defense": 90,
+    "special_attack": 115,
+    "special_defense": 80,
+    "speed": 101
+  },
+  "abilities": {
+    "normal": [
+      "Sand Force"
+    ],
+    "hidden": [
+      "Sheer Force"
+    ]
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

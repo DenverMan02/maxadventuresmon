@@ -1,0 +1,35 @@
+{
+  "nationaldex": 1022,
+  "name": "Iron Boulder",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Paradox Pokémon",
+  "types": [
+    "Rock",
+    "Psychic"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 162.5,
+  "base_stats": {
+    "hp": 90,
+    "attack": 120,
+    "defense": 80,
+    "special_attack": 68,
+    "special_defense": 108,
+    "speed": 124
+  },
+  "abilities": {
+    "normal": [
+      "Quark Drive"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "paradox"
+}

@@ -1,0 +1,39 @@
+{
+  "nationaldex": 160,
+  "name": "Feraligatr",
+  "generation": 2,
+  "growth_rate": "medium_slow",
+  "species": "Big Jaw Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 2.3,
+  "weight_kg": 88.8,
+  "base_stats": {
+    "hp": 85,
+    "attack": 105,
+    "defense": 100,
+    "special_attack": 79,
+    "special_defense": 83,
+    "speed": 78
+  },
+  "abilities": {
+    "normal": [
+      "Torrent"
+    ],
+    "hidden": [
+      "Sheer Force"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Croconaw",
+      "method": "level_up",
+      "level": 30
+    },
+    "to": []
+  },
+  "forms": []
+}

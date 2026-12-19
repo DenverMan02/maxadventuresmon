@@ -1,0 +1,40 @@
+{
+  "nationaldex": 510,
+  "name": "Liepard",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Cruel Pokémon",
+  "types": [
+    "Dark"
+  ],
+  "height_m": 1.1,
+  "weight_kg": 37.5,
+  "base_stats": {
+    "hp": 64,
+    "attack": 88,
+    "defense": 50,
+    "special_attack": 88,
+    "special_defense": 50,
+    "speed": 106
+  },
+  "abilities": {
+    "normal": [
+      "Limber",
+      "Unburden"
+    ],
+    "hidden": [
+      "Prankster"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Purrloin",
+      "method": "level_up",
+      "level": 20
+    },
+    "to": []
+  },
+  "forms": []
+}

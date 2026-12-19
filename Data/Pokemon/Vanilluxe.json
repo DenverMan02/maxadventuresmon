@@ -1,0 +1,40 @@
+{
+  "nationaldex": 584,
+  "name": "Vanilluxe",
+  "generation": 5,
+  "growth_rate": "slow",
+  "species": "Snowstorm Pokémon",
+  "types": [
+    "Ice"
+  ],
+  "height_m": 1.3,
+  "weight_kg": 57.5,
+  "base_stats": {
+    "hp": 71,
+    "attack": 95,
+    "defense": 85,
+    "special_attack": 110,
+    "special_defense": 95,
+    "speed": 79
+  },
+  "abilities": {
+    "normal": [
+      "Ice Body",
+      "Snow Warning"
+    ],
+    "hidden": [
+      "Weak Armor"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Vanillish",
+      "method": "level_up",
+      "level": 47
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,39 @@
+{
+  "nationaldex": 954,
+  "name": "Rabsca",
+  "generation": 9,
+  "growth_rate": "fast",
+  "species": "Rolling Pokémon",
+  "types": [
+    "Bug",
+    "Psychic"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 3.5,
+  "base_stats": {
+    "hp": 75,
+    "attack": 50,
+    "defense": 85,
+    "special_attack": 115,
+    "special_defense": 100,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Synchronize"
+    ],
+    "hidden": [
+      "Telepathy"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Rellor",
+      "method": "level_up"
+    },
+    "to": []
+  },
+  "forms": []
+}

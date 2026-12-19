@@ -1,0 +1,42 @@
+{
+  "nationaldex": 216,
+  "name": "Teddiursa",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Little Bear Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 8.8,
+  "base_stats": {
+    "hp": 60,
+    "attack": 80,
+    "defense": 50,
+    "special_attack": 50,
+    "special_defense": 50,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Pickup",
+      "Quick Feet"
+    ],
+    "hidden": [
+      "Honey Gather"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Ursaring",
+        "method": "level_up",
+        "level": 30
+      }
+    ]
+  },
+  "forms": []
+}

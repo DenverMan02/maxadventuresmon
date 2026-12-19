@@ -1,0 +1,39 @@
+{
+  "nationaldex": 202,
+  "name": "Wobbuffet",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Patient Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "height_m": 1.3,
+  "weight_kg": 28.5,
+  "base_stats": {
+    "hp": 190,
+    "attack": 33,
+    "defense": 58,
+    "special_attack": 33,
+    "special_defense": 58,
+    "speed": 33
+  },
+  "abilities": {
+    "normal": [
+      "Shadow Tag"
+    ],
+    "hidden": [
+      "Telepathy"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Wynaut",
+      "method": "level_up",
+      "level": 15
+    },
+    "to": []
+  },
+  "forms": []
+}

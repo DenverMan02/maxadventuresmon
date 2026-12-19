@@ -1,0 +1,41 @@
+{
+  "nationaldex": 733,
+  "name": "Toucannon",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Cannon Pokémon",
+  "types": [
+    "Normal",
+    "Flying"
+  ],
+  "height_m": 1.1,
+  "weight_kg": 26,
+  "base_stats": {
+    "hp": 80,
+    "attack": 120,
+    "defense": 75,
+    "special_attack": 75,
+    "special_defense": 75,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Keen Eye",
+      "Skill Link"
+    ],
+    "hidden": [
+      "Sheer Force"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Trumbeak",
+      "method": "level_up",
+      "level": 28
+    },
+    "to": []
+  },
+  "forms": []
+}

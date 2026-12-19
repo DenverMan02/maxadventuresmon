@@ -1,0 +1,42 @@
+{
+  "nationaldex": 971,
+  "name": "Greavard",
+  "generation": 9,
+  "growth_rate": "medium_slow",
+  "species": "Ghost Dog Pokémon",
+  "types": [
+    "Ghost"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 35,
+  "base_stats": {
+    "hp": 50,
+    "attack": 61,
+    "defense": 60,
+    "special_attack": 30,
+    "special_defense": 55,
+    "speed": 34
+  },
+  "abilities": {
+    "normal": [
+      "Pickup"
+    ],
+    "hidden": [
+      "Fluffy"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Houndstone",
+        "method": "level_up",
+        "level": 30,
+        "time_of_day": "night"
+      }
+    ]
+  },
+  "forms": []
+}

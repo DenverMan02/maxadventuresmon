@@ -1,0 +1,41 @@
+{
+  "nationaldex": 208,
+  "name": "Steelix",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Iron Snake Pokémon",
+  "types": [
+    "Steel",
+    "Ground"
+  ],
+  "height_m": 9.2,
+  "weight_kg": 400,
+  "base_stats": {
+    "hp": 75,
+    "attack": 85,
+    "defense": 200,
+    "special_attack": 55,
+    "special_defense": 65,
+    "speed": 30
+  },
+  "abilities": {
+    "normal": [
+      "Rock Head",
+      "Sturdy"
+    ],
+    "hidden": [
+      "Sheer Force"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Onix",
+      "method": "trade",
+      "held_item": "Metal Coat"
+    },
+    "to": []
+  },
+  "forms": []
+}

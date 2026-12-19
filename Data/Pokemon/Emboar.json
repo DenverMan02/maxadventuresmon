@@ -1,0 +1,40 @@
+{
+  "nationaldex": 500,
+  "name": "Emboar",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Mega Fire Pig Pokémon",
+  "types": [
+    "Fire",
+    "Fighting"
+  ],
+  "height_m": 1.6,
+  "weight_kg": 150,
+  "base_stats": {
+    "hp": 110,
+    "attack": 123,
+    "defense": 65,
+    "special_attack": 100,
+    "special_defense": 65,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Blaze"
+    ],
+    "hidden": [
+      "Reckless"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Pignite",
+      "method": "level_up",
+      "level": 36
+    },
+    "to": []
+  },
+  "forms": []
+}

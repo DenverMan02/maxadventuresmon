@@ -1,0 +1,41 @@
+{
+  "nationaldex": 179,
+  "name": "Mareep",
+  "generation": 2,
+  "growth_rate": "medium_slow",
+  "species": "Wool Pokémon",
+  "types": [
+    "Electric"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 7.8,
+  "base_stats": {
+    "hp": 55,
+    "attack": 40,
+    "defense": 40,
+    "special_attack": 65,
+    "special_defense": 45,
+    "speed": 35
+  },
+  "abilities": {
+    "normal": [
+      "Static"
+    ],
+    "hidden": [
+      "Plus"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Flaaffy",
+        "method": "level_up",
+        "level": 15
+      }
+    ]
+  },
+  "forms": []
+}

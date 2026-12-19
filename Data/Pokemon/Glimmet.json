@@ -1,0 +1,42 @@
+{
+  "nationaldex": 969,
+  "name": "Glimmet",
+  "generation": 9,
+  "growth_rate": "medium_slow",
+  "species": "Ore Pokémon",
+  "types": [
+    "Rock",
+    "Poison"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 8,
+  "base_stats": {
+    "hp": 48,
+    "attack": 35,
+    "defense": 42,
+    "special_attack": 105,
+    "special_defense": 60,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Toxic Debris"
+    ],
+    "hidden": [
+      "Corrosion"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Glimmora",
+        "method": "level_up",
+        "level": 35
+      }
+    ]
+  },
+  "forms": []
+}

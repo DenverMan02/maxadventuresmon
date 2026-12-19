@@ -1,0 +1,40 @@
+{
+  "nationaldex": 197,
+  "name": "Umbreon",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Moonlight Pokémon",
+  "types": [
+    "Dark"
+  ],
+  "height_m": 1,
+  "weight_kg": 27,
+  "base_stats": {
+    "hp": 95,
+    "attack": 65,
+    "defense": 110,
+    "special_attack": 60,
+    "special_defense": 130,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Synchronize"
+    ],
+    "hidden": [
+      "Inner Focus"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Eevee",
+      "method": "level_up",
+      "time_of_day": "night",
+      "happiness": 160
+    },
+    "to": []
+  },
+  "forms": []
+}

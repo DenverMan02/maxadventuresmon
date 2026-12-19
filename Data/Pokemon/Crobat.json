@@ -1,0 +1,40 @@
+{
+  "nationaldex": 169,
+  "name": "Crobat",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Bat Pokémon",
+  "types": [
+    "Poison",
+    "Flying"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 75,
+  "base_stats": {
+    "hp": 85,
+    "attack": 90,
+    "defense": 80,
+    "special_attack": 70,
+    "special_defense": 80,
+    "speed": 130
+  },
+  "abilities": {
+    "normal": [
+      "Inner Focus"
+    ],
+    "hidden": [
+      "Infiltrator"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Golbat",
+      "method": "level_up",
+      "happiness": 160
+    },
+    "to": []
+  },
+  "forms": []
+}

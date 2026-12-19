@@ -1,0 +1,35 @@
+{
+  "nationaldex": 1020,
+  "name": "Gouging Fire",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Paradox Pokémon",
+  "types": [
+    "Fire",
+    "Dragon"
+  ],
+  "height_m": 3.5,
+  "weight_kg": 590,
+  "base_stats": {
+    "hp": 105,
+    "attack": 115,
+    "defense": 121,
+    "special_attack": 65,
+    "special_defense": 93,
+    "speed": 91
+  },
+  "abilities": {
+    "normal": [
+      "Protosynthesis"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "paradox"
+}

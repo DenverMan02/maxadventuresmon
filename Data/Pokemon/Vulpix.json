@@ -1,0 +1,41 @@
+{
+  "nationaldex": 37,
+  "name": "Vulpix",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Fox Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 9.9,
+  "base_stats": {
+    "hp": 38,
+    "attack": 41,
+    "defense": 40,
+    "special_attack": 50,
+    "special_defense": 65,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Flash Fire"
+    ],
+    "hidden": [
+      "Drought"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Ninetales",
+        "method": "use_item",
+        "item": "Fire Stone"
+      }
+    ]
+  },
+  "forms": []
+}

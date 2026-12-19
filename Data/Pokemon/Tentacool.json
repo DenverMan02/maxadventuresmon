@@ -1,0 +1,43 @@
+{
+  "nationaldex": 72,
+  "name": "Tentacool",
+  "generation": 1,
+  "growth_rate": "slow",
+  "species": "Jellyfish Pokémon",
+  "types": [
+    "Water",
+    "Poison"
+  ],
+  "height_m": 0.9,
+  "weight_kg": 45.5,
+  "base_stats": {
+    "hp": 40,
+    "attack": 40,
+    "defense": 35,
+    "special_attack": 50,
+    "special_defense": 100,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Clear Body",
+      "Liquid Ooze"
+    ],
+    "hidden": [
+      "Rain Dish"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Tentacruel",
+        "method": "level_up",
+        "level": 30
+      }
+    ]
+  },
+  "forms": []
+}

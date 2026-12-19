@@ -1,0 +1,43 @@
+{
+  "nationaldex": 167,
+  "name": "Spinarak",
+  "generation": 2,
+  "growth_rate": "fast",
+  "species": "String Spit Pokémon",
+  "types": [
+    "Bug",
+    "Poison"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 8.5,
+  "base_stats": {
+    "hp": 40,
+    "attack": 60,
+    "defense": 40,
+    "special_attack": 40,
+    "special_defense": 40,
+    "speed": 30
+  },
+  "abilities": {
+    "normal": [
+      "Swarm",
+      "Insomnia"
+    ],
+    "hidden": [
+      "Sniper"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Ariados",
+        "method": "level_up",
+        "level": 22
+      }
+    ]
+  },
+  "forms": []
+}

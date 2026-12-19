@@ -1,0 +1,40 @@
+{
+  "nationaldex": 20,
+  "name": "Raticate",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Mouse Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 18.5,
+  "base_stats": {
+    "hp": 55,
+    "attack": 81,
+    "defense": 60,
+    "special_attack": 50,
+    "special_defense": 70,
+    "speed": 97
+  },
+  "abilities": {
+    "normal": [
+      "Run Away",
+      "Guts"
+    ],
+    "hidden": [
+      "Hustle"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Rattata",
+      "method": "level_up",
+      "level": 20
+    },
+    "to": []
+  },
+  "forms": []
+}

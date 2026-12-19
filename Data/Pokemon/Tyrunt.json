@@ -1,0 +1,43 @@
+{
+  "nationaldex": 696,
+  "name": "Tyrunt",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Royal Heir Pokémon",
+  "types": [
+    "Rock",
+    "Dragon"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 26,
+  "base_stats": {
+    "hp": 58,
+    "attack": 89,
+    "defense": 77,
+    "special_attack": 45,
+    "special_defense": 45,
+    "speed": 48
+  },
+  "abilities": {
+    "normal": [
+      "Strong Jaw"
+    ],
+    "hidden": [
+      "Sturdy"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Tyrantrum",
+        "method": "level_up",
+        "level": 39,
+        "time_of_day": "day"
+      }
+    ]
+  },
+  "forms": []
+}

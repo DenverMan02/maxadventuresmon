@@ -1,0 +1,41 @@
+{
+  "nationaldex": 423,
+  "name": "Gastrodon",
+  "generation": 4,
+  "growth_rate": "medium_fast",
+  "species": "Sea Slug Pokémon",
+  "types": [
+    "Water",
+    "Ground"
+  ],
+  "height_m": 0.9,
+  "weight_kg": 29.9,
+  "base_stats": {
+    "hp": 111,
+    "attack": 83,
+    "defense": 68,
+    "special_attack": 92,
+    "special_defense": 82,
+    "speed": 39
+  },
+  "abilities": {
+    "normal": [
+      "Sticky Hold",
+      "Storm Drain"
+    ],
+    "hidden": [
+      "Sand Force"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Shellos",
+      "method": "level_up",
+      "level": 30
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,43 @@
+{
+  "nationaldex": 177,
+  "name": "Natu",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Tiny Bird Pokémon",
+  "types": [
+    "Psychic",
+    "Flying"
+  ],
+  "height_m": 0.2,
+  "weight_kg": 2,
+  "base_stats": {
+    "hp": 40,
+    "attack": 50,
+    "defense": 45,
+    "special_attack": 70,
+    "special_defense": 45,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Synchronize",
+      "Early Bird"
+    ],
+    "hidden": [
+      "Magic Bounce"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Xatu",
+        "method": "level_up",
+        "level": 25
+      }
+    ]
+  },
+  "forms": []
+}

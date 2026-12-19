@@ -1,0 +1,39 @@
+{
+  "nationaldex": 463,
+  "name": "Lickilicky",
+  "generation": 4,
+  "growth_rate": "medium_fast",
+  "species": "Licking Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 1.7,
+  "weight_kg": 140,
+  "base_stats": {
+    "hp": 110,
+    "attack": 85,
+    "defense": 95,
+    "special_attack": 80,
+    "special_defense": 95,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Own Tempo",
+      "Oblivious"
+    ],
+    "hidden": [
+      "Cloud Nine"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Lickitung",
+      "method": "level_up"
+    },
+    "to": []
+  },
+  "forms": []
+}

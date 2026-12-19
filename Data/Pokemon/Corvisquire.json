@@ -1,0 +1,46 @@
+{
+  "nationaldex": 822,
+  "name": "Corvisquire",
+  "generation": 8,
+  "growth_rate": "medium_slow",
+  "species": "Raven Pokémon",
+  "types": [
+    "Flying"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 16,
+  "base_stats": {
+    "hp": 68,
+    "attack": 67,
+    "defense": 55,
+    "special_attack": 43,
+    "special_defense": 55,
+    "speed": 77
+  },
+  "abilities": {
+    "normal": [
+      "Keen Eye",
+      "Unnerve"
+    ],
+    "hidden": [
+      "Big Pecks"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Rookidee",
+      "method": "level_up",
+      "level": 18
+    },
+    "to": [
+      {
+        "pokemon": "Corviknight",
+        "method": "level_up",
+        "level": 38
+      }
+    ]
+  },
+  "forms": []
+}

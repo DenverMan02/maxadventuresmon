@@ -1,0 +1,37 @@
+{
+  "nationaldex": 131,
+  "name": "Lapras",
+  "generation": 1,
+  "growth_rate": "slow",
+  "species": "Transport Pokémon",
+  "types": [
+    "Water",
+    "Ice"
+  ],
+  "height_m": 2.5,
+  "weight_kg": 220,
+  "base_stats": {
+    "hp": 130,
+    "attack": 85,
+    "defense": 80,
+    "special_attack": 85,
+    "special_defense": 95,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Water Absorb",
+      "Shell Armor"
+    ],
+    "hidden": [
+      "Hydration"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

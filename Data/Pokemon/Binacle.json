@@ -1,0 +1,43 @@
+{
+  "nationaldex": 688,
+  "name": "Binacle",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Two-Handed Pokémon",
+  "types": [
+    "Rock",
+    "Water"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 31,
+  "base_stats": {
+    "hp": 42,
+    "attack": 52,
+    "defense": 67,
+    "special_attack": 39,
+    "special_defense": 56,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Tough Claws",
+      "Sniper"
+    ],
+    "hidden": [
+      "Pickpocket"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Barbaracle",
+        "method": "level_up",
+        "level": 39
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,41 @@
+{
+  "nationaldex": 172,
+  "name": "Pichu",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Tiny Mouse Pokémon",
+  "types": [
+    "Electric"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 2,
+  "base_stats": {
+    "hp": 20,
+    "attack": 40,
+    "defense": 15,
+    "special_attack": 35,
+    "special_defense": 35,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Static"
+    ],
+    "hidden": [
+      "Lightning Rod"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Pikachu",
+        "method": "level_up",
+        "happiness": 220
+      }
+    ]
+  },
+  "forms": []
+}

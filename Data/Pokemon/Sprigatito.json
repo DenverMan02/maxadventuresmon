@@ -1,0 +1,41 @@
+{
+  "nationaldex": 906,
+  "name": "Sprigatito",
+  "generation": 9,
+  "growth_rate": "medium_slow",
+  "species": "Grass Cat Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 4.1,
+  "base_stats": {
+    "hp": 40,
+    "attack": 61,
+    "defense": 54,
+    "special_attack": 45,
+    "special_defense": 45,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Overgrow"
+    ],
+    "hidden": [
+      "Protean"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Floragato",
+        "method": "level_up",
+        "level": 16
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,43 @@
+{
+  "nationaldex": 622,
+  "name": "Golett",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Automaton Pokémon",
+  "types": [
+    "Ground",
+    "Ghost"
+  ],
+  "height_m": 1,
+  "weight_kg": 92,
+  "base_stats": {
+    "hp": 59,
+    "attack": 74,
+    "defense": 50,
+    "special_attack": 35,
+    "special_defense": 50,
+    "speed": 35
+  },
+  "abilities": {
+    "normal": [
+      "Iron Fist",
+      "Klutz"
+    ],
+    "hidden": [
+      "No Guard"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Golurk",
+        "method": "level_up",
+        "level": 43
+      }
+    ]
+  },
+  "forms": []
+}

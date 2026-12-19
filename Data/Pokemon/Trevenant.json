@@ -1,0 +1,40 @@
+{
+  "nationaldex": 709,
+  "name": "Trevenant",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Elder Tree Pokémon",
+  "types": [
+    "Ghost",
+    "Grass"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 71,
+  "base_stats": {
+    "hp": 85,
+    "attack": 110,
+    "defense": 76,
+    "special_attack": 65,
+    "special_defense": 82,
+    "speed": 56
+  },
+  "abilities": {
+    "normal": [
+      "Natural Cure",
+      "Frisk"
+    ],
+    "hidden": [
+      "Harvest"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Phantump",
+      "method": "trade"
+    },
+    "to": []
+  },
+  "forms": []
+}

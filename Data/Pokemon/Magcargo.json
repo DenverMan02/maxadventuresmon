@@ -1,0 +1,41 @@
+{
+  "nationaldex": 219,
+  "name": "Magcargo",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Lava Pokémon",
+  "types": [
+    "Fire",
+    "Rock"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 55,
+  "base_stats": {
+    "hp": 60,
+    "attack": 50,
+    "defense": 120,
+    "special_attack": 90,
+    "special_defense": 80,
+    "speed": 30
+  },
+  "abilities": {
+    "normal": [
+      "Magma Armor",
+      "Flame Body"
+    ],
+    "hidden": [
+      "Weak Armor"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Slugma",
+      "method": "level_up",
+      "level": 38
+    },
+    "to": []
+  },
+  "forms": []
+}

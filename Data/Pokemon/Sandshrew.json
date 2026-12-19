@@ -1,0 +1,41 @@
+{
+  "nationaldex": 27,
+  "name": "Sandshrew",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Mouse Pokémon",
+  "types": [
+    "Ground"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 12,
+  "base_stats": {
+    "hp": 50,
+    "attack": 75,
+    "defense": 85,
+    "special_attack": 20,
+    "special_defense": 30,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Sand Veil"
+    ],
+    "hidden": [
+      "Sand Rush"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Sandslash",
+        "method": "level_up",
+        "level": 22
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,41 @@
+{
+  "nationaldex": 452,
+  "name": "Drapion",
+  "generation": 4,
+  "growth_rate": "slow",
+  "species": "Ogre Scorpion Pokémon",
+  "types": [
+    "Poison",
+    "Dark"
+  ],
+  "height_m": 1.3,
+  "weight_kg": 61.5,
+  "base_stats": {
+    "hp": 70,
+    "attack": 90,
+    "defense": 110,
+    "special_attack": 60,
+    "special_defense": 75,
+    "speed": 95
+  },
+  "abilities": {
+    "normal": [
+      "Battle Armor",
+      "Sniper"
+    ],
+    "hidden": [
+      "Keen Eye"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Skorupi",
+      "method": "level_up",
+      "level": 40
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,43 @@
+{
+  "nationaldex": 140,
+  "name": "Kabuto",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Shellfish Pokémon",
+  "types": [
+    "Rock",
+    "Water"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 11.5,
+  "base_stats": {
+    "hp": 30,
+    "attack": 80,
+    "defense": 90,
+    "special_attack": 55,
+    "special_defense": 45,
+    "speed": 55
+  },
+  "abilities": {
+    "normal": [
+      "Swift Swim",
+      "Battle Armor"
+    ],
+    "hidden": [
+      "Weak Armor"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Kabutops",
+        "method": "level_up",
+        "level": 40
+      }
+    ]
+  },
+  "forms": []
+}

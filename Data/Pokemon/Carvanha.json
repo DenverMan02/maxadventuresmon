@@ -1,0 +1,42 @@
+{
+  "nationaldex": 318,
+  "name": "Carvanha",
+  "generation": 3,
+  "growth_rate": "slow",
+  "species": "Savage Pokémon",
+  "types": [
+    "Water",
+    "Dark"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 20.8,
+  "base_stats": {
+    "hp": 45,
+    "attack": 90,
+    "defense": 20,
+    "special_attack": 65,
+    "special_defense": 20,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Rough Skin"
+    ],
+    "hidden": [
+      "Speed Boost"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Sharpedo",
+        "method": "level_up",
+        "level": 30
+      }
+    ]
+  },
+  "forms": []
+}

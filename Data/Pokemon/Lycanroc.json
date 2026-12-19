@@ -1,0 +1,41 @@
+{
+  "nationaldex": 745,
+  "name": "Lycanroc",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Wolf Pokémon",
+  "types": [
+    "Rock"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 25,
+  "base_stats": {
+    "hp": 75,
+    "attack": 115,
+    "defense": 65,
+    "special_attack": 55,
+    "special_defense": 65,
+    "speed": 112
+  },
+  "abilities": {
+    "normal": [
+      "Keen Eye",
+      "Sand Rush"
+    ],
+    "hidden": [
+      "Steadfast"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Rockruff",
+      "method": "level_up",
+      "level": 25,
+      "time_of_day": "day"
+    },
+    "to": []
+  },
+  "forms": []
+}

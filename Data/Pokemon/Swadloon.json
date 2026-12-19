@@ -1,0 +1,47 @@
+{
+  "nationaldex": 541,
+  "name": "Swadloon",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Leaf-Wrapped Pokémon",
+  "types": [
+    "Bug",
+    "Grass"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 7.3,
+  "base_stats": {
+    "hp": 55,
+    "attack": 63,
+    "defense": 90,
+    "special_attack": 50,
+    "special_defense": 80,
+    "speed": 42
+  },
+  "abilities": {
+    "normal": [
+      "Leaf Guard",
+      "Chlorophyll"
+    ],
+    "hidden": [
+      "Overcoat"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Sewaddle",
+      "method": "level_up",
+      "level": 20
+    },
+    "to": [
+      {
+        "pokemon": "Leavanny",
+        "method": "level_up",
+        "happiness": 220
+      }
+    ]
+  },
+  "forms": []
+}

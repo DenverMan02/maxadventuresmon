@@ -1,0 +1,43 @@
+{
+  "nationaldex": 278,
+  "name": "Wingull",
+  "generation": 3,
+  "growth_rate": "medium_fast",
+  "species": "Seagull Pokémon",
+  "types": [
+    "Water",
+    "Flying"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 9.5,
+  "base_stats": {
+    "hp": 40,
+    "attack": 30,
+    "defense": 30,
+    "special_attack": 55,
+    "special_defense": 30,
+    "speed": 85
+  },
+  "abilities": {
+    "normal": [
+      "Keen Eye",
+      "Hydration"
+    ],
+    "hidden": [
+      "Rain Dish"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Pelipper",
+        "method": "level_up",
+        "level": 25
+      }
+    ]
+  },
+  "forms": []
+}

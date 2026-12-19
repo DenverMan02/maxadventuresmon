@@ -1,0 +1,37 @@
+{
+  "nationaldex": 780,
+  "name": "Drampa",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Placid Pokémon",
+  "types": [
+    "Normal",
+    "Dragon"
+  ],
+  "height_m": 3,
+  "weight_kg": 185,
+  "base_stats": {
+    "hp": 78,
+    "attack": 60,
+    "defense": 85,
+    "special_attack": 135,
+    "special_defense": 91,
+    "speed": 36
+  },
+  "abilities": {
+    "normal": [
+      "Berserk",
+      "Sap Sipper"
+    ],
+    "hidden": [
+      "Cloud Nine"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,40 @@
+{
+  "nationaldex": 291,
+  "name": "Ninjask",
+  "generation": 3,
+  "growth_rate": "fluctuating",
+  "species": "Ninja Pokémon",
+  "types": [
+    "Bug",
+    "Flying"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 12,
+  "base_stats": {
+    "hp": 61,
+    "attack": 90,
+    "defense": 45,
+    "special_attack": 50,
+    "special_defense": 50,
+    "speed": 160
+  },
+  "abilities": {
+    "normal": [
+      "Speed Boost"
+    ],
+    "hidden": [
+      "Infiltrator"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Nincada",
+      "method": "level_up",
+      "level": 20
+    },
+    "to": []
+  },
+  "forms": []
+}

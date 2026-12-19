@@ -1,0 +1,40 @@
+{
+  "nationaldex": 321,
+  "name": "Wailord",
+  "generation": 3,
+  "growth_rate": "erratic",
+  "species": "Float Whale Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 14.5,
+  "weight_kg": 398,
+  "base_stats": {
+    "hp": 170,
+    "attack": 90,
+    "defense": 45,
+    "special_attack": 90,
+    "special_defense": 45,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Water Veil",
+      "Oblivious"
+    ],
+    "hidden": [
+      "Pressure"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Wailmer",
+      "method": "level_up",
+      "level": 40
+    },
+    "to": []
+  },
+  "forms": []
+}

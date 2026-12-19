@@ -1,0 +1,40 @@
+{
+  "nationaldex": 939,
+  "name": "Bellibolt",
+  "generation": 9,
+  "growth_rate": "medium_fast",
+  "species": "EleFrog Pokémon",
+  "types": [
+    "Electric"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 113,
+  "base_stats": {
+    "hp": 109,
+    "attack": 64,
+    "defense": 91,
+    "special_attack": 103,
+    "special_defense": 83,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Electromorphosis",
+      "Static"
+    ],
+    "hidden": [
+      "Damp"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Tadbulb",
+      "method": "use_item",
+      "item": "Thunder Stone"
+    },
+    "to": []
+  },
+  "forms": []
+}

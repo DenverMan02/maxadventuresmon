@@ -1,0 +1,41 @@
+{
+  "nationaldex": 917,
+  "name": "Tarountula",
+  "generation": 9,
+  "growth_rate": "fluctuating",
+  "species": "String Ball Pokémon",
+  "types": [
+    "Bug"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 4,
+  "base_stats": {
+    "hp": 35,
+    "attack": 41,
+    "defense": 45,
+    "special_attack": 29,
+    "special_defense": 40,
+    "speed": 20
+  },
+  "abilities": {
+    "normal": [
+      "Insomnia"
+    ],
+    "hidden": [
+      "Stakeout"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Spidops",
+        "method": "level_up",
+        "level": 15
+      }
+    ]
+  },
+  "forms": []
+}

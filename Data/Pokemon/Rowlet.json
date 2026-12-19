@@ -1,0 +1,42 @@
+{
+  "nationaldex": 722,
+  "name": "Rowlet",
+  "generation": 7,
+  "growth_rate": "medium_slow",
+  "species": "Grass Quill Pokémon",
+  "types": [
+    "Grass",
+    "Flying"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 1.5,
+  "base_stats": {
+    "hp": 68,
+    "attack": 55,
+    "defense": 55,
+    "special_attack": 50,
+    "special_defense": 50,
+    "speed": 42
+  },
+  "abilities": {
+    "normal": [
+      "Overgrow"
+    ],
+    "hidden": [
+      "Long Reach"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Dartrix",
+        "method": "level_up",
+        "level": 17
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,43 @@
+{
+  "nationaldex": 74,
+  "name": "Geodude",
+  "generation": 1,
+  "growth_rate": "medium_slow",
+  "species": "Rock Pokémon",
+  "types": [
+    "Rock",
+    "Ground"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 20,
+  "base_stats": {
+    "hp": 40,
+    "attack": 80,
+    "defense": 100,
+    "special_attack": 30,
+    "special_defense": 30,
+    "speed": 20
+  },
+  "abilities": {
+    "normal": [
+      "Rock Head",
+      "Sturdy"
+    ],
+    "hidden": [
+      "Sand Veil"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Graveler",
+        "method": "level_up",
+        "level": 25
+      }
+    ]
+  },
+  "forms": []
+}

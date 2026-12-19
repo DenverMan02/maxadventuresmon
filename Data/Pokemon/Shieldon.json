@@ -1,0 +1,42 @@
+{
+  "nationaldex": 410,
+  "name": "Shieldon",
+  "generation": 4,
+  "growth_rate": "fluctuating",
+  "species": "Shield Pokémon",
+  "types": [
+    "Rock",
+    "Steel"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 57,
+  "base_stats": {
+    "hp": 30,
+    "attack": 42,
+    "defense": 118,
+    "special_attack": 42,
+    "special_defense": 88,
+    "speed": 30
+  },
+  "abilities": {
+    "normal": [
+      "Sturdy"
+    ],
+    "hidden": [
+      "Soundproof"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Bastiodon",
+        "method": "level_up",
+        "level": 30
+      }
+    ]
+  },
+  "forms": []
+}

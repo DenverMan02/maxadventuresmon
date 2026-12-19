@@ -1,0 +1,42 @@
+{
+  "nationaldex": 13,
+  "name": "Weedle",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Hairy Bug Pokémon",
+  "types": [
+    "Bug",
+    "Poison"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 3.2,
+  "base_stats": {
+    "hp": 40,
+    "attack": 35,
+    "defense": 30,
+    "special_attack": 20,
+    "special_defense": 20,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Shield Dust"
+    ],
+    "hidden": [
+      "Run Away"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Kakuna",
+        "method": "level_up",
+        "level": 7
+      }
+    ]
+  },
+  "forms": []
+}

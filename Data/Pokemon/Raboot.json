@@ -1,0 +1,45 @@
+{
+  "nationaldex": 814,
+  "name": "Raboot",
+  "generation": 8,
+  "growth_rate": "medium_slow",
+  "species": "Rabbit Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 9,
+  "base_stats": {
+    "hp": 65,
+    "attack": 86,
+    "defense": 60,
+    "special_attack": 55,
+    "special_defense": 60,
+    "speed": 94
+  },
+  "abilities": {
+    "normal": [
+      "Blaze"
+    ],
+    "hidden": [
+      "Libero"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Scorbunny",
+      "method": "level_up",
+      "level": 16
+    },
+    "to": [
+      {
+        "pokemon": "Cinderace",
+        "method": "level_up",
+        "level": 35
+      }
+    ]
+  },
+  "forms": []
+}

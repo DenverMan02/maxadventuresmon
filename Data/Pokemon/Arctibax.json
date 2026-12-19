@@ -1,0 +1,46 @@
+{
+  "nationaldex": 997,
+  "name": "Arctibax",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Ice Fin Pokémon",
+  "types": [
+    "Dragon",
+    "Ice"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 30,
+  "base_stats": {
+    "hp": 90,
+    "attack": 95,
+    "defense": 66,
+    "special_attack": 45,
+    "special_defense": 65,
+    "speed": 62
+  },
+  "abilities": {
+    "normal": [
+      "Thermal Exchange"
+    ],
+    "hidden": [
+      "Ice Body"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Frigibax",
+      "method": "level_up",
+      "level": 35
+    },
+    "to": [
+      {
+        "pokemon": "Baxcalibur",
+        "method": "level_up",
+        "level": 54
+      }
+    ]
+  },
+  "forms": []
+}

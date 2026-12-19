@@ -1,0 +1,41 @@
+{
+  "nationaldex": 231,
+  "name": "Phanpy",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Long Nose Pokémon",
+  "types": [
+    "Ground"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 33.5,
+  "base_stats": {
+    "hp": 90,
+    "attack": 60,
+    "defense": 60,
+    "special_attack": 40,
+    "special_defense": 40,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Pickup"
+    ],
+    "hidden": [
+      "Sand Veil"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Donphan",
+        "method": "level_up",
+        "level": 25
+      }
+    ]
+  },
+  "forms": []
+}

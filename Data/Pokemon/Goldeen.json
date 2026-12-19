@@ -1,0 +1,42 @@
+{
+  "nationaldex": 118,
+  "name": "Goldeen",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Goldfish Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 15,
+  "base_stats": {
+    "hp": 45,
+    "attack": 67,
+    "defense": 60,
+    "special_attack": 35,
+    "special_defense": 50,
+    "speed": 63
+  },
+  "abilities": {
+    "normal": [
+      "Swift Swim",
+      "Water Veil"
+    ],
+    "hidden": [
+      "Lightning Rod"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Seaking",
+        "method": "level_up",
+        "level": 33
+      }
+    ]
+  },
+  "forms": []
+}

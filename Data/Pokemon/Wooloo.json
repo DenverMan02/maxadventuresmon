@@ -1,0 +1,42 @@
+{
+  "nationaldex": 831,
+  "name": "Wooloo",
+  "generation": 8,
+  "growth_rate": "medium_fast",
+  "species": "Sheep Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 6,
+  "base_stats": {
+    "hp": 42,
+    "attack": 40,
+    "defense": 55,
+    "special_attack": 40,
+    "special_defense": 45,
+    "speed": 48
+  },
+  "abilities": {
+    "normal": [
+      "Fluffy",
+      "Run Away"
+    ],
+    "hidden": [
+      "Bulletproof"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Dubwool",
+        "method": "level_up",
+        "level": 24
+      }
+    ]
+  },
+  "forms": []
+}

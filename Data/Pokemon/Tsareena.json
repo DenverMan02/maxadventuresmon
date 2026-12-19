@@ -1,0 +1,39 @@
+{
+  "nationaldex": 763,
+  "name": "Tsareena",
+  "generation": 7,
+  "growth_rate": "medium_slow",
+  "species": "Fruit Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 21.4,
+  "base_stats": {
+    "hp": 72,
+    "attack": 120,
+    "defense": 98,
+    "special_attack": 50,
+    "special_defense": 98,
+    "speed": 72
+  },
+  "abilities": {
+    "normal": [
+      "Leaf Guard",
+      "Queenly Majesty"
+    ],
+    "hidden": [
+      "Sweet Veil"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Steenee",
+      "method": "level_up"
+    },
+    "to": []
+  },
+  "forms": []
+}

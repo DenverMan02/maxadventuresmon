@@ -1,0 +1,36 @@
+{
+  "nationaldex": 115,
+  "name": "Kangaskhan",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Parent Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 2.2,
+  "weight_kg": 80,
+  "base_stats": {
+    "hp": 105,
+    "attack": 95,
+    "defense": 80,
+    "special_attack": 40,
+    "special_defense": 80,
+    "speed": 90
+  },
+  "abilities": {
+    "normal": [
+      "Early Bird",
+      "Scrappy"
+    ],
+    "hidden": [
+      "Inner Focus"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

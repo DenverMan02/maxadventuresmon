@@ -1,0 +1,40 @@
+{
+  "nationaldex": 908,
+  "name": "Meowscarada",
+  "generation": 9,
+  "growth_rate": "medium_slow",
+  "species": "Magician Pokémon",
+  "types": [
+    "Grass",
+    "Dark"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 31.2,
+  "base_stats": {
+    "hp": 76,
+    "attack": 110,
+    "defense": 70,
+    "special_attack": 81,
+    "special_defense": 70,
+    "speed": 123
+  },
+  "abilities": {
+    "normal": [
+      "Overgrow"
+    ],
+    "hidden": [
+      "Protean"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Floragato",
+      "method": "level_up",
+      "level": 36
+    },
+    "to": []
+  },
+  "forms": []
+}

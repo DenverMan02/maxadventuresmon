@@ -1,0 +1,36 @@
+{
+  "nationaldex": 631,
+  "name": "Heatmor",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Anteater Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "height_m": 1.4,
+  "weight_kg": 58,
+  "base_stats": {
+    "hp": 85,
+    "attack": 97,
+    "defense": 66,
+    "special_attack": 105,
+    "special_defense": 66,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Gluttony",
+      "Flash Fire"
+    ],
+    "hidden": [
+      "White Smoke"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

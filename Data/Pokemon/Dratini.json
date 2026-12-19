@@ -1,0 +1,41 @@
+{
+  "nationaldex": 147,
+  "name": "Dratini",
+  "generation": 1,
+  "growth_rate": "slow",
+  "species": "Dragon Pokémon",
+  "types": [
+    "Dragon"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 3.3,
+  "base_stats": {
+    "hp": 41,
+    "attack": 64,
+    "defense": 45,
+    "special_attack": 50,
+    "special_defense": 50,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Shed Skin"
+    ],
+    "hidden": [
+      "Marvel Scale"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Dragonair",
+        "method": "level_up",
+        "level": 30
+      }
+    ]
+  },
+  "forms": []
+}

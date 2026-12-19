@@ -1,0 +1,34 @@
+{
+  "nationaldex": 778,
+  "name": "Mimikyu",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Disguise Pokémon",
+  "types": [
+    "Ghost",
+    "Fairy"
+  ],
+  "height_m": 0.2,
+  "weight_kg": 0.7,
+  "base_stats": {
+    "hp": 55,
+    "attack": 90,
+    "defense": 80,
+    "special_attack": 50,
+    "special_defense": 105,
+    "speed": 96
+  },
+  "abilities": {
+    "normal": [
+      "Disguise"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

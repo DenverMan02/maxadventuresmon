@@ -1,0 +1,41 @@
+{
+  "nationaldex": 229,
+  "name": "Houndoom",
+  "generation": 2,
+  "growth_rate": "slow",
+  "species": "Dark Pokémon",
+  "types": [
+    "Dark",
+    "Fire"
+  ],
+  "height_m": 1.4,
+  "weight_kg": 35,
+  "base_stats": {
+    "hp": 75,
+    "attack": 90,
+    "defense": 50,
+    "special_attack": 110,
+    "special_defense": 80,
+    "speed": 95
+  },
+  "abilities": {
+    "normal": [
+      "Early Bird",
+      "Flash Fire"
+    ],
+    "hidden": [
+      "Unnerve"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Houndour",
+      "method": "level_up",
+      "level": 24
+    },
+    "to": []
+  },
+  "forms": []
+}

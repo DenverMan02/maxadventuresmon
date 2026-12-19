@@ -1,0 +1,42 @@
+{
+  "nationaldex": 102,
+  "name": "Exeggcute",
+  "generation": 1,
+  "growth_rate": "slow",
+  "species": "Egg Pokémon",
+  "types": [
+    "Grass",
+    "Psychic"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 2.5,
+  "base_stats": {
+    "hp": 60,
+    "attack": 40,
+    "defense": 80,
+    "special_attack": 60,
+    "special_defense": 45,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Chlorophyll"
+    ],
+    "hidden": [
+      "Harvest"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Exeggutor",
+        "method": "use_item",
+        "item": "Leaf Stone"
+      }
+    ]
+  },
+  "forms": []
+}

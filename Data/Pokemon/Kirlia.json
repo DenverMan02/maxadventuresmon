@@ -1,0 +1,52 @@
+{
+  "nationaldex": 281,
+  "name": "Kirlia",
+  "generation": 3,
+  "growth_rate": "slow",
+  "species": "Emotion Pokémon",
+  "types": [
+    "Psychic",
+    "Fairy"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 20.2,
+  "base_stats": {
+    "hp": 38,
+    "attack": 35,
+    "defense": 35,
+    "special_attack": 65,
+    "special_defense": 55,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Synchronize",
+      "Trace"
+    ],
+    "hidden": [
+      "Telepathy"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Ralts",
+      "method": "level_up",
+      "level": 20
+    },
+    "to": [
+      {
+        "pokemon": "Gardevoir",
+        "method": "level_up",
+        "level": 30
+      },
+      {
+        "pokemon": "Gallade",
+        "method": "use_item",
+        "item": "Dawn Stone"
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,40 @@
+{
+  "nationaldex": 326,
+  "name": "Grumpig",
+  "generation": 3,
+  "growth_rate": "fast",
+  "species": "Manipulate Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "height_m": 0.9,
+  "weight_kg": 71.5,
+  "base_stats": {
+    "hp": 80,
+    "attack": 45,
+    "defense": 65,
+    "special_attack": 90,
+    "special_defense": 110,
+    "speed": 80
+  },
+  "abilities": {
+    "normal": [
+      "Thick Fat",
+      "Own Tempo"
+    ],
+    "hidden": [
+      "Gluttony"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Spoink",
+      "method": "level_up",
+      "level": 32
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,36 @@
+{
+  "nationaldex": 128,
+  "name": "Tauros",
+  "generation": 1,
+  "growth_rate": "slow",
+  "species": "Wild Bull Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 1.4,
+  "weight_kg": 88.4,
+  "base_stats": {
+    "hp": 75,
+    "attack": 100,
+    "defense": 95,
+    "special_attack": 40,
+    "special_defense": 70,
+    "speed": 110
+  },
+  "abilities": {
+    "normal": [
+      "Intimidate",
+      "Anger Point"
+    ],
+    "hidden": [
+      "Sheer Force"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

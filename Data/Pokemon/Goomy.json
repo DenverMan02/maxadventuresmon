@@ -1,0 +1,42 @@
+{
+  "nationaldex": 704,
+  "name": "Goomy",
+  "generation": 6,
+  "growth_rate": "slow",
+  "species": "Soft Tissue Pokémon",
+  "types": [
+    "Dragon"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 2.8,
+  "base_stats": {
+    "hp": 45,
+    "attack": 50,
+    "defense": 35,
+    "special_attack": 55,
+    "special_defense": 75,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Sap Sipper",
+      "Hydration"
+    ],
+    "hidden": [
+      "Gooey"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Sliggoo",
+        "method": "level_up",
+        "level": 40
+      }
+    ]
+  },
+  "forms": []
+}

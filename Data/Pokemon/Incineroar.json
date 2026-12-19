@@ -1,0 +1,40 @@
+{
+  "nationaldex": 727,
+  "name": "Incineroar",
+  "generation": 7,
+  "growth_rate": "medium_slow",
+  "species": "Heel Pokémon",
+  "types": [
+    "Fire",
+    "Dark"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 83,
+  "base_stats": {
+    "hp": 95,
+    "attack": 115,
+    "defense": 90,
+    "special_attack": 80,
+    "special_defense": 90,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Blaze"
+    ],
+    "hidden": [
+      "Intimidate"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Torracat",
+      "method": "level_up",
+      "level": 34
+    },
+    "to": []
+  },
+  "forms": []
+}

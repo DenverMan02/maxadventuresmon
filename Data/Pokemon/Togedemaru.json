@@ -1,0 +1,37 @@
+{
+  "nationaldex": 777,
+  "name": "Togedemaru",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Roly-Poly Pokémon",
+  "types": [
+    "Electric",
+    "Steel"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 3.3,
+  "base_stats": {
+    "hp": 65,
+    "attack": 98,
+    "defense": 63,
+    "special_attack": 40,
+    "special_defense": 73,
+    "speed": 96
+  },
+  "abilities": {
+    "normal": [
+      "Iron Barbs",
+      "Lightning Rod"
+    ],
+    "hidden": [
+      "Sturdy"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

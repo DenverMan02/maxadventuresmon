@@ -1,0 +1,39 @@
+{
+  "nationaldex": 134,
+  "name": "Vaporeon",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Bubble Jet Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 1,
+  "weight_kg": 29,
+  "base_stats": {
+    "hp": 130,
+    "attack": 65,
+    "defense": 60,
+    "special_attack": 110,
+    "special_defense": 95,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Water Absorb"
+    ],
+    "hidden": [
+      "Hydration"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Eevee",
+      "method": "use_item",
+      "item": "Water Stone"
+    },
+    "to": []
+  },
+  "forms": []
+}

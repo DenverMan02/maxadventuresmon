@@ -1,0 +1,45 @@
+{
+  "nationaldex": 913,
+  "name": "Quaxwell",
+  "generation": 9,
+  "growth_rate": "medium_slow",
+  "species": "Practicing Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 21.5,
+  "base_stats": {
+    "hp": 70,
+    "attack": 85,
+    "defense": 65,
+    "special_attack": 65,
+    "special_defense": 60,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Torrent"
+    ],
+    "hidden": [
+      "Moxie"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Quaxly",
+      "method": "level_up",
+      "level": 16
+    },
+    "to": [
+      {
+        "pokemon": "Quaquaval",
+        "method": "level_up",
+        "level": 36
+      }
+    ]
+  },
+  "forms": []
+}

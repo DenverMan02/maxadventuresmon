@@ -1,0 +1,41 @@
+{
+  "nationaldex": 542,
+  "name": "Leavanny",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Nurturing Pokémon",
+  "types": [
+    "Bug",
+    "Grass"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 20.5,
+  "base_stats": {
+    "hp": 75,
+    "attack": 103,
+    "defense": 80,
+    "special_attack": 70,
+    "special_defense": 80,
+    "speed": 92
+  },
+  "abilities": {
+    "normal": [
+      "Swarm",
+      "Chlorophyll"
+    ],
+    "hidden": [
+      "Overcoat"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Swadloon",
+      "method": "level_up",
+      "happiness": 220
+    },
+    "to": []
+  },
+  "forms": []
+}

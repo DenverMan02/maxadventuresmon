@@ -1,0 +1,37 @@
+{
+  "nationaldex": 250,
+  "name": "Ho-Oh",
+  "generation": 2,
+  "growth_rate": "slow",
+  "species": "Rainbow Pokémon",
+  "types": [
+    "Fire",
+    "Flying"
+  ],
+  "height_m": 3.8,
+  "weight_kg": 199,
+  "base_stats": {
+    "hp": 106,
+    "attack": 130,
+    "defense": 90,
+    "special_attack": 110,
+    "special_defense": 154,
+    "speed": 90
+  },
+  "abilities": {
+    "normal": [
+      "Pressure"
+    ],
+    "hidden": [
+      "Regenerator"
+    ]
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

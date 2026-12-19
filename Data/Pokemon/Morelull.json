@@ -1,0 +1,43 @@
+{
+  "nationaldex": 755,
+  "name": "Morelull",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Illuminating Pokémon",
+  "types": [
+    "Grass",
+    "Fairy"
+  ],
+  "height_m": 0.2,
+  "weight_kg": 1.5,
+  "base_stats": {
+    "hp": 40,
+    "attack": 35,
+    "defense": 55,
+    "special_attack": 65,
+    "special_defense": 75,
+    "speed": 15
+  },
+  "abilities": {
+    "normal": [
+      "Illuminate",
+      "Effect Spore"
+    ],
+    "hidden": [
+      "Rain Dish"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Shiinotic",
+        "method": "level_up",
+        "level": 24
+      }
+    ]
+  },
+  "forms": []
+}

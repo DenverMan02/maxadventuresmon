@@ -1,0 +1,40 @@
+{
+  "nationaldex": 226,
+  "name": "Mantine",
+  "generation": 2,
+  "growth_rate": "slow",
+  "species": "Kite Pokémon",
+  "types": [
+    "Water",
+    "Flying"
+  ],
+  "height_m": 2.1,
+  "weight_kg": 220,
+  "base_stats": {
+    "hp": 85,
+    "attack": 40,
+    "defense": 70,
+    "special_attack": 80,
+    "special_defense": 140,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Swift Swim",
+      "Water Absorb"
+    ],
+    "hidden": [
+      "Water Veil"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Mantyke",
+      "method": "level_up"
+    },
+    "to": []
+  },
+  "forms": []
+}

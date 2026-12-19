@@ -1,0 +1,42 @@
+{
+  "nationaldex": 965,
+  "name": "Varoom",
+  "generation": 9,
+  "growth_rate": "medium_fast",
+  "species": "Single-Cyl Pokémon",
+  "types": [
+    "Steel",
+    "Poison"
+  ],
+  "height_m": 1,
+  "weight_kg": 35,
+  "base_stats": {
+    "hp": 45,
+    "attack": 70,
+    "defense": 63,
+    "special_attack": 30,
+    "special_defense": 45,
+    "speed": 47
+  },
+  "abilities": {
+    "normal": [
+      "Overcoat"
+    ],
+    "hidden": [
+      "Slow Start"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Revavroom",
+        "method": "level_up",
+        "level": 40
+      }
+    ]
+  },
+  "forms": []
+}

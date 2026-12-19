@@ -1,0 +1,48 @@
+{
+  "nationaldex": 315,
+  "name": "Roselia",
+  "generation": 3,
+  "growth_rate": "medium_slow",
+  "species": "Thorn Pokémon",
+  "types": [
+    "Grass",
+    "Poison"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 2,
+  "base_stats": {
+    "hp": 50,
+    "attack": 60,
+    "defense": 45,
+    "special_attack": 100,
+    "special_defense": 80,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Natural Cure",
+      "Poison Point"
+    ],
+    "hidden": [
+      "Leaf Guard"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Budew",
+      "method": "level_up",
+      "time_of_day": "day",
+      "happiness": 160
+    },
+    "to": [
+      {
+        "pokemon": "Roserade",
+        "method": "use_item",
+        "item": "Shiny Stone"
+      }
+    ]
+  },
+  "forms": []
+}

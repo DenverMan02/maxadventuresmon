@@ -1,0 +1,39 @@
+{
+  "nationaldex": 232,
+  "name": "Donphan",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Armor Pokémon",
+  "types": [
+    "Ground"
+  ],
+  "height_m": 1.1,
+  "weight_kg": 120,
+  "base_stats": {
+    "hp": 90,
+    "attack": 120,
+    "defense": 120,
+    "special_attack": 60,
+    "special_defense": 60,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Sturdy"
+    ],
+    "hidden": [
+      "Sand Veil"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Phanpy",
+      "method": "level_up",
+      "level": 25
+    },
+    "to": []
+  },
+  "forms": []
+}

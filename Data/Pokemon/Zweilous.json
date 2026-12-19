@@ -1,0 +1,44 @@
+{
+  "nationaldex": 634,
+  "name": "Zweilous",
+  "generation": 5,
+  "growth_rate": "slow",
+  "species": "Hostile Pokémon",
+  "types": [
+    "Dark",
+    "Dragon"
+  ],
+  "height_m": 1.4,
+  "weight_kg": 50,
+  "base_stats": {
+    "hp": 72,
+    "attack": 85,
+    "defense": 70,
+    "special_attack": 65,
+    "special_defense": 70,
+    "speed": 58
+  },
+  "abilities": {
+    "normal": [
+      "Hustle"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Deino",
+      "method": "level_up",
+      "level": 50
+    },
+    "to": [
+      {
+        "pokemon": "Hydreigon",
+        "method": "level_up",
+        "level": 64
+      }
+    ]
+  },
+  "forms": []
+}

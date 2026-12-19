@@ -1,0 +1,42 @@
+{
+  "nationaldex": 29,
+  "name": "Nidoran♀",
+  "generation": 1,
+  "growth_rate": "medium_slow",
+  "species": "Poison Pin Pokémon",
+  "types": [
+    "Poison"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 7,
+  "base_stats": {
+    "hp": 55,
+    "attack": 47,
+    "defense": 52,
+    "special_attack": 40,
+    "special_defense": 40,
+    "speed": 41
+  },
+  "abilities": {
+    "normal": [
+      "Poison Point",
+      "Rivalry"
+    ],
+    "hidden": [
+      "Hustle"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Nidorina",
+        "method": "level_up",
+        "level": 16
+      }
+    ]
+  },
+  "forms": []
+}

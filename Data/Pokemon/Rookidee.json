@@ -1,0 +1,42 @@
+{
+  "nationaldex": 821,
+  "name": "Rookidee",
+  "generation": 8,
+  "growth_rate": "medium_slow",
+  "species": "Tiny Bird Pokémon",
+  "types": [
+    "Flying"
+  ],
+  "height_m": 0.2,
+  "weight_kg": 1.8,
+  "base_stats": {
+    "hp": 38,
+    "attack": 47,
+    "defense": 35,
+    "special_attack": 33,
+    "special_defense": 35,
+    "speed": 57
+  },
+  "abilities": {
+    "normal": [
+      "Keen Eye",
+      "Unnerve"
+    ],
+    "hidden": [
+      "Big Pecks"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Corvisquire",
+        "method": "level_up",
+        "level": 18
+      }
+    ]
+  },
+  "forms": []
+}

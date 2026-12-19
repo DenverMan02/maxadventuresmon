@@ -1,0 +1,40 @@
+{
+  "nationaldex": 579,
+  "name": "Reuniclus",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Multiplying Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "height_m": 1,
+  "weight_kg": 20.1,
+  "base_stats": {
+    "hp": 110,
+    "attack": 65,
+    "defense": 75,
+    "special_attack": 125,
+    "special_defense": 85,
+    "speed": 30
+  },
+  "abilities": {
+    "normal": [
+      "Overcoat",
+      "Magic Guard"
+    ],
+    "hidden": [
+      "Regenerator"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Duosion",
+      "method": "level_up",
+      "level": 41
+    },
+    "to": []
+  },
+  "forms": []
+}

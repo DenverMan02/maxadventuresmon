@@ -1,0 +1,36 @@
+{
+  "nationaldex": 976,
+  "name": "Veluza",
+  "generation": 9,
+  "growth_rate": "fast",
+  "species": "Jettison Pokémon",
+  "types": [
+    "Water",
+    "Psychic"
+  ],
+  "height_m": 2.5,
+  "weight_kg": 90,
+  "base_stats": {
+    "hp": 90,
+    "attack": 102,
+    "defense": 73,
+    "special_attack": 78,
+    "special_defense": 65,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Mold Breaker"
+    ],
+    "hidden": [
+      "Sharpness"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

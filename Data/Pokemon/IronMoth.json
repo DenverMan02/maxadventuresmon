@@ -1,0 +1,35 @@
+{
+  "nationaldex": 994,
+  "name": "Iron Moth",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Paradox Pokémon",
+  "types": [
+    "Fire",
+    "Poison"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 36,
+  "base_stats": {
+    "hp": 80,
+    "attack": 70,
+    "defense": 60,
+    "special_attack": 140,
+    "special_defense": 110,
+    "speed": 110
+  },
+  "abilities": {
+    "normal": [
+      "Quark Drive"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "paradox"
+}

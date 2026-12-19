@@ -1,0 +1,40 @@
+{
+  "nationaldex": 956,
+  "name": "Espathra",
+  "generation": 9,
+  "growth_rate": "medium_slow",
+  "species": "Ostrich Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "height_m": 1.9,
+  "weight_kg": 90,
+  "base_stats": {
+    "hp": 95,
+    "attack": 60,
+    "defense": 60,
+    "special_attack": 101,
+    "special_defense": 60,
+    "speed": 105
+  },
+  "abilities": {
+    "normal": [
+      "Opportunist",
+      "Frisk"
+    ],
+    "hidden": [
+      "Speed Boost"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Flittle",
+      "method": "level_up",
+      "level": 35
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,40 @@
+{
+  "nationaldex": 508,
+  "name": "Stoutland",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Big-Hearted Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 61,
+  "base_stats": {
+    "hp": 85,
+    "attack": 110,
+    "defense": 90,
+    "special_attack": 45,
+    "special_defense": 90,
+    "speed": 80
+  },
+  "abilities": {
+    "normal": [
+      "Intimidate",
+      "Sand Rush"
+    ],
+    "hidden": [
+      "Scrappy"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Herdier",
+      "method": "level_up",
+      "level": 32
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,44 @@
+{
+  "nationaldex": 247,
+  "name": "Pupitar",
+  "generation": 2,
+  "growth_rate": "slow",
+  "species": "Hard Shell Pokémon",
+  "types": [
+    "Rock",
+    "Ground"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 152,
+  "base_stats": {
+    "hp": 70,
+    "attack": 84,
+    "defense": 70,
+    "special_attack": 65,
+    "special_defense": 70,
+    "speed": 51
+  },
+  "abilities": {
+    "normal": [
+      "Shed Skin"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Larvitar",
+      "method": "level_up",
+      "level": 30
+    },
+    "to": [
+      {
+        "pokemon": "Tyranitar",
+        "method": "level_up",
+        "level": 55
+      }
+    ]
+  },
+  "forms": []
+}

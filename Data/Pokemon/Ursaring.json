@@ -1,0 +1,47 @@
+{
+  "nationaldex": 217,
+  "name": "Ursaring",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Hibernator Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 125.8,
+  "base_stats": {
+    "hp": 90,
+    "attack": 130,
+    "defense": 75,
+    "special_attack": 75,
+    "special_defense": 75,
+    "speed": 55
+  },
+  "abilities": {
+    "normal": [
+      "Guts",
+      "Quick Feet"
+    ],
+    "hidden": [
+      "Unnerve"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Teddiursa",
+      "method": "level_up",
+      "level": 30
+    },
+    "to": [
+      {
+        "pokemon": "Ursaluna",
+        "method": "use_item",
+        "item": "Peat Block",
+        "time_of_day": "full-moon"
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,43 @@
+{
+  "nationaldex": 519,
+  "name": "Pidove",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Tiny Pigeon Pokémon",
+  "types": [
+    "Normal",
+    "Flying"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 2.1,
+  "base_stats": {
+    "hp": 50,
+    "attack": 55,
+    "defense": 50,
+    "special_attack": 36,
+    "special_defense": 30,
+    "speed": 43
+  },
+  "abilities": {
+    "normal": [
+      "Big Pecks",
+      "Super Luck"
+    ],
+    "hidden": [
+      "Rivalry"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Tranquill",
+        "method": "level_up",
+        "level": 21
+      }
+    ]
+  },
+  "forms": []
+}

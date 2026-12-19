@@ -1,0 +1,46 @@
+{
+  "nationaldex": 366,
+  "name": "Clamperl",
+  "generation": 3,
+  "growth_rate": "fluctuating",
+  "species": "Bivalve Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 52.5,
+  "base_stats": {
+    "hp": 35,
+    "attack": 64,
+    "defense": 85,
+    "special_attack": 74,
+    "special_defense": 55,
+    "speed": 32
+  },
+  "abilities": {
+    "normal": [
+      "Shell Armor"
+    ],
+    "hidden": [
+      "Rattled"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Huntail",
+        "method": "trade",
+        "held_item": "Deep Sea Tooth"
+      },
+      {
+        "pokemon": "Gorebyss",
+        "method": "trade",
+        "held_item": "Deep Sea Scale"
+      }
+    ]
+  },
+  "forms": []
+}

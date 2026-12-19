@@ -1,0 +1,42 @@
+{
+  "nationaldex": 532,
+  "name": "Timburr",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Muscular Pokémon",
+  "types": [
+    "Fighting"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 12.5,
+  "base_stats": {
+    "hp": 75,
+    "attack": 80,
+    "defense": 55,
+    "special_attack": 25,
+    "special_defense": 35,
+    "speed": 35
+  },
+  "abilities": {
+    "normal": [
+      "Guts",
+      "Sheer Force"
+    ],
+    "hidden": [
+      "Iron Fist"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Gurdurr",
+        "method": "level_up",
+        "level": 25
+      }
+    ]
+  },
+  "forms": []
+}

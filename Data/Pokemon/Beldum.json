@@ -1,0 +1,42 @@
+{
+  "nationaldex": 374,
+  "name": "Beldum",
+  "generation": 3,
+  "growth_rate": "slow",
+  "species": "Iron Ball Pokémon",
+  "types": [
+    "Steel",
+    "Psychic"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 95.2,
+  "base_stats": {
+    "hp": 40,
+    "attack": 55,
+    "defense": 80,
+    "special_attack": 35,
+    "special_defense": 60,
+    "speed": 30
+  },
+  "abilities": {
+    "normal": [
+      "Clear Body"
+    ],
+    "hidden": [
+      "Light Metal"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Metang",
+        "method": "level_up",
+        "level": 20
+      }
+    ]
+  },
+  "forms": []
+}

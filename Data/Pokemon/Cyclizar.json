@@ -1,0 +1,36 @@
+{
+  "nationaldex": 967,
+  "name": "Cyclizar",
+  "generation": 9,
+  "growth_rate": "medium_slow",
+  "species": "Mount Pokémon",
+  "types": [
+    "Dragon",
+    "Normal"
+  ],
+  "height_m": 1.6,
+  "weight_kg": 63,
+  "base_stats": {
+    "hp": 70,
+    "attack": 95,
+    "defense": 65,
+    "special_attack": 85,
+    "special_defense": 65,
+    "speed": 121
+  },
+  "abilities": {
+    "normal": [
+      "Shed Skin"
+    ],
+    "hidden": [
+      "Regenerator"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

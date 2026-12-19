@@ -1,0 +1,40 @@
+{
+  "nationaldex": 789,
+  "name": "Cosmog",
+  "generation": 7,
+  "growth_rate": "slow",
+  "species": "Nebula Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "height_m": 0.2,
+  "weight_kg": 0.1,
+  "base_stats": {
+    "hp": 43,
+    "attack": 29,
+    "defense": 31,
+    "special_attack": 29,
+    "special_defense": 31,
+    "speed": 37
+  },
+  "abilities": {
+    "normal": [
+      "Unaware"
+    ],
+    "hidden": []
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Cosmoem",
+        "method": "level_up",
+        "level": 43
+      }
+    ]
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

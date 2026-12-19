@@ -1,0 +1,41 @@
+{
+  "nationaldex": 813,
+  "name": "Scorbunny",
+  "generation": 8,
+  "growth_rate": "medium_slow",
+  "species": "Rabbit Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 4.5,
+  "base_stats": {
+    "hp": 50,
+    "attack": 71,
+    "defense": 40,
+    "special_attack": 40,
+    "special_defense": 40,
+    "speed": 69
+  },
+  "abilities": {
+    "normal": [
+      "Blaze"
+    ],
+    "hidden": [
+      "Libero"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Raboot",
+        "method": "level_up",
+        "level": 16
+      }
+    ]
+  },
+  "forms": []
+}

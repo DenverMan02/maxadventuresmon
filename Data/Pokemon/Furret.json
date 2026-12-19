@@ -1,0 +1,40 @@
+{
+  "nationaldex": 162,
+  "name": "Furret",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Long Body Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 32.5,
+  "base_stats": {
+    "hp": 85,
+    "attack": 76,
+    "defense": 64,
+    "special_attack": 45,
+    "special_defense": 55,
+    "speed": 90
+  },
+  "abilities": {
+    "normal": [
+      "Run Away",
+      "Keen Eye"
+    ],
+    "hidden": [
+      "Frisk"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Sentret",
+      "method": "level_up",
+      "level": 15
+    },
+    "to": []
+  },
+  "forms": []
+}

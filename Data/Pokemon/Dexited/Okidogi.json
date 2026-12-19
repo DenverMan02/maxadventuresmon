@@ -1,0 +1,37 @@
+{
+  "nationaldex": 1014,
+  "name": "Okidogi",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Retainer Pokémon",
+  "types": [
+    "Poison",
+    "Fighting"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 92.2,
+  "base_stats": {
+    "hp": 88,
+    "attack": 128,
+    "defense": 115,
+    "special_attack": 58,
+    "special_defense": 86,
+    "speed": 80
+  },
+  "abilities": {
+    "normal": [
+      "Toxic Chain"
+    ],
+    "hidden": [
+      "Guard Dog"
+    ]
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

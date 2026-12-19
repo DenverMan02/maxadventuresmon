@@ -1,0 +1,35 @@
+{
+  "nationaldex": 640,
+  "name": "Virizion",
+  "generation": 5,
+  "growth_rate": "slow",
+  "species": "Grassland Pokémon",
+  "types": [
+    "Grass",
+    "Fighting"
+  ],
+  "height_m": 2,
+  "weight_kg": 200,
+  "base_stats": {
+    "hp": 91,
+    "attack": 90,
+    "defense": 72,
+    "special_attack": 90,
+    "special_defense": 129,
+    "speed": 108
+  },
+  "abilities": {
+    "normal": [
+      "Justified"
+    ],
+    "hidden": []
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

@@ -1,0 +1,40 @@
+{
+  "nationaldex": 505,
+  "name": "Watchog",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Lookout Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 1.1,
+  "weight_kg": 27,
+  "base_stats": {
+    "hp": 60,
+    "attack": 85,
+    "defense": 69,
+    "special_attack": 60,
+    "special_defense": 69,
+    "speed": 77
+  },
+  "abilities": {
+    "normal": [
+      "Illuminate",
+      "Keen Eye"
+    ],
+    "hidden": [
+      "Analytic"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Patrat",
+      "method": "level_up",
+      "level": 20
+    },
+    "to": []
+  },
+  "forms": []
+}

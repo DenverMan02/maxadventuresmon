@@ -1,0 +1,43 @@
+{
+  "nationaldex": 138,
+  "name": "Omanyte",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Spiral Pokémon",
+  "types": [
+    "Rock",
+    "Water"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 7.5,
+  "base_stats": {
+    "hp": 35,
+    "attack": 40,
+    "defense": 100,
+    "special_attack": 90,
+    "special_defense": 55,
+    "speed": 35
+  },
+  "abilities": {
+    "normal": [
+      "Swift Swim",
+      "Shell Armor"
+    ],
+    "hidden": [
+      "Weak Armor"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Omastar",
+        "method": "level_up",
+        "level": 40
+      }
+    ]
+  },
+  "forms": []
+}

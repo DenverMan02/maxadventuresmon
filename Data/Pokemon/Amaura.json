@@ -1,0 +1,43 @@
+{
+  "nationaldex": 698,
+  "name": "Amaura",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Tundra Pokémon",
+  "types": [
+    "Rock",
+    "Ice"
+  ],
+  "height_m": 1.3,
+  "weight_kg": 25.2,
+  "base_stats": {
+    "hp": 77,
+    "attack": 59,
+    "defense": 50,
+    "special_attack": 67,
+    "special_defense": 63,
+    "speed": 46
+  },
+  "abilities": {
+    "normal": [
+      "Refrigerate"
+    ],
+    "hidden": [
+      "Snow Warning"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Aurorus",
+        "method": "level_up",
+        "level": 39,
+        "time_of_day": "night"
+      }
+    ]
+  },
+  "forms": []
+}

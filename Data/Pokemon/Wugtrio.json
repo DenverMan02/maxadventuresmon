@@ -1,0 +1,40 @@
+{
+  "nationaldex": 961,
+  "name": "Wugtrio",
+  "generation": 9,
+  "growth_rate": "medium_fast",
+  "species": "Garden Eel Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 5.4,
+  "base_stats": {
+    "hp": 35,
+    "attack": 100,
+    "defense": 50,
+    "special_attack": 50,
+    "special_defense": 70,
+    "speed": 120
+  },
+  "abilities": {
+    "normal": [
+      "Gooey",
+      "Rattled"
+    ],
+    "hidden": [
+      "Sand Veil"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Wiglett",
+      "method": "level_up",
+      "level": 26
+    },
+    "to": []
+  },
+  "forms": []
+}

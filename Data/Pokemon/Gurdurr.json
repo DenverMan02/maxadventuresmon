@@ -1,0 +1,45 @@
+{
+  "nationaldex": 533,
+  "name": "Gurdurr",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Muscular Pokémon",
+  "types": [
+    "Fighting"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 40,
+  "base_stats": {
+    "hp": 85,
+    "attack": 105,
+    "defense": 85,
+    "special_attack": 40,
+    "special_defense": 50,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Guts",
+      "Sheer Force"
+    ],
+    "hidden": [
+      "Iron Fist"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Timburr",
+      "method": "level_up",
+      "level": 25
+    },
+    "to": [
+      {
+        "pokemon": "Conkeldurr",
+        "method": "trade"
+      }
+    ]
+  },
+  "forms": []
+}

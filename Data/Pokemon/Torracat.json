@@ -1,0 +1,45 @@
+{
+  "nationaldex": 726,
+  "name": "Torracat",
+  "generation": 7,
+  "growth_rate": "medium_slow",
+  "species": "Fire Cat Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 25,
+  "base_stats": {
+    "hp": 65,
+    "attack": 85,
+    "defense": 50,
+    "special_attack": 80,
+    "special_defense": 50,
+    "speed": 90
+  },
+  "abilities": {
+    "normal": [
+      "Blaze"
+    ],
+    "hidden": [
+      "Intimidate"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Litten",
+      "method": "level_up",
+      "level": 17
+    },
+    "to": [
+      {
+        "pokemon": "Incineroar",
+        "method": "level_up",
+        "level": 34
+      }
+    ]
+  },
+  "forms": []
+}

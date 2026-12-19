@@ -1,0 +1,43 @@
+{
+  "nationaldex": 546,
+  "name": "Cottonee",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Cotton Puff Pokémon",
+  "types": [
+    "Grass",
+    "Fairy"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 0.6,
+  "base_stats": {
+    "hp": 40,
+    "attack": 27,
+    "defense": 60,
+    "special_attack": 37,
+    "special_defense": 50,
+    "speed": 66
+  },
+  "abilities": {
+    "normal": [
+      "Prankster",
+      "Infiltrator"
+    ],
+    "hidden": [
+      "Chlorophyll"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Whimsicott",
+        "method": "use_item",
+        "item": "Sun Stone"
+      }
+    ]
+  },
+  "forms": []
+}

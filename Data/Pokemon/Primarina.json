@@ -1,0 +1,40 @@
+{
+  "nationaldex": 730,
+  "name": "Primarina",
+  "generation": 7,
+  "growth_rate": "medium_slow",
+  "species": "Soloist Pokémon",
+  "types": [
+    "Water",
+    "Fairy"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 44,
+  "base_stats": {
+    "hp": 80,
+    "attack": 74,
+    "defense": 74,
+    "special_attack": 126,
+    "special_defense": 116,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Torrent"
+    ],
+    "hidden": [
+      "Liquid Voice"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Brionne",
+      "method": "level_up",
+      "level": 34
+    },
+    "to": []
+  },
+  "forms": []
+}

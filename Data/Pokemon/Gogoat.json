@@ -1,0 +1,39 @@
+{
+  "nationaldex": 673,
+  "name": "Gogoat",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Mount Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "height_m": 1.7,
+  "weight_kg": 91,
+  "base_stats": {
+    "hp": 123,
+    "attack": 100,
+    "defense": 62,
+    "special_attack": 97,
+    "special_defense": 81,
+    "speed": 68
+  },
+  "abilities": {
+    "normal": [
+      "Sap Sipper"
+    ],
+    "hidden": [
+      "Grass Pelt"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Skiddo",
+      "method": "level_up",
+      "level": 32
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,35 @@
+{
+  "nationaldex": 968,
+  "name": "Orthworm",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Earthworm Pokémon",
+  "types": [
+    "Steel"
+  ],
+  "height_m": 2.5,
+  "weight_kg": 310,
+  "base_stats": {
+    "hp": 70,
+    "attack": 85,
+    "defense": 145,
+    "special_attack": 60,
+    "special_defense": 55,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Earth Eater"
+    ],
+    "hidden": [
+      "Sand Veil"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

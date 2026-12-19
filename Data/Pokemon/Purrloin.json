@@ -1,0 +1,42 @@
+{
+  "nationaldex": 509,
+  "name": "Purrloin",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Devious Pokémon",
+  "types": [
+    "Dark"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 10.1,
+  "base_stats": {
+    "hp": 41,
+    "attack": 50,
+    "defense": 37,
+    "special_attack": 50,
+    "special_defense": 37,
+    "speed": 66
+  },
+  "abilities": {
+    "normal": [
+      "Limber",
+      "Unburden"
+    ],
+    "hidden": [
+      "Prankster"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Liepard",
+        "method": "level_up",
+        "level": 20
+      }
+    ]
+  },
+  "forms": []
+}

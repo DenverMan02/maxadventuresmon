@@ -1,0 +1,39 @@
+{
+  "nationaldex": 818,
+  "name": "Inteleon",
+  "generation": 8,
+  "growth_rate": "medium_slow",
+  "species": "Secret Agent Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 1.9,
+  "weight_kg": 45.2,
+  "base_stats": {
+    "hp": 70,
+    "attack": 85,
+    "defense": 65,
+    "special_attack": 125,
+    "special_defense": 65,
+    "speed": 120
+  },
+  "abilities": {
+    "normal": [
+      "Torrent"
+    ],
+    "hidden": [
+      "Sniper"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Drizzile",
+      "method": "level_up",
+      "level": 35
+    },
+    "to": []
+  },
+  "forms": []
+}

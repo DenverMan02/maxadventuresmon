@@ -1,0 +1,36 @@
+{
+  "nationaldex": 556,
+  "name": "Maractus",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Cactus Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "height_m": 1,
+  "weight_kg": 28,
+  "base_stats": {
+    "hp": 75,
+    "attack": 86,
+    "defense": 67,
+    "special_attack": 106,
+    "special_defense": 67,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Water Absorb",
+      "Chlorophyll"
+    ],
+    "hidden": [
+      "Storm Drain"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

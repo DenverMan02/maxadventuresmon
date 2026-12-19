@@ -1,0 +1,41 @@
+{
+  "nationaldex": 152,
+  "name": "Chikorita",
+  "generation": 2,
+  "growth_rate": "medium_slow",
+  "species": "Leaf Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "height_m": 0.9,
+  "weight_kg": 6.4,
+  "base_stats": {
+    "hp": 45,
+    "attack": 49,
+    "defense": 65,
+    "special_attack": 49,
+    "special_defense": 65,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Overgrow"
+    ],
+    "hidden": [
+      "Leaf Guard"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Bayleef",
+        "method": "level_up",
+        "level": 16
+      }
+    ]
+  },
+  "forms": []
+}

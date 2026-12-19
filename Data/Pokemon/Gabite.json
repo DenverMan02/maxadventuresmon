@@ -1,0 +1,46 @@
+{
+  "nationaldex": 444,
+  "name": "Gabite",
+  "generation": 4,
+  "growth_rate": "slow",
+  "species": "Cave Pokémon",
+  "types": [
+    "Dragon",
+    "Ground"
+  ],
+  "height_m": 1.4,
+  "weight_kg": 56,
+  "base_stats": {
+    "hp": 68,
+    "attack": 90,
+    "defense": 65,
+    "special_attack": 50,
+    "special_defense": 55,
+    "speed": 82
+  },
+  "abilities": {
+    "normal": [
+      "Sand Veil"
+    ],
+    "hidden": [
+      "Rough Skin"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Gible",
+      "method": "level_up",
+      "level": 24
+    },
+    "to": [
+      {
+        "pokemon": "Garchomp",
+        "method": "level_up",
+        "level": 48
+      }
+    ]
+  },
+  "forms": []
+}

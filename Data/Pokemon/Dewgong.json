@@ -1,0 +1,41 @@
+{
+  "nationaldex": 87,
+  "name": "Dewgong",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Sea Lion Pokémon",
+  "types": [
+    "Water",
+    "Ice"
+  ],
+  "height_m": 1.7,
+  "weight_kg": 120,
+  "base_stats": {
+    "hp": 90,
+    "attack": 70,
+    "defense": 80,
+    "special_attack": 70,
+    "special_defense": 95,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Thick Fat",
+      "Hydration"
+    ],
+    "hidden": [
+      "Ice Body"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Seel",
+      "method": "level_up",
+      "level": 34
+    },
+    "to": []
+  },
+  "forms": []
+}

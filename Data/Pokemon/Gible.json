@@ -1,0 +1,42 @@
+{
+  "nationaldex": 443,
+  "name": "Gible",
+  "generation": 4,
+  "growth_rate": "slow",
+  "species": "Land Shark Pokémon",
+  "types": [
+    "Dragon",
+    "Ground"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 20.5,
+  "base_stats": {
+    "hp": 58,
+    "attack": 70,
+    "defense": 45,
+    "special_attack": 40,
+    "special_defense": 45,
+    "speed": 42
+  },
+  "abilities": {
+    "normal": [
+      "Sand Veil"
+    ],
+    "hidden": [
+      "Rough Skin"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Gabite",
+        "method": "level_up",
+        "level": 24
+      }
+    ]
+  },
+  "forms": []
+}

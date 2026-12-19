@@ -1,0 +1,39 @@
+{
+  "nationaldex": 792,
+  "name": "Lunala",
+  "generation": 7,
+  "growth_rate": "slow",
+  "species": "Moone Pokémon",
+  "types": [
+    "Psychic",
+    "Ghost"
+  ],
+  "height_m": 4,
+  "weight_kg": 120,
+  "base_stats": {
+    "hp": 137,
+    "attack": 113,
+    "defense": 89,
+    "special_attack": 137,
+    "special_defense": 107,
+    "speed": 97
+  },
+  "abilities": {
+    "normal": [
+      "Shadow Shield"
+    ],
+    "hidden": []
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Cosmoem",
+      "method": "level_up",
+      "level": 53
+    },
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

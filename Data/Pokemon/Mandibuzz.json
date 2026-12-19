@@ -1,0 +1,41 @@
+{
+  "nationaldex": 630,
+  "name": "Mandibuzz",
+  "generation": 5,
+  "growth_rate": "slow",
+  "species": "Bone Vulture Pokémon",
+  "types": [
+    "Dark",
+    "Flying"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 39.5,
+  "base_stats": {
+    "hp": 110,
+    "attack": 65,
+    "defense": 105,
+    "special_attack": 55,
+    "special_defense": 95,
+    "speed": 80
+  },
+  "abilities": {
+    "normal": [
+      "Big Pecks",
+      "Overcoat"
+    ],
+    "hidden": [
+      "Weak Armor"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Vullaby",
+      "method": "level_up",
+      "level": 54
+    },
+    "to": []
+  },
+  "forms": []
+}

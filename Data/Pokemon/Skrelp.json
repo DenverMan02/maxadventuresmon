@@ -1,0 +1,43 @@
+{
+  "nationaldex": 690,
+  "name": "Skrelp",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Mock Kelp Pokémon",
+  "types": [
+    "Poison",
+    "Water"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 7.3,
+  "base_stats": {
+    "hp": 50,
+    "attack": 60,
+    "defense": 60,
+    "special_attack": 60,
+    "special_defense": 60,
+    "speed": 30
+  },
+  "abilities": {
+    "normal": [
+      "Poison Point",
+      "Poison Touch"
+    ],
+    "hidden": [
+      "Adaptability"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Dragalge",
+        "method": "level_up",
+        "level": 48
+      }
+    ]
+  },
+  "forms": []
+}

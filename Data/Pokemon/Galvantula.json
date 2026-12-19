@@ -1,0 +1,41 @@
+{
+  "nationaldex": 596,
+  "name": "Galvantula",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "EleSpider Pokémon",
+  "types": [
+    "Bug",
+    "Electric"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 14.3,
+  "base_stats": {
+    "hp": 70,
+    "attack": 77,
+    "defense": 60,
+    "special_attack": 97,
+    "special_defense": 60,
+    "speed": 108
+  },
+  "abilities": {
+    "normal": [
+      "Compound Eyes",
+      "Unnerve"
+    ],
+    "hidden": [
+      "Swarm"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Joltik",
+      "method": "level_up",
+      "level": 36
+    },
+    "to": []
+  },
+  "forms": []
+}

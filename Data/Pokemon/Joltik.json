@@ -1,0 +1,43 @@
+{
+  "nationaldex": 595,
+  "name": "Joltik",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Attaching Pokémon",
+  "types": [
+    "Bug",
+    "Electric"
+  ],
+  "height_m": 0.1,
+  "weight_kg": 0.6,
+  "base_stats": {
+    "hp": 50,
+    "attack": 47,
+    "defense": 50,
+    "special_attack": 57,
+    "special_defense": 50,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Compound Eyes",
+      "Unnerve"
+    ],
+    "hidden": [
+      "Swarm"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Galvantula",
+        "method": "level_up",
+        "level": 36
+      }
+    ]
+  },
+  "forms": []
+}

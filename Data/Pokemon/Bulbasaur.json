@@ -1,6 +1,7 @@
 {
   "nationaldex": 1,
   "name": "Bulbasaur",
+  "generation": 1,
   "growth_rate": "medium_slow",
   "species": "Seed Pokémon",
   "types": [
@@ -25,6 +26,8 @@
       "Chlorophyll"
     ]
   },
+  "is_legendary": false,
+  "is_mythical": false,
   "evolutions": {
     "from": null,
     "to": [
@@ -35,19 +38,5 @@
       }
     ]
   },
-  "starting_moves": [
-    "Tackle",
-    "Growl"
-  ],
-  "level_up_moves": [
-    {
-      "level": 7,
-      "move": "VineWhip"
-    },
-    {
-      "level": 8,
-      "move": "RazorLeaf"
-    }
-  ],
   "forms": []
 }

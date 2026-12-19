@@ -1,0 +1,45 @@
+{
+  "nationaldex": 811,
+  "name": "Thwackey",
+  "generation": 8,
+  "growth_rate": "medium_slow",
+  "species": "Beat Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 14,
+  "base_stats": {
+    "hp": 70,
+    "attack": 85,
+    "defense": 70,
+    "special_attack": 55,
+    "special_defense": 60,
+    "speed": 80
+  },
+  "abilities": {
+    "normal": [
+      "Overgrow"
+    ],
+    "hidden": [
+      "Grassy Surge"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Grookey",
+      "method": "level_up",
+      "level": 16
+    },
+    "to": [
+      {
+        "pokemon": "Rillaboom",
+        "method": "level_up",
+        "level": 35
+      }
+    ]
+  },
+  "forms": []
+}

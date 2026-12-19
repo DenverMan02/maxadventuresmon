@@ -1,0 +1,41 @@
+{
+  "nationaldex": 735,
+  "name": "Gumshoos",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Stakeout Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 14.2,
+  "base_stats": {
+    "hp": 88,
+    "attack": 110,
+    "defense": 60,
+    "special_attack": 55,
+    "special_defense": 60,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Stakeout",
+      "Strong Jaw"
+    ],
+    "hidden": [
+      "Adaptability"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Yungoos",
+      "method": "level_up",
+      "level": 20,
+      "time_of_day": "day"
+    },
+    "to": []
+  },
+  "forms": []
+}

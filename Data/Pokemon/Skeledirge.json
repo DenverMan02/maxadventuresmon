@@ -1,0 +1,40 @@
+{
+  "nationaldex": 911,
+  "name": "Skeledirge",
+  "generation": 9,
+  "growth_rate": "medium_slow",
+  "species": "Singer Pokémon",
+  "types": [
+    "Fire",
+    "Ghost"
+  ],
+  "height_m": 1.6,
+  "weight_kg": 326.5,
+  "base_stats": {
+    "hp": 104,
+    "attack": 75,
+    "defense": 100,
+    "special_attack": 110,
+    "special_defense": 75,
+    "speed": 66
+  },
+  "abilities": {
+    "normal": [
+      "Blaze"
+    ],
+    "hidden": [
+      "Unaware"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Crocalor",
+      "method": "level_up",
+      "level": 36
+    },
+    "to": []
+  },
+  "forms": []
+}

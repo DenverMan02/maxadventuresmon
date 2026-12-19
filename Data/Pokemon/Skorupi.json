@@ -1,0 +1,43 @@
+{
+  "nationaldex": 451,
+  "name": "Skorupi",
+  "generation": 4,
+  "growth_rate": "slow",
+  "species": "Scorpion Pokémon",
+  "types": [
+    "Poison",
+    "Bug"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 12,
+  "base_stats": {
+    "hp": 40,
+    "attack": 50,
+    "defense": 90,
+    "special_attack": 30,
+    "special_defense": 55,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Battle Armor",
+      "Sniper"
+    ],
+    "hidden": [
+      "Keen Eye"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Drapion",
+        "method": "level_up",
+        "level": 40
+      }
+    ]
+  },
+  "forms": []
+}

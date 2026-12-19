@@ -1,0 +1,40 @@
+{
+  "nationaldex": 143,
+  "name": "Snorlax",
+  "generation": 1,
+  "growth_rate": "slow",
+  "species": "Sleeping Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 2.1,
+  "weight_kg": 460,
+  "base_stats": {
+    "hp": 160,
+    "attack": 110,
+    "defense": 65,
+    "special_attack": 65,
+    "special_defense": 110,
+    "speed": 30
+  },
+  "abilities": {
+    "normal": [
+      "Immunity",
+      "Thick Fat"
+    ],
+    "hidden": [
+      "Gluttony"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Munchlax",
+      "method": "level_up",
+      "happiness": 160
+    },
+    "to": []
+  },
+  "forms": []
+}

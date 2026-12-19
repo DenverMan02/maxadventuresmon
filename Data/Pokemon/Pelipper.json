@@ -1,0 +1,41 @@
+{
+  "nationaldex": 279,
+  "name": "Pelipper",
+  "generation": 3,
+  "growth_rate": "medium_fast",
+  "species": "Water Bird Pokémon",
+  "types": [
+    "Water",
+    "Flying"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 28,
+  "base_stats": {
+    "hp": 60,
+    "attack": 50,
+    "defense": 100,
+    "special_attack": 95,
+    "special_defense": 70,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Keen Eye",
+      "Drizzle"
+    ],
+    "hidden": [
+      "Rain Dish"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Wingull",
+      "method": "level_up",
+      "level": 25
+    },
+    "to": []
+  },
+  "forms": []
+}

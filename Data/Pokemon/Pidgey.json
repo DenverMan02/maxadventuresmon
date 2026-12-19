@@ -1,0 +1,43 @@
+{
+  "nationaldex": 16,
+  "name": "Pidgey",
+  "generation": 1,
+  "growth_rate": "medium_slow",
+  "species": "Tiny Bird Pokémon",
+  "types": [
+    "Normal",
+    "Flying"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 1.8,
+  "base_stats": {
+    "hp": 40,
+    "attack": 45,
+    "defense": 40,
+    "special_attack": 35,
+    "special_defense": 35,
+    "speed": 56
+  },
+  "abilities": {
+    "normal": [
+      "Keen Eye",
+      "Tangled Feet"
+    ],
+    "hidden": [
+      "Big Pecks"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Pidgeotto",
+        "method": "level_up",
+        "level": 18
+      }
+    ]
+  },
+  "forms": []
+}

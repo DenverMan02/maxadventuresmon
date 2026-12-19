@@ -1,0 +1,41 @@
+{
+  "nationaldex": 925,
+  "name": "Maushold",
+  "generation": 9,
+  "growth_rate": "fast",
+  "species": "Family Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 2.8,
+  "base_stats": {
+    "hp": 74,
+    "attack": 75,
+    "defense": 70,
+    "special_attack": 65,
+    "special_defense": 75,
+    "speed": 111
+  },
+  "abilities": {
+    "normal": [
+      "Friend Guard",
+      "Cheek Pouch"
+    ],
+    "hidden": [
+      "Technician"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Tandemaus",
+      "method": "in_battle_level_up",
+      "level": 25,
+      "chance": 99
+    },
+    "to": []
+  },
+  "forms": []
+}

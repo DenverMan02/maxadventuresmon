@@ -1,0 +1,43 @@
+{
+  "nationaldex": 95,
+  "name": "Onix",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Rock Snake Pokémon",
+  "types": [
+    "Rock",
+    "Ground"
+  ],
+  "height_m": 8.8,
+  "weight_kg": 210,
+  "base_stats": {
+    "hp": 35,
+    "attack": 45,
+    "defense": 160,
+    "special_attack": 30,
+    "special_defense": 45,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Rock Head",
+      "Sturdy"
+    ],
+    "hidden": [
+      "Weak Armor"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Steelix",
+        "method": "trade",
+        "held_item": "Metal Coat"
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,40 @@
+{
+  "nationaldex": 196,
+  "name": "Espeon",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Sun Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "height_m": 0.9,
+  "weight_kg": 26.5,
+  "base_stats": {
+    "hp": 65,
+    "attack": 65,
+    "defense": 60,
+    "special_attack": 130,
+    "special_defense": 95,
+    "speed": 110
+  },
+  "abilities": {
+    "normal": [
+      "Synchronize"
+    ],
+    "hidden": [
+      "Magic Bounce"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Eevee",
+      "method": "level_up",
+      "time_of_day": "day",
+      "happiness": 160
+    },
+    "to": []
+  },
+  "forms": []
+}

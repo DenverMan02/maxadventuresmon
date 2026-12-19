@@ -1,0 +1,43 @@
+{
+  "nationaldex": 872,
+  "name": "Snom",
+  "generation": 8,
+  "growth_rate": "medium_fast",
+  "species": "Worm Pokémon",
+  "types": [
+    "Ice",
+    "Bug"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 3.8,
+  "base_stats": {
+    "hp": 30,
+    "attack": 25,
+    "defense": 35,
+    "special_attack": 45,
+    "special_defense": 30,
+    "speed": 20
+  },
+  "abilities": {
+    "normal": [
+      "Shield Dust"
+    ],
+    "hidden": [
+      "Ice Scales"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Frosmoth",
+        "method": "level_up",
+        "time_of_day": "night",
+        "happiness": 160
+      }
+    ]
+  },
+  "forms": []
+}

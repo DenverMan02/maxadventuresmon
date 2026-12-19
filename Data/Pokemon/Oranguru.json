@@ -1,0 +1,37 @@
+{
+  "nationaldex": 765,
+  "name": "Oranguru",
+  "generation": 7,
+  "growth_rate": "slow",
+  "species": "Sage Pokémon",
+  "types": [
+    "Normal",
+    "Psychic"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 76,
+  "base_stats": {
+    "hp": 90,
+    "attack": 60,
+    "defense": 80,
+    "special_attack": 90,
+    "special_defense": 110,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Inner Focus",
+      "Telepathy"
+    ],
+    "hidden": [
+      "Symbiosis"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,38 @@
+{
+  "nationaldex": 330,
+  "name": "Flygon",
+  "generation": 3,
+  "growth_rate": "medium_slow",
+  "species": "Mystic Pokémon",
+  "types": [
+    "Ground",
+    "Dragon"
+  ],
+  "height_m": 2,
+  "weight_kg": 82,
+  "base_stats": {
+    "hp": 80,
+    "attack": 100,
+    "defense": 80,
+    "special_attack": 80,
+    "special_defense": 80,
+    "speed": 100
+  },
+  "abilities": {
+    "normal": [
+      "Levitate"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Vibrava",
+      "method": "level_up",
+      "level": 45
+    },
+    "to": []
+  },
+  "forms": []
+}

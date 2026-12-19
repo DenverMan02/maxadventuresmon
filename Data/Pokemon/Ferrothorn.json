@@ -1,0 +1,40 @@
+{
+  "nationaldex": 598,
+  "name": "Ferrothorn",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Thorn Pod Pokémon",
+  "types": [
+    "Grass",
+    "Steel"
+  ],
+  "height_m": 1,
+  "weight_kg": 110,
+  "base_stats": {
+    "hp": 74,
+    "attack": 94,
+    "defense": 131,
+    "special_attack": 54,
+    "special_defense": 116,
+    "speed": 20
+  },
+  "abilities": {
+    "normal": [
+      "Iron Barbs"
+    ],
+    "hidden": [
+      "Anticipation"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Ferroseed",
+      "method": "level_up",
+      "level": 40
+    },
+    "to": []
+  },
+  "forms": []
+}

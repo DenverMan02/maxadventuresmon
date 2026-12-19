@@ -1,0 +1,37 @@
+{
+  "nationaldex": 441,
+  "name": "Chatot",
+  "generation": 4,
+  "growth_rate": "medium_slow",
+  "species": "Music Note Pokémon",
+  "types": [
+    "Normal",
+    "Flying"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 1.9,
+  "base_stats": {
+    "hp": 76,
+    "attack": 65,
+    "defense": 45,
+    "special_attack": 92,
+    "special_defense": 42,
+    "speed": 91
+  },
+  "abilities": {
+    "normal": [
+      "Keen Eye",
+      "Tangled Feet"
+    ],
+    "hidden": [
+      "Big Pecks"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

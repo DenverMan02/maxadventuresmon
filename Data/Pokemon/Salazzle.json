@@ -1,0 +1,40 @@
+{
+  "nationaldex": 758,
+  "name": "Salazzle",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Toxic Lizard Pokémon",
+  "types": [
+    "Poison",
+    "Fire"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 22.2,
+  "base_stats": {
+    "hp": 68,
+    "attack": 64,
+    "defense": 60,
+    "special_attack": 111,
+    "special_defense": 60,
+    "speed": 117
+  },
+  "abilities": {
+    "normal": [
+      "Corrosion"
+    ],
+    "hidden": [
+      "Oblivious"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Salandit",
+      "method": "level_up",
+      "level": 33
+    },
+    "to": []
+  },
+  "forms": []
+}

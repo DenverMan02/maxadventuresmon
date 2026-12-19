@@ -1,0 +1,40 @@
+{
+  "nationaldex": 269,
+  "name": "Dustox",
+  "generation": 3,
+  "growth_rate": "medium_fast",
+  "species": "Poison Moth Pokémon",
+  "types": [
+    "Bug",
+    "Poison"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 31.6,
+  "base_stats": {
+    "hp": 60,
+    "attack": 50,
+    "defense": 70,
+    "special_attack": 50,
+    "special_defense": 90,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Shield Dust"
+    ],
+    "hidden": [
+      "Compound Eyes"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Cascoon",
+      "method": "level_up",
+      "level": 10
+    },
+    "to": []
+  },
+  "forms": []
+}

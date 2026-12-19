@@ -1,0 +1,36 @@
+{
+  "nationaldex": 531,
+  "name": "Audino",
+  "generation": 5,
+  "growth_rate": "fast",
+  "species": "Hearing Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 1.1,
+  "weight_kg": 31,
+  "base_stats": {
+    "hp": 103,
+    "attack": 60,
+    "defense": 86,
+    "special_attack": 60,
+    "special_defense": 86,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Healer",
+      "Regenerator"
+    ],
+    "hidden": [
+      "Klutz"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

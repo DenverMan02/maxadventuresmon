@@ -1,0 +1,34 @@
+{
+  "nationaldex": 1024,
+  "name": "Terapagos",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Tera Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 0.2,
+  "weight_kg": 6.5,
+  "base_stats": {
+    "hp": 90,
+    "attack": 65,
+    "defense": 85,
+    "special_attack": 65,
+    "special_defense": 85,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Tera Shift"
+    ],
+    "hidden": []
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

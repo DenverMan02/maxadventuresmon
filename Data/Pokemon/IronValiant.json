@@ -1,0 +1,35 @@
+{
+  "nationaldex": 1006,
+  "name": "Iron Valiant",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Paradox Pokémon",
+  "types": [
+    "Fairy",
+    "Fighting"
+  ],
+  "height_m": 1.4,
+  "weight_kg": 35,
+  "base_stats": {
+    "hp": 74,
+    "attack": 130,
+    "defense": 90,
+    "special_attack": 120,
+    "special_defense": 60,
+    "speed": 116
+  },
+  "abilities": {
+    "normal": [
+      "Quark Drive"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "paradox"
+}

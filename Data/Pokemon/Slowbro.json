@@ -1,0 +1,41 @@
+{
+  "nationaldex": 80,
+  "name": "Slowbro",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Hermit Crab Pokémon",
+  "types": [
+    "Water",
+    "Psychic"
+  ],
+  "height_m": 1.6,
+  "weight_kg": 78.5,
+  "base_stats": {
+    "hp": 95,
+    "attack": 75,
+    "defense": 110,
+    "special_attack": 100,
+    "special_defense": 80,
+    "speed": 30
+  },
+  "abilities": {
+    "normal": [
+      "Oblivious",
+      "Own Tempo"
+    ],
+    "hidden": [
+      "Regenerator"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Slowpoke",
+      "method": "level_up",
+      "level": 37
+    },
+    "to": []
+  },
+  "forms": []
+}

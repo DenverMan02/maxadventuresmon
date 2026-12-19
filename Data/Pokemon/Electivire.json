@@ -1,0 +1,39 @@
+{
+  "nationaldex": 466,
+  "name": "Electivire",
+  "generation": 4,
+  "growth_rate": "medium_fast",
+  "species": "Thunderbolt Pokémon",
+  "types": [
+    "Electric"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 138.6,
+  "base_stats": {
+    "hp": 75,
+    "attack": 123,
+    "defense": 67,
+    "special_attack": 95,
+    "special_defense": 85,
+    "speed": 95
+  },
+  "abilities": {
+    "normal": [
+      "Motor Drive"
+    ],
+    "hidden": [
+      "Vital Spirit"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Electabuzz",
+      "method": "trade",
+      "held_item": "Electirizer"
+    },
+    "to": []
+  },
+  "forms": []
+}

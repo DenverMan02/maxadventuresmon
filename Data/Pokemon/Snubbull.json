@@ -1,0 +1,42 @@
+{
+  "nationaldex": 209,
+  "name": "Snubbull",
+  "generation": 2,
+  "growth_rate": "fast",
+  "species": "Fairy Pokémon",
+  "types": [
+    "Fairy"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 7.8,
+  "base_stats": {
+    "hp": 60,
+    "attack": 80,
+    "defense": 50,
+    "special_attack": 40,
+    "special_defense": 40,
+    "speed": 30
+  },
+  "abilities": {
+    "normal": [
+      "Intimidate",
+      "Run Away"
+    ],
+    "hidden": [
+      "Rattled"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Granbull",
+        "method": "level_up",
+        "level": 23
+      }
+    ]
+  },
+  "forms": []
+}

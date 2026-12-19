@@ -1,0 +1,35 @@
+{
+  "nationaldex": 985,
+  "name": "Scream Tail",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Paradox Pokémon",
+  "types": [
+    "Fairy",
+    "Psychic"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 8,
+  "base_stats": {
+    "hp": 115,
+    "attack": 65,
+    "defense": 99,
+    "special_attack": 65,
+    "special_defense": 115,
+    "speed": 111
+  },
+  "abilities": {
+    "normal": [
+      "Protosynthesis"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "paradox"
+}

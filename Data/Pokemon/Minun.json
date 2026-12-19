@@ -1,0 +1,35 @@
+{
+  "nationaldex": 312,
+  "name": "Minun",
+  "generation": 3,
+  "growth_rate": "medium_fast",
+  "species": "Cheering Pokémon",
+  "types": [
+    "Electric"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 4.2,
+  "base_stats": {
+    "hp": 60,
+    "attack": 40,
+    "defense": 50,
+    "special_attack": 75,
+    "special_defense": 85,
+    "speed": 95
+  },
+  "abilities": {
+    "normal": [
+      "Minus"
+    ],
+    "hidden": [
+      "Volt Absorb"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

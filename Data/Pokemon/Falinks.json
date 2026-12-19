@@ -1,0 +1,35 @@
+{
+  "nationaldex": 870,
+  "name": "Falinks",
+  "generation": 8,
+  "growth_rate": "medium_fast",
+  "species": "Formation Pokémon",
+  "types": [
+    "Fighting"
+  ],
+  "height_m": 3,
+  "weight_kg": 62,
+  "base_stats": {
+    "hp": 65,
+    "attack": 100,
+    "defense": 100,
+    "special_attack": 70,
+    "special_defense": 60,
+    "speed": 75
+  },
+  "abilities": {
+    "normal": [
+      "Battle Armor"
+    ],
+    "hidden": [
+      "Defiant"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

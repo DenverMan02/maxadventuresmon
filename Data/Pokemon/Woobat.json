@@ -1,0 +1,43 @@
+{
+  "nationaldex": 527,
+  "name": "Woobat",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Bat Pokémon",
+  "types": [
+    "Psychic",
+    "Flying"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 2.1,
+  "base_stats": {
+    "hp": 65,
+    "attack": 45,
+    "defense": 43,
+    "special_attack": 55,
+    "special_defense": 43,
+    "speed": 72
+  },
+  "abilities": {
+    "normal": [
+      "Unaware",
+      "Klutz"
+    ],
+    "hidden": [
+      "Simple"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Swoobat",
+        "method": "level_up",
+        "happiness": 160
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,37 @@
+{
+  "nationaldex": 144,
+  "name": "Articuno",
+  "generation": 1,
+  "growth_rate": "slow",
+  "species": "Freeze Pokémon",
+  "types": [
+    "Ice",
+    "Flying"
+  ],
+  "height_m": 1.7,
+  "weight_kg": 55.4,
+  "base_stats": {
+    "hp": 90,
+    "attack": 85,
+    "defense": 100,
+    "special_attack": 95,
+    "special_defense": 125,
+    "speed": 85
+  },
+  "abilities": {
+    "normal": [
+      "Pressure"
+    ],
+    "hidden": [
+      "Snow Cloak"
+    ]
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

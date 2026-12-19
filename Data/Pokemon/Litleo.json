@@ -1,0 +1,43 @@
+{
+  "nationaldex": 667,
+  "name": "Litleo",
+  "generation": 6,
+  "growth_rate": "medium_slow",
+  "species": "Lion Cub Pokémon",
+  "types": [
+    "Fire",
+    "Normal"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 13.5,
+  "base_stats": {
+    "hp": 62,
+    "attack": 50,
+    "defense": 58,
+    "special_attack": 73,
+    "special_defense": 54,
+    "speed": 72
+  },
+  "abilities": {
+    "normal": [
+      "Rivalry",
+      "Unnerve"
+    ],
+    "hidden": [
+      "Moxie"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Pyroar",
+        "method": "level_up",
+        "level": 35
+      }
+    ]
+  },
+  "forms": []
+}

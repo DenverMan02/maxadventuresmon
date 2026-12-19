@@ -1,0 +1,43 @@
+{
+  "nationaldex": 742,
+  "name": "Cutiefly",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Bee Fly Pokémon",
+  "types": [
+    "Bug",
+    "Fairy"
+  ],
+  "height_m": 0.1,
+  "weight_kg": 0.2,
+  "base_stats": {
+    "hp": 40,
+    "attack": 45,
+    "defense": 40,
+    "special_attack": 55,
+    "special_defense": 40,
+    "speed": 84
+  },
+  "abilities": {
+    "normal": [
+      "Honey Gather",
+      "Shield Dust"
+    ],
+    "hidden": [
+      "Sweet Veil"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Ribombee",
+        "method": "level_up",
+        "level": 25
+      }
+    ]
+  },
+  "forms": []
+}

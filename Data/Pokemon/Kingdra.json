@@ -1,0 +1,41 @@
+{
+  "nationaldex": 230,
+  "name": "Kingdra",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Dragon Pokémon",
+  "types": [
+    "Water",
+    "Dragon"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 152,
+  "base_stats": {
+    "hp": 75,
+    "attack": 95,
+    "defense": 95,
+    "special_attack": 95,
+    "special_defense": 95,
+    "speed": 85
+  },
+  "abilities": {
+    "normal": [
+      "Swift Swim",
+      "Sniper"
+    ],
+    "hidden": [
+      "Damp"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Seadra",
+      "method": "trade",
+      "held_item": "Dragon Scale"
+    },
+    "to": []
+  },
+  "forms": []
+}

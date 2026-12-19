@@ -1,0 +1,41 @@
+{
+  "nationaldex": 623,
+  "name": "Golurk",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Automaton Pokémon",
+  "types": [
+    "Ground",
+    "Ghost"
+  ],
+  "height_m": 2.8,
+  "weight_kg": 330,
+  "base_stats": {
+    "hp": 89,
+    "attack": 124,
+    "defense": 80,
+    "special_attack": 55,
+    "special_defense": 80,
+    "speed": 55
+  },
+  "abilities": {
+    "normal": [
+      "Iron Fist",
+      "Klutz"
+    ],
+    "hidden": [
+      "No Guard"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Golett",
+      "method": "level_up",
+      "level": 43
+    },
+    "to": []
+  },
+  "forms": []
+}

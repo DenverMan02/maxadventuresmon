@@ -1,0 +1,39 @@
+{
+  "nationaldex": 808,
+  "name": "Meltan",
+  "generation": 7,
+  "growth_rate": "slow",
+  "species": "Hex Nut Pokémon",
+  "types": [
+    "Steel"
+  ],
+  "height_m": 0.2,
+  "weight_kg": 8,
+  "base_stats": {
+    "hp": 46,
+    "attack": 65,
+    "defense": 65,
+    "special_attack": 55,
+    "special_defense": 35,
+    "speed": 34
+  },
+  "abilities": {
+    "normal": [
+      "Magnet Pull"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": true,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Melmetal",
+        "method": "meltan_candies"
+      }
+    ]
+  },
+  "forms": [],
+  "base_exp_class": "mythical"
+}

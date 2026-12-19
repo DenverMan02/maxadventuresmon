@@ -1,0 +1,46 @@
+{
+  "nationaldex": 70,
+  "name": "Weepinbell",
+  "generation": 1,
+  "growth_rate": "medium_slow",
+  "species": "Flycatcher Pokémon",
+  "types": [
+    "Grass",
+    "Poison"
+  ],
+  "height_m": 1,
+  "weight_kg": 6.4,
+  "base_stats": {
+    "hp": 65,
+    "attack": 90,
+    "defense": 50,
+    "special_attack": 85,
+    "special_defense": 45,
+    "speed": 55
+  },
+  "abilities": {
+    "normal": [
+      "Chlorophyll"
+    ],
+    "hidden": [
+      "Gluttony"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Bellsprout",
+      "method": "level_up",
+      "level": 21
+    },
+    "to": [
+      {
+        "pokemon": "Victreebel",
+        "method": "use_item",
+        "item": "Leaf Stone"
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,40 @@
+{
+  "nationaldex": 679,
+  "name": "Honedge",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Sword Pokémon",
+  "types": [
+    "Steel",
+    "Ghost"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 2,
+  "base_stats": {
+    "hp": 45,
+    "attack": 80,
+    "defense": 100,
+    "special_attack": 35,
+    "special_defense": 37,
+    "speed": 28
+  },
+  "abilities": {
+    "normal": [
+      "No Guard"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Doublade",
+        "method": "level_up",
+        "level": 35
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,38 @@
+{
+  "nationaldex": 949,
+  "name": "Toedscruel",
+  "generation": 9,
+  "growth_rate": "medium_slow",
+  "species": "Woodear Pokémon",
+  "types": [
+    "Ground",
+    "Grass"
+  ],
+  "height_m": 1.9,
+  "weight_kg": 58,
+  "base_stats": {
+    "hp": 80,
+    "attack": 70,
+    "defense": 65,
+    "special_attack": 80,
+    "special_defense": 120,
+    "speed": 100
+  },
+  "abilities": {
+    "normal": [
+      "Mycelium Might"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Toedscool",
+      "method": "level_up",
+      "level": 30
+    },
+    "to": []
+  },
+  "forms": []
+}

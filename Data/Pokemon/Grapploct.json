@@ -1,0 +1,38 @@
+{
+  "nationaldex": 853,
+  "name": "Grapploct",
+  "generation": 8,
+  "growth_rate": "medium_slow",
+  "species": "Jujitsu Pokémon",
+  "types": [
+    "Fighting"
+  ],
+  "height_m": 1.6,
+  "weight_kg": 39,
+  "base_stats": {
+    "hp": 80,
+    "attack": 118,
+    "defense": 90,
+    "special_attack": 70,
+    "special_defense": 80,
+    "speed": 42
+  },
+  "abilities": {
+    "normal": [
+      "Limber"
+    ],
+    "hidden": [
+      "Technician"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Clobbopus",
+      "method": "level_up"
+    },
+    "to": []
+  },
+  "forms": []
+}

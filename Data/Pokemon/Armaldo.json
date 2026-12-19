@@ -1,0 +1,40 @@
+{
+  "nationaldex": 348,
+  "name": "Armaldo",
+  "generation": 3,
+  "growth_rate": "fluctuating",
+  "species": "Plate Pokémon",
+  "types": [
+    "Rock",
+    "Bug"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 68.2,
+  "base_stats": {
+    "hp": 75,
+    "attack": 125,
+    "defense": 100,
+    "special_attack": 70,
+    "special_defense": 80,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Battle Armor"
+    ],
+    "hidden": [
+      "Swift Swim"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Anorith",
+      "method": "level_up",
+      "level": 40
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,36 @@
+{
+  "nationaldex": 978,
+  "name": "Tatsugiri",
+  "generation": 9,
+  "growth_rate": "medium_slow",
+  "species": "Mimicry Pokémon",
+  "types": [
+    "Dragon",
+    "Water"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 8,
+  "base_stats": {
+    "hp": 68,
+    "attack": 50,
+    "defense": 60,
+    "special_attack": 120,
+    "special_defense": 95,
+    "speed": 82
+  },
+  "abilities": {
+    "normal": [
+      "Commander"
+    ],
+    "hidden": [
+      "Storm Drain"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

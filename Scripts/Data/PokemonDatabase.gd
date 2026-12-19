@@ -29,11 +29,14 @@ func reload_data(data_directory: String = DATA_DIRECTORY) -> bool:
 	_pokemon_id_by_dex.clear()
 	_load_errors.clear()
 
-	var json_files: Array[String] = []
-	_collect_json_files(data_directory, json_files)
-	json_files.sort()
+	var json_files: Array[Dictionary] = []
+	_collect_json_files(data_directory, false, json_files)
+	json_files.sort_custom(func(first: Dictionary, second: Dictionary) -> bool:
+		return str(first.get("path", "")) < str(second.get("path", ""))
+	)
 
-	for file_path in json_files:
+	for file_entry in json_files:
+		var file_path := str(file_entry["path"])
 		var pokemon_id := file_path.get_file().get_basename()
 		var lowercase_id := pokemon_id.to_lower()
 		var file := FileAccess.open(file_path, FileAccess.READ)
@@ -67,6 +70,9 @@ func reload_data(data_directory: String = DATA_DIRECTORY) -> bool:
 
 		if not _validate_pokemon_record(pokemon_id, pokemon_data):
 			continue
+
+		pokemon_data["id"] = pokemon_id
+		pokemon_data["is_dexited"] = bool(file_entry.get("is_dexited", false))
 
 		var dex_number := int(pokemon_data["nationaldex"])
 		var is_alternate_form := pokemon_data.has("base_form")
@@ -104,15 +110,23 @@ func get_pokemon(identifier: Variant) -> Dictionary:
 	return _resolve_form(pokemon_id, [])
 
 
-func get_all_pokemon() -> Array:
+func get_all_pokemon(include_dexited: bool = true) -> Array:
 	var pokemon_ids: Array = _pokemon_by_id.keys()
 	pokemon_ids.sort_custom(_sort_pokemon_ids)
 
 	var results: Array = []
 	for pokemon_id in pokemon_ids:
+		var pokemon_data: Dictionary = _pokemon_by_id[pokemon_id]
+		if not include_dexited and bool(pokemon_data.get("is_dexited", false)):
+			continue
 		results.append(_resolve_form(str(pokemon_id), []))
 
 	return results
+
+
+func is_pokemon_banned_from_pool(identifier: String) -> bool:
+	var pokemon_data := get_pokemon(identifier)
+	return bool(pokemon_data.get("is_dexited", false))
 
 
 func get_loaded_count() -> int:
@@ -123,7 +137,11 @@ func get_load_errors() -> Array[String]:
 	return _load_errors.duplicate()
 
 
-func _collect_json_files(directory_path: String, output: Array[String]) -> void:
+func _collect_json_files(
+	directory_path: String,
+	inside_dexited_folder: bool,
+	output: Array[Dictionary]
+) -> void:
 	var directory := DirAccess.open(directory_path)
 	if directory == null:
 		_record_error("Could not open Pokémon data directory: %s" % directory_path)
@@ -133,12 +151,22 @@ func _collect_json_files(directory_path: String, output: Array[String]) -> void:
 	file_names.sort()
 	for file_name in file_names:
 		if file_name.to_lower().ends_with(".json"):
-			output.append(directory_path.path_join(file_name))
+			output.append({
+				"path": directory_path.path_join(file_name),
+				"is_dexited": inside_dexited_folder
+			})
 
 	var directory_names := directory.get_directories()
 	directory_names.sort()
 	for directory_name in directory_names:
-		_collect_json_files(directory_path.path_join(directory_name), output)
+		var child_is_dexited := (
+			inside_dexited_folder or directory_name.to_lower() == "dexited"
+		)
+		_collect_json_files(
+			directory_path.path_join(directory_name),
+			child_is_dexited,
+			output
+		)
 
 
 func _validate_pokemon_record(pokemon_id: String, data: Dictionary) -> bool:

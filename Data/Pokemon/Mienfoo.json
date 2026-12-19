@@ -1,0 +1,42 @@
+{
+  "nationaldex": 619,
+  "name": "Mienfoo",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Martial Arts Pokémon",
+  "types": [
+    "Fighting"
+  ],
+  "height_m": 0.9,
+  "weight_kg": 20,
+  "base_stats": {
+    "hp": 45,
+    "attack": 85,
+    "defense": 50,
+    "special_attack": 55,
+    "special_defense": 50,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Inner Focus",
+      "Regenerator"
+    ],
+    "hidden": [
+      "Reckless"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Mienshao",
+        "method": "level_up",
+        "level": 50
+      }
+    ]
+  },
+  "forms": []
+}

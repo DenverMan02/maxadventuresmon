@@ -1,0 +1,37 @@
+{
+  "nationaldex": 292,
+  "name": "Shedinja",
+  "generation": 3,
+  "growth_rate": "fluctuating",
+  "species": "Shed Pokémon",
+  "types": [
+    "Bug",
+    "Ghost"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 1.2,
+  "base_stats": {
+    "hp": 1,
+    "attack": 90,
+    "defense": 45,
+    "special_attack": 30,
+    "special_defense": 30,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Wonder Guard"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Nincada",
+      "method": "shed"
+    },
+    "to": []
+  },
+  "forms": []
+}

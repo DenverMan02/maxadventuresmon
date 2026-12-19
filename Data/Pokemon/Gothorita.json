@@ -1,0 +1,46 @@
+{
+  "nationaldex": 575,
+  "name": "Gothorita",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Manipulate Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 18,
+  "base_stats": {
+    "hp": 60,
+    "attack": 45,
+    "defense": 70,
+    "special_attack": 75,
+    "special_defense": 85,
+    "speed": 55
+  },
+  "abilities": {
+    "normal": [
+      "Frisk",
+      "Competitive"
+    ],
+    "hidden": [
+      "Shadow Tag"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Gothita",
+      "method": "level_up",
+      "level": 32
+    },
+    "to": [
+      {
+        "pokemon": "Gothitelle",
+        "method": "level_up",
+        "level": 41
+      }
+    ]
+  },
+  "forms": []
+}

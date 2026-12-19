@@ -1,0 +1,41 @@
+{
+  "nationaldex": 342,
+  "name": "Crawdaunt",
+  "generation": 3,
+  "growth_rate": "erratic",
+  "species": "Rogue Pokémon",
+  "types": [
+    "Water",
+    "Dark"
+  ],
+  "height_m": 1.1,
+  "weight_kg": 32.8,
+  "base_stats": {
+    "hp": 63,
+    "attack": 120,
+    "defense": 85,
+    "special_attack": 90,
+    "special_defense": 55,
+    "speed": 55
+  },
+  "abilities": {
+    "normal": [
+      "Hyper Cutter",
+      "Shell Armor"
+    ],
+    "hidden": [
+      "Adaptability"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Corphish",
+      "method": "level_up",
+      "level": 30
+    },
+    "to": []
+  },
+  "forms": []
+}

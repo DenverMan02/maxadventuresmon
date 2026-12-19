@@ -1,0 +1,42 @@
+{
+  "nationaldex": 203,
+  "name": "Girafarig",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Long Neck Pokémon",
+  "types": [
+    "Normal",
+    "Psychic"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 41.5,
+  "base_stats": {
+    "hp": 70,
+    "attack": 80,
+    "defense": 65,
+    "special_attack": 90,
+    "special_defense": 65,
+    "speed": 85
+  },
+  "abilities": {
+    "normal": [
+      "Inner Focus",
+      "Early Bird"
+    ],
+    "hidden": [
+      "Sap Sipper"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Farigiraf",
+        "method": "level_up"
+      }
+    ]
+  },
+  "forms": []
+}

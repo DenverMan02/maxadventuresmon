@@ -1,0 +1,41 @@
+{
+  "nationaldex": 166,
+  "name": "Ledian",
+  "generation": 2,
+  "growth_rate": "fast",
+  "species": "Five Star Pokémon",
+  "types": [
+    "Bug",
+    "Flying"
+  ],
+  "height_m": 1.4,
+  "weight_kg": 35.6,
+  "base_stats": {
+    "hp": 55,
+    "attack": 35,
+    "defense": 50,
+    "special_attack": 55,
+    "special_defense": 110,
+    "speed": 85
+  },
+  "abilities": {
+    "normal": [
+      "Swarm",
+      "Early Bird"
+    ],
+    "hidden": [
+      "Iron Fist"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Ledyba",
+      "method": "level_up",
+      "level": 18
+    },
+    "to": []
+  },
+  "forms": []
+}

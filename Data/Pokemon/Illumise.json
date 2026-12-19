@@ -1,0 +1,36 @@
+{
+  "nationaldex": 314,
+  "name": "Illumise",
+  "generation": 3,
+  "growth_rate": "erratic",
+  "species": "Firefly Pokémon",
+  "types": [
+    "Bug"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 17.7,
+  "base_stats": {
+    "hp": 65,
+    "attack": 47,
+    "defense": 75,
+    "special_attack": 73,
+    "special_defense": 85,
+    "speed": 85
+  },
+  "abilities": {
+    "normal": [
+      "Oblivious",
+      "Tinted Lens"
+    ],
+    "hidden": [
+      "Prankster"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

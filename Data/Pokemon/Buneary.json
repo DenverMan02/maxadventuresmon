@@ -1,0 +1,42 @@
+{
+  "nationaldex": 427,
+  "name": "Buneary",
+  "generation": 4,
+  "growth_rate": "medium_fast",
+  "species": "Rabbit Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 5.5,
+  "base_stats": {
+    "hp": 55,
+    "attack": 66,
+    "defense": 44,
+    "special_attack": 44,
+    "special_defense": 56,
+    "speed": 85
+  },
+  "abilities": {
+    "normal": [
+      "Run Away",
+      "Klutz"
+    ],
+    "hidden": [
+      "Limber"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Lopunny",
+        "method": "level_up",
+        "happiness": 160
+      }
+    ]
+  },
+  "forms": []
+}

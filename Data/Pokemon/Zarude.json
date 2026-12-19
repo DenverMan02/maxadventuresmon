@@ -1,0 +1,35 @@
+{
+  "nationaldex": 893,
+  "name": "Zarude",
+  "generation": 8,
+  "growth_rate": "slow",
+  "species": "Rogue Monkey Pokémon",
+  "types": [
+    "Dark",
+    "Grass"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 70,
+  "base_stats": {
+    "hp": 105,
+    "attack": 120,
+    "defense": 105,
+    "special_attack": 70,
+    "special_defense": 95,
+    "speed": 105
+  },
+  "abilities": {
+    "normal": [
+      "Leaf Guard"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": true,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "mythical"
+}

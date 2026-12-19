@@ -1,0 +1,43 @@
+{
+  "nationaldex": 580,
+  "name": "Ducklett",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Water Bird Pokémon",
+  "types": [
+    "Water",
+    "Flying"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 5.5,
+  "base_stats": {
+    "hp": 62,
+    "attack": 44,
+    "defense": 50,
+    "special_attack": 44,
+    "special_defense": 50,
+    "speed": 55
+  },
+  "abilities": {
+    "normal": [
+      "Keen Eye",
+      "Big Pecks"
+    ],
+    "hidden": [
+      "Hydration"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Swanna",
+        "method": "level_up",
+        "level": 35
+      }
+    ]
+  },
+  "forms": []
+}

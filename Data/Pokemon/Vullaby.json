@@ -1,0 +1,43 @@
+{
+  "nationaldex": 629,
+  "name": "Vullaby",
+  "generation": 5,
+  "growth_rate": "slow",
+  "species": "Diapered Pokémon",
+  "types": [
+    "Dark",
+    "Flying"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 9,
+  "base_stats": {
+    "hp": 70,
+    "attack": 55,
+    "defense": 75,
+    "special_attack": 45,
+    "special_defense": 65,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Big Pecks",
+      "Overcoat"
+    ],
+    "hidden": [
+      "Weak Armor"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Mandibuzz",
+        "method": "level_up",
+        "level": 54
+      }
+    ]
+  },
+  "forms": []
+}

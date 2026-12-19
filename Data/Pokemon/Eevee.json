@@ -1,0 +1,79 @@
+{
+  "nationaldex": 133,
+  "name": "Eevee",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Evolution Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 6.5,
+  "base_stats": {
+    "hp": 55,
+    "attack": 55,
+    "defense": 50,
+    "special_attack": 45,
+    "special_defense": 65,
+    "speed": 55
+  },
+  "abilities": {
+    "normal": [
+      "Run Away",
+      "Adaptability"
+    ],
+    "hidden": [
+      "Anticipation"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Vaporeon",
+        "method": "use_item",
+        "item": "Water Stone"
+      },
+      {
+        "pokemon": "Jolteon",
+        "method": "use_item",
+        "item": "Thunder Stone"
+      },
+      {
+        "pokemon": "Flareon",
+        "method": "use_item",
+        "item": "Fire Stone"
+      },
+      {
+        "pokemon": "Espeon",
+        "method": "level_up",
+        "time_of_day": "day",
+        "happiness": 160
+      },
+      {
+        "pokemon": "Umbreon",
+        "method": "level_up",
+        "time_of_day": "night",
+        "happiness": 160
+      },
+      {
+        "pokemon": "Leafeon",
+        "method": "use_item",
+        "item": "Leaf Stone"
+      },
+      {
+        "pokemon": "Glaceon",
+        "method": "use_item",
+        "item": "Ice Stone"
+      },
+      {
+        "pokemon": "Sylveon",
+        "method": "level_up",
+        "happiness": 160
+      }
+    ]
+  },
+  "forms": []
+}

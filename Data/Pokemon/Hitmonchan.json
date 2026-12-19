@@ -1,0 +1,41 @@
+{
+  "nationaldex": 107,
+  "name": "Hitmonchan",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Punching Pokémon",
+  "types": [
+    "Fighting"
+  ],
+  "height_m": 1.4,
+  "weight_kg": 50.2,
+  "base_stats": {
+    "hp": 50,
+    "attack": 105,
+    "defense": 79,
+    "special_attack": 35,
+    "special_defense": 110,
+    "speed": 76
+  },
+  "abilities": {
+    "normal": [
+      "Keen Eye",
+      "Iron Fist"
+    ],
+    "hidden": [
+      "Inner Focus"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Tyrogue",
+      "method": "level_up",
+      "level": 20,
+      "relative_physical_stats": -1
+    },
+    "to": []
+  },
+  "forms": []
+}

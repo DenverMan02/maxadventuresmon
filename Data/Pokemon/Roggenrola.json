@@ -1,0 +1,42 @@
+{
+  "nationaldex": 524,
+  "name": "Roggenrola",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Mantle Pokémon",
+  "types": [
+    "Rock"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 18,
+  "base_stats": {
+    "hp": 55,
+    "attack": 75,
+    "defense": 85,
+    "special_attack": 25,
+    "special_defense": 25,
+    "speed": 15
+  },
+  "abilities": {
+    "normal": [
+      "Sturdy",
+      "Weak Armor"
+    ],
+    "hidden": [
+      "Sand Force"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Boldore",
+        "method": "level_up",
+        "level": 25
+      }
+    ]
+  },
+  "forms": []
+}

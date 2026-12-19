@@ -1,0 +1,37 @@
+{
+  "nationaldex": 702,
+  "name": "Dedenne",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Antenna Pokémon",
+  "types": [
+    "Electric",
+    "Fairy"
+  ],
+  "height_m": 0.2,
+  "weight_kg": 2.2,
+  "base_stats": {
+    "hp": 67,
+    "attack": 58,
+    "defense": 57,
+    "special_attack": 81,
+    "special_defense": 67,
+    "speed": 101
+  },
+  "abilities": {
+    "normal": [
+      "Cheek Pouch",
+      "Pickup"
+    ],
+    "hidden": [
+      "Plus"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

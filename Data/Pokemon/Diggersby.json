@@ -1,0 +1,41 @@
+{
+  "nationaldex": 660,
+  "name": "Diggersby",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Digging Pokémon",
+  "types": [
+    "Normal",
+    "Ground"
+  ],
+  "height_m": 1,
+  "weight_kg": 42.4,
+  "base_stats": {
+    "hp": 85,
+    "attack": 56,
+    "defense": 77,
+    "special_attack": 50,
+    "special_defense": 77,
+    "speed": 78
+  },
+  "abilities": {
+    "normal": [
+      "Pickup",
+      "Cheek Pouch"
+    ],
+    "hidden": [
+      "Huge Power"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Bunnelby",
+      "method": "level_up",
+      "level": 20
+    },
+    "to": []
+  },
+  "forms": []
+}

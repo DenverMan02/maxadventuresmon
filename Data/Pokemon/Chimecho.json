@@ -1,0 +1,38 @@
+{
+  "nationaldex": 358,
+  "name": "Chimecho",
+  "generation": 3,
+  "growth_rate": "fast",
+  "species": "Wind Chime Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 1,
+  "base_stats": {
+    "hp": 75,
+    "attack": 50,
+    "defense": 80,
+    "special_attack": 95,
+    "special_defense": 90,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Levitate"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Chingling",
+      "method": "level_up",
+      "time_of_day": "night",
+      "happiness": 220
+    },
+    "to": []
+  },
+  "forms": []
+}

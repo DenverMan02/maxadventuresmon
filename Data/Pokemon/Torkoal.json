@@ -1,0 +1,36 @@
+{
+  "nationaldex": 324,
+  "name": "Torkoal",
+  "generation": 3,
+  "growth_rate": "medium_fast",
+  "species": "Coal Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 80.4,
+  "base_stats": {
+    "hp": 70,
+    "attack": 85,
+    "defense": 140,
+    "special_attack": 85,
+    "special_defense": 70,
+    "speed": 20
+  },
+  "abilities": {
+    "normal": [
+      "White Smoke",
+      "Drought"
+    ],
+    "hidden": [
+      "Shell Armor"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

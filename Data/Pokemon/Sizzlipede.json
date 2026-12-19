@@ -1,0 +1,43 @@
+{
+  "nationaldex": 850,
+  "name": "Sizzlipede",
+  "generation": 8,
+  "growth_rate": "medium_fast",
+  "species": "Radiator Pokémon",
+  "types": [
+    "Fire",
+    "Bug"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 1,
+  "base_stats": {
+    "hp": 50,
+    "attack": 65,
+    "defense": 45,
+    "special_attack": 50,
+    "special_defense": 50,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Flash Fire",
+      "White Smoke"
+    ],
+    "hidden": [
+      "Flame Body"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Centiskorch",
+        "method": "level_up",
+        "level": 28
+      }
+    ]
+  },
+  "forms": []
+}

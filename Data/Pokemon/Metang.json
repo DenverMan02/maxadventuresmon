@@ -1,0 +1,46 @@
+{
+  "nationaldex": 375,
+  "name": "Metang",
+  "generation": 3,
+  "growth_rate": "slow",
+  "species": "Iron Claw Pokémon",
+  "types": [
+    "Steel",
+    "Psychic"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 202.5,
+  "base_stats": {
+    "hp": 60,
+    "attack": 75,
+    "defense": 100,
+    "special_attack": 55,
+    "special_defense": 80,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Clear Body"
+    ],
+    "hidden": [
+      "Light Metal"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Beldum",
+      "method": "level_up",
+      "level": 20
+    },
+    "to": [
+      {
+        "pokemon": "Metagross",
+        "method": "level_up",
+        "level": 45
+      }
+    ]
+  },
+  "forms": []
+}

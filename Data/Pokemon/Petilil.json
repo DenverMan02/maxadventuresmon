@@ -1,0 +1,42 @@
+{
+  "nationaldex": 548,
+  "name": "Petilil",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Bulb Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 6.6,
+  "base_stats": {
+    "hp": 45,
+    "attack": 35,
+    "defense": 50,
+    "special_attack": 70,
+    "special_defense": 50,
+    "speed": 30
+  },
+  "abilities": {
+    "normal": [
+      "Chlorophyll",
+      "Own Tempo"
+    ],
+    "hidden": [
+      "Leaf Guard"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Lilligant",
+        "method": "use_item",
+        "item": "Sun Stone"
+      }
+    ]
+  },
+  "forms": []
+}

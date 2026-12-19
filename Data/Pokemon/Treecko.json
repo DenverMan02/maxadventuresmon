@@ -1,0 +1,41 @@
+{
+  "nationaldex": 252,
+  "name": "Treecko",
+  "generation": 3,
+  "growth_rate": "medium_slow",
+  "species": "Wood Gecko Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 5,
+  "base_stats": {
+    "hp": 40,
+    "attack": 45,
+    "defense": 35,
+    "special_attack": 65,
+    "special_defense": 55,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Overgrow"
+    ],
+    "hidden": [
+      "Unburden"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Grovyle",
+        "method": "level_up",
+        "level": 16
+      }
+    ]
+  },
+  "forms": []
+}

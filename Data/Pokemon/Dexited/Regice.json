@@ -1,0 +1,36 @@
+{
+  "nationaldex": 378,
+  "name": "Regice",
+  "generation": 3,
+  "growth_rate": "slow",
+  "species": "Iceberg Pokémon",
+  "types": [
+    "Ice"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 175,
+  "base_stats": {
+    "hp": 80,
+    "attack": 50,
+    "defense": 100,
+    "special_attack": 100,
+    "special_defense": 200,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Clear Body"
+    ],
+    "hidden": [
+      "Ice Body"
+    ]
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

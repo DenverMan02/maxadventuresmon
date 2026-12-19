@@ -1,0 +1,35 @@
+{
+  "nationaldex": 311,
+  "name": "Plusle",
+  "generation": 3,
+  "growth_rate": "medium_fast",
+  "species": "Cheering Pokémon",
+  "types": [
+    "Electric"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 4.2,
+  "base_stats": {
+    "hp": 60,
+    "attack": 50,
+    "defense": 40,
+    "special_attack": 85,
+    "special_defense": 75,
+    "speed": 95
+  },
+  "abilities": {
+    "normal": [
+      "Plus"
+    ],
+    "hidden": [
+      "Lightning Rod"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

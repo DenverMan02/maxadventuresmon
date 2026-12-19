@@ -1,0 +1,41 @@
+{
+  "nationaldex": 323,
+  "name": "Camerupt",
+  "generation": 3,
+  "growth_rate": "medium_fast",
+  "species": "Eruption Pokémon",
+  "types": [
+    "Fire",
+    "Ground"
+  ],
+  "height_m": 1.9,
+  "weight_kg": 220,
+  "base_stats": {
+    "hp": 70,
+    "attack": 100,
+    "defense": 70,
+    "special_attack": 105,
+    "special_defense": 75,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Magma Armor",
+      "Solid Rock"
+    ],
+    "hidden": [
+      "Anger Point"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Numel",
+      "method": "level_up",
+      "level": 33
+    },
+    "to": []
+  },
+  "forms": []
+}

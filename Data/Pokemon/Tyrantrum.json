@@ -1,0 +1,41 @@
+{
+  "nationaldex": 697,
+  "name": "Tyrantrum",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Despot Pokémon",
+  "types": [
+    "Rock",
+    "Dragon"
+  ],
+  "height_m": 2.5,
+  "weight_kg": 270,
+  "base_stats": {
+    "hp": 82,
+    "attack": 121,
+    "defense": 119,
+    "special_attack": 69,
+    "special_defense": 59,
+    "speed": 71
+  },
+  "abilities": {
+    "normal": [
+      "Strong Jaw"
+    ],
+    "hidden": [
+      "Rock Head"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Tyrunt",
+      "method": "level_up",
+      "level": 39,
+      "time_of_day": "day"
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,41 @@
+{
+  "nationaldex": 168,
+  "name": "Ariados",
+  "generation": 2,
+  "growth_rate": "fast",
+  "species": "Long Leg Pokémon",
+  "types": [
+    "Bug",
+    "Poison"
+  ],
+  "height_m": 1.1,
+  "weight_kg": 33.5,
+  "base_stats": {
+    "hp": 70,
+    "attack": 90,
+    "defense": 70,
+    "special_attack": 60,
+    "special_defense": 70,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Swarm",
+      "Insomnia"
+    ],
+    "hidden": [
+      "Sniper"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Spinarak",
+      "method": "level_up",
+      "level": 22
+    },
+    "to": []
+  },
+  "forms": []
+}

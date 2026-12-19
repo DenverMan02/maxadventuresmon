@@ -1,0 +1,35 @@
+{
+  "nationaldex": 989,
+  "name": "Sandy Shocks",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Paradox Pokémon",
+  "types": [
+    "Electric",
+    "Ground"
+  ],
+  "height_m": 2.3,
+  "weight_kg": 60,
+  "base_stats": {
+    "hp": 85,
+    "attack": 81,
+    "defense": 97,
+    "special_attack": 121,
+    "special_defense": 85,
+    "speed": 101
+  },
+  "abilities": {
+    "normal": [
+      "Protosynthesis"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "paradox"
+}

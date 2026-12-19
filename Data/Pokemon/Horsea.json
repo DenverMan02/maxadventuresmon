@@ -1,0 +1,42 @@
+{
+  "nationaldex": 116,
+  "name": "Horsea",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Dragon Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 8,
+  "base_stats": {
+    "hp": 30,
+    "attack": 40,
+    "defense": 70,
+    "special_attack": 70,
+    "special_defense": 25,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Swift Swim",
+      "Sniper"
+    ],
+    "hidden": [
+      "Damp"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Seadra",
+        "method": "level_up",
+        "level": 32
+      }
+    ]
+  },
+  "forms": []
+}

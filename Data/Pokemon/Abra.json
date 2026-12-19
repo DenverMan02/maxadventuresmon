@@ -1,0 +1,42 @@
+{
+  "nationaldex": 63,
+  "name": "Abra",
+  "generation": 1,
+  "growth_rate": "medium_slow",
+  "species": "Psi Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "height_m": 0.9,
+  "weight_kg": 19.5,
+  "base_stats": {
+    "hp": 25,
+    "attack": 20,
+    "defense": 15,
+    "special_attack": 105,
+    "special_defense": 55,
+    "speed": 90
+  },
+  "abilities": {
+    "normal": [
+      "Synchronize",
+      "Inner Focus"
+    ],
+    "hidden": [
+      "Magic Guard"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Kadabra",
+        "method": "level_up",
+        "level": 16
+      }
+    ]
+  },
+  "forms": []
+}

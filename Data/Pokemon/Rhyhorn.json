@@ -1,0 +1,43 @@
+{
+  "nationaldex": 111,
+  "name": "Rhyhorn",
+  "generation": 1,
+  "growth_rate": "slow",
+  "species": "Spikes Pokémon",
+  "types": [
+    "Ground",
+    "Rock"
+  ],
+  "height_m": 1,
+  "weight_kg": 115,
+  "base_stats": {
+    "hp": 80,
+    "attack": 85,
+    "defense": 95,
+    "special_attack": 30,
+    "special_defense": 30,
+    "speed": 25
+  },
+  "abilities": {
+    "normal": [
+      "Lightning Rod",
+      "Rock Head"
+    ],
+    "hidden": [
+      "Reckless"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Rhydon",
+        "method": "level_up",
+        "level": 42
+      }
+    ]
+  },
+  "forms": []
+}

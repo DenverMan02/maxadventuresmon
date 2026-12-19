@@ -1,0 +1,51 @@
+{
+  "nationaldex": 44,
+  "name": "Gloom",
+  "generation": 1,
+  "growth_rate": "medium_slow",
+  "species": "Weed Pokémon",
+  "types": [
+    "Grass",
+    "Poison"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 8.6,
+  "base_stats": {
+    "hp": 60,
+    "attack": 65,
+    "defense": 70,
+    "special_attack": 85,
+    "special_defense": 75,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Chlorophyll"
+    ],
+    "hidden": [
+      "Stench"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Oddish",
+      "method": "level_up",
+      "level": 21
+    },
+    "to": [
+      {
+        "pokemon": "Vileplume",
+        "method": "use_item",
+        "item": "Leaf Stone"
+      },
+      {
+        "pokemon": "Bellossom",
+        "method": "use_item",
+        "item": "Sun Stone"
+      }
+    ]
+  },
+  "forms": []
+}

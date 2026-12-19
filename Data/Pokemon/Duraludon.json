@@ -1,0 +1,43 @@
+{
+  "nationaldex": 884,
+  "name": "Duraludon",
+  "generation": 8,
+  "growth_rate": "medium_fast",
+  "species": "Alloy Pokémon",
+  "types": [
+    "Steel",
+    "Dragon"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 40,
+  "base_stats": {
+    "hp": 70,
+    "attack": 95,
+    "defense": 115,
+    "special_attack": 120,
+    "special_defense": 50,
+    "speed": 85
+  },
+  "abilities": {
+    "normal": [
+      "Light Metal",
+      "Heavy Metal"
+    ],
+    "hidden": [
+      "Stalwart"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Archaludon",
+        "method": "use_item",
+        "item": "Metal Alloy"
+      }
+    ]
+  },
+  "forms": []
+}

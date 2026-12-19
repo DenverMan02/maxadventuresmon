@@ -1,0 +1,45 @@
+{
+  "nationaldex": 356,
+  "name": "Dusclops",
+  "generation": 3,
+  "growth_rate": "fast",
+  "species": "Beckon Pokémon",
+  "types": [
+    "Ghost"
+  ],
+  "height_m": 1.6,
+  "weight_kg": 30.6,
+  "base_stats": {
+    "hp": 40,
+    "attack": 70,
+    "defense": 130,
+    "special_attack": 60,
+    "special_defense": 130,
+    "speed": 25
+  },
+  "abilities": {
+    "normal": [
+      "Pressure"
+    ],
+    "hidden": [
+      "Frisk"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Duskull",
+      "method": "level_up",
+      "level": 37
+    },
+    "to": [
+      {
+        "pokemon": "Dusknoir",
+        "method": "trade",
+        "held_item": "Reaper Cloth"
+      }
+    ]
+  },
+  "forms": []
+}

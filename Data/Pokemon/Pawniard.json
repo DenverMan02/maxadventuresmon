@@ -1,0 +1,43 @@
+{
+  "nationaldex": 624,
+  "name": "Pawniard",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Sharp Blade Pokémon",
+  "types": [
+    "Dark",
+    "Steel"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 10.2,
+  "base_stats": {
+    "hp": 45,
+    "attack": 85,
+    "defense": 70,
+    "special_attack": 40,
+    "special_defense": 40,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Defiant",
+      "Inner Focus"
+    ],
+    "hidden": [
+      "Pressure"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Bisharp",
+        "method": "level_up",
+        "level": 52
+      }
+    ]
+  },
+  "forms": []
+}

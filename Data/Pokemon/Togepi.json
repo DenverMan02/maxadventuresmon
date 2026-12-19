@@ -1,0 +1,42 @@
+{
+  "nationaldex": 175,
+  "name": "Togepi",
+  "generation": 2,
+  "growth_rate": "fast",
+  "species": "Spike Ball Pokémon",
+  "types": [
+    "Fairy"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 1.5,
+  "base_stats": {
+    "hp": 35,
+    "attack": 20,
+    "defense": 65,
+    "special_attack": 40,
+    "special_defense": 65,
+    "speed": 20
+  },
+  "abilities": {
+    "normal": [
+      "Hustle",
+      "Serene Grace"
+    ],
+    "hidden": [
+      "Super Luck"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Togetic",
+        "method": "level_up",
+        "happiness": 160
+      }
+    ]
+  },
+  "forms": []
+}

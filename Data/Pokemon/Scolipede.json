@@ -1,0 +1,41 @@
+{
+  "nationaldex": 545,
+  "name": "Scolipede",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Megapede Pokémon",
+  "types": [
+    "Bug",
+    "Poison"
+  ],
+  "height_m": 2.5,
+  "weight_kg": 200.5,
+  "base_stats": {
+    "hp": 60,
+    "attack": 100,
+    "defense": 89,
+    "special_attack": 55,
+    "special_defense": 69,
+    "speed": 112
+  },
+  "abilities": {
+    "normal": [
+      "Poison Point",
+      "Swarm"
+    ],
+    "hidden": [
+      "Speed Boost"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Whirlipede",
+      "method": "level_up",
+      "level": 30
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,44 @@
+{
+  "nationaldex": 680,
+  "name": "Doublade",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Sword Pokémon",
+  "types": [
+    "Steel",
+    "Ghost"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 4.5,
+  "base_stats": {
+    "hp": 59,
+    "attack": 110,
+    "defense": 150,
+    "special_attack": 45,
+    "special_defense": 49,
+    "speed": 35
+  },
+  "abilities": {
+    "normal": [
+      "No Guard"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Honedge",
+      "method": "level_up",
+      "level": 35
+    },
+    "to": [
+      {
+        "pokemon": "Aegislash",
+        "method": "use_item",
+        "item": "Dusk Stone"
+      }
+    ]
+  },
+  "forms": []
+}

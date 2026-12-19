@@ -1,0 +1,34 @@
+{
+  "nationaldex": 479,
+  "name": "Rotom",
+  "generation": 4,
+  "growth_rate": "medium_fast",
+  "species": "Plasma Pokémon",
+  "types": [
+    "Electric",
+    "Ghost"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 0.3,
+  "base_stats": {
+    "hp": 50,
+    "attack": 50,
+    "defense": 77,
+    "special_attack": 95,
+    "special_defense": 77,
+    "speed": 91
+  },
+  "abilities": {
+    "normal": [
+      "Levitate"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

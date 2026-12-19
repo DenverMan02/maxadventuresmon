@@ -1,0 +1,42 @@
+{
+  "nationaldex": 218,
+  "name": "Slugma",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Lava Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 35,
+  "base_stats": {
+    "hp": 40,
+    "attack": 40,
+    "defense": 40,
+    "special_attack": 70,
+    "special_defense": 40,
+    "speed": 20
+  },
+  "abilities": {
+    "normal": [
+      "Magma Armor",
+      "Flame Body"
+    ],
+    "hidden": [
+      "Weak Armor"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Magcargo",
+        "method": "level_up",
+        "level": 38
+      }
+    ]
+  },
+  "forms": []
+}

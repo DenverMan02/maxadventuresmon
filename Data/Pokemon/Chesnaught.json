@@ -1,0 +1,40 @@
+{
+  "nationaldex": 652,
+  "name": "Chesnaught",
+  "generation": 6,
+  "growth_rate": "medium_slow",
+  "species": "Spiny Armor Pokémon",
+  "types": [
+    "Grass",
+    "Fighting"
+  ],
+  "height_m": 1.6,
+  "weight_kg": 90,
+  "base_stats": {
+    "hp": 88,
+    "attack": 107,
+    "defense": 122,
+    "special_attack": 74,
+    "special_defense": 75,
+    "speed": 64
+  },
+  "abilities": {
+    "normal": [
+      "Overgrow"
+    ],
+    "hidden": [
+      "Bulletproof"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Quilladin",
+      "method": "level_up",
+      "level": 36
+    },
+    "to": []
+  },
+  "forms": []
+}

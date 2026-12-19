@@ -1,0 +1,41 @@
+{
+  "nationaldex": 124,
+  "name": "Jynx",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Human Shape Pokémon",
+  "types": [
+    "Ice",
+    "Psychic"
+  ],
+  "height_m": 1.4,
+  "weight_kg": 40.6,
+  "base_stats": {
+    "hp": 65,
+    "attack": 50,
+    "defense": 35,
+    "special_attack": 115,
+    "special_defense": 95,
+    "speed": 95
+  },
+  "abilities": {
+    "normal": [
+      "Oblivious",
+      "Forewarn"
+    ],
+    "hidden": [
+      "Dry Skin"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Smoochum",
+      "method": "level_up",
+      "level": 30
+    },
+    "to": []
+  },
+  "forms": []
+}

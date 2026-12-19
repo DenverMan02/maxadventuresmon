@@ -1,0 +1,42 @@
+{
+  "nationaldex": 827,
+  "name": "Nickit",
+  "generation": 8,
+  "growth_rate": "fast",
+  "species": "Fox Pokémon",
+  "types": [
+    "Dark"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 8.9,
+  "base_stats": {
+    "hp": 40,
+    "attack": 28,
+    "defense": 28,
+    "special_attack": 47,
+    "special_defense": 52,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Run Away",
+      "Unburden"
+    ],
+    "hidden": [
+      "Stakeout"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Thievul",
+        "method": "level_up",
+        "level": 18
+      }
+    ]
+  },
+  "forms": []
+}

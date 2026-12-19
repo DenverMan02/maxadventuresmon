@@ -1,0 +1,43 @@
+{
+  "nationaldex": 957,
+  "name": "Tinkatink",
+  "generation": 9,
+  "growth_rate": "medium_slow",
+  "species": "Metalsmith Pokémon",
+  "types": [
+    "Fairy",
+    "Steel"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 8.9,
+  "base_stats": {
+    "hp": 50,
+    "attack": 45,
+    "defense": 45,
+    "special_attack": 35,
+    "special_defense": 64,
+    "speed": 58
+  },
+  "abilities": {
+    "normal": [
+      "Mold Breaker",
+      "Own Tempo"
+    ],
+    "hidden": [
+      "Pickpocket"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Tinkatuff",
+        "method": "level_up",
+        "level": 24
+      }
+    ]
+  },
+  "forms": []
+}

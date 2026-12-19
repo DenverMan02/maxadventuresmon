@@ -1,0 +1,41 @@
+{
+  "nationaldex": 666,
+  "name": "Vivillon",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Scale Pokémon",
+  "types": [
+    "Bug",
+    "Flying"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 17,
+  "base_stats": {
+    "hp": 80,
+    "attack": 52,
+    "defense": 50,
+    "special_attack": 90,
+    "special_defense": 50,
+    "speed": 89
+  },
+  "abilities": {
+    "normal": [
+      "Shield Dust",
+      "Compound Eyes"
+    ],
+    "hidden": [
+      "Friend Guard"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Spewpa",
+      "method": "level_up",
+      "level": 12
+    },
+    "to": []
+  },
+  "forms": []
+}

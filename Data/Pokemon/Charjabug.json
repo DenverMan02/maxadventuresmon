@@ -1,0 +1,44 @@
+{
+  "nationaldex": 737,
+  "name": "Charjabug",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Battery Pokémon",
+  "types": [
+    "Bug",
+    "Electric"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 10.5,
+  "base_stats": {
+    "hp": 57,
+    "attack": 82,
+    "defense": 95,
+    "special_attack": 55,
+    "special_defense": 75,
+    "speed": 36
+  },
+  "abilities": {
+    "normal": [
+      "Battery"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Grubbin",
+      "method": "level_up",
+      "level": 20
+    },
+    "to": [
+      {
+        "pokemon": "Vikavolt",
+        "method": "use_item",
+        "item": "Thunder Stone"
+      }
+    ]
+  },
+  "forms": []
+}

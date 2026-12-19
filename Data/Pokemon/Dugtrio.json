@@ -1,0 +1,40 @@
+{
+  "nationaldex": 51,
+  "name": "Dugtrio",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Mole Pokémon",
+  "types": [
+    "Ground"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 33.3,
+  "base_stats": {
+    "hp": 35,
+    "attack": 100,
+    "defense": 50,
+    "special_attack": 50,
+    "special_defense": 70,
+    "speed": 120
+  },
+  "abilities": {
+    "normal": [
+      "Sand Veil",
+      "Arena Trap"
+    ],
+    "hidden": [
+      "Sand Force"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Diglett",
+      "method": "level_up",
+      "level": 26
+    },
+    "to": []
+  },
+  "forms": []
+}

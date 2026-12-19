@@ -1,0 +1,40 @@
+{
+  "nationaldex": 92,
+  "name": "Gastly",
+  "generation": 1,
+  "growth_rate": "medium_slow",
+  "species": "Gas Pokémon",
+  "types": [
+    "Ghost",
+    "Poison"
+  ],
+  "height_m": 1.3,
+  "weight_kg": 0.1,
+  "base_stats": {
+    "hp": 30,
+    "attack": 35,
+    "defense": 30,
+    "special_attack": 100,
+    "special_defense": 35,
+    "speed": 80
+  },
+  "abilities": {
+    "normal": [
+      "Levitate"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Haunter",
+        "method": "level_up",
+        "level": 25
+      }
+    ]
+  },
+  "forms": []
+}

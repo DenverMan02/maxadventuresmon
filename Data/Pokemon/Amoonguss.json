@@ -1,0 +1,40 @@
+{
+  "nationaldex": 591,
+  "name": "Amoonguss",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Mushroom Pokémon",
+  "types": [
+    "Grass",
+    "Poison"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 10.5,
+  "base_stats": {
+    "hp": 114,
+    "attack": 85,
+    "defense": 70,
+    "special_attack": 85,
+    "special_defense": 80,
+    "speed": 30
+  },
+  "abilities": {
+    "normal": [
+      "Effect Spore"
+    ],
+    "hidden": [
+      "Regenerator"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Foongus",
+      "method": "level_up",
+      "level": 39
+    },
+    "to": []
+  },
+  "forms": []
+}

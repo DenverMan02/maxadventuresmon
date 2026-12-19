@@ -1,0 +1,42 @@
+{
+  "nationaldex": 448,
+  "name": "Lucario",
+  "generation": 4,
+  "growth_rate": "medium_slow",
+  "species": "Aura Pokémon",
+  "types": [
+    "Fighting",
+    "Steel"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 54,
+  "base_stats": {
+    "hp": 70,
+    "attack": 110,
+    "defense": 70,
+    "special_attack": 115,
+    "special_defense": 70,
+    "speed": 90
+  },
+  "abilities": {
+    "normal": [
+      "Steadfast",
+      "Inner Focus"
+    ],
+    "hidden": [
+      "Justified"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Riolu",
+      "method": "level_up",
+      "time_of_day": "day",
+      "happiness": 160
+    },
+    "to": []
+  },
+  "forms": []
+}

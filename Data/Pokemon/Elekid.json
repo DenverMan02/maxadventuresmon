@@ -1,0 +1,41 @@
+{
+  "nationaldex": 239,
+  "name": "Elekid",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Electric Pokémon",
+  "types": [
+    "Electric"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 23.5,
+  "base_stats": {
+    "hp": 45,
+    "attack": 63,
+    "defense": 37,
+    "special_attack": 65,
+    "special_defense": 55,
+    "speed": 95
+  },
+  "abilities": {
+    "normal": [
+      "Static"
+    ],
+    "hidden": [
+      "Vital Spirit"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Electabuzz",
+        "method": "level_up",
+        "level": 30
+      }
+    ]
+  },
+  "forms": []
+}

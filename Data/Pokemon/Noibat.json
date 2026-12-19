@@ -1,0 +1,43 @@
+{
+  "nationaldex": 714,
+  "name": "Noibat",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Sound Wave Pokémon",
+  "types": [
+    "Flying",
+    "Dragon"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 8,
+  "base_stats": {
+    "hp": 40,
+    "attack": 30,
+    "defense": 35,
+    "special_attack": 45,
+    "special_defense": 40,
+    "speed": 55
+  },
+  "abilities": {
+    "normal": [
+      "Frisk",
+      "Infiltrator"
+    ],
+    "hidden": [
+      "Telepathy"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Noivern",
+        "method": "level_up",
+        "level": 48
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,41 @@
+{
+  "nationaldex": 121,
+  "name": "Starmie",
+  "generation": 1,
+  "growth_rate": "slow",
+  "species": "Mysterious Pokémon",
+  "types": [
+    "Water",
+    "Psychic"
+  ],
+  "height_m": 1.1,
+  "weight_kg": 80,
+  "base_stats": {
+    "hp": 60,
+    "attack": 75,
+    "defense": 85,
+    "special_attack": 100,
+    "special_defense": 85,
+    "speed": 115
+  },
+  "abilities": {
+    "normal": [
+      "Illuminate",
+      "Natural Cure"
+    ],
+    "hidden": [
+      "Analytic"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Staryu",
+      "method": "use_item",
+      "item": "Water Stone"
+    },
+    "to": []
+  },
+  "forms": []
+}

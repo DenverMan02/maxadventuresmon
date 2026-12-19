@@ -1,0 +1,40 @@
+{
+  "nationaldex": 457,
+  "name": "Lumineon",
+  "generation": 4,
+  "growth_rate": "fluctuating",
+  "species": "Neon Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 24,
+  "base_stats": {
+    "hp": 69,
+    "attack": 69,
+    "defense": 76,
+    "special_attack": 69,
+    "special_defense": 86,
+    "speed": 91
+  },
+  "abilities": {
+    "normal": [
+      "Swift Swim",
+      "Storm Drain"
+    ],
+    "hidden": [
+      "Water Veil"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Finneon",
+      "method": "level_up",
+      "level": 31
+    },
+    "to": []
+  },
+  "forms": []
+}

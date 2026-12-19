@@ -1,0 +1,34 @@
+{
+  "nationaldex": 889,
+  "name": "Zamazenta",
+  "generation": 8,
+  "growth_rate": "slow",
+  "species": "Warrior Pokémon",
+  "types": [
+    "Fighting"
+  ],
+  "height_m": 2.9,
+  "weight_kg": 210,
+  "base_stats": {
+    "hp": 92,
+    "attack": 120,
+    "defense": 115,
+    "special_attack": 80,
+    "special_defense": 115,
+    "speed": 138
+  },
+  "abilities": {
+    "normal": [
+      "Dauntless Shield"
+    ],
+    "hidden": []
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

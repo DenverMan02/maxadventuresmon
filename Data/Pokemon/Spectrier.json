@@ -1,0 +1,34 @@
+{
+  "nationaldex": 897,
+  "name": "Spectrier",
+  "generation": 8,
+  "growth_rate": "slow",
+  "species": "Swift Horse Pokémon",
+  "types": [
+    "Ghost"
+  ],
+  "height_m": 2,
+  "weight_kg": 44.5,
+  "base_stats": {
+    "hp": 100,
+    "attack": 65,
+    "defense": 60,
+    "special_attack": 145,
+    "special_defense": 80,
+    "speed": 130
+  },
+  "abilities": {
+    "normal": [
+      "Grim Neigh"
+    ],
+    "hidden": []
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

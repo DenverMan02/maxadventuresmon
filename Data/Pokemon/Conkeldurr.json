@@ -1,0 +1,39 @@
+{
+  "nationaldex": 534,
+  "name": "Conkeldurr",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Muscular Pokémon",
+  "types": [
+    "Fighting"
+  ],
+  "height_m": 1.4,
+  "weight_kg": 87,
+  "base_stats": {
+    "hp": 105,
+    "attack": 140,
+    "defense": 95,
+    "special_attack": 55,
+    "special_defense": 65,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Guts",
+      "Sheer Force"
+    ],
+    "hidden": [
+      "Iron Fist"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Gurdurr",
+      "method": "trade"
+    },
+    "to": []
+  },
+  "forms": []
+}

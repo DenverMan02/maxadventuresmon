@@ -1,0 +1,45 @@
+{
+  "nationaldex": 67,
+  "name": "Machoke",
+  "generation": 1,
+  "growth_rate": "medium_slow",
+  "species": "Superpower Pokémon",
+  "types": [
+    "Fighting"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 70.5,
+  "base_stats": {
+    "hp": 80,
+    "attack": 100,
+    "defense": 70,
+    "special_attack": 50,
+    "special_defense": 60,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Guts",
+      "No Guard"
+    ],
+    "hidden": [
+      "Steadfast"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Machop",
+      "method": "level_up",
+      "level": 28
+    },
+    "to": [
+      {
+        "pokemon": "Machamp",
+        "method": "trade"
+      }
+    ]
+  },
+  "forms": []
+}

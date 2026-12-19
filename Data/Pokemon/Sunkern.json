@@ -1,0 +1,42 @@
+{
+  "nationaldex": 191,
+  "name": "Sunkern",
+  "generation": 2,
+  "growth_rate": "medium_slow",
+  "species": "Seed Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 1.8,
+  "base_stats": {
+    "hp": 30,
+    "attack": 30,
+    "defense": 30,
+    "special_attack": 30,
+    "special_defense": 30,
+    "speed": 30
+  },
+  "abilities": {
+    "normal": [
+      "Chlorophyll",
+      "Solar Power"
+    ],
+    "hidden": [
+      "Early Bird"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Sunflora",
+        "method": "use_item",
+        "item": "Sun Stone"
+      }
+    ]
+  },
+  "forms": []
+}

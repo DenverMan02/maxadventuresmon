@@ -1,0 +1,35 @@
+{
+  "nationaldex": 990,
+  "name": "Iron Treads",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Paradox Pokémon",
+  "types": [
+    "Ground",
+    "Steel"
+  ],
+  "height_m": 0.9,
+  "weight_kg": 240,
+  "base_stats": {
+    "hp": 90,
+    "attack": 112,
+    "defense": 120,
+    "special_attack": 72,
+    "special_defense": 70,
+    "speed": 106
+  },
+  "abilities": {
+    "normal": [
+      "Quark Drive"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "paradox"
+}

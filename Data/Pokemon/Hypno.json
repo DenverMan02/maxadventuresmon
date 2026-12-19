@@ -1,0 +1,40 @@
+{
+  "nationaldex": 97,
+  "name": "Hypno",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Hypnosis Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "height_m": 1.6,
+  "weight_kg": 75.6,
+  "base_stats": {
+    "hp": 85,
+    "attack": 73,
+    "defense": 70,
+    "special_attack": 73,
+    "special_defense": 115,
+    "speed": 67
+  },
+  "abilities": {
+    "normal": [
+      "Insomnia",
+      "Forewarn"
+    ],
+    "hidden": [
+      "Inner Focus"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Drowzee",
+      "method": "level_up",
+      "level": 26
+    },
+    "to": []
+  },
+  "forms": []
+}

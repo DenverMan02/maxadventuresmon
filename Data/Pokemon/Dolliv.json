@@ -1,0 +1,46 @@
+{
+  "nationaldex": 929,
+  "name": "Dolliv",
+  "generation": 9,
+  "growth_rate": "medium_slow",
+  "species": "Olive Pokémon",
+  "types": [
+    "Grass",
+    "Normal"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 11.9,
+  "base_stats": {
+    "hp": 52,
+    "attack": 53,
+    "defense": 60,
+    "special_attack": 78,
+    "special_defense": 78,
+    "speed": 33
+  },
+  "abilities": {
+    "normal": [
+      "Early Bird"
+    ],
+    "hidden": [
+      "Harvest"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Smoliv",
+      "method": "level_up",
+      "level": 25
+    },
+    "to": [
+      {
+        "pokemon": "Arboliva",
+        "method": "level_up",
+        "level": 35
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,39 @@
+{
+  "nationaldex": 182,
+  "name": "Bellossom",
+  "generation": 2,
+  "growth_rate": "medium_slow",
+  "species": "Flower Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 5.8,
+  "base_stats": {
+    "hp": 75,
+    "attack": 80,
+    "defense": 95,
+    "special_attack": 90,
+    "special_defense": 100,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Chlorophyll"
+    ],
+    "hidden": [
+      "Healer"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Gloom",
+      "method": "use_item",
+      "item": "Sun Stone"
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,41 @@
+{
+  "nationaldex": 530,
+  "name": "Excadrill",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Subterrene Pokémon",
+  "types": [
+    "Ground",
+    "Steel"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 40.4,
+  "base_stats": {
+    "hp": 110,
+    "attack": 135,
+    "defense": 60,
+    "special_attack": 50,
+    "special_defense": 65,
+    "speed": 88
+  },
+  "abilities": {
+    "normal": [
+      "Sand Rush",
+      "Sand Force"
+    ],
+    "hidden": [
+      "Mold Breaker"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Drilbur",
+      "method": "level_up",
+      "level": 31
+    },
+    "to": []
+  },
+  "forms": []
+}

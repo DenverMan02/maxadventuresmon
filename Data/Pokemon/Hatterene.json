@@ -1,0 +1,41 @@
+{
+  "nationaldex": 858,
+  "name": "Hatterene",
+  "generation": 8,
+  "growth_rate": "slow",
+  "species": "Silent Pokémon",
+  "types": [
+    "Psychic",
+    "Fairy"
+  ],
+  "height_m": 2.1,
+  "weight_kg": 5.1,
+  "base_stats": {
+    "hp": 57,
+    "attack": 90,
+    "defense": 95,
+    "special_attack": 136,
+    "special_defense": 103,
+    "speed": 29
+  },
+  "abilities": {
+    "normal": [
+      "Healer",
+      "Anticipation"
+    ],
+    "hidden": [
+      "Magic Bounce"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Hattrem",
+      "method": "level_up",
+      "level": 42
+    },
+    "to": []
+  },
+  "forms": []
+}

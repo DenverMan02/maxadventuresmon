@@ -1,0 +1,41 @@
+{
+  "nationaldex": 85,
+  "name": "Dodrio",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Triple Bird Pokémon",
+  "types": [
+    "Normal",
+    "Flying"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 85.2,
+  "base_stats": {
+    "hp": 60,
+    "attack": 110,
+    "defense": 70,
+    "special_attack": 60,
+    "special_defense": 60,
+    "speed": 110
+  },
+  "abilities": {
+    "normal": [
+      "Run Away",
+      "Early Bird"
+    ],
+    "hidden": [
+      "Tangled Feet"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Doduo",
+      "method": "level_up",
+      "level": 31
+    },
+    "to": []
+  },
+  "forms": []
+}

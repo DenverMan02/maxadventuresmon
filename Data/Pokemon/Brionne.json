@@ -1,0 +1,45 @@
+{
+  "nationaldex": 729,
+  "name": "Brionne",
+  "generation": 7,
+  "growth_rate": "medium_slow",
+  "species": "Pop Star Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 17.5,
+  "base_stats": {
+    "hp": 60,
+    "attack": 69,
+    "defense": 69,
+    "special_attack": 91,
+    "special_defense": 81,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Torrent"
+    ],
+    "hidden": [
+      "Liquid Voice"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Popplio",
+      "method": "level_up",
+      "level": 17
+    },
+    "to": [
+      {
+        "pokemon": "Primarina",
+        "method": "level_up",
+        "level": 34
+      }
+    ]
+  },
+  "forms": []
+}

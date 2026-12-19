@@ -1,0 +1,40 @@
+{
+  "nationaldex": 752,
+  "name": "Araquanid",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Water Bubble Pokémon",
+  "types": [
+    "Water",
+    "Bug"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 82,
+  "base_stats": {
+    "hp": 68,
+    "attack": 70,
+    "defense": 92,
+    "special_attack": 50,
+    "special_defense": 132,
+    "speed": 42
+  },
+  "abilities": {
+    "normal": [
+      "Water Bubble"
+    ],
+    "hidden": [
+      "Water Absorb"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Dewpider",
+      "method": "level_up",
+      "level": 22
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,39 @@
+{
+  "nationaldex": 65,
+  "name": "Alakazam",
+  "generation": 1,
+  "growth_rate": "medium_slow",
+  "species": "Psi Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 48,
+  "base_stats": {
+    "hp": 55,
+    "attack": 50,
+    "defense": 45,
+    "special_attack": 135,
+    "special_defense": 95,
+    "speed": 120
+  },
+  "abilities": {
+    "normal": [
+      "Synchronize",
+      "Inner Focus"
+    ],
+    "hidden": [
+      "Magic Guard"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Kadabra",
+      "method": "trade"
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,41 @@
+{
+  "nationaldex": 560,
+  "name": "Scrafty",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Hoodlum Pokémon",
+  "types": [
+    "Dark",
+    "Fighting"
+  ],
+  "height_m": 1.1,
+  "weight_kg": 30,
+  "base_stats": {
+    "hp": 65,
+    "attack": 90,
+    "defense": 115,
+    "special_attack": 45,
+    "special_defense": 115,
+    "speed": 58
+  },
+  "abilities": {
+    "normal": [
+      "Shed Skin",
+      "Moxie"
+    ],
+    "hidden": [
+      "Intimidate"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Scraggy",
+      "method": "level_up",
+      "level": 39
+    },
+    "to": []
+  },
+  "forms": []
+}

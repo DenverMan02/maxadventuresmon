@@ -1,0 +1,37 @@
+{
+  "nationaldex": 421,
+  "name": "Cherrim",
+  "generation": 4,
+  "growth_rate": "medium_fast",
+  "species": "Blossom Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 9.3,
+  "base_stats": {
+    "hp": 70,
+    "attack": 60,
+    "defense": 70,
+    "special_attack": 87,
+    "special_defense": 78,
+    "speed": 85
+  },
+  "abilities": {
+    "normal": [
+      "Flower Gift"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Cherubi",
+      "method": "level_up",
+      "level": 25
+    },
+    "to": []
+  },
+  "forms": []
+}

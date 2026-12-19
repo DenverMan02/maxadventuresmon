@@ -1,0 +1,40 @@
+{
+  "nationaldex": 310,
+  "name": "Manectric",
+  "generation": 3,
+  "growth_rate": "slow",
+  "species": "Discharge Pokémon",
+  "types": [
+    "Electric"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 40.2,
+  "base_stats": {
+    "hp": 70,
+    "attack": 75,
+    "defense": 60,
+    "special_attack": 105,
+    "special_defense": 60,
+    "speed": 105
+  },
+  "abilities": {
+    "normal": [
+      "Static",
+      "Lightning Rod"
+    ],
+    "hidden": [
+      "Minus"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Electrike",
+      "method": "level_up",
+      "level": 26
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,41 @@
+{
+  "nationaldex": 498,
+  "name": "Tepig",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Fire Pig Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 9.9,
+  "base_stats": {
+    "hp": 65,
+    "attack": 63,
+    "defense": 45,
+    "special_attack": 45,
+    "special_defense": 45,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Blaze"
+    ],
+    "hidden": [
+      "Thick Fat"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Pignite",
+        "method": "level_up",
+        "level": 17
+      }
+    ]
+  },
+  "forms": []
+}

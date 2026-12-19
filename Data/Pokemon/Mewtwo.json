@@ -1,0 +1,36 @@
+{
+  "nationaldex": 150,
+  "name": "Mewtwo",
+  "generation": 1,
+  "growth_rate": "slow",
+  "species": "Genetic Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "height_m": 2,
+  "weight_kg": 122,
+  "base_stats": {
+    "hp": 106,
+    "attack": 110,
+    "defense": 90,
+    "special_attack": 154,
+    "special_defense": 90,
+    "speed": 130
+  },
+  "abilities": {
+    "normal": [
+      "Pressure"
+    ],
+    "hidden": [
+      "Unnerve"
+    ]
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

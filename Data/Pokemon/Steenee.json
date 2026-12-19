@@ -1,0 +1,45 @@
+{
+  "nationaldex": 762,
+  "name": "Steenee",
+  "generation": 7,
+  "growth_rate": "medium_slow",
+  "species": "Fruit Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 8.2,
+  "base_stats": {
+    "hp": 52,
+    "attack": 40,
+    "defense": 48,
+    "special_attack": 40,
+    "special_defense": 48,
+    "speed": 62
+  },
+  "abilities": {
+    "normal": [
+      "Leaf Guard",
+      "Oblivious"
+    ],
+    "hidden": [
+      "Sweet Veil"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Bounsweet",
+      "method": "level_up",
+      "level": 18
+    },
+    "to": [
+      {
+        "pokemon": "Tsareena",
+        "method": "level_up"
+      }
+    ]
+  },
+  "forms": []
+}

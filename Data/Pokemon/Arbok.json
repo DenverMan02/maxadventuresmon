@@ -1,0 +1,40 @@
+{
+  "nationaldex": 24,
+  "name": "Arbok",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Cobra Pokémon",
+  "types": [
+    "Poison"
+  ],
+  "height_m": 3.5,
+  "weight_kg": 65,
+  "base_stats": {
+    "hp": 60,
+    "attack": 95,
+    "defense": 69,
+    "special_attack": 65,
+    "special_defense": 79,
+    "speed": 80
+  },
+  "abilities": {
+    "normal": [
+      "Intimidate",
+      "Shed Skin"
+    ],
+    "hidden": [
+      "Unnerve"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Ekans",
+      "method": "level_up",
+      "level": 22
+    },
+    "to": []
+  },
+  "forms": []
+}

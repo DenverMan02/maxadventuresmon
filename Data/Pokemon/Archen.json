@@ -1,0 +1,40 @@
+{
+  "nationaldex": 566,
+  "name": "Archen",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "First Bird Pokémon",
+  "types": [
+    "Rock",
+    "Flying"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 9.5,
+  "base_stats": {
+    "hp": 55,
+    "attack": 112,
+    "defense": 45,
+    "special_attack": 74,
+    "special_defense": 45,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Defeatist"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Archeops",
+        "method": "level_up",
+        "level": 37
+      }
+    ]
+  },
+  "forms": []
+}

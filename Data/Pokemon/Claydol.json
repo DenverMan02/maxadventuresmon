@@ -1,0 +1,38 @@
+{
+  "nationaldex": 344,
+  "name": "Claydol",
+  "generation": 3,
+  "growth_rate": "medium_fast",
+  "species": "Clay Doll Pokémon",
+  "types": [
+    "Ground",
+    "Psychic"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 108,
+  "base_stats": {
+    "hp": 60,
+    "attack": 70,
+    "defense": 105,
+    "special_attack": 70,
+    "special_defense": 120,
+    "speed": 75
+  },
+  "abilities": {
+    "normal": [
+      "Levitate"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Baltoy",
+      "method": "level_up",
+      "level": 36
+    },
+    "to": []
+  },
+  "forms": []
+}

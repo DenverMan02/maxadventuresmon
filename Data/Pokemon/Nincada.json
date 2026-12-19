@@ -1,0 +1,46 @@
+{
+  "nationaldex": 290,
+  "name": "Nincada",
+  "generation": 3,
+  "growth_rate": "fluctuating",
+  "species": "Trainee Pokémon",
+  "types": [
+    "Bug",
+    "Ground"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 5.5,
+  "base_stats": {
+    "hp": 31,
+    "attack": 45,
+    "defense": 90,
+    "special_attack": 30,
+    "special_defense": 30,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Compound Eyes"
+    ],
+    "hidden": [
+      "Run Away"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Ninjask",
+        "method": "level_up",
+        "level": 20
+      },
+      {
+        "pokemon": "Shedinja",
+        "method": "shed"
+      }
+    ]
+  },
+  "forms": []
+}

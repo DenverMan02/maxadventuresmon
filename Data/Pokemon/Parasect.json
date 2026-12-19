@@ -1,0 +1,41 @@
+{
+  "nationaldex": 47,
+  "name": "Parasect",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Mushroom Pokémon",
+  "types": [
+    "Bug",
+    "Grass"
+  ],
+  "height_m": 1,
+  "weight_kg": 29.5,
+  "base_stats": {
+    "hp": 60,
+    "attack": 95,
+    "defense": 80,
+    "special_attack": 60,
+    "special_defense": 80,
+    "speed": 30
+  },
+  "abilities": {
+    "normal": [
+      "Effect Spore",
+      "Dry Skin"
+    ],
+    "hidden": [
+      "Damp"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Paras",
+      "method": "level_up",
+      "level": 24
+    },
+    "to": []
+  },
+  "forms": []
+}

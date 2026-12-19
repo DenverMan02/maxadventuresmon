@@ -1,0 +1,41 @@
+{
+  "nationaldex": 706,
+  "name": "Goodra",
+  "generation": 6,
+  "growth_rate": "slow",
+  "species": "Dragon Pokémon",
+  "types": [
+    "Dragon"
+  ],
+  "height_m": 2,
+  "weight_kg": 150.5,
+  "base_stats": {
+    "hp": 90,
+    "attack": 100,
+    "defense": 70,
+    "special_attack": 110,
+    "special_defense": 150,
+    "speed": 80
+  },
+  "abilities": {
+    "normal": [
+      "Sap Sipper",
+      "Hydration"
+    ],
+    "hidden": [
+      "Gooey"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Sliggoo",
+      "method": "level_up",
+      "level": 50,
+      "needs_overworld_rain": true
+    },
+    "to": []
+  },
+  "forms": []
+}

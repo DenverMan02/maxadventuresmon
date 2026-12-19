@@ -1,0 +1,42 @@
+{
+  "nationaldex": 109,
+  "name": "Koffing",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Poison Gas Pokémon",
+  "types": [
+    "Poison"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 1,
+  "base_stats": {
+    "hp": 40,
+    "attack": 65,
+    "defense": 95,
+    "special_attack": 60,
+    "special_defense": 45,
+    "speed": 35
+  },
+  "abilities": {
+    "normal": [
+      "Levitate",
+      "Neutralizing Gas"
+    ],
+    "hidden": [
+      "Stench"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Weezing",
+        "method": "level_up",
+        "level": 35
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,40 @@
+{
+  "nationaldex": 549,
+  "name": "Lilligant",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Flowering Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "height_m": 1.1,
+  "weight_kg": 16.3,
+  "base_stats": {
+    "hp": 70,
+    "attack": 60,
+    "defense": 75,
+    "special_attack": 110,
+    "special_defense": 75,
+    "speed": 90
+  },
+  "abilities": {
+    "normal": [
+      "Chlorophyll",
+      "Own Tempo"
+    ],
+    "hidden": [
+      "Leaf Guard"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Petilil",
+      "method": "use_item",
+      "item": "Sun Stone"
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,40 @@
+{
+  "nationaldex": 899,
+  "name": "Wyrdeer",
+  "generation": 8,
+  "growth_rate": "slow",
+  "species": "Big Horn Pokémon",
+  "types": [
+    "Normal",
+    "Psychic"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 95.1,
+  "base_stats": {
+    "hp": 103,
+    "attack": 105,
+    "defense": 72,
+    "special_attack": 105,
+    "special_defense": 75,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Intimidate",
+      "Frisk"
+    ],
+    "hidden": [
+      "Sap Sipper"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Stantler",
+      "method": "agile_style_move"
+    },
+    "to": []
+  },
+  "forms": []
+}

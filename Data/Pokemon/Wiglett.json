@@ -1,0 +1,42 @@
+{
+  "nationaldex": 960,
+  "name": "Wiglett",
+  "generation": 9,
+  "growth_rate": "medium_fast",
+  "species": "Garden Eel Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 1.8,
+  "base_stats": {
+    "hp": 10,
+    "attack": 55,
+    "defense": 25,
+    "special_attack": 35,
+    "special_defense": 25,
+    "speed": 95
+  },
+  "abilities": {
+    "normal": [
+      "Gooey",
+      "Rattled"
+    ],
+    "hidden": [
+      "Sand Veil"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Wugtrio",
+        "method": "level_up",
+        "level": 26
+      }
+    ]
+  },
+  "forms": []
+}

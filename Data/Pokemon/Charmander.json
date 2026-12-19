@@ -1,6 +1,7 @@
 {
   "nationaldex": 4,
   "name": "Charmander",
+  "generation": 1,
   "growth_rate": "medium_slow",
   "species": "Lizard Pokémon",
   "types": [
@@ -24,6 +25,8 @@
       "Solar Power"
     ]
   },
+  "is_legendary": false,
+  "is_mythical": false,
   "evolutions": {
     "from": null,
     "to": [
@@ -34,19 +37,5 @@
       }
     ]
   },
-  "starting_moves": [
-    "Scratch",
-    "Growl"
-  ],
-  "level_up_moves": [
-    {
-      "level": 7,
-      "move": "Ember"
-    },
-    {
-      "level": 8,
-      "move": "FireFang"
-    }
-  ],
   "forms": []
 }

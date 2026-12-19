@@ -1,0 +1,39 @@
+{
+  "nationaldex": 736,
+  "name": "Grubbin",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Larva Pokémon",
+  "types": [
+    "Bug"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 4.4,
+  "base_stats": {
+    "hp": 47,
+    "attack": 62,
+    "defense": 45,
+    "special_attack": 55,
+    "special_defense": 45,
+    "speed": 46
+  },
+  "abilities": {
+    "normal": [
+      "Swarm"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Charjabug",
+        "method": "level_up",
+        "level": 20
+      }
+    ]
+  },
+  "forms": []
+}

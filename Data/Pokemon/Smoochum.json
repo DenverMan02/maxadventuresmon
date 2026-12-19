@@ -1,0 +1,43 @@
+{
+  "nationaldex": 238,
+  "name": "Smoochum",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Kiss Pokémon",
+  "types": [
+    "Ice",
+    "Psychic"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 6,
+  "base_stats": {
+    "hp": 45,
+    "attack": 30,
+    "defense": 15,
+    "special_attack": 85,
+    "special_defense": 65,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Oblivious",
+      "Forewarn"
+    ],
+    "hidden": [
+      "Hydration"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Jynx",
+        "method": "level_up",
+        "level": 30
+      }
+    ]
+  },
+  "forms": []
+}

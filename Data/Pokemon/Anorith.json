@@ -1,0 +1,42 @@
+{
+  "nationaldex": 347,
+  "name": "Anorith",
+  "generation": 3,
+  "growth_rate": "fluctuating",
+  "species": "Old Shrimp Pokémon",
+  "types": [
+    "Rock",
+    "Bug"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 12.5,
+  "base_stats": {
+    "hp": 45,
+    "attack": 95,
+    "defense": 50,
+    "special_attack": 40,
+    "special_defense": 50,
+    "speed": 75
+  },
+  "abilities": {
+    "normal": [
+      "Battle Armor"
+    ],
+    "hidden": [
+      "Swift Swim"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Armaldo",
+        "method": "level_up",
+        "level": 40
+      }
+    ]
+  },
+  "forms": []
+}

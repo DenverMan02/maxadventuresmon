@@ -1,0 +1,40 @@
+{
+  "nationaldex": 601,
+  "name": "Klinklang",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Gear Pokémon",
+  "types": [
+    "Steel"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 81,
+  "base_stats": {
+    "hp": 60,
+    "attack": 100,
+    "defense": 115,
+    "special_attack": 70,
+    "special_defense": 85,
+    "speed": 90
+  },
+  "abilities": {
+    "normal": [
+      "Plus",
+      "Minus"
+    ],
+    "hidden": [
+      "Clear Body"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Klang",
+      "method": "level_up",
+      "level": 49
+    },
+    "to": []
+  },
+  "forms": []
+}

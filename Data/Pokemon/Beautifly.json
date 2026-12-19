@@ -1,0 +1,40 @@
+{
+  "nationaldex": 267,
+  "name": "Beautifly",
+  "generation": 3,
+  "growth_rate": "medium_fast",
+  "species": "Butterfly Pokémon",
+  "types": [
+    "Bug",
+    "Flying"
+  ],
+  "height_m": 1,
+  "weight_kg": 28.4,
+  "base_stats": {
+    "hp": 60,
+    "attack": 70,
+    "defense": 50,
+    "special_attack": 100,
+    "special_defense": 50,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Swarm"
+    ],
+    "hidden": [
+      "Rivalry"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Silcoon",
+      "method": "level_up",
+      "level": 10
+    },
+    "to": []
+  },
+  "forms": []
+}

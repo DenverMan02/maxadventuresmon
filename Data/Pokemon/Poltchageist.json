@@ -1,0 +1,42 @@
+{
+  "nationaldex": 1012,
+  "name": "Poltchageist",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Matcha Pokémon",
+  "types": [
+    "Grass",
+    "Ghost"
+  ],
+  "height_m": 0.1,
+  "weight_kg": 1.1,
+  "base_stats": {
+    "hp": 40,
+    "attack": 45,
+    "defense": 45,
+    "special_attack": 74,
+    "special_defense": 54,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Hospitality"
+    ],
+    "hidden": [
+      "Heatproof"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Sinistcha",
+        "method": "use_item",
+        "item": "Unremarkable Teacup"
+      }
+    ]
+  },
+  "forms": []
+}

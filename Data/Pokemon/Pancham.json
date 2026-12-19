@@ -1,0 +1,42 @@
+{
+  "nationaldex": 674,
+  "name": "Pancham",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Playful Pokémon",
+  "types": [
+    "Fighting"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 8,
+  "base_stats": {
+    "hp": 67,
+    "attack": 82,
+    "defense": 62,
+    "special_attack": 46,
+    "special_defense": 48,
+    "speed": 43
+  },
+  "abilities": {
+    "normal": [
+      "Iron Fist",
+      "Mold Breaker"
+    ],
+    "hidden": [
+      "Scrappy"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Pangoro",
+        "method": "level_up",
+        "level": 32
+      }
+    ]
+  },
+  "forms": []
+}

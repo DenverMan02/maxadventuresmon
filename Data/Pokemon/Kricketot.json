@@ -1,0 +1,41 @@
+{
+  "nationaldex": 401,
+  "name": "Kricketot",
+  "generation": 4,
+  "growth_rate": "medium_slow",
+  "species": "Cricket Pokémon",
+  "types": [
+    "Bug"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 2.2,
+  "base_stats": {
+    "hp": 37,
+    "attack": 25,
+    "defense": 41,
+    "special_attack": 25,
+    "special_defense": 41,
+    "speed": 25
+  },
+  "abilities": {
+    "normal": [
+      "Shed Skin"
+    ],
+    "hidden": [
+      "Run Away"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Kricketune",
+        "method": "level_up",
+        "level": 10
+      }
+    ]
+  },
+  "forms": []
+}

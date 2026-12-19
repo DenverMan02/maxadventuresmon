@@ -1,0 +1,42 @@
+{
+  "nationaldex": 833,
+  "name": "Chewtle",
+  "generation": 8,
+  "growth_rate": "medium_fast",
+  "species": "Snapping Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 8.5,
+  "base_stats": {
+    "hp": 50,
+    "attack": 64,
+    "defense": 50,
+    "special_attack": 38,
+    "special_defense": 38,
+    "speed": 44
+  },
+  "abilities": {
+    "normal": [
+      "Strong Jaw",
+      "Shell Armor"
+    ],
+    "hidden": [
+      "Swift Swim"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Drednaw",
+        "method": "level_up",
+        "level": 22
+      }
+    ]
+  },
+  "forms": []
+}

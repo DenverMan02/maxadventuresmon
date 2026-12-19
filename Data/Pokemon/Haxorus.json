@@ -1,0 +1,40 @@
+{
+  "nationaldex": 612,
+  "name": "Haxorus",
+  "generation": 5,
+  "growth_rate": "slow",
+  "species": "Axe Jaw Pokémon",
+  "types": [
+    "Dragon"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 105.5,
+  "base_stats": {
+    "hp": 76,
+    "attack": 147,
+    "defense": 90,
+    "special_attack": 60,
+    "special_defense": 70,
+    "speed": 97
+  },
+  "abilities": {
+    "normal": [
+      "Rivalry",
+      "Mold Breaker"
+    ],
+    "hidden": [
+      "Unnerve"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Fraxure",
+      "method": "level_up",
+      "level": 48
+    },
+    "to": []
+  },
+  "forms": []
+}

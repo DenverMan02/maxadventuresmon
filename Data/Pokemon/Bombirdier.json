@@ -1,0 +1,37 @@
+{
+  "nationaldex": 962,
+  "name": "Bombirdier",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Item Drop Pokémon",
+  "types": [
+    "Flying",
+    "Dark"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 42.9,
+  "base_stats": {
+    "hp": 70,
+    "attack": 103,
+    "defense": 85,
+    "special_attack": 60,
+    "special_defense": 85,
+    "speed": 82
+  },
+  "abilities": {
+    "normal": [
+      "Big Pecks",
+      "Keen Eye"
+    ],
+    "hidden": [
+      "Rocky Payload"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,47 @@
+{
+  "nationaldex": 264,
+  "name": "Linoone",
+  "generation": 3,
+  "growth_rate": "medium_fast",
+  "species": "Rushing Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 32.5,
+  "base_stats": {
+    "hp": 78,
+    "attack": 70,
+    "defense": 61,
+    "special_attack": 50,
+    "special_defense": 61,
+    "speed": 100
+  },
+  "abilities": {
+    "normal": [
+      "Pickup",
+      "Gluttony"
+    ],
+    "hidden": [
+      "Quick Feet"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Zigzagoon",
+      "method": "level_up",
+      "level": 20
+    },
+    "to": [
+      {
+        "pokemon": "Obstagoon",
+        "method": "level_up",
+        "level": 35,
+        "time_of_day": "night"
+      }
+    ]
+  },
+  "forms": []
+}

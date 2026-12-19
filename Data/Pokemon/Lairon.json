@@ -1,0 +1,47 @@
+{
+  "nationaldex": 305,
+  "name": "Lairon",
+  "generation": 3,
+  "growth_rate": "slow",
+  "species": "Iron Armor Pokémon",
+  "types": [
+    "Steel",
+    "Rock"
+  ],
+  "height_m": 0.9,
+  "weight_kg": 120,
+  "base_stats": {
+    "hp": 60,
+    "attack": 90,
+    "defense": 140,
+    "special_attack": 50,
+    "special_defense": 50,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Sturdy",
+      "Rock Head"
+    ],
+    "hidden": [
+      "Heavy Metal"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Aron",
+      "method": "level_up",
+      "level": 32
+    },
+    "to": [
+      {
+        "pokemon": "Aggron",
+        "method": "level_up",
+        "level": 42
+      }
+    ]
+  },
+  "forms": []
+}

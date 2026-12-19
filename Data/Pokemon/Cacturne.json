@@ -1,0 +1,40 @@
+{
+  "nationaldex": 332,
+  "name": "Cacturne",
+  "generation": 3,
+  "growth_rate": "medium_slow",
+  "species": "Scarecrow Pokémon",
+  "types": [
+    "Grass",
+    "Dark"
+  ],
+  "height_m": 1.3,
+  "weight_kg": 77.4,
+  "base_stats": {
+    "hp": 70,
+    "attack": 115,
+    "defense": 60,
+    "special_attack": 115,
+    "special_defense": 60,
+    "speed": 55
+  },
+  "abilities": {
+    "normal": [
+      "Sand Veil"
+    ],
+    "hidden": [
+      "Water Absorb"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Cacnea",
+      "method": "level_up",
+      "level": 32
+    },
+    "to": []
+  },
+  "forms": []
+}

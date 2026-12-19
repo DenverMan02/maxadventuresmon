@@ -1,0 +1,45 @@
+{
+  "nationaldex": 253,
+  "name": "Grovyle",
+  "generation": 3,
+  "growth_rate": "medium_slow",
+  "species": "Wood Gecko Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "height_m": 0.9,
+  "weight_kg": 21.6,
+  "base_stats": {
+    "hp": 50,
+    "attack": 65,
+    "defense": 45,
+    "special_attack": 85,
+    "special_defense": 65,
+    "speed": 95
+  },
+  "abilities": {
+    "normal": [
+      "Overgrow"
+    ],
+    "hidden": [
+      "Unburden"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Treecko",
+      "method": "level_up",
+      "level": 16
+    },
+    "to": [
+      {
+        "pokemon": "Sceptile",
+        "method": "level_up",
+        "level": 36
+      }
+    ]
+  },
+  "forms": []
+}

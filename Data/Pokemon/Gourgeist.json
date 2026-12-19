@@ -1,0 +1,40 @@
+{
+  "nationaldex": 711,
+  "name": "Gourgeist",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Pumpkin Pokémon",
+  "types": [
+    "Ghost",
+    "Grass"
+  ],
+  "height_m": 0.9,
+  "weight_kg": 12.5,
+  "base_stats": {
+    "hp": 65,
+    "attack": 90,
+    "defense": 122,
+    "special_attack": 58,
+    "special_defense": 75,
+    "speed": 84
+  },
+  "abilities": {
+    "normal": [
+      "Pickup",
+      "Frisk"
+    ],
+    "hidden": [
+      "Insomnia"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Pumpkaboo",
+      "method": "trade"
+    },
+    "to": []
+  },
+  "forms": []
+}

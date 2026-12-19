@@ -1,0 +1,45 @@
+{
+  "nationaldex": 126,
+  "name": "Magmar",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Spitfire Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "height_m": 1.3,
+  "weight_kg": 44.5,
+  "base_stats": {
+    "hp": 65,
+    "attack": 95,
+    "defense": 57,
+    "special_attack": 100,
+    "special_defense": 85,
+    "speed": 93
+  },
+  "abilities": {
+    "normal": [
+      "Flame Body"
+    ],
+    "hidden": [
+      "Vital Spirit"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Magby",
+      "method": "level_up",
+      "level": 30
+    },
+    "to": [
+      {
+        "pokemon": "Magmortar",
+        "method": "trade",
+        "held_item": "Magmarizer"
+      }
+    ]
+  },
+  "forms": []
+}

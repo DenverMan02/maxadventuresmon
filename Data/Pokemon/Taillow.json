@@ -1,0 +1,42 @@
+{
+  "nationaldex": 276,
+  "name": "Taillow",
+  "generation": 3,
+  "growth_rate": "medium_slow",
+  "species": "Tiny Swallow Pokémon",
+  "types": [
+    "Normal",
+    "Flying"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 2.3,
+  "base_stats": {
+    "hp": 40,
+    "attack": 55,
+    "defense": 30,
+    "special_attack": 30,
+    "special_defense": 30,
+    "speed": 85
+  },
+  "abilities": {
+    "normal": [
+      "Guts"
+    ],
+    "hidden": [
+      "Scrappy"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Swellow",
+        "method": "level_up",
+        "level": 22
+      }
+    ]
+  },
+  "forms": []
+}

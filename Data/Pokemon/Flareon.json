@@ -1,0 +1,39 @@
+{
+  "nationaldex": 136,
+  "name": "Flareon",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Flame Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "height_m": 0.9,
+  "weight_kg": 25,
+  "base_stats": {
+    "hp": 65,
+    "attack": 130,
+    "defense": 60,
+    "special_attack": 95,
+    "special_defense": 110,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Flash Fire"
+    ],
+    "hidden": [
+      "Guts"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Eevee",
+      "method": "use_item",
+      "item": "Fire Stone"
+    },
+    "to": []
+  },
+  "forms": []
+}

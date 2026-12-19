@@ -1,0 +1,40 @@
+{
+  "nationaldex": 953,
+  "name": "Rellor",
+  "generation": 9,
+  "growth_rate": "fast",
+  "species": "Rolling Pokémon",
+  "types": [
+    "Bug"
+  ],
+  "height_m": 0.2,
+  "weight_kg": 1,
+  "base_stats": {
+    "hp": 41,
+    "attack": 50,
+    "defense": 60,
+    "special_attack": 31,
+    "special_defense": 58,
+    "speed": 30
+  },
+  "abilities": {
+    "normal": [
+      "Compound Eyes"
+    ],
+    "hidden": [
+      "Shed Skin"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Rabsca",
+        "method": "level_up"
+      }
+    ]
+  },
+  "forms": []
+}

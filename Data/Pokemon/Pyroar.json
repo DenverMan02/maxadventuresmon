@@ -1,0 +1,41 @@
+{
+  "nationaldex": 668,
+  "name": "Pyroar",
+  "generation": 6,
+  "growth_rate": "medium_slow",
+  "species": "Royal Pokémon",
+  "types": [
+    "Fire",
+    "Normal"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 81.5,
+  "base_stats": {
+    "hp": 86,
+    "attack": 68,
+    "defense": 72,
+    "special_attack": 109,
+    "special_defense": 66,
+    "speed": 106
+  },
+  "abilities": {
+    "normal": [
+      "Rivalry",
+      "Unnerve"
+    ],
+    "hidden": [
+      "Moxie"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Litleo",
+      "method": "level_up",
+      "level": 35
+    },
+    "to": []
+  },
+  "forms": []
+}

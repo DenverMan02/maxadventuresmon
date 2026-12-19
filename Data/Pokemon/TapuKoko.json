@@ -1,0 +1,37 @@
+{
+  "nationaldex": 785,
+  "name": "Tapu Koko",
+  "generation": 7,
+  "growth_rate": "slow",
+  "species": "Land Spirit Pokémon",
+  "types": [
+    "Electric",
+    "Fairy"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 20.5,
+  "base_stats": {
+    "hp": 70,
+    "attack": 115,
+    "defense": 85,
+    "special_attack": 95,
+    "special_defense": 75,
+    "speed": 130
+  },
+  "abilities": {
+    "normal": [
+      "Electric Surge"
+    ],
+    "hidden": [
+      "Telepathy"
+    ]
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

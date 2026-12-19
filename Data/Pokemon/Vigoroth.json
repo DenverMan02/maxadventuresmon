@@ -1,0 +1,43 @@
+{
+  "nationaldex": 288,
+  "name": "Vigoroth",
+  "generation": 3,
+  "growth_rate": "slow",
+  "species": "Wild Monkey Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 1.4,
+  "weight_kg": 46.5,
+  "base_stats": {
+    "hp": 80,
+    "attack": 80,
+    "defense": 80,
+    "special_attack": 55,
+    "special_defense": 55,
+    "speed": 90
+  },
+  "abilities": {
+    "normal": [
+      "Vital Spirit"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Slakoth",
+      "method": "level_up",
+      "level": 18
+    },
+    "to": [
+      {
+        "pokemon": "Slaking",
+        "method": "level_up",
+        "level": 36
+      }
+    ]
+  },
+  "forms": []
+}

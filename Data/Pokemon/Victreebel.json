@@ -1,0 +1,40 @@
+{
+  "nationaldex": 71,
+  "name": "Victreebel",
+  "generation": 1,
+  "growth_rate": "medium_slow",
+  "species": "Flycatcher Pokémon",
+  "types": [
+    "Grass",
+    "Poison"
+  ],
+  "height_m": 1.7,
+  "weight_kg": 15.5,
+  "base_stats": {
+    "hp": 80,
+    "attack": 105,
+    "defense": 65,
+    "special_attack": 100,
+    "special_defense": 70,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Chlorophyll"
+    ],
+    "hidden": [
+      "Gluttony"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Weepinbell",
+      "method": "use_item",
+      "item": "Leaf Stone"
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,35 @@
+{
+  "nationaldex": 988,
+  "name": "Slither Wing",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Paradox Pokémon",
+  "types": [
+    "Bug",
+    "Fighting"
+  ],
+  "height_m": 3.2,
+  "weight_kg": 92,
+  "base_stats": {
+    "hp": 85,
+    "attack": 135,
+    "defense": 79,
+    "special_attack": 85,
+    "special_defense": 105,
+    "speed": 81
+  },
+  "abilities": {
+    "normal": [
+      "Protosynthesis"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "paradox"
+}

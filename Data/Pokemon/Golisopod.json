@@ -1,0 +1,38 @@
+{
+  "nationaldex": 768,
+  "name": "Golisopod",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Hard Scale Pokémon",
+  "types": [
+    "Bug",
+    "Water"
+  ],
+  "height_m": 2,
+  "weight_kg": 108,
+  "base_stats": {
+    "hp": 75,
+    "attack": 125,
+    "defense": 140,
+    "special_attack": 60,
+    "special_defense": 90,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Emergency Exit"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Wimpod",
+      "method": "level_up",
+      "level": 30
+    },
+    "to": []
+  },
+  "forms": []
+}

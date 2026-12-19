@@ -1,0 +1,36 @@
+{
+  "nationaldex": 241,
+  "name": "Miltank",
+  "generation": 2,
+  "growth_rate": "slow",
+  "species": "Milk Cow Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 75.5,
+  "base_stats": {
+    "hp": 95,
+    "attack": 80,
+    "defense": 105,
+    "special_attack": 40,
+    "special_defense": 70,
+    "speed": 100
+  },
+  "abilities": {
+    "normal": [
+      "Thick Fat",
+      "Scrappy"
+    ],
+    "hidden": [
+      "Sap Sipper"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

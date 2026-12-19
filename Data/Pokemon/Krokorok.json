@@ -1,0 +1,47 @@
+{
+  "nationaldex": 552,
+  "name": "Krokorok",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Desert Croc Pokémon",
+  "types": [
+    "Ground",
+    "Dark"
+  ],
+  "height_m": 1,
+  "weight_kg": 33.4,
+  "base_stats": {
+    "hp": 60,
+    "attack": 82,
+    "defense": 45,
+    "special_attack": 45,
+    "special_defense": 45,
+    "speed": 74
+  },
+  "abilities": {
+    "normal": [
+      "Intimidate",
+      "Moxie"
+    ],
+    "hidden": [
+      "Anger Point"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Sandile",
+      "method": "level_up",
+      "level": 29
+    },
+    "to": [
+      {
+        "pokemon": "Krookodile",
+        "method": "level_up",
+        "level": 40
+      }
+    ]
+  },
+  "forms": []
+}

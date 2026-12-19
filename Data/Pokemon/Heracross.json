@@ -1,0 +1,37 @@
+{
+  "nationaldex": 214,
+  "name": "Heracross",
+  "generation": 2,
+  "growth_rate": "slow",
+  "species": "Single Horn Pokémon",
+  "types": [
+    "Bug",
+    "Fighting"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 54,
+  "base_stats": {
+    "hp": 80,
+    "attack": 125,
+    "defense": 75,
+    "special_attack": 40,
+    "special_defense": 95,
+    "speed": 85
+  },
+  "abilities": {
+    "normal": [
+      "Swarm",
+      "Guts"
+    ],
+    "hidden": [
+      "Moxie"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

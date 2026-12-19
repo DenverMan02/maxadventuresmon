@@ -1,0 +1,40 @@
+{
+  "nationaldex": 119,
+  "name": "Seaking",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Goldfish Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 1.3,
+  "weight_kg": 39,
+  "base_stats": {
+    "hp": 80,
+    "attack": 92,
+    "defense": 65,
+    "special_attack": 65,
+    "special_defense": 80,
+    "speed": 68
+  },
+  "abilities": {
+    "normal": [
+      "Swift Swim",
+      "Water Veil"
+    ],
+    "hidden": [
+      "Lightning Rod"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Goldeen",
+      "method": "level_up",
+      "level": 33
+    },
+    "to": []
+  },
+  "forms": []
+}

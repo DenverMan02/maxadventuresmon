@@ -1,0 +1,33 @@
+{
+  "nationaldex": 746,
+  "name": "Wishiwashi",
+  "generation": 7,
+  "growth_rate": "fast",
+  "species": "Small Fry Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 0.2,
+  "weight_kg": 0.3,
+  "base_stats": {
+    "hp": 45,
+    "attack": 20,
+    "defense": 20,
+    "special_attack": 25,
+    "special_defense": 25,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Schooling"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

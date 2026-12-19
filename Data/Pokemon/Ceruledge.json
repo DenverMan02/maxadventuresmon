@@ -1,0 +1,40 @@
+{
+  "nationaldex": 937,
+  "name": "Ceruledge",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Fire Blades Pokémon",
+  "types": [
+    "Fire",
+    "Ghost"
+  ],
+  "height_m": 1.6,
+  "weight_kg": 62,
+  "base_stats": {
+    "hp": 75,
+    "attack": 125,
+    "defense": 80,
+    "special_attack": 60,
+    "special_defense": 100,
+    "speed": 85
+  },
+  "abilities": {
+    "normal": [
+      "Flash Fire"
+    ],
+    "hidden": [
+      "Weak Armor"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Charcadet",
+      "method": "use_item",
+      "item": "Malicious Armor"
+    },
+    "to": []
+  },
+  "forms": []
+}

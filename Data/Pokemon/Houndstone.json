@@ -1,0 +1,40 @@
+{
+  "nationaldex": 972,
+  "name": "Houndstone",
+  "generation": 9,
+  "growth_rate": "medium_slow",
+  "species": "Ghost Dog Pokémon",
+  "types": [
+    "Ghost"
+  ],
+  "height_m": 2,
+  "weight_kg": 15,
+  "base_stats": {
+    "hp": 72,
+    "attack": 101,
+    "defense": 100,
+    "special_attack": 50,
+    "special_defense": 97,
+    "speed": 68
+  },
+  "abilities": {
+    "normal": [
+      "Sand Rush"
+    ],
+    "hidden": [
+      "Fluffy"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Greavard",
+      "method": "level_up",
+      "level": 30,
+      "time_of_day": "night"
+    },
+    "to": []
+  },
+  "forms": []
+}

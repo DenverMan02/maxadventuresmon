@@ -1,0 +1,42 @@
+{
+  "nationaldex": 824,
+  "name": "Blipbug",
+  "generation": 8,
+  "growth_rate": "medium_fast",
+  "species": "Larva Pokémon",
+  "types": [
+    "Bug"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 8,
+  "base_stats": {
+    "hp": 25,
+    "attack": 20,
+    "defense": 20,
+    "special_attack": 25,
+    "special_defense": 45,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Swarm",
+      "Compound Eyes"
+    ],
+    "hidden": [
+      "Telepathy"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Dottler",
+        "method": "level_up",
+        "level": 10
+      }
+    ]
+  },
+  "forms": []
+}

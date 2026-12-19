@@ -1,0 +1,42 @@
+{
+  "nationaldex": 932,
+  "name": "Nacli",
+  "generation": 9,
+  "growth_rate": "medium_slow",
+  "species": "Rock Salt Pokémon",
+  "types": [
+    "Rock"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 16,
+  "base_stats": {
+    "hp": 55,
+    "attack": 55,
+    "defense": 75,
+    "special_attack": 35,
+    "special_defense": 35,
+    "speed": 25
+  },
+  "abilities": {
+    "normal": [
+      "Purifying Salt",
+      "Sturdy"
+    ],
+    "hidden": [
+      "Clear Body"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Naclstack",
+        "method": "level_up",
+        "level": 24
+      }
+    ]
+  },
+  "forms": []
+}

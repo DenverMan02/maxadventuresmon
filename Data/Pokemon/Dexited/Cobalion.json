@@ -1,0 +1,35 @@
+{
+  "nationaldex": 638,
+  "name": "Cobalion",
+  "generation": 5,
+  "growth_rate": "slow",
+  "species": "Iron Will Pokémon",
+  "types": [
+    "Steel",
+    "Fighting"
+  ],
+  "height_m": 2.1,
+  "weight_kg": 250,
+  "base_stats": {
+    "hp": 91,
+    "attack": 90,
+    "defense": 129,
+    "special_attack": 90,
+    "special_defense": 72,
+    "speed": 108
+  },
+  "abilities": {
+    "normal": [
+      "Justified"
+    ],
+    "hidden": []
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

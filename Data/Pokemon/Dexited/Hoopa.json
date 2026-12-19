@@ -1,0 +1,35 @@
+{
+  "nationaldex": 720,
+  "name": "Hoopa",
+  "generation": 6,
+  "growth_rate": "slow",
+  "species": "Mischief Pokémon",
+  "types": [
+    "Psychic",
+    "Ghost"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 9,
+  "base_stats": {
+    "hp": 80,
+    "attack": 110,
+    "defense": 60,
+    "special_attack": 150,
+    "special_defense": 130,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Magician"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": true,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "mythical"
+}

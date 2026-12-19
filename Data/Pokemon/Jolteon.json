@@ -1,0 +1,39 @@
+{
+  "nationaldex": 135,
+  "name": "Jolteon",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Lightning Pokémon",
+  "types": [
+    "Electric"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 24.5,
+  "base_stats": {
+    "hp": 65,
+    "attack": 65,
+    "defense": 60,
+    "special_attack": 110,
+    "special_defense": 95,
+    "speed": 130
+  },
+  "abilities": {
+    "normal": [
+      "Volt Absorb"
+    ],
+    "hidden": [
+      "Quick Feet"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Eevee",
+      "method": "use_item",
+      "item": "Thunder Stone"
+    },
+    "to": []
+  },
+  "forms": []
+}

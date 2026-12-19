@@ -1,0 +1,43 @@
+{
+  "nationaldex": 198,
+  "name": "Murkrow",
+  "generation": 2,
+  "growth_rate": "medium_slow",
+  "species": "Darkness Pokémon",
+  "types": [
+    "Dark",
+    "Flying"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 2.1,
+  "base_stats": {
+    "hp": 60,
+    "attack": 85,
+    "defense": 42,
+    "special_attack": 85,
+    "special_defense": 42,
+    "speed": 91
+  },
+  "abilities": {
+    "normal": [
+      "Insomnia",
+      "Super Luck"
+    ],
+    "hidden": [
+      "Prankster"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Honchkrow",
+        "method": "use_item",
+        "item": "Dusk Stone"
+      }
+    ]
+  },
+  "forms": []
+}

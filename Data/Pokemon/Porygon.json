@@ -1,0 +1,42 @@
+{
+  "nationaldex": 137,
+  "name": "Porygon",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Virtual Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 36.5,
+  "base_stats": {
+    "hp": 65,
+    "attack": 60,
+    "defense": 70,
+    "special_attack": 85,
+    "special_defense": 75,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Trace",
+      "Download"
+    ],
+    "hidden": [
+      "Analytic"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Porygon2",
+        "method": "trade",
+        "held_item": "Upgrade"
+      }
+    ]
+  },
+  "forms": []
+}

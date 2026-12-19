@@ -1,0 +1,41 @@
+{
+  "nationaldex": 760,
+  "name": "Bewear",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Strong Arm Pokémon",
+  "types": [
+    "Normal",
+    "Fighting"
+  ],
+  "height_m": 2.1,
+  "weight_kg": 135,
+  "base_stats": {
+    "hp": 120,
+    "attack": 125,
+    "defense": 80,
+    "special_attack": 55,
+    "special_defense": 60,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Fluffy",
+      "Klutz"
+    ],
+    "hidden": [
+      "Unnerve"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Stufful",
+      "method": "level_up",
+      "level": 27
+    },
+    "to": []
+  },
+  "forms": []
+}

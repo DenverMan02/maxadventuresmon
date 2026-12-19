@@ -1,0 +1,42 @@
+{
+  "nationaldex": 862,
+  "name": "Obstagoon",
+  "generation": 8,
+  "growth_rate": "medium_fast",
+  "species": "Blocking Pokémon",
+  "types": [
+    "Dark",
+    "Normal"
+  ],
+  "height_m": 1.6,
+  "weight_kg": 46,
+  "base_stats": {
+    "hp": 93,
+    "attack": 90,
+    "defense": 101,
+    "special_attack": 60,
+    "special_defense": 81,
+    "speed": 95
+  },
+  "abilities": {
+    "normal": [
+      "Reckless",
+      "Guts"
+    ],
+    "hidden": [
+      "Defiant"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Linoone",
+      "method": "level_up",
+      "level": 35,
+      "time_of_day": "night"
+    },
+    "to": []
+  },
+  "forms": []
+}

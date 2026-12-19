@@ -1,0 +1,43 @@
+{
+  "nationaldex": 84,
+  "name": "Doduo",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Twin Bird Pokémon",
+  "types": [
+    "Normal",
+    "Flying"
+  ],
+  "height_m": 1.4,
+  "weight_kg": 39.2,
+  "base_stats": {
+    "hp": 35,
+    "attack": 85,
+    "defense": 45,
+    "special_attack": 35,
+    "special_defense": 35,
+    "speed": 75
+  },
+  "abilities": {
+    "normal": [
+      "Run Away",
+      "Early Bird"
+    ],
+    "hidden": [
+      "Tangled Feet"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Dodrio",
+        "method": "level_up",
+        "level": 31
+      }
+    ]
+  },
+  "forms": []
+}

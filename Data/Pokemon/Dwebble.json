@@ -1,0 +1,43 @@
+{
+  "nationaldex": 557,
+  "name": "Dwebble",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Rock Inn Pokémon",
+  "types": [
+    "Bug",
+    "Rock"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 14.5,
+  "base_stats": {
+    "hp": 50,
+    "attack": 65,
+    "defense": 85,
+    "special_attack": 35,
+    "special_defense": 35,
+    "speed": 55
+  },
+  "abilities": {
+    "normal": [
+      "Sturdy",
+      "Shell Armor"
+    ],
+    "hidden": [
+      "Weak Armor"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Crustle",
+        "method": "level_up",
+        "level": 34
+      }
+    ]
+  },
+  "forms": []
+}

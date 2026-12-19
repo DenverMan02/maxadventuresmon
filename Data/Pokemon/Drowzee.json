@@ -1,0 +1,42 @@
+{
+  "nationaldex": 96,
+  "name": "Drowzee",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Hypnosis Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "height_m": 1,
+  "weight_kg": 32.4,
+  "base_stats": {
+    "hp": 60,
+    "attack": 48,
+    "defense": 45,
+    "special_attack": 43,
+    "special_defense": 90,
+    "speed": 42
+  },
+  "abilities": {
+    "normal": [
+      "Insomnia",
+      "Forewarn"
+    ],
+    "hidden": [
+      "Inner Focus"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Hypno",
+        "method": "level_up",
+        "level": 26
+      }
+    ]
+  },
+  "forms": []
+}

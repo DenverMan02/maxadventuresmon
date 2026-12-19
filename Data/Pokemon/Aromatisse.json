@@ -1,0 +1,39 @@
+{
+  "nationaldex": 683,
+  "name": "Aromatisse",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Fragrance Pokémon",
+  "types": [
+    "Fairy"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 15.5,
+  "base_stats": {
+    "hp": 101,
+    "attack": 72,
+    "defense": 72,
+    "special_attack": 99,
+    "special_defense": 89,
+    "speed": 29
+  },
+  "abilities": {
+    "normal": [
+      "Healer"
+    ],
+    "hidden": [
+      "Aroma Veil"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Spritzee",
+      "method": "trade",
+      "held_item": "Sachet"
+    },
+    "to": []
+  },
+  "forms": []
+}

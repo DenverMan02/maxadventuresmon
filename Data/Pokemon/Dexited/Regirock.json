@@ -1,0 +1,36 @@
+{
+  "nationaldex": 377,
+  "name": "Regirock",
+  "generation": 3,
+  "growth_rate": "slow",
+  "species": "Rock Peak Pokémon",
+  "types": [
+    "Rock"
+  ],
+  "height_m": 1.7,
+  "weight_kg": 230,
+  "base_stats": {
+    "hp": 80,
+    "attack": 100,
+    "defense": 200,
+    "special_attack": 50,
+    "special_defense": 100,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Clear Body"
+    ],
+    "hidden": [
+      "Sturdy"
+    ]
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

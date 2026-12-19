@@ -1,0 +1,47 @@
+{
+  "nationaldex": 52,
+  "name": "Meowth",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Scratch Cat Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 4.2,
+  "base_stats": {
+    "hp": 40,
+    "attack": 45,
+    "defense": 35,
+    "special_attack": 40,
+    "special_defense": 40,
+    "speed": 90
+  },
+  "abilities": {
+    "normal": [
+      "Pickup",
+      "Technician"
+    ],
+    "hidden": [
+      "Unnerve"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Persian",
+        "method": "level_up",
+        "level": 28
+      },
+      {
+        "pokemon": "Perrserker",
+        "method": "level_up",
+        "level": 28
+      }
+    ]
+  },
+  "forms": []
+}

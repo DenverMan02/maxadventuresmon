@@ -1,0 +1,39 @@
+{
+  "nationaldex": 927,
+  "name": "Dachsbun",
+  "generation": 9,
+  "growth_rate": "medium_slow",
+  "species": "Dog Pokémon",
+  "types": [
+    "Fairy"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 14.9,
+  "base_stats": {
+    "hp": 57,
+    "attack": 80,
+    "defense": 115,
+    "special_attack": 50,
+    "special_defense": 80,
+    "speed": 95
+  },
+  "abilities": {
+    "normal": [
+      "Well-Baked Body"
+    ],
+    "hidden": [
+      "Aroma Veil"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Fidough",
+      "method": "level_up",
+      "level": 26
+    },
+    "to": []
+  },
+  "forms": []
+}

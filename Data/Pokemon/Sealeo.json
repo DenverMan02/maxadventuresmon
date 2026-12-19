@@ -1,0 +1,47 @@
+{
+  "nationaldex": 364,
+  "name": "Sealeo",
+  "generation": 3,
+  "growth_rate": "medium_slow",
+  "species": "Ball Roll Pokémon",
+  "types": [
+    "Ice",
+    "Water"
+  ],
+  "height_m": 1.1,
+  "weight_kg": 87.6,
+  "base_stats": {
+    "hp": 90,
+    "attack": 60,
+    "defense": 70,
+    "special_attack": 75,
+    "special_defense": 70,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Thick Fat",
+      "Ice Body"
+    ],
+    "hidden": [
+      "Oblivious"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Spheal",
+      "method": "level_up",
+      "level": 32
+    },
+    "to": [
+      {
+        "pokemon": "Walrein",
+        "method": "level_up",
+        "level": 44
+      }
+    ]
+  },
+  "forms": []
+}

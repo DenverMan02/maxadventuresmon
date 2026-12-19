@@ -1,0 +1,35 @@
+{
+  "nationaldex": 1005,
+  "name": "Roaring Moon",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Paradox Pokémon",
+  "types": [
+    "Dragon",
+    "Dark"
+  ],
+  "height_m": 2,
+  "weight_kg": 380,
+  "base_stats": {
+    "hp": 105,
+    "attack": 139,
+    "defense": 71,
+    "special_attack": 55,
+    "special_defense": 101,
+    "speed": 119
+  },
+  "abilities": {
+    "normal": [
+      "Protosynthesis"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "paradox"
+}

@@ -1,0 +1,40 @@
+{
+  "nationaldex": 920,
+  "name": "Lokix",
+  "generation": 9,
+  "growth_rate": "medium_fast",
+  "species": "Grasshopper Pokémon",
+  "types": [
+    "Bug",
+    "Dark"
+  ],
+  "height_m": 1,
+  "weight_kg": 17.5,
+  "base_stats": {
+    "hp": 71,
+    "attack": 102,
+    "defense": 78,
+    "special_attack": 52,
+    "special_defense": 55,
+    "speed": 92
+  },
+  "abilities": {
+    "normal": [
+      "Swarm"
+    ],
+    "hidden": [
+      "Tinted Lens"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Nymble",
+      "method": "level_up",
+      "level": 24
+    },
+    "to": []
+  },
+  "forms": []
+}

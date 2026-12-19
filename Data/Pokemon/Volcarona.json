@@ -1,0 +1,40 @@
+{
+  "nationaldex": 637,
+  "name": "Volcarona",
+  "generation": 5,
+  "growth_rate": "slow",
+  "species": "Sun Pokémon",
+  "types": [
+    "Bug",
+    "Fire"
+  ],
+  "height_m": 1.6,
+  "weight_kg": 46,
+  "base_stats": {
+    "hp": 85,
+    "attack": 60,
+    "defense": 65,
+    "special_attack": 135,
+    "special_defense": 105,
+    "speed": 100
+  },
+  "abilities": {
+    "normal": [
+      "Flame Body"
+    ],
+    "hidden": [
+      "Swarm"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Larvesta",
+      "method": "level_up",
+      "level": 59
+    },
+    "to": []
+  },
+  "forms": []
+}

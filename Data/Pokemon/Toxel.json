@@ -1,0 +1,43 @@
+{
+  "nationaldex": 848,
+  "name": "Toxel",
+  "generation": 8,
+  "growth_rate": "medium_slow",
+  "species": "Baby Pokémon",
+  "types": [
+    "Electric",
+    "Poison"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 11,
+  "base_stats": {
+    "hp": 40,
+    "attack": 38,
+    "defense": 35,
+    "special_attack": 54,
+    "special_defense": 35,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Rattled",
+      "Static"
+    ],
+    "hidden": [
+      "Klutz"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Toxtricity",
+        "method": "level_up",
+        "level": 30
+      }
+    ]
+  },
+  "forms": []
+}

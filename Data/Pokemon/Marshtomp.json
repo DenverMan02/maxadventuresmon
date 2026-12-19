@@ -1,0 +1,46 @@
+{
+  "nationaldex": 259,
+  "name": "Marshtomp",
+  "generation": 3,
+  "growth_rate": "medium_slow",
+  "species": "Mud Fish Pokémon",
+  "types": [
+    "Water",
+    "Ground"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 28,
+  "base_stats": {
+    "hp": 70,
+    "attack": 85,
+    "defense": 70,
+    "special_attack": 60,
+    "special_defense": 70,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Torrent"
+    ],
+    "hidden": [
+      "Damp"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Mudkip",
+      "method": "level_up",
+      "level": 16
+    },
+    "to": [
+      {
+        "pokemon": "Swampert",
+        "method": "level_up",
+        "level": 36
+      }
+    ]
+  },
+  "forms": []
+}

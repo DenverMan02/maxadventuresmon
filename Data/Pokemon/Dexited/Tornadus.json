@@ -1,0 +1,36 @@
+{
+  "nationaldex": 641,
+  "name": "Tornadus",
+  "generation": 5,
+  "growth_rate": "slow",
+  "species": "Cyclone Pokémon",
+  "types": [
+    "Flying"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 63,
+  "base_stats": {
+    "hp": 79,
+    "attack": 115,
+    "defense": 70,
+    "special_attack": 125,
+    "special_defense": 80,
+    "speed": 111
+  },
+  "abilities": {
+    "normal": [
+      "Prankster"
+    ],
+    "hidden": [
+      "Defiant"
+    ]
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

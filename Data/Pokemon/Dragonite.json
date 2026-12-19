@@ -1,0 +1,40 @@
+{
+  "nationaldex": 149,
+  "name": "Dragonite",
+  "generation": 1,
+  "growth_rate": "slow",
+  "species": "Dragon Pokémon",
+  "types": [
+    "Dragon",
+    "Flying"
+  ],
+  "height_m": 2.2,
+  "weight_kg": 210,
+  "base_stats": {
+    "hp": 91,
+    "attack": 134,
+    "defense": 95,
+    "special_attack": 100,
+    "special_defense": 100,
+    "speed": 80
+  },
+  "abilities": {
+    "normal": [
+      "Inner Focus"
+    ],
+    "hidden": [
+      "Multiscale"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Dragonair",
+      "method": "level_up",
+      "level": 55
+    },
+    "to": []
+  },
+  "forms": []
+}

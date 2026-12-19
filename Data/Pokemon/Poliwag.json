@@ -1,0 +1,42 @@
+{
+  "nationaldex": 60,
+  "name": "Poliwag",
+  "generation": 1,
+  "growth_rate": "medium_slow",
+  "species": "Tadpole Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 12.4,
+  "base_stats": {
+    "hp": 40,
+    "attack": 50,
+    "defense": 40,
+    "special_attack": 40,
+    "special_defense": 40,
+    "speed": 90
+  },
+  "abilities": {
+    "normal": [
+      "Water Absorb",
+      "Damp"
+    ],
+    "hidden": [
+      "Swift Swim"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Poliwhirl",
+        "method": "level_up",
+        "level": 25
+      }
+    ]
+  },
+  "forms": []
+}

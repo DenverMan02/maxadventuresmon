@@ -1,0 +1,45 @@
+{
+  "nationaldex": 502,
+  "name": "Dewott",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Discipline Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 24.5,
+  "base_stats": {
+    "hp": 75,
+    "attack": 75,
+    "defense": 60,
+    "special_attack": 83,
+    "special_defense": 60,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Torrent"
+    ],
+    "hidden": [
+      "Shell Armor"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Oshawott",
+      "method": "level_up",
+      "level": 17
+    },
+    "to": [
+      {
+        "pokemon": "Samurott",
+        "method": "level_up",
+        "level": 36
+      }
+    ]
+  },
+  "forms": []
+}

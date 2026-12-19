@@ -1,0 +1,41 @@
+{
+  "nationaldex": 866,
+  "name": "Mr. Rime",
+  "generation": 8,
+  "growth_rate": "medium_fast",
+  "species": "Comedian Pokémon",
+  "types": [
+    "Ice",
+    "Psychic"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 58.2,
+  "base_stats": {
+    "hp": 80,
+    "attack": 85,
+    "defense": 75,
+    "special_attack": 110,
+    "special_defense": 100,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Tangled Feet",
+      "Screen Cleaner"
+    ],
+    "hidden": [
+      "Ice Body"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "MrMime",
+      "method": "level_up",
+      "level": 42
+    },
+    "to": []
+  },
+  "forms": []
+}

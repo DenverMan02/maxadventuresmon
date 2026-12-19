@@ -1,0 +1,42 @@
+{
+  "nationaldex": 664,
+  "name": "Scatterbug",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Scatterdust Pokémon",
+  "types": [
+    "Bug"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 2.5,
+  "base_stats": {
+    "hp": 38,
+    "attack": 35,
+    "defense": 40,
+    "special_attack": 27,
+    "special_defense": 25,
+    "speed": 35
+  },
+  "abilities": {
+    "normal": [
+      "Shield Dust",
+      "Compound Eyes"
+    ],
+    "hidden": [
+      "Friend Guard"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Spewpa",
+        "method": "level_up",
+        "level": 9
+      }
+    ]
+  },
+  "forms": []
+}

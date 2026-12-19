@@ -1,6 +1,7 @@
 {
   "nationaldex": 6,
   "name": "Charizard",
+  "generation": 1,
   "growth_rate": "medium_slow",
   "species": "Flame Pokémon",
   "types": [
@@ -25,6 +26,8 @@
       "Solar Power"
     ]
   },
+  "is_legendary": false,
+  "is_mythical": false,
   "evolutions": {
     "from": {
       "pokemon": "Charmeleon",

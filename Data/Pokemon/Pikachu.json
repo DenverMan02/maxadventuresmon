@@ -1,0 +1,45 @@
+{
+  "nationaldex": 25,
+  "name": "Pikachu",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Mouse Pokémon",
+  "types": [
+    "Electric"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 6,
+  "base_stats": {
+    "hp": 35,
+    "attack": 55,
+    "defense": 40,
+    "special_attack": 50,
+    "special_defense": 50,
+    "speed": 90
+  },
+  "abilities": {
+    "normal": [
+      "Static"
+    ],
+    "hidden": [
+      "Lightning Rod"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Pichu",
+      "method": "level_up",
+      "happiness": 220
+    },
+    "to": [
+      {
+        "pokemon": "Raichu",
+        "method": "use_item",
+        "item": "Thunder Stone"
+      }
+    ]
+  },
+  "forms": []
+}

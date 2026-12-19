@@ -1,0 +1,43 @@
+{
+  "nationaldex": 885,
+  "name": "Dreepy",
+  "generation": 8,
+  "growth_rate": "slow",
+  "species": "Lingering Pokémon",
+  "types": [
+    "Dragon",
+    "Ghost"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 2,
+  "base_stats": {
+    "hp": 28,
+    "attack": 60,
+    "defense": 30,
+    "special_attack": 40,
+    "special_defense": 30,
+    "speed": 82
+  },
+  "abilities": {
+    "normal": [
+      "Clear Body",
+      "Infiltrator"
+    ],
+    "hidden": [
+      "Cursed Body"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Drakloak",
+        "method": "level_up",
+        "level": 50
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,43 @@
+{
+  "nationaldex": 453,
+  "name": "Croagunk",
+  "generation": 4,
+  "growth_rate": "medium_fast",
+  "species": "Toxic Mouth Pokémon",
+  "types": [
+    "Poison",
+    "Fighting"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 23,
+  "base_stats": {
+    "hp": 48,
+    "attack": 61,
+    "defense": 40,
+    "special_attack": 61,
+    "special_defense": 40,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Anticipation",
+      "Dry Skin"
+    ],
+    "hidden": [
+      "Poison Touch"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Toxicroak",
+        "method": "level_up",
+        "level": 37
+      }
+    ]
+  },
+  "forms": []
+}

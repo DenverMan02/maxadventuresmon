@@ -1,0 +1,37 @@
+{
+  "nationaldex": 604,
+  "name": "Eelektross",
+  "generation": 5,
+  "growth_rate": "slow",
+  "species": "EleFish Pokémon",
+  "types": [
+    "Electric"
+  ],
+  "height_m": 2.1,
+  "weight_kg": 80.5,
+  "base_stats": {
+    "hp": 85,
+    "attack": 115,
+    "defense": 80,
+    "special_attack": 105,
+    "special_defense": 80,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Levitate"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Eelektrik",
+      "method": "use_item",
+      "item": "Thunder Stone"
+    },
+    "to": []
+  },
+  "forms": []
+}

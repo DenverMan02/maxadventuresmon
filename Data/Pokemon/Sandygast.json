@@ -1,0 +1,42 @@
+{
+  "nationaldex": 769,
+  "name": "Sandygast",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Sand Heap Pokémon",
+  "types": [
+    "Ghost",
+    "Ground"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 70,
+  "base_stats": {
+    "hp": 55,
+    "attack": 55,
+    "defense": 80,
+    "special_attack": 70,
+    "special_defense": 45,
+    "speed": 15
+  },
+  "abilities": {
+    "normal": [
+      "Water Compaction"
+    ],
+    "hidden": [
+      "Sand Veil"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Palossand",
+        "method": "level_up",
+        "level": 42
+      }
+    ]
+  },
+  "forms": []
+}

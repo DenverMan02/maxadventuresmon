@@ -1,0 +1,33 @@
+{
+  "nationaldex": 201,
+  "name": "Unown",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Symbol Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 5,
+  "base_stats": {
+    "hp": 48,
+    "attack": 72,
+    "defense": 48,
+    "special_attack": 72,
+    "special_defense": 48,
+    "speed": 48
+  },
+  "abilities": {
+    "normal": [
+      "Levitate"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

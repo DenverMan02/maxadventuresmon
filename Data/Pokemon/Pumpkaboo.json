@@ -1,0 +1,42 @@
+{
+  "nationaldex": 710,
+  "name": "Pumpkaboo",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Pumpkin Pokémon",
+  "types": [
+    "Ghost",
+    "Grass"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 5,
+  "base_stats": {
+    "hp": 49,
+    "attack": 66,
+    "defense": 70,
+    "special_attack": 44,
+    "special_defense": 55,
+    "speed": 51
+  },
+  "abilities": {
+    "normal": [
+      "Pickup",
+      "Frisk"
+    ],
+    "hidden": [
+      "Insomnia"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Gourgeist",
+        "method": "trade"
+      }
+    ]
+  },
+  "forms": []
+}

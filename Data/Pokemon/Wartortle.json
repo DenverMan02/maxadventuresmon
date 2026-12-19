@@ -1,6 +1,7 @@
 {
   "nationaldex": 8,
   "name": "Wartortle",
+  "generation": 1,
   "growth_rate": "medium_slow",
   "species": "Turtle Pokémon",
   "types": [
@@ -24,6 +25,8 @@
       "Rain Dish"
     ]
   },
+  "is_legendary": false,
+  "is_mythical": false,
   "evolutions": {
     "from": {
       "pokemon": "Squirtle",

@@ -1,0 +1,43 @@
+{
+  "nationaldex": 363,
+  "name": "Spheal",
+  "generation": 3,
+  "growth_rate": "medium_slow",
+  "species": "Clap Pokémon",
+  "types": [
+    "Ice",
+    "Water"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 39.5,
+  "base_stats": {
+    "hp": 70,
+    "attack": 40,
+    "defense": 50,
+    "special_attack": 55,
+    "special_defense": 50,
+    "speed": 25
+  },
+  "abilities": {
+    "normal": [
+      "Thick Fat",
+      "Ice Body"
+    ],
+    "hidden": [
+      "Oblivious"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Sealeo",
+        "method": "level_up",
+        "level": 32
+      }
+    ]
+  },
+  "forms": []
+}

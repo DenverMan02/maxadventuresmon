@@ -1,0 +1,42 @@
+{
+  "nationaldex": 56,
+  "name": "Mankey",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Pig Monkey Pokémon",
+  "types": [
+    "Fighting"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 28,
+  "base_stats": {
+    "hp": 40,
+    "attack": 80,
+    "defense": 35,
+    "special_attack": 35,
+    "special_defense": 45,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Vital Spirit",
+      "Anger Point"
+    ],
+    "hidden": [
+      "Defiant"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Primeape",
+        "method": "level_up",
+        "level": 28
+      }
+    ]
+  },
+  "forms": []
+}

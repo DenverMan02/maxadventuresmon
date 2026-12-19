@@ -1,0 +1,41 @@
+{
+  "nationaldex": 873,
+  "name": "Frosmoth",
+  "generation": 8,
+  "growth_rate": "medium_fast",
+  "species": "Frost Moth Pokémon",
+  "types": [
+    "Ice",
+    "Bug"
+  ],
+  "height_m": 1.3,
+  "weight_kg": 42,
+  "base_stats": {
+    "hp": 70,
+    "attack": 65,
+    "defense": 60,
+    "special_attack": 125,
+    "special_defense": 90,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Shield Dust"
+    ],
+    "hidden": [
+      "Ice Scales"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Snom",
+      "method": "level_up",
+      "time_of_day": "night",
+      "happiness": 160
+    },
+    "to": []
+  },
+  "forms": []
+}

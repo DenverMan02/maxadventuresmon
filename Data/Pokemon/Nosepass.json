@@ -1,0 +1,42 @@
+{
+  "nationaldex": 299,
+  "name": "Nosepass",
+  "generation": 3,
+  "growth_rate": "medium_fast",
+  "species": "Compass Pokémon",
+  "types": [
+    "Rock"
+  ],
+  "height_m": 1,
+  "weight_kg": 97,
+  "base_stats": {
+    "hp": 30,
+    "attack": 45,
+    "defense": 135,
+    "special_attack": 45,
+    "special_defense": 90,
+    "speed": 30
+  },
+  "abilities": {
+    "normal": [
+      "Sturdy",
+      "Magnet Pull"
+    ],
+    "hidden": [
+      "Sand Force"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Probopass",
+        "method": "use_item",
+        "item": "Thunder Stone"
+      }
+    ]
+  },
+  "forms": []
+}

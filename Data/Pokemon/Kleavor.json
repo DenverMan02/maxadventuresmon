@@ -1,0 +1,41 @@
+{
+  "nationaldex": 900,
+  "name": "Kleavor",
+  "generation": 8,
+  "growth_rate": "medium_fast",
+  "species": "Axe Pokémon",
+  "types": [
+    "Bug",
+    "Rock"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 89,
+  "base_stats": {
+    "hp": 70,
+    "attack": 135,
+    "defense": 95,
+    "special_attack": 45,
+    "special_defense": 70,
+    "speed": 85
+  },
+  "abilities": {
+    "normal": [
+      "Swarm",
+      "Sheer Force"
+    ],
+    "hidden": [
+      "Sharpness"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Scyther",
+      "method": "use_item",
+      "item": "Black Augurite"
+    },
+    "to": []
+  },
+  "forms": []
+}

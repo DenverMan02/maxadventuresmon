@@ -1,0 +1,40 @@
+{
+  "nationaldex": 301,
+  "name": "Delcatty",
+  "generation": 3,
+  "growth_rate": "fast",
+  "species": "Prim Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 1.1,
+  "weight_kg": 32.6,
+  "base_stats": {
+    "hp": 70,
+    "attack": 65,
+    "defense": 65,
+    "special_attack": 55,
+    "special_defense": 55,
+    "speed": 90
+  },
+  "abilities": {
+    "normal": [
+      "Cute Charm",
+      "Normalize"
+    ],
+    "hidden": [
+      "Wonder Skin"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Skitty",
+      "method": "use_item",
+      "item": "Moon Stone"
+    },
+    "to": []
+  },
+  "forms": []
+}

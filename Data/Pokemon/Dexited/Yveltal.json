@@ -1,0 +1,35 @@
+{
+  "nationaldex": 717,
+  "name": "Yveltal",
+  "generation": 6,
+  "growth_rate": "slow",
+  "species": "Destruction Pokémon",
+  "types": [
+    "Dark",
+    "Flying"
+  ],
+  "height_m": 5.8,
+  "weight_kg": 203,
+  "base_stats": {
+    "hp": 126,
+    "attack": 131,
+    "defense": 95,
+    "special_attack": 131,
+    "special_defense": 98,
+    "speed": 99
+  },
+  "abilities": {
+    "normal": [
+      "Dark Aura"
+    ],
+    "hidden": []
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

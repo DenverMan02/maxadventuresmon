@@ -1,0 +1,41 @@
+{
+  "nationaldex": 501,
+  "name": "Oshawott",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Sea Otter Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 5.9,
+  "base_stats": {
+    "hp": 55,
+    "attack": 55,
+    "defense": 45,
+    "special_attack": 63,
+    "special_defense": 45,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Torrent"
+    ],
+    "hidden": [
+      "Shell Armor"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Dewott",
+        "method": "level_up",
+        "level": 17
+      }
+    ]
+  },
+  "forms": []
+}

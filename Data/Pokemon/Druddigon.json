@@ -1,0 +1,36 @@
+{
+  "nationaldex": 621,
+  "name": "Druddigon",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Cave Pokémon",
+  "types": [
+    "Dragon"
+  ],
+  "height_m": 1.6,
+  "weight_kg": 139,
+  "base_stats": {
+    "hp": 77,
+    "attack": 120,
+    "defense": 90,
+    "special_attack": 60,
+    "special_defense": 90,
+    "speed": 48
+  },
+  "abilities": {
+    "normal": [
+      "Rough Skin",
+      "Sheer Force"
+    ],
+    "hidden": [
+      "Mold Breaker"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

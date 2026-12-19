@@ -1,0 +1,46 @@
+{
+  "nationaldex": 117,
+  "name": "Seadra",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Dragon Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 25,
+  "base_stats": {
+    "hp": 55,
+    "attack": 65,
+    "defense": 95,
+    "special_attack": 95,
+    "special_defense": 45,
+    "speed": 85
+  },
+  "abilities": {
+    "normal": [
+      "Poison Point",
+      "Sniper"
+    ],
+    "hidden": [
+      "Damp"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Horsea",
+      "method": "level_up",
+      "level": 32
+    },
+    "to": [
+      {
+        "pokemon": "Kingdra",
+        "method": "trade",
+        "held_item": "Dragon Scale"
+      }
+    ]
+  },
+  "forms": []
+}

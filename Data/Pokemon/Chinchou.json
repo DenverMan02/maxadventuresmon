@@ -1,0 +1,43 @@
+{
+  "nationaldex": 170,
+  "name": "Chinchou",
+  "generation": 2,
+  "growth_rate": "slow",
+  "species": "Angler Pokémon",
+  "types": [
+    "Water",
+    "Electric"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 12,
+  "base_stats": {
+    "hp": 75,
+    "attack": 38,
+    "defense": 38,
+    "special_attack": 56,
+    "special_defense": 56,
+    "speed": 67
+  },
+  "abilities": {
+    "normal": [
+      "Volt Absorb",
+      "Illuminate"
+    ],
+    "hidden": [
+      "Water Absorb"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Lanturn",
+        "method": "level_up",
+        "level": 27
+      }
+    ]
+  },
+  "forms": []
+}

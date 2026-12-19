@@ -1,0 +1,46 @@
+{
+  "nationaldex": 583,
+  "name": "Vanillish",
+  "generation": 5,
+  "growth_rate": "slow",
+  "species": "Icy Snow Pokémon",
+  "types": [
+    "Ice"
+  ],
+  "height_m": 1.1,
+  "weight_kg": 41,
+  "base_stats": {
+    "hp": 51,
+    "attack": 65,
+    "defense": 65,
+    "special_attack": 80,
+    "special_defense": 75,
+    "speed": 59
+  },
+  "abilities": {
+    "normal": [
+      "Ice Body",
+      "Snow Cloak"
+    ],
+    "hidden": [
+      "Weak Armor"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Vanillite",
+      "method": "level_up",
+      "level": 35
+    },
+    "to": [
+      {
+        "pokemon": "Vanilluxe",
+        "method": "level_up",
+        "level": 47
+      }
+    ]
+  },
+  "forms": []
+}

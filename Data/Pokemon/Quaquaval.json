@@ -1,0 +1,40 @@
+{
+  "nationaldex": 914,
+  "name": "Quaquaval",
+  "generation": 9,
+  "growth_rate": "medium_slow",
+  "species": "Dancer Pokémon",
+  "types": [
+    "Water",
+    "Fighting"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 61.9,
+  "base_stats": {
+    "hp": 85,
+    "attack": 120,
+    "defense": 80,
+    "special_attack": 85,
+    "special_defense": 75,
+    "speed": 85
+  },
+  "abilities": {
+    "normal": [
+      "Torrent"
+    ],
+    "hidden": [
+      "Moxie"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Quaxwell",
+      "method": "level_up",
+      "level": 36
+    },
+    "to": []
+  },
+  "forms": []
+}

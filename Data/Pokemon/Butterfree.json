@@ -1,0 +1,40 @@
+{
+  "nationaldex": 12,
+  "name": "Butterfree",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Butterfly Pokémon",
+  "types": [
+    "Bug",
+    "Flying"
+  ],
+  "height_m": 1.1,
+  "weight_kg": 32,
+  "base_stats": {
+    "hp": 60,
+    "attack": 45,
+    "defense": 50,
+    "special_attack": 90,
+    "special_defense": 80,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Compound Eyes"
+    ],
+    "hidden": [
+      "Tinted Lens"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Metapod",
+      "method": "level_up",
+      "level": 10
+    },
+    "to": []
+  },
+  "forms": []
+}

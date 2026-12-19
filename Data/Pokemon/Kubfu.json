@@ -1,0 +1,40 @@
+{
+  "nationaldex": 891,
+  "name": "Kubfu",
+  "generation": 8,
+  "growth_rate": "slow",
+  "species": "Wushu Pokémon",
+  "types": [
+    "Fighting"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 12,
+  "base_stats": {
+    "hp": 60,
+    "attack": 90,
+    "defense": 60,
+    "special_attack": 53,
+    "special_defense": 50,
+    "speed": 72
+  },
+  "abilities": {
+    "normal": [
+      "Inner Focus"
+    ],
+    "hidden": []
+  },
+  "is_legendary": true,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Urshifu",
+        "method": "use_item",
+        "item": "Scroll of Darkness"
+      }
+    ]
+  },
+  "forms": [],
+  "base_exp_class": "legendary"
+}

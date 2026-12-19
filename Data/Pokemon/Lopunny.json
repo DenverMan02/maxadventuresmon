@@ -1,0 +1,40 @@
+{
+  "nationaldex": 428,
+  "name": "Lopunny",
+  "generation": 4,
+  "growth_rate": "medium_fast",
+  "species": "Rabbit Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 33.3,
+  "base_stats": {
+    "hp": 65,
+    "attack": 76,
+    "defense": 84,
+    "special_attack": 54,
+    "special_defense": 96,
+    "speed": 105
+  },
+  "abilities": {
+    "normal": [
+      "Cute Charm",
+      "Klutz"
+    ],
+    "hidden": [
+      "Limber"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Buneary",
+      "method": "level_up",
+      "happiness": 160
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,39 @@
+{
+  "nationaldex": 836,
+  "name": "Boltund",
+  "generation": 8,
+  "growth_rate": "fast",
+  "species": "Dog Pokémon",
+  "types": [
+    "Electric"
+  ],
+  "height_m": 1,
+  "weight_kg": 34,
+  "base_stats": {
+    "hp": 69,
+    "attack": 90,
+    "defense": 60,
+    "special_attack": 90,
+    "special_defense": 60,
+    "speed": 121
+  },
+  "abilities": {
+    "normal": [
+      "Strong Jaw"
+    ],
+    "hidden": [
+      "Competitive"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Yamper",
+      "method": "level_up",
+      "level": 25
+    },
+    "to": []
+  },
+  "forms": []
+}

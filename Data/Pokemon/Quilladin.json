@@ -1,0 +1,45 @@
+{
+  "nationaldex": 651,
+  "name": "Quilladin",
+  "generation": 6,
+  "growth_rate": "medium_slow",
+  "species": "Spiny Armor Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 29,
+  "base_stats": {
+    "hp": 61,
+    "attack": 78,
+    "defense": 95,
+    "special_attack": 56,
+    "special_defense": 58,
+    "speed": 57
+  },
+  "abilities": {
+    "normal": [
+      "Overgrow"
+    ],
+    "hidden": [
+      "Bulletproof"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Chespin",
+      "method": "level_up",
+      "level": 16
+    },
+    "to": [
+      {
+        "pokemon": "Chesnaught",
+        "method": "level_up",
+        "level": 36
+      }
+    ]
+  },
+  "forms": []
+}

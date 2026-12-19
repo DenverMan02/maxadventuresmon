@@ -1,0 +1,40 @@
+{
+  "nationaldex": 242,
+  "name": "Blissey",
+  "generation": 2,
+  "growth_rate": "fast",
+  "species": "Happiness Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 46.8,
+  "base_stats": {
+    "hp": 255,
+    "attack": 10,
+    "defense": 10,
+    "special_attack": 75,
+    "special_defense": 135,
+    "speed": 55
+  },
+  "abilities": {
+    "normal": [
+      "Natural Cure",
+      "Serene Grace"
+    ],
+    "hidden": [
+      "Healer"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Chansey",
+      "method": "level_up",
+      "happiness": 160
+    },
+    "to": []
+  },
+  "forms": []
+}

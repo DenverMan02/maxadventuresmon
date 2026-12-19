@@ -1,0 +1,41 @@
+{
+  "nationaldex": 178,
+  "name": "Xatu",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Mystic Pokémon",
+  "types": [
+    "Psychic",
+    "Flying"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 15,
+  "base_stats": {
+    "hp": 65,
+    "attack": 75,
+    "defense": 70,
+    "special_attack": 95,
+    "special_defense": 70,
+    "speed": 95
+  },
+  "abilities": {
+    "normal": [
+      "Synchronize",
+      "Early Bird"
+    ],
+    "hidden": [
+      "Magic Bounce"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Natu",
+      "method": "level_up",
+      "level": 25
+    },
+    "to": []
+  },
+  "forms": []
+}

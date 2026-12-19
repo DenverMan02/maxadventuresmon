@@ -1,0 +1,40 @@
+{
+  "nationaldex": 297,
+  "name": "Hariyama",
+  "generation": 3,
+  "growth_rate": "erratic",
+  "species": "Arm Thrust Pokémon",
+  "types": [
+    "Fighting"
+  ],
+  "height_m": 2.3,
+  "weight_kg": 253.8,
+  "base_stats": {
+    "hp": 144,
+    "attack": 120,
+    "defense": 60,
+    "special_attack": 40,
+    "special_defense": 60,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Thick Fat",
+      "Guts"
+    ],
+    "hidden": [
+      "Sheer Force"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Makuhita",
+      "method": "level_up",
+      "level": 24
+    },
+    "to": []
+  },
+  "forms": []
+}

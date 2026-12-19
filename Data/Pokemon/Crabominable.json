@@ -1,0 +1,41 @@
+{
+  "nationaldex": 740,
+  "name": "Crabominable",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Woolly Crab Pokémon",
+  "types": [
+    "Fighting",
+    "Ice"
+  ],
+  "height_m": 1.7,
+  "weight_kg": 180,
+  "base_stats": {
+    "hp": 97,
+    "attack": 132,
+    "defense": 77,
+    "special_attack": 62,
+    "special_defense": 67,
+    "speed": 43
+  },
+  "abilities": {
+    "normal": [
+      "Hyper Cutter",
+      "Iron Fist"
+    ],
+    "hidden": [
+      "Anger Point"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Crabrawler",
+      "method": "use_item",
+      "item": "Ice Stone"
+    },
+    "to": []
+  },
+  "forms": []
+}

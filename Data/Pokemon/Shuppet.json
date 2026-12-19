@@ -1,0 +1,42 @@
+{
+  "nationaldex": 353,
+  "name": "Shuppet",
+  "generation": 3,
+  "growth_rate": "fast",
+  "species": "Puppet Pokémon",
+  "types": [
+    "Ghost"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 2.3,
+  "base_stats": {
+    "hp": 44,
+    "attack": 75,
+    "defense": 35,
+    "special_attack": 63,
+    "special_defense": 33,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Insomnia",
+      "Frisk"
+    ],
+    "hidden": [
+      "Cursed Body"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Banette",
+        "method": "level_up",
+        "level": 37
+      }
+    ]
+  },
+  "forms": []
+}

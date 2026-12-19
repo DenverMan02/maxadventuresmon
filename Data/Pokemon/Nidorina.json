@@ -1,0 +1,46 @@
+{
+  "nationaldex": 30,
+  "name": "Nidorina",
+  "generation": 1,
+  "growth_rate": "medium_slow",
+  "species": "Poison Pin Pokémon",
+  "types": [
+    "Poison"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 20,
+  "base_stats": {
+    "hp": 70,
+    "attack": 62,
+    "defense": 67,
+    "special_attack": 55,
+    "special_defense": 55,
+    "speed": 56
+  },
+  "abilities": {
+    "normal": [
+      "Poison Point",
+      "Rivalry"
+    ],
+    "hidden": [
+      "Hustle"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "NidoranF",
+      "method": "level_up",
+      "level": 16
+    },
+    "to": [
+      {
+        "pokemon": "Nidoqueen",
+        "method": "use_item",
+        "item": "Moon Stone"
+      }
+    ]
+  },
+  "forms": []
+}

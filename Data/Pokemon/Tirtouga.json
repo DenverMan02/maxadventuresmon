@@ -1,0 +1,43 @@
+{
+  "nationaldex": 564,
+  "name": "Tirtouga",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Prototurtle Pokémon",
+  "types": [
+    "Water",
+    "Rock"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 16.5,
+  "base_stats": {
+    "hp": 54,
+    "attack": 78,
+    "defense": 103,
+    "special_attack": 53,
+    "special_defense": 45,
+    "speed": 22
+  },
+  "abilities": {
+    "normal": [
+      "Solid Rock",
+      "Sturdy"
+    ],
+    "hidden": [
+      "Swift Swim"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Carracosta",
+        "method": "level_up",
+        "level": 37
+      }
+    ]
+  },
+  "forms": []
+}

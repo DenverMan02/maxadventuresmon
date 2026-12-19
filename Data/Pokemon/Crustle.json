@@ -1,0 +1,41 @@
+{
+  "nationaldex": 558,
+  "name": "Crustle",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Stone Home Pokémon",
+  "types": [
+    "Bug",
+    "Rock"
+  ],
+  "height_m": 1.4,
+  "weight_kg": 200,
+  "base_stats": {
+    "hp": 70,
+    "attack": 105,
+    "defense": 125,
+    "special_attack": 65,
+    "special_defense": 75,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Sturdy",
+      "Shell Armor"
+    ],
+    "hidden": [
+      "Weak Armor"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Dwebble",
+      "method": "level_up",
+      "level": 34
+    },
+    "to": []
+  },
+  "forms": []
+}

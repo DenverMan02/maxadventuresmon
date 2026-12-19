@@ -1,0 +1,47 @@
+{
+  "nationaldex": 183,
+  "name": "Marill",
+  "generation": 2,
+  "growth_rate": "fast",
+  "species": "Aqua Mouse Pokémon",
+  "types": [
+    "Water",
+    "Fairy"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 8.5,
+  "base_stats": {
+    "hp": 70,
+    "attack": 20,
+    "defense": 50,
+    "special_attack": 20,
+    "special_defense": 50,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Thick Fat",
+      "Huge Power"
+    ],
+    "hidden": [
+      "Sap Sipper"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Azurill",
+      "method": "level_up",
+      "happiness": 160
+    },
+    "to": [
+      {
+        "pokemon": "Azumarill",
+        "method": "level_up",
+        "level": 18
+      }
+    ]
+  },
+  "forms": []
+}

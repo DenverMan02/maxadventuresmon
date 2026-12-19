@@ -1,0 +1,39 @@
+{
+  "nationaldex": 287,
+  "name": "Slakoth",
+  "generation": 3,
+  "growth_rate": "slow",
+  "species": "Slacker Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 24,
+  "base_stats": {
+    "hp": 60,
+    "attack": 60,
+    "defense": 60,
+    "special_attack": 35,
+    "special_defense": 35,
+    "speed": 30
+  },
+  "abilities": {
+    "normal": [
+      "Truant"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Vigoroth",
+        "method": "level_up",
+        "level": 18
+      }
+    ]
+  },
+  "forms": []
+}

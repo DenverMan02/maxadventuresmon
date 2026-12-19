@@ -1,0 +1,47 @@
+{
+  "nationaldex": 361,
+  "name": "Snorunt",
+  "generation": 3,
+  "growth_rate": "medium_fast",
+  "species": "Snow Hat Pokémon",
+  "types": [
+    "Ice"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 16.8,
+  "base_stats": {
+    "hp": 50,
+    "attack": 50,
+    "defense": 50,
+    "special_attack": 50,
+    "special_defense": 50,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Inner Focus",
+      "Ice Body"
+    ],
+    "hidden": [
+      "Moody"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Glalie",
+        "method": "level_up",
+        "level": 42
+      },
+      {
+        "pokemon": "Froslass",
+        "method": "use_item",
+        "item": "Dawn Stone"
+      }
+    ]
+  },
+  "forms": []
+}

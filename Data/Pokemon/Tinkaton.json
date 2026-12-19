@@ -1,0 +1,41 @@
+{
+  "nationaldex": 959,
+  "name": "Tinkaton",
+  "generation": 9,
+  "growth_rate": "medium_slow",
+  "species": "Hammer Pokémon",
+  "types": [
+    "Fairy",
+    "Steel"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 112.8,
+  "base_stats": {
+    "hp": 85,
+    "attack": 75,
+    "defense": 77,
+    "special_attack": 70,
+    "special_defense": 105,
+    "speed": 94
+  },
+  "abilities": {
+    "normal": [
+      "Mold Breaker",
+      "Own Tempo"
+    ],
+    "hidden": [
+      "Pickpocket"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Tinkatuff",
+      "method": "level_up",
+      "level": 38
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,42 @@
+{
+  "nationaldex": 399,
+  "name": "Bidoof",
+  "generation": 4,
+  "growth_rate": "medium_fast",
+  "species": "Plump Mouse Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 20,
+  "base_stats": {
+    "hp": 59,
+    "attack": 45,
+    "defense": 40,
+    "special_attack": 35,
+    "special_defense": 40,
+    "speed": 31
+  },
+  "abilities": {
+    "normal": [
+      "Simple",
+      "Unaware"
+    ],
+    "hidden": [
+      "Moody"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Bibarel",
+        "method": "level_up",
+        "level": 15
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,47 @@
+{
+  "nationaldex": 271,
+  "name": "Lombre",
+  "generation": 3,
+  "growth_rate": "medium_slow",
+  "species": "Jolly Pokémon",
+  "types": [
+    "Water",
+    "Grass"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 32.5,
+  "base_stats": {
+    "hp": 60,
+    "attack": 50,
+    "defense": 50,
+    "special_attack": 60,
+    "special_defense": 70,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Swift Swim",
+      "Rain Dish"
+    ],
+    "hidden": [
+      "Own Tempo"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Lotad",
+      "method": "level_up",
+      "level": 14
+    },
+    "to": [
+      {
+        "pokemon": "Ludicolo",
+        "method": "use_item",
+        "item": "Water Stone"
+      }
+    ]
+  },
+  "forms": []
+}

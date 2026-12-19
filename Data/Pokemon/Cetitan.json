@@ -1,0 +1,40 @@
+{
+  "nationaldex": 975,
+  "name": "Cetitan",
+  "generation": 9,
+  "growth_rate": "medium_slow",
+  "species": "Terra Whale Pokémon",
+  "types": [
+    "Ice"
+  ],
+  "height_m": 4.5,
+  "weight_kg": 700,
+  "base_stats": {
+    "hp": 170,
+    "attack": 113,
+    "defense": 65,
+    "special_attack": 45,
+    "special_defense": 55,
+    "speed": 73
+  },
+  "abilities": {
+    "normal": [
+      "Thick Fat",
+      "Slush Rush"
+    ],
+    "hidden": [
+      "Sheer Force"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Cetoddle",
+      "method": "use_item",
+      "item": "Ice Stone"
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,42 @@
+{
+  "nationaldex": 749,
+  "name": "Mudbray",
+  "generation": 7,
+  "growth_rate": "medium_fast",
+  "species": "Donkey Pokémon",
+  "types": [
+    "Ground"
+  ],
+  "height_m": 1,
+  "weight_kg": 110,
+  "base_stats": {
+    "hp": 70,
+    "attack": 100,
+    "defense": 70,
+    "special_attack": 45,
+    "special_defense": 55,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Own Tempo",
+      "Stamina"
+    ],
+    "hidden": [
+      "Inner Focus"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Mudsdale",
+        "method": "level_up",
+        "level": 30
+      }
+    ]
+  },
+  "forms": []
+}

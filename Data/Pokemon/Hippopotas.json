@@ -1,0 +1,41 @@
+{
+  "nationaldex": 449,
+  "name": "Hippopotas",
+  "generation": 4,
+  "growth_rate": "slow",
+  "species": "Hippo Pokémon",
+  "types": [
+    "Ground"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 49.5,
+  "base_stats": {
+    "hp": 68,
+    "attack": 72,
+    "defense": 78,
+    "special_attack": 38,
+    "special_defense": 42,
+    "speed": 32
+  },
+  "abilities": {
+    "normal": [
+      "Sand Stream"
+    ],
+    "hidden": [
+      "Sand Force"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Hippowdon",
+        "method": "level_up",
+        "level": 34
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,46 @@
+{
+  "nationaldex": 723,
+  "name": "Dartrix",
+  "generation": 7,
+  "growth_rate": "medium_slow",
+  "species": "Blade Quill Pokémon",
+  "types": [
+    "Grass",
+    "Flying"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 16,
+  "base_stats": {
+    "hp": 78,
+    "attack": 75,
+    "defense": 75,
+    "special_attack": 70,
+    "special_defense": 70,
+    "speed": 52
+  },
+  "abilities": {
+    "normal": [
+      "Overgrow"
+    ],
+    "hidden": [
+      "Long Reach"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Rowlet",
+      "method": "level_up",
+      "level": 17
+    },
+    "to": [
+      {
+        "pokemon": "Decidueye",
+        "method": "level_up",
+        "level": 34
+      }
+    ]
+  },
+  "forms": []
+}

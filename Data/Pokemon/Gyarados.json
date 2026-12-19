@@ -1,0 +1,40 @@
+{
+  "nationaldex": 130,
+  "name": "Gyarados",
+  "generation": 1,
+  "growth_rate": "slow",
+  "species": "Atrocious Pokémon",
+  "types": [
+    "Water",
+    "Flying"
+  ],
+  "height_m": 6.5,
+  "weight_kg": 235,
+  "base_stats": {
+    "hp": 95,
+    "attack": 125,
+    "defense": 79,
+    "special_attack": 60,
+    "special_defense": 100,
+    "speed": 81
+  },
+  "abilities": {
+    "normal": [
+      "Intimidate"
+    ],
+    "hidden": [
+      "Moxie"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Magikarp",
+      "method": "level_up",
+      "level": 20
+    },
+    "to": []
+  },
+  "forms": []
+}

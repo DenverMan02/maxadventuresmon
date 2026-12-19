@@ -1,0 +1,46 @@
+{
+  "nationaldex": 42,
+  "name": "Golbat",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Bat Pokémon",
+  "types": [
+    "Poison",
+    "Flying"
+  ],
+  "height_m": 1.6,
+  "weight_kg": 55,
+  "base_stats": {
+    "hp": 75,
+    "attack": 80,
+    "defense": 70,
+    "special_attack": 65,
+    "special_defense": 75,
+    "speed": 90
+  },
+  "abilities": {
+    "normal": [
+      "Inner Focus"
+    ],
+    "hidden": [
+      "Infiltrator"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Zubat",
+      "method": "level_up",
+      "level": 22
+    },
+    "to": [
+      {
+        "pokemon": "Crobat",
+        "method": "level_up",
+        "happiness": 160
+      }
+    ]
+  },
+  "forms": []
+}

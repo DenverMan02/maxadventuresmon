@@ -1,0 +1,41 @@
+{
+  "nationaldex": 521,
+  "name": "Unfezant",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Proud Pokémon",
+  "types": [
+    "Normal",
+    "Flying"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 29,
+  "base_stats": {
+    "hp": 80,
+    "attack": 115,
+    "defense": 80,
+    "special_attack": 65,
+    "special_defense": 55,
+    "speed": 93
+  },
+  "abilities": {
+    "normal": [
+      "Big Pecks",
+      "Super Luck"
+    ],
+    "hidden": [
+      "Rivalry"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Tranquill",
+      "method": "level_up",
+      "level": 32
+    },
+    "to": []
+  },
+  "forms": []
+}

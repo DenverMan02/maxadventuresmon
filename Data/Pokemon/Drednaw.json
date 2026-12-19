@@ -1,0 +1,41 @@
+{
+  "nationaldex": 834,
+  "name": "Drednaw",
+  "generation": 8,
+  "growth_rate": "medium_fast",
+  "species": "Bite Pokémon",
+  "types": [
+    "Water",
+    "Rock"
+  ],
+  "height_m": 1,
+  "weight_kg": 115.5,
+  "base_stats": {
+    "hp": 90,
+    "attack": 115,
+    "defense": 90,
+    "special_attack": 48,
+    "special_defense": 68,
+    "speed": 74
+  },
+  "abilities": {
+    "normal": [
+      "Strong Jaw",
+      "Shell Armor"
+    ],
+    "hidden": [
+      "Swift Swim"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Chewtle",
+      "method": "level_up",
+      "level": 22
+    },
+    "to": []
+  },
+  "forms": []
+}

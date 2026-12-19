@@ -1,0 +1,40 @@
+{
+  "nationaldex": 1019,
+  "name": "Hydrapple",
+  "generation": 9,
+  "growth_rate": "fluctuating",
+  "species": "Apple Hydra Pokémon",
+  "types": [
+    "Grass",
+    "Dragon"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 93,
+  "base_stats": {
+    "hp": 106,
+    "attack": 80,
+    "defense": 110,
+    "special_attack": 120,
+    "special_defense": 80,
+    "speed": 44
+  },
+  "abilities": {
+    "normal": [
+      "Supersweet Syrup",
+      "Regenerator"
+    ],
+    "hidden": [
+      "Sticky Hold"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Dipplin",
+      "method": "level_up"
+    },
+    "to": []
+  },
+  "forms": []
+}

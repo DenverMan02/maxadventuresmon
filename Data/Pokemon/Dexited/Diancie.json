@@ -1,0 +1,35 @@
+{
+  "nationaldex": 719,
+  "name": "Diancie",
+  "generation": 6,
+  "growth_rate": "slow",
+  "species": "Jewel Pokémon",
+  "types": [
+    "Rock",
+    "Fairy"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 8.8,
+  "base_stats": {
+    "hp": 50,
+    "attack": 100,
+    "defense": 150,
+    "special_attack": 100,
+    "special_defense": 150,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Clear Body"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": true,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "mythical"
+}

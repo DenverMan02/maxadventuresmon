@@ -1,0 +1,41 @@
+{
+  "nationaldex": 941,
+  "name": "Kilowattrel",
+  "generation": 9,
+  "growth_rate": "medium_slow",
+  "species": "Frigatebird Pokémon",
+  "types": [
+    "Electric",
+    "Flying"
+  ],
+  "height_m": 1.4,
+  "weight_kg": 38.6,
+  "base_stats": {
+    "hp": 70,
+    "attack": 70,
+    "defense": 60,
+    "special_attack": 105,
+    "special_defense": 60,
+    "speed": 125
+  },
+  "abilities": {
+    "normal": [
+      "Wind Power",
+      "Volt Absorb"
+    ],
+    "hidden": [
+      "Competitive"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Wattrel",
+      "method": "level_up",
+      "level": 25
+    },
+    "to": []
+  },
+  "forms": []
+}

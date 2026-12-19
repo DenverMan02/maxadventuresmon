@@ -1,0 +1,41 @@
+{
+  "nationaldex": 669,
+  "name": "Flabébé",
+  "generation": 6,
+  "growth_rate": "medium_fast",
+  "species": "Single Bloom Pokémon",
+  "types": [
+    "Fairy"
+  ],
+  "height_m": 0.1,
+  "weight_kg": 0.1,
+  "base_stats": {
+    "hp": 44,
+    "attack": 38,
+    "defense": 39,
+    "special_attack": 61,
+    "special_defense": 79,
+    "speed": 42
+  },
+  "abilities": {
+    "normal": [
+      "Flower Veil"
+    ],
+    "hidden": [
+      "Symbiosis"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Floette",
+        "method": "level_up",
+        "level": 19
+      }
+    ]
+  },
+  "forms": []
+}

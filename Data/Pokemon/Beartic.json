@@ -1,0 +1,40 @@
+{
+  "nationaldex": 614,
+  "name": "Beartic",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Freezing Pokémon",
+  "types": [
+    "Ice"
+  ],
+  "height_m": 2.6,
+  "weight_kg": 260,
+  "base_stats": {
+    "hp": 95,
+    "attack": 130,
+    "defense": 80,
+    "special_attack": 70,
+    "special_defense": 80,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Snow Cloak",
+      "Slush Rush"
+    ],
+    "hidden": [
+      "Swift Swim"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Cubchoo",
+      "method": "level_up",
+      "level": 37
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,46 @@
+{
+  "nationaldex": 75,
+  "name": "Graveler",
+  "generation": 1,
+  "growth_rate": "medium_slow",
+  "species": "Rock Pokémon",
+  "types": [
+    "Rock",
+    "Ground"
+  ],
+  "height_m": 1,
+  "weight_kg": 105,
+  "base_stats": {
+    "hp": 55,
+    "attack": 95,
+    "defense": 115,
+    "special_attack": 45,
+    "special_defense": 45,
+    "speed": 35
+  },
+  "abilities": {
+    "normal": [
+      "Rock Head",
+      "Sturdy"
+    ],
+    "hidden": [
+      "Sand Veil"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Geodude",
+      "method": "level_up",
+      "level": 25
+    },
+    "to": [
+      {
+        "pokemon": "Golem",
+        "method": "trade"
+      }
+    ]
+  },
+  "forms": []
+}

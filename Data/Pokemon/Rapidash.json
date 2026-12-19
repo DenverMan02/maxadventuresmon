@@ -1,0 +1,40 @@
+{
+  "nationaldex": 78,
+  "name": "Rapidash",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Fire Horse Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "height_m": 1.7,
+  "weight_kg": 95,
+  "base_stats": {
+    "hp": 65,
+    "attack": 100,
+    "defense": 70,
+    "special_attack": 80,
+    "special_defense": 80,
+    "speed": 105
+  },
+  "abilities": {
+    "normal": [
+      "Run Away",
+      "Flash Fire"
+    ],
+    "hidden": [
+      "Flame Body"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Ponyta",
+      "method": "level_up",
+      "level": 40
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,41 @@
+{
+  "nationaldex": 912,
+  "name": "Quaxly",
+  "generation": 9,
+  "growth_rate": "medium_slow",
+  "species": "Duckling Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 0.5,
+  "weight_kg": 6.1,
+  "base_stats": {
+    "hp": 55,
+    "attack": 65,
+    "defense": 45,
+    "special_attack": 50,
+    "special_defense": 45,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Torrent"
+    ],
+    "hidden": [
+      "Moxie"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Quaxwell",
+        "method": "level_up",
+        "level": 16
+      }
+    ]
+  },
+  "forms": []
+}

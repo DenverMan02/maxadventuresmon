@@ -1,0 +1,39 @@
+{
+  "nationaldex": 516,
+  "name": "Simipour",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Geyser Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 1,
+  "weight_kg": 29,
+  "base_stats": {
+    "hp": 75,
+    "attack": 98,
+    "defense": 63,
+    "special_attack": 98,
+    "special_defense": 63,
+    "speed": 101
+  },
+  "abilities": {
+    "normal": [
+      "Gluttony"
+    ],
+    "hidden": [
+      "Torrent"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Panpour",
+      "method": "use_item",
+      "item": "Water Stone"
+    },
+    "to": []
+  },
+  "forms": []
+}

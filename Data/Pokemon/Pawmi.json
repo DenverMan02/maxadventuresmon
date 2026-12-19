@@ -1,0 +1,42 @@
+{
+  "nationaldex": 921,
+  "name": "Pawmi",
+  "generation": 9,
+  "growth_rate": "medium_fast",
+  "species": "Mouse Pokémon",
+  "types": [
+    "Electric"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 2.5,
+  "base_stats": {
+    "hp": 45,
+    "attack": 50,
+    "defense": 20,
+    "special_attack": 40,
+    "special_defense": 25,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Static",
+      "Natural Cure"
+    ],
+    "hidden": [
+      "Iron Fist"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Pawmo",
+        "method": "level_up",
+        "level": 18
+      }
+    ]
+  },
+  "forms": []
+}

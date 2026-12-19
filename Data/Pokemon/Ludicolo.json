@@ -1,0 +1,41 @@
+{
+  "nationaldex": 272,
+  "name": "Ludicolo",
+  "generation": 3,
+  "growth_rate": "medium_slow",
+  "species": "Carefree Pokémon",
+  "types": [
+    "Water",
+    "Grass"
+  ],
+  "height_m": 1.5,
+  "weight_kg": 55,
+  "base_stats": {
+    "hp": 80,
+    "attack": 70,
+    "defense": 70,
+    "special_attack": 90,
+    "special_defense": 100,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Swift Swim",
+      "Rain Dish"
+    ],
+    "hidden": [
+      "Own Tempo"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Lombre",
+      "method": "use_item",
+      "item": "Water Stone"
+    },
+    "to": []
+  },
+  "forms": []
+}

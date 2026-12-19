@@ -1,0 +1,37 @@
+{
+  "nationaldex": 882,
+  "name": "Dracovish",
+  "generation": 8,
+  "growth_rate": "slow",
+  "species": "Fossil Pokémon",
+  "types": [
+    "Water",
+    "Dragon"
+  ],
+  "height_m": 2.3,
+  "weight_kg": 215,
+  "base_stats": {
+    "hp": 90,
+    "attack": 90,
+    "defense": 100,
+    "special_attack": 70,
+    "special_defense": 80,
+    "speed": 75
+  },
+  "abilities": {
+    "normal": [
+      "Water Absorb",
+      "Strong Jaw"
+    ],
+    "hidden": [
+      "Sand Rush"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

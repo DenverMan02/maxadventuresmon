@@ -1,6 +1,7 @@
 {
   "nationaldex": 2,
   "name": "Ivysaur",
+  "generation": 1,
   "growth_rate": "medium_slow",
   "species": "Seed Pokémon",
   "types": [
@@ -25,6 +26,8 @@
       "Chlorophyll"
     ]
   },
+  "is_legendary": false,
+  "is_mythical": false,
   "evolutions": {
     "from": {
       "pokemon": "Bulbasaur",

@@ -1,0 +1,40 @@
+{
+  "nationaldex": 416,
+  "name": "Vespiquen",
+  "generation": 4,
+  "growth_rate": "medium_slow",
+  "species": "Beehive Pokémon",
+  "types": [
+    "Bug",
+    "Flying"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 38.5,
+  "base_stats": {
+    "hp": 70,
+    "attack": 80,
+    "defense": 102,
+    "special_attack": 80,
+    "special_defense": 102,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Pressure"
+    ],
+    "hidden": [
+      "Unnerve"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Combee",
+      "method": "level_up",
+      "level": 21
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,43 @@
+{
+  "nationaldex": 48,
+  "name": "Venonat",
+  "generation": 1,
+  "growth_rate": "medium_fast",
+  "species": "Insect Pokémon",
+  "types": [
+    "Bug",
+    "Poison"
+  ],
+  "height_m": 1,
+  "weight_kg": 30,
+  "base_stats": {
+    "hp": 60,
+    "attack": 55,
+    "defense": 50,
+    "special_attack": 40,
+    "special_defense": 55,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "Compound Eyes",
+      "Tinted Lens"
+    ],
+    "hidden": [
+      "Run Away"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Venomoth",
+        "method": "level_up",
+        "level": 31
+      }
+    ]
+  },
+  "forms": []
+}

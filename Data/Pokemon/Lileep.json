@@ -1,0 +1,42 @@
+{
+  "nationaldex": 345,
+  "name": "Lileep",
+  "generation": 3,
+  "growth_rate": "fluctuating",
+  "species": "Sea Lily Pokémon",
+  "types": [
+    "Rock",
+    "Grass"
+  ],
+  "height_m": 1,
+  "weight_kg": 23.8,
+  "base_stats": {
+    "hp": 66,
+    "attack": 41,
+    "defense": 77,
+    "special_attack": 61,
+    "special_defense": 87,
+    "speed": 23
+  },
+  "abilities": {
+    "normal": [
+      "Suction Cups"
+    ],
+    "hidden": [
+      "Storm Drain"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Cradily",
+        "method": "level_up",
+        "level": 40
+      }
+    ]
+  },
+  "forms": []
+}

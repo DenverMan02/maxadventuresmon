@@ -1,0 +1,40 @@
+{
+  "nationaldex": 966,
+  "name": "Revavroom",
+  "generation": 9,
+  "growth_rate": "medium_fast",
+  "species": "Multi-Cyl Pokémon",
+  "types": [
+    "Steel",
+    "Poison"
+  ],
+  "height_m": 1.8,
+  "weight_kg": 120,
+  "base_stats": {
+    "hp": 80,
+    "attack": 119,
+    "defense": 90,
+    "special_attack": 54,
+    "special_defense": 67,
+    "speed": 90
+  },
+  "abilities": {
+    "normal": [
+      "Overcoat"
+    ],
+    "hidden": [
+      "Filter"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Varoom",
+      "method": "level_up",
+      "level": 40
+    },
+    "to": []
+  },
+  "forms": []
+}

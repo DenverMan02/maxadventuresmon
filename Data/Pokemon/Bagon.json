@@ -1,0 +1,41 @@
+{
+  "nationaldex": 371,
+  "name": "Bagon",
+  "generation": 3,
+  "growth_rate": "slow",
+  "species": "Rock Head Pokémon",
+  "types": [
+    "Dragon"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 42.1,
+  "base_stats": {
+    "hp": 45,
+    "attack": 75,
+    "defense": 60,
+    "special_attack": 40,
+    "special_defense": 30,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Rock Head"
+    ],
+    "hidden": [
+      "Sheer Force"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Shelgon",
+        "method": "level_up",
+        "level": 30
+      }
+    ]
+  },
+  "forms": []
+}

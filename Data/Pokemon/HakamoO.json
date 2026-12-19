@@ -1,0 +1,47 @@
+{
+  "nationaldex": 783,
+  "name": "Hakamo-o",
+  "generation": 7,
+  "growth_rate": "slow",
+  "species": "Scaly Pokémon",
+  "types": [
+    "Dragon",
+    "Fighting"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 47,
+  "base_stats": {
+    "hp": 55,
+    "attack": 75,
+    "defense": 90,
+    "special_attack": 65,
+    "special_defense": 70,
+    "speed": 65
+  },
+  "abilities": {
+    "normal": [
+      "Bulletproof",
+      "Soundproof"
+    ],
+    "hidden": [
+      "Overcoat"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "JangmoO",
+      "method": "level_up",
+      "level": 35
+    },
+    "to": [
+      {
+        "pokemon": "KommoO",
+        "method": "level_up",
+        "level": 45
+      }
+    ]
+  },
+  "forms": []
+}

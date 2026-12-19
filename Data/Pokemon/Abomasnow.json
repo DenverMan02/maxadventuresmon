@@ -1,0 +1,40 @@
+{
+  "nationaldex": 460,
+  "name": "Abomasnow",
+  "generation": 4,
+  "growth_rate": "slow",
+  "species": "Frost Tree Pokémon",
+  "types": [
+    "Grass",
+    "Ice"
+  ],
+  "height_m": 2.2,
+  "weight_kg": 135.5,
+  "base_stats": {
+    "hp": 90,
+    "attack": 92,
+    "defense": 75,
+    "special_attack": 92,
+    "special_defense": 85,
+    "speed": 60
+  },
+  "abilities": {
+    "normal": [
+      "Snow Warning"
+    ],
+    "hidden": [
+      "Soundproof"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Snover",
+      "method": "level_up",
+      "level": 40
+    },
+    "to": []
+  },
+  "forms": []
+}

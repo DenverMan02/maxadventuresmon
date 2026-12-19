@@ -1,0 +1,39 @@
+{
+  "nationaldex": 185,
+  "name": "Sudowoodo",
+  "generation": 2,
+  "growth_rate": "medium_fast",
+  "species": "Imitation Pokémon",
+  "types": [
+    "Rock"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 38,
+  "base_stats": {
+    "hp": 70,
+    "attack": 100,
+    "defense": 115,
+    "special_attack": 30,
+    "special_defense": 65,
+    "speed": 30
+  },
+  "abilities": {
+    "normal": [
+      "Sturdy",
+      "Rock Head"
+    ],
+    "hidden": [
+      "Rattled"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Bonsly",
+      "method": "level_up"
+    },
+    "to": []
+  },
+  "forms": []
+}

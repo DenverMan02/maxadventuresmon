@@ -1,0 +1,37 @@
+{
+  "nationaldex": 227,
+  "name": "Skarmory",
+  "generation": 2,
+  "growth_rate": "slow",
+  "species": "Armor Bird Pokémon",
+  "types": [
+    "Steel",
+    "Flying"
+  ],
+  "height_m": 1.7,
+  "weight_kg": 50.5,
+  "base_stats": {
+    "hp": 65,
+    "attack": 80,
+    "defense": 140,
+    "special_attack": 40,
+    "special_defense": 70,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Keen Eye",
+      "Sturdy"
+    ],
+    "hidden": [
+      "Weak Armor"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

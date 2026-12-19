@@ -1,0 +1,41 @@
+{
+  "nationaldex": 784,
+  "name": "Kommo-o",
+  "generation": 7,
+  "growth_rate": "slow",
+  "species": "Scaly Pokémon",
+  "types": [
+    "Dragon",
+    "Fighting"
+  ],
+  "height_m": 1.6,
+  "weight_kg": 78.2,
+  "base_stats": {
+    "hp": 75,
+    "attack": 110,
+    "defense": 125,
+    "special_attack": 100,
+    "special_defense": 105,
+    "speed": 85
+  },
+  "abilities": {
+    "normal": [
+      "Bulletproof",
+      "Soundproof"
+    ],
+    "hidden": [
+      "Overcoat"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "HakamoO",
+      "method": "level_up",
+      "level": 45
+    },
+    "to": []
+  },
+  "forms": []
+}

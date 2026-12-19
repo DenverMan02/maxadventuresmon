@@ -1,0 +1,41 @@
+{
+  "nationaldex": 554,
+  "name": "Darumaka",
+  "generation": 5,
+  "growth_rate": "medium_slow",
+  "species": "Zen Charm Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 37.5,
+  "base_stats": {
+    "hp": 70,
+    "attack": 90,
+    "defense": 45,
+    "special_attack": 15,
+    "special_defense": 45,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Hustle"
+    ],
+    "hidden": [
+      "Inner Focus"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Darmanitan",
+        "method": "level_up",
+        "level": 35
+      }
+    ]
+  },
+  "forms": []
+}

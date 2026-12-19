@@ -1,0 +1,46 @@
+{
+  "nationaldex": 611,
+  "name": "Fraxure",
+  "generation": 5,
+  "growth_rate": "slow",
+  "species": "Axe Jaw Pokémon",
+  "types": [
+    "Dragon"
+  ],
+  "height_m": 1,
+  "weight_kg": 36,
+  "base_stats": {
+    "hp": 66,
+    "attack": 117,
+    "defense": 70,
+    "special_attack": 40,
+    "special_defense": 50,
+    "speed": 67
+  },
+  "abilities": {
+    "normal": [
+      "Rivalry",
+      "Mold Breaker"
+    ],
+    "hidden": [
+      "Unnerve"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Axew",
+      "method": "level_up",
+      "level": 38
+    },
+    "to": [
+      {
+        "pokemon": "Haxorus",
+        "method": "level_up",
+        "level": 48
+      }
+    ]
+  },
+  "forms": []
+}

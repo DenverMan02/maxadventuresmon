@@ -1,0 +1,42 @@
+{
+  "nationaldex": 285,
+  "name": "Shroomish",
+  "generation": 3,
+  "growth_rate": "erratic",
+  "species": "Mushroom Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 4.5,
+  "base_stats": {
+    "hp": 60,
+    "attack": 40,
+    "defense": 60,
+    "special_attack": 40,
+    "special_defense": 60,
+    "speed": 35
+  },
+  "abilities": {
+    "normal": [
+      "Effect Spore",
+      "Poison Heal"
+    ],
+    "hidden": [
+      "Quick Feet"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Breloom",
+        "method": "level_up",
+        "level": 23
+      }
+    ]
+  },
+  "forms": []
+}

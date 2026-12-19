@@ -1,0 +1,42 @@
+{
+  "nationaldex": 349,
+  "name": "Feebas",
+  "generation": 3,
+  "growth_rate": "fluctuating",
+  "species": "Fish Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 7.4,
+  "base_stats": {
+    "hp": 20,
+    "attack": 15,
+    "defense": 20,
+    "special_attack": 10,
+    "special_defense": 55,
+    "speed": 80
+  },
+  "abilities": {
+    "normal": [
+      "Swift Swim",
+      "Oblivious"
+    ],
+    "hidden": [
+      "Adaptability"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Milotic",
+        "method": "trade",
+        "held_item": "Prism Scale"
+      }
+    ]
+  },
+  "forms": []
+}

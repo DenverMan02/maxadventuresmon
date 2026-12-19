@@ -1,0 +1,42 @@
+{
+  "nationaldex": 69,
+  "name": "Bellsprout",
+  "generation": 1,
+  "growth_rate": "medium_slow",
+  "species": "Flower Pokémon",
+  "types": [
+    "Grass",
+    "Poison"
+  ],
+  "height_m": 0.7,
+  "weight_kg": 4,
+  "base_stats": {
+    "hp": 50,
+    "attack": 75,
+    "defense": 35,
+    "special_attack": 70,
+    "special_defense": 30,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Chlorophyll"
+    ],
+    "hidden": [
+      "Gluttony"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Weepinbell",
+        "method": "level_up",
+        "level": 21
+      }
+    ]
+  },
+  "forms": []
+}

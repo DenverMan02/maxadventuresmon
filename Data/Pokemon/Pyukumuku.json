@@ -1,0 +1,35 @@
+{
+  "nationaldex": 771,
+  "name": "Pyukumuku",
+  "generation": 7,
+  "growth_rate": "fast",
+  "species": "Sea Cucumber Pokémon",
+  "types": [
+    "Water"
+  ],
+  "height_m": 0.3,
+  "weight_kg": 1.2,
+  "base_stats": {
+    "hp": 55,
+    "attack": 60,
+    "defense": 130,
+    "special_attack": 30,
+    "special_defense": 130,
+    "speed": 5
+  },
+  "abilities": {
+    "normal": [
+      "Innards Out"
+    ],
+    "hidden": [
+      "Unaware"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": []
+}

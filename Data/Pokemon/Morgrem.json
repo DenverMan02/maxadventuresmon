@@ -1,0 +1,47 @@
+{
+  "nationaldex": 860,
+  "name": "Morgrem",
+  "generation": 8,
+  "growth_rate": "medium_fast",
+  "species": "Devious Pokémon",
+  "types": [
+    "Dark",
+    "Fairy"
+  ],
+  "height_m": 0.8,
+  "weight_kg": 12.5,
+  "base_stats": {
+    "hp": 65,
+    "attack": 60,
+    "defense": 45,
+    "special_attack": 75,
+    "special_defense": 55,
+    "speed": 70
+  },
+  "abilities": {
+    "normal": [
+      "Prankster",
+      "Frisk"
+    ],
+    "hidden": [
+      "Pickpocket"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Impidimp",
+      "method": "level_up",
+      "level": 32
+    },
+    "to": [
+      {
+        "pokemon": "Grimmsnarl",
+        "method": "level_up",
+        "level": 42
+      }
+    ]
+  },
+  "forms": []
+}

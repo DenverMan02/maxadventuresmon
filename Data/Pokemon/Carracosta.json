@@ -1,0 +1,41 @@
+{
+  "nationaldex": 565,
+  "name": "Carracosta",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Prototurtle Pokémon",
+  "types": [
+    "Water",
+    "Rock"
+  ],
+  "height_m": 1.2,
+  "weight_kg": 81,
+  "base_stats": {
+    "hp": 74,
+    "attack": 108,
+    "defense": 133,
+    "special_attack": 83,
+    "special_defense": 65,
+    "speed": 32
+  },
+  "abilities": {
+    "normal": [
+      "Solid Rock",
+      "Sturdy"
+    ],
+    "hidden": [
+      "Swift Swim"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Tirtouga",
+      "method": "level_up",
+      "level": 37
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,37 @@
+{
+  "nationaldex": 563,
+  "name": "Cofagrigus",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Coffin Pokémon",
+  "types": [
+    "Ghost"
+  ],
+  "height_m": 1.7,
+  "weight_kg": 76.5,
+  "base_stats": {
+    "hp": 58,
+    "attack": 50,
+    "defense": 145,
+    "special_attack": 95,
+    "special_defense": 105,
+    "speed": 30
+  },
+  "abilities": {
+    "normal": [
+      "Mummy"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Yamask",
+      "method": "level_up",
+      "level": 34
+    },
+    "to": []
+  },
+  "forms": []
+}

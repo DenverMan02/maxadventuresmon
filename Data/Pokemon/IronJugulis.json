@@ -1,0 +1,35 @@
+{
+  "nationaldex": 993,
+  "name": "Iron Jugulis",
+  "generation": 9,
+  "growth_rate": "slow",
+  "species": "Paradox Pokémon",
+  "types": [
+    "Dark",
+    "Flying"
+  ],
+  "height_m": 1.3,
+  "weight_kg": 111,
+  "base_stats": {
+    "hp": 94,
+    "attack": 80,
+    "defense": 86,
+    "special_attack": 122,
+    "special_defense": 80,
+    "speed": 108
+  },
+  "abilities": {
+    "normal": [
+      "Quark Drive"
+    ],
+    "hidden": []
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "base_exp_class": "paradox"
+}

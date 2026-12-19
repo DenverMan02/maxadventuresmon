@@ -1,0 +1,40 @@
+{
+  "nationaldex": 930,
+  "name": "Arboliva",
+  "generation": 9,
+  "growth_rate": "medium_slow",
+  "species": "Olive Pokémon",
+  "types": [
+    "Grass",
+    "Normal"
+  ],
+  "height_m": 1.4,
+  "weight_kg": 48.2,
+  "base_stats": {
+    "hp": 78,
+    "attack": 69,
+    "defense": 90,
+    "special_attack": 125,
+    "special_defense": 109,
+    "speed": 39
+  },
+  "abilities": {
+    "normal": [
+      "Seed Sower"
+    ],
+    "hidden": [
+      "Harvest"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Dolliv",
+      "method": "level_up",
+      "level": 35
+    },
+    "to": []
+  },
+  "forms": []
+}

@@ -1,0 +1,47 @@
+{
+  "nationaldex": 176,
+  "name": "Togetic",
+  "generation": 2,
+  "growth_rate": "fast",
+  "species": "Happiness Pokémon",
+  "types": [
+    "Fairy",
+    "Flying"
+  ],
+  "height_m": 0.6,
+  "weight_kg": 3.2,
+  "base_stats": {
+    "hp": 55,
+    "attack": 40,
+    "defense": 85,
+    "special_attack": 80,
+    "special_defense": 105,
+    "speed": 40
+  },
+  "abilities": {
+    "normal": [
+      "Hustle",
+      "Serene Grace"
+    ],
+    "hidden": [
+      "Super Luck"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Togepi",
+      "method": "level_up",
+      "happiness": 160
+    },
+    "to": [
+      {
+        "pokemon": "Togekiss",
+        "method": "use_item",
+        "item": "Shiny Stone"
+      }
+    ]
+  },
+  "forms": []
+}

@@ -1,0 +1,41 @@
+{
+  "nationaldex": 306,
+  "name": "Aggron",
+  "generation": 3,
+  "growth_rate": "slow",
+  "species": "Iron Armor Pokémon",
+  "types": [
+    "Steel",
+    "Rock"
+  ],
+  "height_m": 2.1,
+  "weight_kg": 360,
+  "base_stats": {
+    "hp": 70,
+    "attack": 110,
+    "defense": 180,
+    "special_attack": 60,
+    "special_defense": 60,
+    "speed": 50
+  },
+  "abilities": {
+    "normal": [
+      "Sturdy",
+      "Rock Head"
+    ],
+    "hidden": [
+      "Heavy Metal"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Lairon",
+      "method": "level_up",
+      "level": 42
+    },
+    "to": []
+  },
+  "forms": []
+}

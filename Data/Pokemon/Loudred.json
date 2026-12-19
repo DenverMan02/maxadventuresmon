@@ -1,0 +1,45 @@
+{
+  "nationaldex": 294,
+  "name": "Loudred",
+  "generation": 3,
+  "growth_rate": "medium_slow",
+  "species": "Big Voice Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "height_m": 1,
+  "weight_kg": 40.5,
+  "base_stats": {
+    "hp": 84,
+    "attack": 71,
+    "defense": 43,
+    "special_attack": 71,
+    "special_defense": 43,
+    "speed": 48
+  },
+  "abilities": {
+    "normal": [
+      "Soundproof"
+    ],
+    "hidden": [
+      "Scrappy"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Whismur",
+      "method": "level_up",
+      "level": 20
+    },
+    "to": [
+      {
+        "pokemon": "Exploud",
+        "method": "level_up",
+        "level": 40
+      }
+    ]
+  },
+  "forms": []
+}

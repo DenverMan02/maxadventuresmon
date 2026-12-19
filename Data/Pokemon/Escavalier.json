@@ -1,0 +1,40 @@
+{
+  "nationaldex": 589,
+  "name": "Escavalier",
+  "generation": 5,
+  "growth_rate": "medium_fast",
+  "species": "Cavalry Pokémon",
+  "types": [
+    "Bug",
+    "Steel"
+  ],
+  "height_m": 1,
+  "weight_kg": 33,
+  "base_stats": {
+    "hp": 70,
+    "attack": 135,
+    "defense": 105,
+    "special_attack": 60,
+    "special_defense": 105,
+    "speed": 20
+  },
+  "abilities": {
+    "normal": [
+      "Swarm",
+      "Shell Armor"
+    ],
+    "hidden": [
+      "Overcoat"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": {
+      "pokemon": "Karrablast",
+      "method": "trade"
+    },
+    "to": []
+  },
+  "forms": []
+}

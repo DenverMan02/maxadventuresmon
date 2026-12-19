@@ -1,0 +1,41 @@
+{
+  "nationaldex": 331,
+  "name": "Cacnea",
+  "generation": 3,
+  "growth_rate": "medium_slow",
+  "species": "Cactus Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "height_m": 0.4,
+  "weight_kg": 51.3,
+  "base_stats": {
+    "hp": 50,
+    "attack": 85,
+    "defense": 40,
+    "special_attack": 85,
+    "special_defense": 40,
+    "speed": 35
+  },
+  "abilities": {
+    "normal": [
+      "Sand Veil"
+    ],
+    "hidden": [
+      "Water Absorb"
+    ]
+  },
+  "is_legendary": false,
+  "is_mythical": false,
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "pokemon": "Cacturne",
+        "method": "level_up",
+        "level": 32
+      }
+    ]
+  },
+  "forms": []
+}
