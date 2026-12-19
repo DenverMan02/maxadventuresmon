@@ -2070,10 +2070,13 @@ func _build_party_summary(parent: VBoxContainer) -> void:
 
 
 func _build_party_other(parent: VBoxContainer) -> void:
-	var empty_label := Label.new()
-	empty_label.text = "No additional information yet."
-	empty_label.add_theme_color_override("font_color", COLOR_MUTED)
-	parent.add_child(empty_label)
+	var friendship_grid := GridContainer.new()
+	friendship_grid.columns = 1
+	friendship_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	friendship_grid.add_theme_constant_override("h_separation", 12)
+	friendship_grid.add_theme_constant_override("v_separation", 12)
+	parent.add_child(friendship_grid)
+	_add_party_stat(friendship_grid, "Friendship", 0, 1, Color8(147, 153, 198), "—")
 
 
 func _build_party_stats(parent: VBoxContainer, pokemon: Dictionary) -> void:
@@ -2113,14 +2116,6 @@ func _build_party_stats(parent: VBoxContainer, pokemon: Dictionary) -> void:
 			entry[2]
 		)
 
-	# Friendship is displayed as a placeholder until its system is implemented.
-	var friendship_grid := GridContainer.new()
-	friendship_grid.columns = 1
-	friendship_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	friendship_grid.add_theme_constant_override("h_separation", 12)
-	friendship_grid.add_theme_constant_override("v_separation", 12)
-	parent.add_child(friendship_grid)
-	_add_party_stat(friendship_grid, "Friendship", 0, 1, Color8(147, 153, 198), "—")
 
 
 func _build_party_moves(parent: VBoxContainer) -> void:
