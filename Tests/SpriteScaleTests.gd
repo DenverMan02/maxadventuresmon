@@ -12,9 +12,10 @@ func _run_tests() -> void:
 	var image := Image.create(96, 64, false, Image.FORMAT_RGBA8)
 	var texture := ImageTexture.create_from_image(image)
 
-	# Both field camp and both battle positions use this shared integer multiplier.
+	# Pokémon, platform, and shadow textures all use the same shared integer multiplier.
+	assert(main_screen._get_scaled_texture_size(texture) == Vector2(384, 256))
 	assert(main_screen._get_pokemon_sprite_size(texture) == Vector2(384, 256))
-	assert(MainScreen.POKEMON_SPRITE_PIXEL_SCALE == 4)
+	assert(MainScreen.SHARED_SPRITE_PIXEL_SCALE == 4)
 
 	main_screen.free()
 	print("All Pokémon sprite scale tests passed.")

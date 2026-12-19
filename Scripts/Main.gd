@@ -33,13 +33,7 @@ const FONT_PIXEL_BOLD = preload("res://Fonts/power clear bold.ttf")
 const FONT_BODY = FONT_PIXEL
 const FONT_BOLD = FONT_PIXEL_BOLD
 const FONT_TEXT = FONT_PIXEL
-const POKEMON_SPRITE_PIXEL_SCALE := 4
-const FIELD_PLATFORM_PIXEL_SCALE := 3.0
-const FIELD_SHADOW_PIXEL_SCALE := 3.0
-const BATTLE_ENEMY_PLATFORM_PIXEL_SCALE := 1.5
-const BATTLE_PLAYER_PLATFORM_PIXEL_SCALE := 2.0
-const BATTLE_ENEMY_SHADOW_PIXEL_SCALE := 2.0
-const BATTLE_PLAYER_SHADOW_PIXEL_SCALE := 3.0
+const SHARED_SPRITE_PIXEL_SCALE := 4
 const BATTLE_GRASS_BACKGROUND := "res://Assets/Backgrounds/Battles/grass_morning_bg.png"
 const BATTLE_GRASS_PLATFORM := "res://Assets/Backgrounds/Battles/grass_morning_base.png"
 
@@ -1058,10 +1052,10 @@ func _build_trainer_profile(pokemon: Dictionary) -> Control:
 	var pokemon_size := _get_pokemon_sprite_size(pokemon_texture) if pokemon_texture != null else Vector2(344, 344)
 
 	var platform_texture := load(BATTLE_GRASS_PLATFORM) as Texture2D
-	var platform_size := Vector2(platform_texture.get_size()) * FIELD_PLATFORM_PIXEL_SCALE if platform_texture != null else Vector2(640, 320)
+	var platform_size := _get_scaled_texture_size(platform_texture) if platform_texture != null else Vector2(640, 320)
 
 	var shadow_texture := load("res://Assets/Pokemon/Shadows/3.png") as Texture2D
-	var shadow_size := Vector2(shadow_texture.get_size()) * FIELD_SHADOW_PIXEL_SCALE if shadow_texture != null else Vector2(350, 70)
+	var shadow_size := _get_scaled_texture_size(shadow_texture) if shadow_texture != null else Vector2(350, 70)
 
 	var stage := Control.new()
 	stage.custom_minimum_size.x = 720
@@ -1209,27 +1203,23 @@ func _render_training_battle() -> void:
 	# Opponent occupies the far side of the field; the player's partner is closer.
 	_add_battle_platform(
 		field,
-		Vector2(0.70, 0.61),
-		BATTLE_ENEMY_PLATFORM_PIXEL_SCALE
+		Vector2(0.70, 0.61)
 	)
 	_add_battle_platform(
 		field,
-		Vector2(0.21, 0.82),
-		BATTLE_PLAYER_PLATFORM_PIXEL_SCALE
+		Vector2(0.21, 0.82)
 	)
 
 	_add_battlefield_sprite(
 		field,
 		str(_battle_enemy.get("id", "")),
 		Vector2(0.70, 0.61),
-		BATTLE_ENEMY_SHADOW_PIXEL_SCALE,
 		false
 	)
 	_add_battlefield_sprite(
 		field,
 		str(_battle_player.get("id", "")),
 		Vector2(0.21, 0.82),
-		BATTLE_PLAYER_SHADOW_PIXEL_SCALE,
 		true
 	)
 
@@ -1482,7 +1472,6 @@ func _add_battlefield_sprite(
 	parent: Control,
 	pokemon_id: String,
 	platform_center: Vector2,
-	shadow_pixel_scale: float,
 	faces_right: bool = false
 ) -> void:
 	var pokemon_path := "res://Assets/Pokemon/Normal/%s.png" % pokemon_id.to_upper()
@@ -1492,7 +1481,7 @@ func _add_battlefield_sprite(
 
 	var shadow_texture := load("res://Assets/Pokemon/Shadows/3.png") as Texture2D
 	if shadow_texture != null:
-		var shadow_size := Vector2(shadow_texture.get_size()) * shadow_pixel_scale
+		var shadow_size := _get_scaled_texture_size(shadow_texture)
 		var shadow := TextureRect.new()
 		shadow.texture = shadow_texture
 		shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -1514,14 +1503,13 @@ func _add_battlefield_sprite(
 
 func _add_battle_platform(
 	parent: Control,
-	anchor_center: Vector2,
-	pixel_scale: float
+	anchor_center: Vector2
 ) -> void:
 	var platform_texture := load(BATTLE_GRASS_PLATFORM) as Texture2D
 	if platform_texture == null:
 		return
 
-	var platform_size := Vector2(platform_texture.get_size()) * pixel_scale
+	var platform_size := _get_scaled_texture_size(platform_texture)
 	var platform := TextureRect.new()
 	platform.texture = platform_texture
 	platform.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -2554,8 +2542,12 @@ func _create_item_icon(item_id: String, target_size: Vector2) -> TextureRect:
 	return icon
 
 
+func _get_scaled_texture_size(texture: Texture2D) -> Vector2:
+	return Vector2(texture.get_size()) * SHARED_SPRITE_PIXEL_SCALE
+
+
 func _get_pokemon_sprite_size(pokemon_texture: Texture2D) -> Vector2:
-	return Vector2(pokemon_texture.get_size()) * POKEMON_SPRITE_PIXEL_SCALE
+	return _get_scaled_texture_size(pokemon_texture)
 
 
 func _create_pokemon_sprite(pokemon_id: String, target_size: Vector2) -> TextureRect:
