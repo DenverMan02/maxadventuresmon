@@ -1099,9 +1099,15 @@ func _award_battle_experience() -> void:
 	var earned_experience := ExperienceManager.calculate_battle_experience(
 		defeated_id,
 		defeated_level,
-		_player_level,
-		true
+		_player_level
 	)
+	# The current profile has one owned Pokémon; route it through the party distribution rules.
+	var party_awards := ExperienceManager.distribute_battle_experience(
+		earned_experience,
+		1,
+		[0]
+	)
+	earned_experience = party_awards[0] if not party_awards.is_empty() else 0
 	_battle_experience_awarded = earned_experience
 	_player_experience += earned_experience
 	_player_level = _level_from_experience(_player_experience)

@@ -13,6 +13,7 @@ func _run_tests() -> void:
 	_test_scratch_damage_ranges()
 	_test_growth_curves()
 	_test_base_experience_yields()
+	_test_battle_exp_scaling_and_share()
 	_test_type_chart()
 	print("All battle rules tests passed.")
 	quit()
@@ -97,17 +98,34 @@ func _test_base_experience_yields() -> void:
 	var boosted := bulbasaur.duplicate(true)
 	boosted["base_experience_multiplier"] = 1.5
 
-	assert(ExperienceRules.calculate_base_experience_from_record(bulbasaur) == 64)
-	assert(ExperienceRules.calculate_base_experience_from_record(ivysaur) == 142)
-	assert(ExperienceRules.calculate_base_experience_from_record(venusaur) == 263)
-	assert(ExperienceRules.calculate_base_experience_from_record(standalone) == 210)
-	assert(ExperienceRules.calculate_base_experience_from_record(enhanced) == 360)
-	assert(ExperienceRules.calculate_base_experience_from_record(canonical_mega) == 300)
-	assert(ExperienceRules.calculate_base_experience_from_record(boosted) == 95)
+	assert(ExperienceRules.calculate_base_experience_from_record(bulbasaur) == 48)
+	assert(ExperienceRules.calculate_base_experience_from_record(ivysaur) == 122)
+	assert(ExperienceRules.calculate_base_experience_from_record(venusaur) == 236)
+	assert(ExperienceRules.calculate_base_experience_from_record(standalone) == 180)
+	assert(ExperienceRules.calculate_base_experience_from_record(enhanced) == 330)
+	assert(ExperienceRules.calculate_base_experience_from_record(canonical_mega) == 270)
+	assert(ExperienceRules.calculate_base_experience_from_record(boosted) == 72)
 
 	var chansey := standalone.duplicate(true)
 	chansey["name"] = "Chansey"
-	assert(ExperienceRules.calculate_base_experience_from_record(chansey) == 315)
+	assert(ExperienceRules.calculate_base_experience_from_record(chansey) == 270)
+
+
+func _test_battle_exp_scaling_and_share() -> void:
+	var equal_level_reward := ExperienceRules.calculate_battle_experience_from_yield(100, 20, 20)
+	var lower_level_opponent_reward := ExperienceRules.calculate_battle_experience_from_yield(100, 10, 20)
+	var higher_level_recipient_reward := ExperienceRules.calculate_battle_experience_from_yield(100, 20, 50)
+	assert(lower_level_opponent_reward < equal_level_reward)
+	assert(higher_level_recipient_reward < equal_level_reward)
+
+	var experience_rules := ExperienceRules.new()
+	experience_rules.exp_share_enabled = false
+	assert(experience_rules.distribute_battle_experience(20, 4, [0]) == [20, 0, 0, 0])
+	assert(experience_rules.distribute_battle_experience(20, 4, [0, 2]) == [20, 0, 20, 0])
+
+	experience_rules.exp_share_enabled = true
+	assert(experience_rules.distribute_battle_experience(20, 4, [0]) == [20, 4, 3, 3])
+	assert(experience_rules.distribute_battle_experience(20, 4, [0, 2]) == [20, 5, 20, 5])
 
 
 func _test_type_chart() -> void:

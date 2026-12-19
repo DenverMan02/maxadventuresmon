@@ -13,6 +13,9 @@ const SPECIES_BASE_EXP_MULTIPLIERS := {
 	"Audino": 1.5
 }
 
+# Internal switch; intentionally not exposed as a player setting.
+var exp_share_enabled := false
+
 
 func get_total_experience(growth_rate: String, level: int) -> int:
 	var n := clampi(level, 1, 100)
@@ -81,30 +84,30 @@ static func calculate_base_experience_from_record(pokemon: Dictionary) -> int:
 
 	var form_type := str(pokemon.get("form_type", "")).to_lower()
 	var yield_class := str(pokemon.get("base_exp_class", "")).to_lower()
-	var coefficient := 0.35
+	var coefficient := 6.0 / 20.0
 
 	if ENHANCED_FORM_TYPES.has(form_type):
-		coefficient = 0.60
+		coefficient = 11.0 / 20.0
 	elif HIGH_YIELD_CLASSES.has(yield_class):
-		coefficient = 0.50
+		coefficient = 9.0 / 20.0
 	elif yield_class == "first_stage":
-		coefficient = 0.20
+		coefficient = 3.0 / 20.0
 	elif yield_class == "middle_stage" or yield_class == "standalone":
-		coefficient = 0.35
+		coefficient = 6.0 / 20.0
 	elif yield_class == "fully_evolved":
-		coefficient = 0.50
+		coefficient = 9.0 / 20.0
 	else:
 		var evolutions: Dictionary = pokemon.get("evolutions", {})
 		var previous: Variant = evolutions.get("from")
 		var next_evolutions: Array = evolutions.get("to", [])
 		if previous == null and not next_evolutions.is_empty():
-			coefficient = 0.20
+			coefficient = 3.0 / 20.0
 		elif previous != null and not next_evolutions.is_empty():
-			coefficient = 0.35
+			coefficient = 6.0 / 20.0
 		elif previous != null:
-			coefficient = 0.50
+			coefficient = 9.0 / 20.0
 		else:
-			coefficient = 0.35
+			coefficient = 6.0 / 20.0
 
 	var species_id := str(pokemon.get("base_form", pokemon.get("name", "")))
 	var default_multiplier := float(SPECIES_BASE_EXP_MULTIPLIERS.get(species_id, 1.0))
@@ -119,12 +122,11 @@ func calculate_battle_experience(
 	defeated_pokemon_id: String,
 	defeated_level: int,
 	recipient_level: int,
-	participated_in_battle: bool = true,
 	modifiers: Dictionary = {}
 ) -> int:
 	var base_yield := get_base_experience_yield(defeated_pokemon_id)
 	return calculate_battle_experience_from_yield(
-		base_yield, defeated_level, recipient_level, participated_in_battle, modifiers
+		base_yield, defeated_level, recipient_level, modifiers
 	)
 
 
@@ -132,7 +134,6 @@ static func calculate_battle_experience_from_yield(
 	base_yield: int,
 	defeated_level: int,
 	recipient_level: int,
-	participated_in_battle: bool = true,
 	modifiers: Dictionary = {}
 ) -> int:
 	if base_yield <= 0:
@@ -140,10 +141,8 @@ static func calculate_battle_experience_from_yield(
 
 	var defeated_safe := clampi(defeated_level, 1, 100)
 	var recipient_safe := clampi(recipient_level, 1, 100)
+	# The defeated level and recipient-level ratio create a strong lower-level EXP dropoff.
 	var base_term := floori(float(base_yield * defeated_safe) / 5.0)
-	if not participated_in_battle:
-		base_term = floori(float(base_term) / 2.0)
-
 	var level_ratio := float(2 * defeated_safe + 10) / float(defeated_safe + recipient_safe + 10)
 	var experience := _round_half_down(float(base_term) * pow(level_ratio, 2.5) + 1.0)
 
@@ -159,6 +158,55 @@ static func calculate_battle_experience_from_yield(
 			experience = _round_half_down(float(experience) * multiplier)
 
 	return maxi(1, experience)
+
+
+func distribute_battle_experience(
+	total_experience: int,
+	team_size: int,
+	participating_indices: Array
+) -> Array[int]:
+	var safe_team_size := maxi(team_size, 0)
+	var awards: Array[int] = []
+	awards.resize(safe_team_size)
+	awards.fill(0)
+	if safe_team_size == 0 or total_experience <= 0:
+		return awards
+
+	var participants: Array[int] = []
+	for participant_value in participating_indices:
+		var participant_index := int(participant_value)
+		if (
+			participant_index >= 0
+			and participant_index < safe_team_size
+			and not participants.has(participant_index)
+		):
+			participants.append(participant_index)
+	if participants.is_empty():
+		return awards
+
+	# Switch-trained Pokémon each receive the normal battle award.
+	for participant_index in participants:
+		awards[participant_index] = total_experience
+
+	if not exp_share_enabled:
+		return awards
+
+	# Half of the main reward is shared among team members who did not participate.
+	var reserve_indices: Array[int] = []
+	for team_index in range(safe_team_size):
+		if not participants.has(team_index):
+			reserve_indices.append(team_index)
+	if reserve_indices.is_empty():
+		return awards
+
+	var shared_pool := floori(float(total_experience) / 2.0)
+	var shared_per_member := floori(float(shared_pool) / float(reserve_indices.size()))
+	var remainder := shared_pool % reserve_indices.size()
+	for reserve_position in range(reserve_indices.size()):
+		var extra_point := 1 if reserve_position < remainder else 0
+		awards[reserve_indices[reserve_position]] = shared_per_member + extra_point
+
+	return awards
 
 
 static func _round_half_down(value: float) -> int:
