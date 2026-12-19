@@ -2039,11 +2039,11 @@ func _build_party_experience(parent: VBoxContainer) -> void:
 	experience_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	experience_bar.add_theme_stylebox_override(
 		"background",
-		_make_flat_style(Color8(147, 153, 198), Color8(147, 153, 198), 0, 3) # UNUSED2MINT
+		StyleBoxEmpty.new() # UNUSED2MINT is reserved for Friendship.
 	)
 	experience_bar.add_theme_stylebox_override(
 		"fill",
-		_make_flat_style(Color8(230, 230, 230), Color8(230, 230, 230), 0, 3) # UNUSEDMINT
+		_make_flat_style(Color8(230, 230, 230), Color8(230, 230, 230), 0, 3) # UNUSEDMINT — EXP nature
 	)
 	experience_column.add_child(experience_bar)
 
