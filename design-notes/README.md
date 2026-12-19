@@ -65,19 +65,21 @@ This folder collects the game's design decisions and mechanics. Treat confirmed 
 * Pokémon and move JSON data is loaded recursively from `Data/Pokemon` and `Data/Moves`, including nested subfolders.
 * A Pokémon or move's stable ID remains the JSON filename stem, regardless of its subfolder. IDs must therefore remain unique across each entire data root.
 * Any move JSON stored inside a folder named `Unimplemented` (including nested folders beneath it; folder matching is case-insensitive) is loaded with `is_implemented: false`. The folder is for moves whose battle effects are not fully implemented.
-* Attempting to use one of these moves produces a battle-log message explaining that its effect has not been implemented. The move does not execute and does not consume PP. Moves outside an `Unimplemented` folder are treated as implemented unless their battle logic says otherwise.
+* Any move JSON stored inside a folder named `Debug` (including nested folders beneath it; folder matching is case-insensitive) is tagged `is_debug`. Debug moves are excluded from normal move pools and move-banlist candidates, and cannot be included through ordinary saved or level-up move lists. The battle test setup may inject `EverybodyMove` when a Pokémon has no remaining moves.
+* Attempting to use an unimplemented move produces a battle-log message explaining that its effect has not been implemented. The move does not execute and does not consume PP. Moves outside `Unimplemented` are treated as implemented unless their battle logic says otherwise.
 
 ## Move data coverage
 
 * Move JSON files use the filename stem as their stable ID and are loaded recursively from `Data/Moves`.
-* Move records preserve the source move name, type, category (null for dynamic categories not yet modeled), base power, accuracy, PP, and priority.
+* Move records preserve the source move name, type, optional `type_source` rule, category (null for dynamic categories not yet modeled), base power, accuracy, PP, and priority.
+* `type_source: "user_primary"` resolves a move's type from the first type in the attacking Pokémon's type list. Both the debug-only `EverybodyMove` and Revelation Dance use this rule.
 * Status moves use zero power. A null accuracy or accuracy value of 101 means the move bypasses the ordinary accuracy/evasion check.
 * `crit_ratio` uses the battle engine's supported critical-hit stages: 1 for an increased critical-hit rate and 3 for guaranteed critical hits.
 * The currently implemented move effects are limited to ordinary single-target damage, supported critical-hit behavior, guaranteed-hit behavior, and a single stat-stage change targeting the user or one opponent. Spread-target moves, moves whose damage category or attacking stat is selected dynamically, and moves whose additional move-specific effects are unsupported remain unimplemented.
 * Any other move effect or battle-mode-specific behavior remains in `Data/Moves/Unimplemented`. Its basic data is retained, but the move is blocked from executing until its complete effect is implemented.
 * If a move in `Unimplemented` has no defined PP, the temporary battle slot allows one attempt solely to display the unfinished-effect warning. The move is still blocked and never consumes PP.
 * The 157 user-approved Dexit moves have basic data under `Data/Moves/Dexited`. They are marked `is_dexited`, rejected before turn order and PP consumption, and prompt the player to forget the move and choose a different one. The opponent AI never selects them.
-* The 934-move catalog is split into 90 implemented moves, 687 unfinished moves, and 157 Dexit moves. Basic data comes from PokémonDB's move database; PokeAPI effect descriptions were used to identify effects that the current engine can safely represent.
+* The 934 standard moves are split into 91 implemented moves, 686 unfinished moves, and 157 Dexit moves. The separate `Debug/` folder contains one testing-only move, `EverybodyMove`. Basic move data comes from PokémonDB's move database; PokeAPI effect descriptions were used to identify effects that the current engine can safely represent.
 
 ## Pokémon data and form inheritance
 

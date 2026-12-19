@@ -16,6 +16,7 @@ func _run_tests() -> void:
 	_make_directory(moves_root.path_join("Nested"))
 	_make_directory(moves_root.path_join("Unimplemented/Nested"))
 	_make_directory(moves_root.path_join("Dexited/Nested"))
+	_make_directory(moves_root.path_join("Debug/Nested"))
 	_make_directory(pokemon_root.path_join("Generation999/Nested"))
 
 	_write_json(moves_root.path_join("Nested/RecursiveMove.json"), {
@@ -62,6 +63,26 @@ func _run_tests() -> void:
 		"pp": 10,
 		"priority": 0
 	})
+	_write_json(moves_root.path_join("Debug/Nested/EverybodyMove.json"), {
+		"name": "Everybody Move",
+		"type": "Normal",
+		"type_source": "user_primary",
+		"category": "physical",
+		"power": 40,
+		"accuracy": 100,
+		"pp": 35,
+		"priority": 0
+	})
+	_write_json(moves_root.path_join("RevelationDance.json"), {
+		"name": "Revelation Dance",
+		"type": "Normal",
+		"type_source": "user_primary",
+		"category": "special",
+		"power": 90,
+		"accuracy": 100,
+		"pp": 15,
+		"priority": 0
+	})
 	_write_json(pokemon_root.path_join("Generation999/Nested/RecursiveMon.json"), {
 		"nationaldex": 999,
 		"name": "RecursiveMon",
@@ -80,7 +101,7 @@ func _run_tests() -> void:
 	})
 
 	assert(MoveDatabase.reload_data(moves_root))
-	assert(MoveDatabase.get_loaded_count() == 5)
+	assert(MoveDatabase.get_loaded_count() == 7)
 	assert(bool(MoveDatabase.get_move("RecursiveMove").get("is_implemented", false)))
 	assert(not bool(MoveDatabase.get_move("RecursiveMove").get("is_dexited", false)))
 	assert(bool(MoveDatabase.get_move("AlwaysHitMove").get("is_implemented", false)))
@@ -89,6 +110,46 @@ func _run_tests() -> void:
 	assert(MoveDatabase.get_move("IncompleteMove").get("category") == null)
 	assert(bool(MoveDatabase.get_move("DexitedMove").get("is_dexited", false)))
 	assert(not bool(MoveDatabase.get_move("DexitedMove").get("is_implemented", true)))
+	assert(bool(MoveDatabase.get_move("EverybodyMove").get("is_debug", false)))
+	assert(MoveDatabase.is_move_banned_from_pool("EverybodyMove"))
+	assert(not MoveDatabase.is_move_banned_from_pool("RevelationDance"))
+	assert(not bool(MoveDatabase.get_move("RevelationDance").get("is_debug", false)))
+	assert(bool(MoveDatabase.get_move("RevelationDance").get("is_implemented", false)))
+	assert(BattleRules.resolve_move_type(MoveDatabase.get_move("EverybodyMove"), ["Grass", "Poison"]) == "Grass")
+	assert(BattleRules.resolve_move_type(MoveDatabase.get_move("RevelationDance"), ["Water", "Flying"]) == "Water")
+	assert(int(MoveDatabase.get_move("EverybodyMove").get("power", 0)) == 40)
+	assert(int(MoveDatabase.get_move("EverybodyMove").get("accuracy", 0)) == 100)
+
+	var move_pool := MoveDatabase.get_all_moves()
+	var debug_move_in_default_pool := false
+	for pool_move in move_pool:
+		if str(pool_move.get("id", "")).to_lower() == "everybodymove":
+			debug_move_in_default_pool = true
+	assert(not debug_move_in_default_pool)
+	assert(MoveDatabase.get_all_moves(true).size() == 7)
+
+	var revelation_user := {
+		"name": "Dancer", "level": 10, "types": ["Water", "Flying"],
+		"stats": {"attack": 20, "defense": 20, "special_attack": 50, "special_defense": 20, "speed": 20},
+		"stages": {}, "moves": [{"id": "RevelationDance", "pp": 15}]
+	}
+	var revelation_target := {
+		"name": "Target", "level": 10, "types": ["Fire"],
+		"stats": {"attack": 20, "defense": 20, "special_attack": 20, "special_defense": 30, "speed": 20},
+		"stages": {}, "current_hp": 100
+	}
+	var revelation_result := BattleRules.perform_move(revelation_user, revelation_target, "RevelationDance")
+	assert(str(revelation_result.get("move_type", "")) == "Water")
+	assert(float(revelation_result.get("effectiveness", 0.0)) == 2.0)
+
+	var everybody_user := revelation_user.duplicate(true)
+	everybody_user["types"] = ["Grass", "Poison"]
+	everybody_user["moves"] = [{"id": "EverybodyMove", "pp": 35}]
+	var everybody_target := revelation_target.duplicate(true)
+	everybody_target["types"] = ["Rock"]
+	var everybody_result := BattleRules.perform_move(everybody_user, everybody_target, "EverybodyMove")
+	assert(str(everybody_result.get("move_type", "")) == "Grass")
+	assert(float(everybody_result.get("effectiveness", 0.0)) == 2.0)
 
 	var dexited_attacker := {
 		"name": "Testmon",
@@ -136,6 +197,13 @@ func _run_tests() -> void:
 	assert(PokemonDatabase.reload_data(pokemon_root))
 	assert(PokemonDatabase.get_loaded_count() == 1)
 	assert(str(PokemonDatabase.get_pokemon("RecursiveMon").get("name", "")) == "RecursiveMon")
+	var unfinished_battler := BattleRules.create_battler("RecursiveMon", 10, [])
+	assert(unfinished_battler.get("moves", []).size() == 1)
+	assert(str(unfinished_battler["moves"][0].get("id", "")) == "EverybodyMove")
+	assert(int(unfinished_battler["moves"][0].get("pp", 0)) == 35)
+	var explicit_debug_battler := BattleRules.create_battler("RecursiveMon", 10, ["EverybodyMove"])
+	assert(explicit_debug_battler.get("moves", []).size() == 1)
+	assert(str(explicit_debug_battler["moves"][0].get("id", "")) == "EverybodyMove")
 
 	assert(MoveDatabase.reload_data())
 	assert(PokemonDatabase.reload_data())

@@ -268,6 +268,7 @@ func _load_player_progress() -> void:
 			var move_id := str(move_value)
 			if (
 				not move_id.is_empty()
+				and not MoveDatabase.is_move_banned_from_pool(move_id)
 				and not MoveDatabase.get_move(move_id).is_empty()
 				and not _player_moves.has(move_id)
 				and _player_moves.size() < 4
@@ -307,7 +308,11 @@ func _get_moves_for_level(pokemon_id: String, level: int) -> Array[String]:
 
 	for move_value in pokemon.get("starting_moves", []):
 		var move_id := str(move_value)
-		if not move_id.is_empty() and not MoveDatabase.get_move(move_id).is_empty():
+		if (
+			not move_id.is_empty()
+			and not MoveDatabase.is_move_banned_from_pool(move_id)
+			and not MoveDatabase.get_move(move_id).is_empty()
+		):
 			if not result.has(move_id):
 				result.append(move_id)
 
@@ -317,7 +322,11 @@ func _get_moves_for_level(pokemon_id: String, level: int) -> Array[String]:
 		if int(learn_entry.get("level", 101)) > level:
 			continue
 		var move_id := str(learn_entry.get("move", ""))
-		if not move_id.is_empty() and not MoveDatabase.get_move(move_id).is_empty():
+		if (
+			not move_id.is_empty()
+			and not MoveDatabase.is_move_banned_from_pool(move_id)
+			and not MoveDatabase.get_move(move_id).is_empty()
+		):
 			if not result.has(move_id):
 				result.append(move_id)
 
@@ -969,6 +978,10 @@ func _render_training_battle() -> void:
 			var move: Dictionary = MoveDatabase.get_move(move_id)
 			if move.is_empty():
 				continue
+			move["type"] = BattleEngineScript.resolve_move_type(
+				move,
+				_battle_player.get("types", [])
+			)
 			move_grid.add_child(_create_move_button(move_slot, move))
 	else:
 		var won := int(_battle_enemy.get("current_hp", 0)) <= 0
@@ -1723,6 +1736,9 @@ func _build_party_moves(parent: VBoxContainer) -> void:
 	slot_count.add_theme_color_override("font_color", COLOR_MUTED)
 	moves_heading.add_child(slot_count)
 
+	var pokemon: Dictionary = PokemonDatabase.get_pokemon(_current_starter)
+	var pokemon_types: Array = pokemon.get("types", [])
+
 	var moves_grid := GridContainer.new()
 	moves_grid.columns = 2
 	moves_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1734,6 +1750,7 @@ func _build_party_moves(parent: VBoxContainer) -> void:
 		if slot_index < _player_moves.size():
 			var move: Dictionary = MoveDatabase.get_move(_player_moves[slot_index])
 			if not move.is_empty():
+				move["type"] = BattleEngineScript.resolve_move_type(move, pokemon_types)
 				_add_party_move(moves_grid, move)
 			else:
 				_add_party_empty_move(moves_grid)

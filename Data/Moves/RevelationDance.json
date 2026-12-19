@@ -5,5 +5,6 @@
   "power": 90,
   "accuracy": 100,
   "pp": 15,
-  "priority": 0
+  "priority": 0,
+  "type_source": "user_primary"
 }

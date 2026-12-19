@@ -1,0 +1,10 @@
+{
+  "name": "Everybody Move",
+  "type": "Normal",
+  "type_source": "user_primary",
+  "category": "physical",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 35,
+  "priority": 0
+}

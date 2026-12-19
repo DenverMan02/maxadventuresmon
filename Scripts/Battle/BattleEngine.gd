@@ -76,6 +76,8 @@ static func create_battler(
 	var move_slots: Array = []
 	for move_value in move_ids:
 		var move_id := str(move_value)
+		if MoveDatabase.is_move_banned_from_pool(move_id):
+			continue
 		var move: Dictionary = MoveDatabase.get_move(move_id)
 		if move.is_empty():
 			continue
@@ -84,6 +86,11 @@ static func create_battler(
 		if move_pp == null and not bool(move.get("is_implemented", true)):
 			move_pp = 1
 		move_slots.append({"id": move_id, "pp": int(move_pp)})
+
+	if move_slots.is_empty():
+		var fallback_move := MoveDatabase.get_move("EverybodyMove")
+		if not fallback_move.is_empty():
+			move_slots.append({"id": "EverybodyMove", "pp": int(fallback_move.get("pp", 1))})
 
 	var stages: Dictionary = {}
 	for stat_name in STAGE_KEYS:
@@ -103,6 +110,12 @@ static func create_battler(
 		"moves": move_slots,
 		"stages": stages
 	}
+
+
+static func resolve_move_type(move: Dictionary, user_types: Array) -> String:
+	if str(move.get("type_source", "")) == "user_primary" and not user_types.is_empty():
+		return str(user_types[0])
+	return str(move.get("type", "Normal"))
 
 
 static func get_effective_stat(battler: Dictionary, stat_name: String) -> int:
@@ -140,6 +153,8 @@ static func perform_move(attacker: Dictionary, defender: Dictionary, move_id: St
 			"damage": 0,
 			"unimplemented": true
 		}
+
+	move["type"] = resolve_move_type(move, attacker.get("types", []))
 
 	var slot: Dictionary = move_slots[slot_index]
 	var current_pp := int(slot.get("pp", 0))
@@ -188,6 +203,7 @@ static func perform_move(attacker: Dictionary, defender: Dictionary, move_id: St
 		message += " %s fainted!" % defender_name
 
 	result["message"] = message
+	result["move_type"] = str(move.get("type", "Normal"))
 	result["fainted"] = remaining_hp == 0
 	return result
 

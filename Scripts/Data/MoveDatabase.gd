@@ -16,7 +16,7 @@ func reload_data(data_directory: String = DATA_DIRECTORY) -> bool:
 	_load_errors.clear()
 
 	var json_files: Array[Dictionary] = []
-	_collect_json_files(data_directory, false, false, json_files)
+	_collect_json_files(data_directory, false, false, false, json_files)
 
 	for file_entry in json_files:
 		var file_path := str(file_entry["path"])
@@ -47,12 +47,14 @@ func reload_data(data_directory: String = DATA_DIRECTORY) -> bool:
 		var move_data: Dictionary = parser.data
 		var is_unimplemented := bool(file_entry["is_unimplemented"])
 		var is_dexited := bool(file_entry["is_dexited"])
+		var is_debug := bool(file_entry["is_debug"])
 		if not _validate_move(move_id, move_data, is_unimplemented or is_dexited):
 			continue
 
 		move_data["id"] = move_id
 		move_data["is_implemented"] = not (is_unimplemented or is_dexited)
 		move_data["is_dexited"] = is_dexited
+		move_data["is_debug"] = is_debug
 		_moves_by_id[lowercase_id] = move_data
 
 	return _load_errors.is_empty()
@@ -62,6 +64,7 @@ func _collect_json_files(
 	directory_path: String,
 	inside_unimplemented_folder: bool,
 	inside_dexited_folder: bool,
+	inside_debug_folder: bool,
 	output: Array[Dictionary]
 ) -> void:
 	var directory := DirAccess.open(directory_path)
@@ -76,7 +79,8 @@ func _collect_json_files(
 			output.append({
 				"path": directory_path.path_join(file_name),
 				"is_unimplemented": inside_unimplemented_folder,
-				"is_dexited": inside_dexited_folder
+				"is_dexited": inside_dexited_folder,
+				"is_debug": inside_debug_folder
 			})
 
 	var directory_names := directory.get_directories()
@@ -90,10 +94,15 @@ func _collect_json_files(
 			inside_dexited_folder
 			or directory_name.to_lower() == "dexited"
 		)
+		var child_is_debug := (
+			inside_debug_folder
+			or directory_name.to_lower() == "debug"
+		)
 		_collect_json_files(
 			directory_path.path_join(directory_name),
 			child_is_unimplemented,
 			child_is_dexited,
+			child_is_debug,
 			output
 		)
 
@@ -106,15 +115,22 @@ func get_move(identifier: String) -> Dictionary:
 	return move_data.duplicate(true)
 
 
-func get_all_moves() -> Array:
+func get_all_moves(include_debug: bool = false) -> Array:
 	var results: Array = []
 	for move_id in _moves_by_id.keys():
 		var move_data: Dictionary = _moves_by_id[move_id]
+		if not include_debug and bool(move_data.get("is_debug", false)):
+			continue
 		results.append(move_data.duplicate(true))
 	results.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return str(a.get("name", "")).to_lower() < str(b.get("name", "")).to_lower()
 	)
 	return results
+
+
+func is_move_banned_from_pool(identifier: String) -> bool:
+	var move_data := get_move(identifier)
+	return bool(move_data.get("is_debug", false))
 
 
 func get_loaded_count() -> int:
@@ -136,6 +152,10 @@ func _validate_move(
 		valid = false
 	if typeof(data.get("type")) != TYPE_STRING or str(data.get("type", "")).is_empty():
 		_record_error("%s is missing its type." % move_id)
+		valid = false
+
+	if data.has("type_source") and str(data.get("type_source", "")) != "user_primary":
+		_record_error("%s has an unsupported type_source." % move_id)
 		valid = false
 
 	var category: Variant = data.get("category")
