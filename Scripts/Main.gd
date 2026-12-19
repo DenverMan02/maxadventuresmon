@@ -2143,8 +2143,8 @@ func _build_party_nature(parent: VBoxContainer) -> void:
 	parent.add_child(nature_description)
 
 
-func _build_party_summary(parent: VBoxContainer) -> void:
-	_build_party_nature(parent)
+func _build_party_summary(_parent: VBoxContainer) -> void:
+	pass
 
 
 func _build_party_other(parent: VBoxContainer) -> void:
