@@ -1,0 +1,9 @@
+{
+  "name": "Land's Wrath",
+  "type": "Ground",
+  "category": "physical",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+}
