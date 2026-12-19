@@ -33,11 +33,9 @@ const FONT_PIXEL_BOLD = preload("res://Fonts/power clear bold.ttf")
 const FONT_BODY = FONT_PIXEL
 const FONT_BOLD = FONT_PIXEL_BOLD
 const FONT_TEXT = FONT_PIXEL
-const FIELD_POKEMON_PIXEL_SCALE := 9.0
+const POKEMON_SPRITE_PIXEL_SCALE := 7
 const FIELD_PLATFORM_PIXEL_SCALE := 3.0
 const FIELD_SHADOW_PIXEL_SCALE := 3.0
-const BATTLE_ENEMY_POKEMON_PIXEL_SCALE := 7.0
-const BATTLE_PLAYER_POKEMON_PIXEL_SCALE := 8.0
 const BATTLE_ENEMY_PLATFORM_PIXEL_SCALE := 1.5
 const BATTLE_PLAYER_PLATFORM_PIXEL_SCALE := 2.0
 const BATTLE_ENEMY_SHADOW_PIXEL_SCALE := 2.0
@@ -1057,7 +1055,7 @@ func _build_trainer_profile(pokemon: Dictionary) -> Control:
 	var pokemon_types: Array = pokemon.get("types", [])
 	var pokemon_path := "res://Assets/Pokemon/Normal/%s.png" % _current_starter.to_upper()
 	var pokemon_texture := load(pokemon_path) as Texture2D
-	var pokemon_size := Vector2(pokemon_texture.get_size()) * FIELD_POKEMON_PIXEL_SCALE if pokemon_texture != null else Vector2(344, 344)
+	var pokemon_size := _get_pokemon_sprite_size(pokemon_texture) if pokemon_texture != null else Vector2(344, 344)
 
 	var platform_texture := load(BATTLE_GRASS_PLATFORM) as Texture2D
 	var platform_size := Vector2(platform_texture.get_size()) * FIELD_PLATFORM_PIXEL_SCALE if platform_texture != null else Vector2(640, 320)
@@ -1224,7 +1222,6 @@ func _render_training_battle() -> void:
 		field,
 		str(_battle_enemy.get("id", "")),
 		Vector2(0.70, 0.61),
-		BATTLE_ENEMY_POKEMON_PIXEL_SCALE,
 		BATTLE_ENEMY_SHADOW_PIXEL_SCALE,
 		false
 	)
@@ -1232,7 +1229,6 @@ func _render_training_battle() -> void:
 		field,
 		str(_battle_player.get("id", "")),
 		Vector2(0.21, 0.82),
-		BATTLE_PLAYER_POKEMON_PIXEL_SCALE,
 		BATTLE_PLAYER_SHADOW_PIXEL_SCALE,
 		true
 	)
@@ -1486,7 +1482,6 @@ func _add_battlefield_sprite(
 	parent: Control,
 	pokemon_id: String,
 	platform_center: Vector2,
-	pokemon_pixel_scale: float,
 	shadow_pixel_scale: float,
 	faces_right: bool = false
 ) -> void:
@@ -1508,7 +1503,7 @@ func _add_battlefield_sprite(
 		_set_anchored_rect(shadow, platform_center, shadow_size)
 		parent.add_child(shadow)
 
-	var sprite_size := Vector2(pokemon_texture.get_size()) * pokemon_pixel_scale
+	var sprite_size := _get_pokemon_sprite_size(pokemon_texture)
 	var sprite := _create_pokemon_sprite(pokemon_id, sprite_size)
 	sprite.flip_h = faces_right
 	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2557,6 +2552,10 @@ func _create_item_icon(item_id: String, target_size: Vector2) -> TextureRect:
 			icon.texture = texture
 
 	return icon
+
+
+func _get_pokemon_sprite_size(pokemon_texture: Texture2D) -> Vector2:
+	return Vector2(pokemon_texture.get_size()) * POKEMON_SPRITE_PIXEL_SCALE
 
 
 func _create_pokemon_sprite(pokemon_id: String, target_size: Vector2) -> TextureRect:

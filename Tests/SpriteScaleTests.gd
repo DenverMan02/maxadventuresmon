@@ -1,0 +1,21 @@
+extends SceneTree
+
+const MainScreen = preload("res://Scripts/Main.gd")
+
+
+func _initialize() -> void:
+	call_deferred("_run_tests")
+
+
+func _run_tests() -> void:
+	var main_screen = MainScreen.new()
+	var image := Image.create(96, 64, false, Image.FORMAT_RGBA8)
+	var texture := ImageTexture.create_from_image(image)
+
+	# Both field camp and both battle positions use this shared integer multiplier.
+	assert(main_screen._get_pokemon_sprite_size(texture) == Vector2(672, 448))
+	assert(MainScreen.POKEMON_SPRITE_PIXEL_SCALE == 7)
+
+	main_screen.free()
+	print("All Pokémon sprite scale tests passed.")
+	quit()

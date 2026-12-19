@@ -85,6 +85,8 @@ This folder collects the game's design decisions and mechanics. Treat confirmed 
 
 ## Pokémon data and form inheritance
 
+* Field camp and both battle-side Pokémon sprites share `POKEMON_SPRITE_PIXEL_SCALE` (integer scale 7). Their displayed size is calculated from the source texture's native dimensions through `_get_pokemon_sprite_size()`; do not introduce separate field, player-battle, or enemy-battle Pokémon multipliers.
+
 * The base National Pokédex catalogue contains all 1,025 species, from Bulbasaur (#1) through Pecharunt (#1,025). This species-only pass does not add the separate alternate-form records.
 * Each species record contains its basic identity, generation, growth rate, Pokédex genus, types, height, weight, base stats, abilities, and evolution references. Pokémon records intentionally contain no move lists; learnsets belong to the separate move data.
 * Pokémon files are loaded recursively. Any JSON beneath a folder named `Dexited` (case-insensitive, including nested folders) receives `is_dexited: true` from its folder location. The 40 confirmed Dexit species stay queryable in the catalogue, and `PokemonDatabase.is_pokemon_banned_from_pool()` provides the same central exclusion check used by other pools. Deoxys is represented by its base species record here; all Deoxys formes are covered by the Dexit designation and should also live under `Dexited/` when added.
