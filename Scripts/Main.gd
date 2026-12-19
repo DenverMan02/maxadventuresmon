@@ -1732,12 +1732,12 @@ func _build_party_moves(parent: VBoxContainer) -> void:
 			if not move.is_empty():
 				_add_party_move(moves_grid, move)
 			else:
-				_add_party_empty_move(moves_grid, slot_index + 1)
+				_add_party_empty_move(moves_grid)
 		else:
-			_add_party_empty_move(moves_grid, slot_index + 1)
+			_add_party_empty_move(moves_grid)
 
 
-func _add_party_empty_move(parent: GridContainer, slot_number: int) -> void:
+func _add_party_empty_move(parent: GridContainer) -> void:
 	var card := PanelContainer.new()
 	card.custom_minimum_size = Vector2(0, 116)
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
