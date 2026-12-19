@@ -44,8 +44,9 @@ const BATTLE_GRASS_PLATFORM := "res://Assets/Backgrounds/Battles/grass_morning_b
 
 const BattleEngineScript = preload("res://Scripts/Battle/BattleEngine.gd")
 const IndividualValueRules = preload("res://Scripts/Data/IndividualValueRules.gd")
+const NatureRules = preload("res://Scripts/Data/NatureRules.gd")
 const STARTING_LEVEL := 7
-const SAVE_VERSION := 3
+const SAVE_VERSION := 4
 const DEBUG_INPUT_SEQUENCE := [KEY_7, KEY_3, KEY_4, KEY_6]
 
 var debug_enabled := false
@@ -93,6 +94,7 @@ var _player_level: int = STARTING_LEVEL
 var _player_experience: int = 0
 var _player_moves: Array[String] = []
 var _player_ivs: Dictionary = {}
+var _player_nature := ""
 var _battle_player: Dictionary = {}
 var _battle_enemy: Dictionary = {}
 var _battle_log_text := ""
@@ -347,6 +349,12 @@ func _load_player_progress() -> void:
 	)
 	_player_ivs = IndividualValueRules.normalize_ivs(saved_ivs)
 
+	_player_nature = str(config.get_value("player", "nature", ""))
+	if not NatureRules.is_valid_nature(_player_nature):
+		_player_nature = NatureRules.generate_nature(
+			PokemonDatabase.get_pokemon(_current_starter)
+		)
+
 	_player_moves.clear()
 	var saved_moves: Variant = config.get_value("player", "moves", [])
 	if typeof(saved_moves) == TYPE_ARRAY:
@@ -373,6 +381,7 @@ func _reset_player_progress(pokemon_id: String) -> void:
 
 func _reset_player_progress_at_level(pokemon_id: String, level: int) -> void:
 	_player_ivs = IndividualValueRules.generate_ivs()
+	_player_nature = NatureRules.generate_nature(PokemonDatabase.get_pokemon(pokemon_id))
 	_player_level = clampi(level, 1, 100)
 	var growth_rate := _get_growth_rate(pokemon_id) if not pokemon_id.is_empty() else ExperienceManager.DEFAULT_GROWTH_RATE
 	_player_experience = ExperienceManager.get_total_experience(growth_rate, _player_level)
@@ -456,6 +465,7 @@ func _save_starter(starter_id: String):
 	config.set_value("player", "experience", _player_experience)
 	config.set_value("player", "moves", _player_moves)
 	config.set_value("player", "ivs", _player_ivs)
+	config.set_value("player", "nature", _player_nature)
 	config.set_value("developer", "debug_enabled", debug_enabled)
 	return config.save(SAVE_PATH)
 
@@ -994,6 +1004,7 @@ func _confirm_debug_starter() -> void:
 	var previous_experience := _player_experience
 	var previous_moves: Array[String] = _player_moves.duplicate()
 	var previous_ivs: Dictionary = _player_ivs.duplicate(true)
+	var previous_nature := _player_nature
 	_reset_player_progress_at_level(_debug_selected_pokemon, int(_debug_level_selector.value))
 
 	var save_error: int = _save_starter(_debug_selected_pokemon)
@@ -1002,6 +1013,7 @@ func _confirm_debug_starter() -> void:
 		_player_experience = previous_experience
 		_player_moves = previous_moves
 		_player_ivs = previous_ivs
+		_player_nature = previous_nature
 		if is_instance_valid(_debug_selection_status):
 			_debug_selection_status.text = "Couldn't save your choice (error %d)." % save_error
 			_debug_selection_status.visible = true
@@ -1246,7 +1258,10 @@ func _show_training_battle() -> void:
 		_current_starter,
 		_player_level,
 		_player_moves,
-		_player_ivs
+		_player_ivs,
+		{},
+		NatureRules.get_nature_modifiers(_player_nature),
+		_player_nature
 	)
 	var opponent_moves := _get_moves_for_level(opponent_id, _player_level)
 	_battle_enemy = BattleEngineScript.create_battler(
@@ -1940,7 +1955,7 @@ func _show_party_screen(section: String = "Summary") -> void:
 
 	match selected_section:
 		"Summary":
-			_build_party_summary(section_content)
+			_build_party_summary(section_content, pokemon)
 		"Stats":
 			_build_party_stats(section_content, pokemon)
 		"Moves":
@@ -2075,11 +2090,20 @@ func _format_number(value: int) -> String:
 	return str(value)
 
 
-func _build_party_summary(parent: VBoxContainer) -> void:
-	var empty_label := Label.new()
-	empty_label.text = "No summary information yet."
-	empty_label.add_theme_color_override("font_color", COLOR_MUTED)
-	parent.add_child(empty_label)
+func _build_party_summary(parent: VBoxContainer, pokemon: Dictionary) -> void:
+	var nature_heading := Label.new()
+	nature_heading.text = "Nature: %s" % _player_nature
+	nature_heading.add_theme_font_override("font", FONT_BOLD)
+	nature_heading.add_theme_font_size_override("font_size", 24)
+	nature_heading.add_theme_color_override("font_color", COLOR_TEXT)
+	parent.add_child(nature_heading)
+
+	var nature_description := Label.new()
+	nature_description.text = NatureRules.get_nature_description(_player_nature)
+	nature_description.add_theme_font_override("font", FONT_PIXEL)
+	nature_description.add_theme_font_size_override("font_size", 17)
+	nature_description.add_theme_color_override("font_color", COLOR_MUTED)
+	parent.add_child(nature_description)
 
 
 func _build_party_other(parent: VBoxContainer) -> void:

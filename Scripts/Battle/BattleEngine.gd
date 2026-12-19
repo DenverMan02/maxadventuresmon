@@ -1,6 +1,7 @@
 extends RefCounted
 
 const IndividualValueRules = preload("res://Scripts/Data/IndividualValueRules.gd")
+const NatureRules = preload("res://Scripts/Data/NatureRules.gd")
 
 const TYPE_CHART := {
 	"Normal": {"Rock": 0.5, "Ghost": 0.0, "Steel": 0.5},
@@ -42,7 +43,9 @@ static func calculate_stats(
 	var hp_iv := clampi(int(ivs.get("hp", 0)), 0, 31)
 	var hp_ev := clampi(int(evs.get("hp", 0)), 0, 252)
 	var hp_inner := 2 * hp_base + hp_iv + floori(float(hp_ev) / 4.0)
-	result["hp"] = floori(float(hp_inner * safe_level) / 100.0) + safe_level + 10
+	var base_hp := floori(float(hp_inner * safe_level) / 100.0) + safe_level + 10
+	var hp_nature_multiplier := float(nature_modifiers.get("hp", 1.0))
+	result["hp"] = maxi(1, floori(float(base_hp) * hp_nature_multiplier))
 
 	for stat_name in ["attack", "defense", "special_attack", "special_defense", "speed"]:
 		var base_value := int(base_stats.get(stat_name, 1))
@@ -62,19 +65,27 @@ static func create_battler(
 	move_ids: Array,
 	ivs: Dictionary = {},
 	evs: Dictionary = {},
-	nature_modifiers: Dictionary = {}
+	nature_modifiers: Dictionary = {},
+	nature_name: String = ""
 ) -> Dictionary:
 	var pokemon: Dictionary = PokemonDatabase.get_pokemon(pokemon_id)
 	if pokemon.is_empty():
 		return {}
 
 	var resolved_ivs := IndividualValueRules.normalize_ivs(ivs)
+	var resolved_nature := NatureRules.normalize_nature_name(nature_name)
+	if resolved_nature.is_empty():
+		resolved_nature = NatureRules.generate_nature(pokemon)
+	var resolved_nature_modifiers: Dictionary = nature_modifiers.duplicate(true)
+	if resolved_nature_modifiers.is_empty():
+		resolved_nature_modifiers = NatureRules.get_nature_modifiers(resolved_nature)
+
 	var calculated_stats := calculate_stats(
 		pokemon.get("base_stats", {}),
 		level,
 		resolved_ivs,
 		evs,
-		nature_modifiers
+		resolved_nature_modifiers
 	)
 	var move_slots: Array = []
 	for move_value in move_ids:
@@ -107,7 +118,8 @@ static func create_battler(
 		"stats": calculated_stats,
 		"ivs": resolved_ivs.duplicate(true),
 		"evs": evs.duplicate(true),
-		"nature_modifiers": nature_modifiers.duplicate(true),
+		"nature": resolved_nature,
+		"nature_modifiers": resolved_nature_modifiers.duplicate(true),
 		"current_hp": int(calculated_stats.get("hp", 1)),
 		"max_hp": int(calculated_stats.get("hp", 1)),
 		"moves": move_slots,
