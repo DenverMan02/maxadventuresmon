@@ -1,6 +1,7 @@
 extends Node
 
 const DATA_DIRECTORY := "res://Data/Pokemon"
+const DEFAULT_GRAPHICS_SETTINGS := {"scale": 4, "shadow": 3, "offset_x": 0, "offset_y": 0}
 const VALID_GROWTH_RATES := [
 	"erratic", "fast", "medium_fast", "medium_slow", "slow", "fluctuating"
 ]
@@ -14,6 +15,9 @@ const STAT_KEYS := [
 ]
 
 var _pokemon_by_id: Dictionary = {}
+var _pokemon_file_path_by_id: Dictionary = {}
+var _loaded_data_directory := DATA_DIRECTORY
+var _last_save_error := ""
 var _pokemon_key_by_lowercase: Dictionary = {}
 var _pokemon_id_by_dex: Dictionary = {}
 var _load_errors: Array[String] = []
@@ -24,7 +28,9 @@ func _ready() -> void:
 
 
 func reload_data(data_directory: String = DATA_DIRECTORY) -> bool:
+	_loaded_data_directory = data_directory
 	_pokemon_by_id.clear()
+	_pokemon_file_path_by_id.clear()
 	_pokemon_key_by_lowercase.clear()
 	_pokemon_id_by_dex.clear()
 	_load_errors.clear()
@@ -63,6 +69,10 @@ func reload_data(data_directory: String = DATA_DIRECTORY) -> bool:
 			continue
 
 		var pokemon_data: Dictionary = parser.data
+		if pokemon_data.has("graphics"):
+			pokemon_data["graphics"] = _normalize_graphics_settings(pokemon_data["graphics"])
+		elif not pokemon_data.has("base_form"):
+			pokemon_data["graphics"] = DEFAULT_GRAPHICS_SETTINGS.duplicate(true)
 
 		if _pokemon_key_by_lowercase.has(lowercase_id):
 			_record_error("Duplicate Pokémon data ID: %s." % pokemon_id)
@@ -84,6 +94,7 @@ func reload_data(data_directory: String = DATA_DIRECTORY) -> bool:
 			continue
 
 		_pokemon_by_id[pokemon_id] = pokemon_data
+		_pokemon_file_path_by_id[pokemon_id] = file_path
 		_pokemon_key_by_lowercase[lowercase_id] = pokemon_id
 
 		if not is_alternate_form:
@@ -127,6 +138,68 @@ func get_all_pokemon(include_dexited: bool = true) -> Array:
 func is_pokemon_banned_from_pool(identifier: String) -> bool:
 	var pokemon_data := get_pokemon(identifier)
 	return bool(pokemon_data.get("is_dexited", false))
+
+
+func get_graphics_settings(identifier: Variant) -> Dictionary:
+	var pokemon_data := get_pokemon(identifier)
+	return _normalize_graphics_settings(pokemon_data.get("graphics", DEFAULT_GRAPHICS_SETTINGS))
+
+
+func get_data_path(identifier: String) -> String:
+	var pokemon_id := str(_pokemon_key_by_lowercase.get(identifier.to_lower(), ""))
+	return str(_pokemon_file_path_by_id.get(pokemon_id, ""))
+
+
+func get_last_save_error() -> String:
+	return _last_save_error
+
+
+func save_graphics_settings(identifier: String, settings: Dictionary) -> bool:
+	_last_save_error = ""
+	var pokemon_id := str(_pokemon_key_by_lowercase.get(identifier.to_lower(), ""))
+	if pokemon_id.is_empty():
+		_last_save_error = "Unknown Pokémon ID: %s" % identifier
+		return false
+	var file_path := str(_pokemon_file_path_by_id.get(pokemon_id, ""))
+	if file_path.is_empty():
+		_last_save_error = "No data-file path is registered for %s." % pokemon_id
+		return false
+
+	var read_file := FileAccess.open(file_path, FileAccess.READ)
+	if read_file == null:
+		_last_save_error = "Could not read %s (error %s)." % [file_path, FileAccess.get_open_error()]
+		return false
+	var parser := JSON.new()
+	var parse_result := parser.parse(read_file.get_as_text())
+	read_file.close()
+	if parse_result != OK or typeof(parser.data) != TYPE_DICTIONARY:
+		_last_save_error = "Could not parse the Pokémon data file for %s." % pokemon_id
+		return false
+
+	var pokemon_data: Dictionary = parser.data
+	pokemon_data["graphics"] = _normalize_graphics_settings(settings)
+	var write_file := FileAccess.open(file_path, FileAccess.WRITE)
+	if write_file == null:
+		_last_save_error = "Could not write %s (error %s). Run the project from its writable source folder." % [file_path, FileAccess.get_open_error()]
+		return false
+	write_file.store_string(JSON.stringify(pokemon_data, "  ") + "\n")
+	write_file.flush()
+	write_file.close()
+
+	if not reload_data(_loaded_data_directory):
+		_last_save_error = "The file was written, but Pokémon data reload reported errors."
+		return false
+	return true
+
+
+func _normalize_graphics_settings(value: Variant) -> Dictionary:
+	var source: Dictionary = value if typeof(value) == TYPE_DICTIONARY else {}
+	return {
+		"scale": clampi(int(source.get("scale", DEFAULT_GRAPHICS_SETTINGS["scale"])), 1, 16),
+		"shadow": clampi(int(source.get("shadow", DEFAULT_GRAPHICS_SETTINGS["shadow"])), 1, 3),
+		"offset_x": clampi(int(source.get("offset_x", DEFAULT_GRAPHICS_SETTINGS["offset_x"])), -512, 512),
+		"offset_y": clampi(int(source.get("offset_y", DEFAULT_GRAPHICS_SETTINGS["offset_y"])), -512, 512)
+	}
 
 
 func get_loaded_count() -> int:

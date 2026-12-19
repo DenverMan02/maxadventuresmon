@@ -1,0 +1,59 @@
+extends SceneTree
+
+const PokemonDatabaseScript = preload("res://Scripts/Data/PokemonDatabase.gd")
+
+
+func _initialize() -> void:
+	call_deferred("_run_tests")
+
+
+func _run_tests() -> void:
+	var root := "user://pokemon_graphics_tests"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(root))
+	var file_path := root.path_join("Testmon.json")
+	var initial_data := {
+		"nationaldex": 1,
+		"name": "Testmon",
+		"generation": 1,
+		"growth_rate": "medium_fast",
+		"types": ["Normal"],
+		"base_stats": {
+			"hp": 50,
+			"attack": 50,
+			"defense": 50,
+			"special_attack": 50,
+			"special_defense": 50,
+			"speed": 50
+		},
+		"abilities": {"normal": ["Run Away"], "hidden": []},
+		"evolutions": {"from": null, "to": []},
+		"forms": []
+	}
+	var output := FileAccess.open(file_path, FileAccess.WRITE)
+	assert(output != null)
+	output.store_string(JSON.stringify(initial_data, "  ") + "\n")
+	output.close()
+
+	var database = PokemonDatabaseScript.new()
+	assert(database.reload_data(root))
+	assert(database.get_graphics_settings("Testmon") == {
+		"scale": 4,
+		"shadow": 3,
+		"offset_x": 0,
+		"offset_y": 0
+	})
+
+	var requested_settings := {"scale": 7, "shadow": 1, "offset_x": -18, "offset_y": 26}
+	assert(database.save_graphics_settings("Testmon", requested_settings))
+	assert(database.get_graphics_settings("Testmon") == requested_settings)
+
+	var saved_file := FileAccess.open(file_path, FileAccess.READ)
+	assert(saved_file != null)
+	var parser := JSON.new()
+	assert(parser.parse(saved_file.get_as_text()) == OK)
+	saved_file.close()
+	assert(parser.data["graphics"] == requested_settings)
+
+	database.free()
+	print("All Pokémon graphics data tests passed.")
+	quit()

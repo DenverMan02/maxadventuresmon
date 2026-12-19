@@ -6,6 +6,16 @@ Each record contains basic species information: National Dex number, name, gener
 
 The JSON filename stem is the stable Pokémon ID. IDs are derived from PokeAPI species identifiers in PascalCase (for example, `mr-mime` becomes `MrMime`). Evolution links refer to those file IDs rather than National Dex numbers.
 
+## Graphics settings
+
+Each loaded Pokémon record has a `graphics` object with these settings:
+
+- `scale`: integer sprite multiplier (1–16; default 4).
+- `shadow`: shadow texture number (1, 2, or 3; default 3).
+- `offset_x` and `offset_y`: integer screen-pixel offsets for sprite placement (default 0).
+
+The database supplies these defaults for existing records that omit `graphics`. The in-game Pokémon Editor persists changes to the selected Pokémon's own JSON file, then reloads the database. Alternate forms inherit the base form's graphics settings unless they explicitly define their own `graphics` object.
+
 ## Dexit
 
 `Dexited/` contains the 40 user-confirmed Dexit species. The loader marks every JSON beneath that folder (including nested folders) with `is_dexited: true`; the flag is derived from folder location, not duplicated inside each species record. Dexited Pokémon remain queryable, and the database provides `is_pokemon_banned_from_pool()` for systems that need to exclude them.

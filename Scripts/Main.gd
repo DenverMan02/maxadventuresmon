@@ -43,7 +43,7 @@ const STARTING_LEVEL := 7
 const SAVE_VERSION := 2
 const DEBUG_INPUT_SEQUENCE := [KEY_7, KEY_3, KEY_4, KEY_6]
 
-var _debug_mode_enabled := false
+var debug_enabled := false
 var _debug_sequence_progress := 0
 var _debug_selection_return_page := ""
 var _debug_pokemon_records: Array = []
@@ -54,6 +54,17 @@ var _debug_level_selector: SpinBox
 var _debug_preview_column: VBoxContainer
 var _debug_selection_status: Label
 var _debug_confirm_button: Button
+var _pokemon_editor_records: Array = []
+var _pokemon_editor_selected_id := ""
+var _pokemon_editor_search: LineEdit
+var _pokemon_editor_selector: OptionButton
+var _pokemon_editor_scale_input: SpinBox
+var _pokemon_editor_shadow_selector: OptionButton
+var _pokemon_editor_offset_x_input: SpinBox
+var _pokemon_editor_offset_y_input: SpinBox
+var _pokemon_editor_status: Label
+var _pokemon_editor_preview_stage: Control
+var _pokemon_editor_controls_populating := false
 var _active_screen_title := ""
 
 var _selected_starter := ""
@@ -78,6 +89,7 @@ var _party_selected_section := "Summary"
 
 func _ready() -> void:
 	_apply_interface_theme()
+	_load_debug_flag()
 	_current_starter = _load_saved_starter()
 	if _current_starter.is_empty():
 		_show_starter_selection()
@@ -92,7 +104,7 @@ func _input(event: InputEvent) -> void:
 	if not key_event.pressed or key_event.echo:
 		return
 
-	if not _debug_mode_enabled and _advance_debug_sequence(key_event.keycode):
+	if not debug_enabled and _advance_debug_sequence(key_event.keycode):
 		if _active_screen_title == "Settings":
 			_debug_selection_return_page = "settings"
 		elif _current_starter.is_empty():
@@ -131,7 +143,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _advance_debug_sequence(keycode: int) -> bool:
-	if _debug_mode_enabled:
+	if debug_enabled:
 		return false
 
 	var expected_key := int(DEBUG_INPUT_SEQUENCE[_debug_sequence_progress])
@@ -144,8 +156,24 @@ func _advance_debug_sequence(keycode: int) -> bool:
 		return false
 
 	_debug_sequence_progress = 0
-	_debug_mode_enabled = true
+	debug_enabled = true
+	_save_debug_flag()
 	return true
+
+
+func _load_debug_flag() -> void:
+	var config := ConfigFile.new()
+	if config.load(SAVE_PATH) == OK:
+		debug_enabled = bool(config.get_value("developer", "debug_enabled", false))
+
+
+func _save_debug_flag() -> void:
+	var config := ConfigFile.new()
+	var load_error := config.load(SAVE_PATH)
+	if load_error != OK and load_error != ERR_FILE_NOT_FOUND:
+		return
+	config.set_value("developer", "debug_enabled", debug_enabled)
+	config.save(SAVE_PATH)
 
 
 func _change_party_section(direction: int) -> void:
@@ -404,6 +432,7 @@ func _save_starter(starter_id: String):
 	config.set_value("player", "level", _player_level)
 	config.set_value("player", "experience", _player_experience)
 	config.set_value("player", "moves", _player_moves)
+	config.set_value("developer", "debug_enabled", debug_enabled)
 	return config.save(SAVE_PATH)
 
 
@@ -423,6 +452,14 @@ func _clear_screen() -> void:
 	_debug_preview_column = null
 	_debug_selection_status = null
 	_debug_confirm_button = null
+	_pokemon_editor_search = null
+	_pokemon_editor_selector = null
+	_pokemon_editor_scale_input = null
+	_pokemon_editor_shadow_selector = null
+	_pokemon_editor_offset_x_input = null
+	_pokemon_editor_offset_y_input = null
+	_pokemon_editor_status = null
+	_pokemon_editor_preview_stage = null
 
 
 func _begin_screen(title_text: String, subtitle_text: String = "") -> VBoxContainer:
@@ -1039,6 +1076,14 @@ func _show_main_menu() -> void:
 	)
 	menu.add_child(pokemon_button)
 
+	if debug_enabled:
+		var editor_button := _make_button(
+			"Pokémon Editor",
+			Callable(self, "_show_pokemon_editor"),
+			58.0
+		)
+		menu.add_child(editor_button)
+
 	var settings_button := _make_button(
 		"Settings",
 		Callable(self, "_show_settings_screen"),
@@ -1048,14 +1093,17 @@ func _show_main_menu() -> void:
 
 func _build_trainer_profile(pokemon: Dictionary) -> Control:
 	var pokemon_types: Array = pokemon.get("types", [])
+	var graphics := PokemonDatabase.get_graphics_settings(_current_starter)
 	var pokemon_path := "res://Assets/Pokemon/Normal/%s.png" % _current_starter.to_upper()
 	var pokemon_texture := load(pokemon_path) as Texture2D
-	var pokemon_size := _get_pokemon_sprite_size(pokemon_texture) if pokemon_texture != null else Vector2(344, 344)
+	var pokemon_scale := int(graphics.get("scale", POKEMON_SPRITE_PIXEL_SCALE))
+	var pokemon_size := _get_pokemon_sprite_size(pokemon_texture, pokemon_scale) if pokemon_texture != null else Vector2(344, 344)
 
 	var platform_texture := load(BATTLE_GRASS_PLATFORM) as Texture2D
 	var platform_size := _get_battle_art_size(platform_texture) if platform_texture != null else Vector2(640, 320)
 
-	var shadow_texture := load("res://Assets/Pokemon/Shadows/3.png") as Texture2D
+	var shadow_id := clampi(int(graphics.get("shadow", 3)), 1, 3)
+	var shadow_texture := load("res://Assets/Pokemon/Shadows/%d.png" % shadow_id) as Texture2D
 	var shadow_size := _get_battle_art_size(shadow_texture) if shadow_texture != null else Vector2(350, 70)
 
 	var stage := Control.new()
@@ -1101,10 +1149,7 @@ func _build_trainer_profile(pokemon: Dictionary) -> Control:
 	var sprite := _create_pokemon_sprite(_current_starter, pokemon_size)
 	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sprite.flip_h = true
-	_set_anchored_rect(sprite, Vector2(0.50, 0.78), pokemon_size)
-	# The sprite's bottom edge is aligned to the center of the platform.
-	sprite.offset_top = -pokemon_size.y
-	sprite.offset_bottom = 0.0
+	_position_pokemon_sprite(sprite, Vector2(0.50, 0.78), pokemon_size, graphics)
 	stage.add_child(sprite)
 
 	var profile_strip := PanelContainer.new()
@@ -1480,7 +1525,9 @@ func _add_battlefield_sprite(
 	if pokemon_texture == null:
 		return
 
-	var shadow_texture := load("res://Assets/Pokemon/Shadows/3.png") as Texture2D
+	var graphics := PokemonDatabase.get_graphics_settings(pokemon_id)
+	var shadow_id := clampi(int(graphics.get("shadow", 3)), 1, 3)
+	var shadow_texture := load("res://Assets/Pokemon/Shadows/%d.png" % shadow_id) as Texture2D
 	if shadow_texture != null:
 		var shadow_size := _get_battle_art_size(shadow_texture)
 		var shadow := TextureRect.new()
@@ -1493,13 +1540,12 @@ func _add_battlefield_sprite(
 		_set_anchored_rect(shadow, platform_center, shadow_size)
 		parent.add_child(shadow)
 
-	var sprite_size := _get_pokemon_sprite_size(pokemon_texture)
+	var pokemon_scale := int(graphics.get("scale", POKEMON_SPRITE_PIXEL_SCALE))
+	var sprite_size := _get_pokemon_sprite_size(pokemon_texture, pokemon_scale)
 	var sprite := _create_pokemon_sprite(pokemon_id, sprite_size)
 	sprite.flip_h = faces_right
 	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_set_anchored_rect(sprite, platform_center, sprite_size)
-	sprite.offset_top = -sprite_size.y
-	sprite.offset_bottom = 0.0
+	_position_pokemon_sprite(sprite, platform_center, sprite_size, graphics)
 	parent.add_child(sprite)
 
 func _add_battle_platform(
@@ -2292,6 +2338,315 @@ func _show_bag_screen() -> void:
 	_add_back_button(page)
 
 
+func _show_pokemon_editor() -> void:
+	_pokemon_editor_records = PokemonDatabase.get_all_pokemon(true)
+	if _pokemon_editor_records.is_empty():
+		_show_main_menu()
+		return
+	if _pokemon_editor_selected_id.is_empty():
+		_pokemon_editor_selected_id = _current_starter if not _current_starter.is_empty() else "Bulbasaur"
+	if PokemonDatabase.get_pokemon(_pokemon_editor_selected_id).is_empty():
+		_pokemon_editor_selected_id = "Bulbasaur"
+
+	var page := _begin_screen("Pokémon Editor", "Graphics changes save directly to each Pokémon's data file.")
+	var content := HBoxContainer.new()
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content.add_theme_constant_override("separation", 28)
+	page.add_child(content)
+
+	var controls := VBoxContainer.new()
+	controls.custom_minimum_size.x = 390.0
+	controls.size_flags_horizontal = Control.SIZE_SHRINK_END
+	controls.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	controls.add_theme_constant_override("separation", 12)
+	content.add_child(controls)
+
+	var species_label := Label.new()
+	species_label.text = "Pokémon"
+	species_label.add_theme_font_override("font", FONT_BOLD)
+	species_label.add_theme_font_size_override("font_size", 20)
+	species_label.add_theme_color_override("font_color", COLOR_TEXT)
+	controls.add_child(species_label)
+
+	_pokemon_editor_search = LineEdit.new()
+	_pokemon_editor_search.placeholder_text = "Search name or National Dex number"
+	_pokemon_editor_search.custom_minimum_size.y = 48.0
+	_pokemon_editor_search.add_theme_font_override("font", FONT_TEXT)
+	_pokemon_editor_search.add_theme_font_size_override("font_size", 17)
+	_pokemon_editor_search.text_changed.connect(_on_pokemon_editor_search_changed)
+	controls.add_child(_pokemon_editor_search)
+
+	_pokemon_editor_selector = OptionButton.new()
+	_pokemon_editor_selector.custom_minimum_size.y = 52.0
+	_pokemon_editor_selector.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_pokemon_editor_selector.focus_mode = Control.FOCUS_ALL
+	_pokemon_editor_selector.add_theme_font_override("font", FONT_TEXT)
+	_pokemon_editor_selector.add_theme_font_size_override("font_size", 17)
+	_pokemon_editor_selector.item_selected.connect(_on_pokemon_editor_species_selected)
+	controls.add_child(_pokemon_editor_selector)
+
+	_pokemon_editor_scale_input = _add_pokemon_editor_spinbox(controls, "Sprite scale", 1, 16, 1, 4)
+
+	var shadow_row := HBoxContainer.new()
+	shadow_row.add_theme_constant_override("separation", 12)
+	controls.add_child(shadow_row)
+	var shadow_label := Label.new()
+	shadow_label.text = "Shadow graphic"
+	shadow_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	shadow_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	shadow_label.add_theme_font_override("font", FONT_BOLD)
+	shadow_label.add_theme_font_size_override("font_size", 18)
+	shadow_label.add_theme_color_override("font_color", COLOR_TEXT)
+	shadow_row.add_child(shadow_label)
+
+	_pokemon_editor_shadow_selector = OptionButton.new()
+	_pokemon_editor_shadow_selector.custom_minimum_size = Vector2(140.0, 48.0)
+	_pokemon_editor_shadow_selector.add_theme_font_override("font", FONT_TEXT)
+	_pokemon_editor_shadow_selector.add_theme_font_size_override("font_size", 18)
+	for shadow_id in [1, 2, 3]:
+		_pokemon_editor_shadow_selector.add_item("Shadow %d" % shadow_id)
+		_pokemon_editor_shadow_selector.set_item_metadata(_pokemon_editor_shadow_selector.item_count - 1, shadow_id)
+	_pokemon_editor_shadow_selector.item_selected.connect(_on_pokemon_editor_shadow_changed)
+	shadow_row.add_child(_pokemon_editor_shadow_selector)
+
+	_pokemon_editor_offset_x_input = _add_pokemon_editor_spinbox(controls, "X offset", -512, 512, 1, 0)
+	_pokemon_editor_offset_y_input = _add_pokemon_editor_spinbox(controls, "Y offset", -512, 512, 1, 0)
+
+	var help_text := Label.new()
+	help_text.text = "Offsets are on-screen pixels. Positive X moves right; positive Y moves down."
+	help_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	help_text.add_theme_font_size_override("font_size", 15)
+	help_text.add_theme_color_override("font_color", COLOR_MUTED)
+	controls.add_child(help_text)
+
+	var preview_panel := PanelContainer.new()
+	preview_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	preview_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	preview_panel.add_theme_stylebox_override(
+		"panel",
+		_make_panel_style(Color(0.075, 0.095, 0.135, 1.0), Color(0.27, 0.37, 0.40, 1.0), 1)
+	)
+	content.add_child(preview_panel)
+
+	_pokemon_editor_preview_stage = Control.new()
+	_pokemon_editor_preview_stage.custom_minimum_size = Vector2(680.0, 520.0)
+	_pokemon_editor_preview_stage.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_pokemon_editor_preview_stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_pokemon_editor_preview_stage.clip_contents = true
+	preview_panel.add_child(_pokemon_editor_preview_stage)
+
+	var footer := HBoxContainer.new()
+	footer.add_theme_constant_override("separation", 14)
+	page.add_child(footer)
+	_pokemon_editor_status = Label.new()
+	_pokemon_editor_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_pokemon_editor_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_pokemon_editor_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_pokemon_editor_status.add_theme_font_size_override("font_size", 15)
+	_pokemon_editor_status.add_theme_color_override("font_color", COLOR_MUTED)
+	footer.add_child(_pokemon_editor_status)
+	var back_button := _make_button("Back", Callable(self, "_show_main_menu"), 50.0)
+	back_button.custom_minimum_size.x = 150.0
+	footer.add_child(back_button)
+
+	_refresh_pokemon_editor_options()
+	_load_pokemon_editor_values()
+
+
+func _add_pokemon_editor_spinbox(
+	parent: VBoxContainer,
+	label_text: String,
+	minimum: int,
+	maximum: int,
+	step: int,
+	default_value: int
+) -> SpinBox:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	parent.add_child(row)
+	var label := Label.new()
+	label.text = label_text
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.add_theme_font_override("font", FONT_BOLD)
+	label.add_theme_font_size_override("font_size", 18)
+	label.add_theme_color_override("font_color", COLOR_TEXT)
+	row.add_child(label)
+	var spin_box := SpinBox.new()
+	spin_box.min_value = minimum
+	spin_box.max_value = maximum
+	spin_box.step = step
+	spin_box.value = default_value
+	spin_box.custom_minimum_size = Vector2(140.0, 48.0)
+	spin_box.add_theme_font_override("font", FONT_TEXT)
+	spin_box.add_theme_font_size_override("font_size", 18)
+	spin_box.value_changed.connect(_on_pokemon_editor_number_changed)
+	row.add_child(spin_box)
+	return spin_box
+
+
+func _on_pokemon_editor_search_changed(_search_text: String) -> void:
+	_refresh_pokemon_editor_options()
+
+
+func _refresh_pokemon_editor_options() -> void:
+	if not is_instance_valid(_pokemon_editor_selector):
+		return
+	var previous_selection := _pokemon_editor_selected_id
+	var query := ""
+	if is_instance_valid(_pokemon_editor_search):
+		query = _pokemon_editor_search.text.strip_edges().to_lower()
+	_pokemon_editor_selector.clear()
+	var selected_index := -1
+	for pokemon_value in _pokemon_editor_records:
+		if typeof(pokemon_value) != TYPE_DICTIONARY:
+			continue
+		var pokemon: Dictionary = pokemon_value
+		var pokemon_id := str(pokemon.get("id", ""))
+		var pokemon_name := str(pokemon.get("name", pokemon_id))
+		var dex_text := str(pokemon.get("nationaldex", ""))
+		if pokemon_id.is_empty():
+			continue
+		if not query.is_empty() and not pokemon_name.to_lower().contains(query) and not dex_text.contains(query) and not pokemon_id.to_lower().contains(query):
+			continue
+		_pokemon_editor_selector.add_item("%04d  %s" % [int(pokemon.get("nationaldex", 0)), pokemon_name])
+		var option_index := _pokemon_editor_selector.item_count - 1
+		_pokemon_editor_selector.set_item_metadata(option_index, pokemon_id)
+		if pokemon_id == previous_selection:
+			selected_index = option_index
+	if _pokemon_editor_selector.item_count == 0:
+		_pokemon_editor_selector.add_item("No Pokémon found")
+		_pokemon_editor_selector.disabled = true
+		_pokemon_editor_selected_id = ""
+		return
+	_pokemon_editor_selector.disabled = false
+	if selected_index < 0:
+		selected_index = 0
+		_pokemon_editor_selected_id = str(_pokemon_editor_selector.get_item_metadata(0))
+	_pokemon_editor_selector.select(selected_index)
+	if previous_selection != _pokemon_editor_selected_id:
+		_load_pokemon_editor_values()
+
+
+func _on_pokemon_editor_species_selected(index: int) -> void:
+	_pokemon_editor_selected_id = str(_pokemon_editor_selector.get_item_metadata(index))
+	_load_pokemon_editor_values()
+
+
+func _load_pokemon_editor_values() -> void:
+	if not is_instance_valid(_pokemon_editor_scale_input) or not is_instance_valid(_pokemon_editor_shadow_selector) or not is_instance_valid(_pokemon_editor_offset_x_input) or not is_instance_valid(_pokemon_editor_offset_y_input):
+		return
+	var pokemon: Dictionary = PokemonDatabase.get_pokemon(_pokemon_editor_selected_id)
+	if pokemon.is_empty():
+		return
+	var graphics := PokemonDatabase.get_graphics_settings(_pokemon_editor_selected_id)
+	_pokemon_editor_controls_populating = true
+	_pokemon_editor_scale_input.value = int(graphics.get("scale", 4))
+	_pokemon_editor_offset_x_input.value = int(graphics.get("offset_x", 0))
+	_pokemon_editor_offset_y_input.value = int(graphics.get("offset_y", 0))
+	var wanted_shadow := int(graphics.get("shadow", 3))
+	for i in range(_pokemon_editor_shadow_selector.item_count):
+		if int(_pokemon_editor_shadow_selector.get_item_metadata(i)) == wanted_shadow:
+			_pokemon_editor_shadow_selector.select(i)
+			break
+	_pokemon_editor_controls_populating = false
+	_update_pokemon_editor_preview()
+	_update_pokemon_editor_status("Editing %s · %s" % [str(pokemon.get("name", _pokemon_editor_selected_id)), PokemonDatabase.get_data_path(_pokemon_editor_selected_id)])
+
+
+func _on_pokemon_editor_number_changed(_value: float) -> void:
+	_save_pokemon_editor_graphics()
+
+
+func _on_pokemon_editor_shadow_changed(_index: int) -> void:
+	_save_pokemon_editor_graphics()
+
+
+func _save_pokemon_editor_graphics() -> void:
+	if _pokemon_editor_controls_populating or _pokemon_editor_selected_id.is_empty() or not is_instance_valid(_pokemon_editor_scale_input) or not is_instance_valid(_pokemon_editor_shadow_selector) or not is_instance_valid(_pokemon_editor_offset_x_input) or not is_instance_valid(_pokemon_editor_offset_y_input):
+		return
+	var settings := {
+		"scale": int(round(_pokemon_editor_scale_input.value)),
+		"shadow": int(_pokemon_editor_shadow_selector.get_selected_metadata()),
+		"offset_x": int(round(_pokemon_editor_offset_x_input.value)),
+		"offset_y": int(round(_pokemon_editor_offset_y_input.value))
+	}
+	if PokemonDatabase.save_graphics_settings(_pokemon_editor_selected_id, settings):
+		_update_pokemon_editor_status("Saved · %s" % PokemonDatabase.get_data_path(_pokemon_editor_selected_id))
+	else:
+		_update_pokemon_editor_status(PokemonDatabase.get_last_save_error(), true)
+	_update_pokemon_editor_preview()
+
+
+func _update_pokemon_editor_status(message: String, is_error: bool = false) -> void:
+	if not is_instance_valid(_pokemon_editor_status):
+		return
+	_pokemon_editor_status.text = message
+	_pokemon_editor_status.add_theme_color_override("font_color", Color(0.95, 0.48, 0.42, 1.0) if is_error else COLOR_MUTED)
+
+
+func _update_pokemon_editor_preview() -> void:
+	if not is_instance_valid(_pokemon_editor_preview_stage):
+		return
+	for child in _pokemon_editor_preview_stage.get_children():
+		child.queue_free()
+	var background := TextureRect.new()
+	background.texture = load(BATTLE_GRASS_BACKGROUND)
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	background.stretch_mode = TextureRect.STRETCH_SCALE
+	background.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_pokemon_editor_preview_stage.add_child(background)
+
+	var pokemon: Dictionary = PokemonDatabase.get_pokemon(_pokemon_editor_selected_id)
+	if pokemon.is_empty():
+		return
+	var graphics := PokemonDatabase.get_graphics_settings(_pokemon_editor_selected_id)
+	var platform_center := Vector2(0.50, 0.78)
+	var platform_texture := load(BATTLE_GRASS_PLATFORM) as Texture2D
+	if platform_texture != null:
+		var platform := TextureRect.new()
+		platform.texture = platform_texture
+		platform.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		platform.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		platform.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		platform.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_set_anchored_rect(platform, platform_center, _get_battle_art_size(platform_texture))
+		_pokemon_editor_preview_stage.add_child(platform)
+
+	var shadow_id := clampi(int(graphics.get("shadow", 3)), 1, 3)
+	var shadow_texture := load("res://Assets/Pokemon/Shadows/%d.png" % shadow_id) as Texture2D
+	if shadow_texture != null:
+		var shadow := TextureRect.new()
+		shadow.texture = shadow_texture
+		shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		shadow.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		shadow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		shadow.modulate = Color(1.0, 1.0, 1.0, 0.62)
+		shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_set_anchored_rect(shadow, platform_center, _get_battle_art_size(shadow_texture))
+		_pokemon_editor_preview_stage.add_child(shadow)
+
+	var pokemon_path := "res://Assets/Pokemon/Normal/%s.png" % _pokemon_editor_selected_id.to_upper()
+	var pokemon_texture := load(pokemon_path) as Texture2D
+	if pokemon_texture == null:
+		var missing_label := Label.new()
+		missing_label.text = "No sprite found for %s" % str(pokemon.get("name", _pokemon_editor_selected_id))
+		missing_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+		missing_label.add_theme_color_override("font_color", COLOR_TEXT)
+		_pokemon_editor_preview_stage.add_child(missing_label)
+		return
+	var sprite_scale := int(graphics.get("scale", 4))
+	var sprite_size := _get_pokemon_sprite_size(pokemon_texture, sprite_scale)
+	var sprite := _create_pokemon_sprite(_pokemon_editor_selected_id, sprite_size)
+	sprite.flip_h = true
+	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_position_pokemon_sprite(sprite, platform_center, sprite_size, graphics)
+	_pokemon_editor_preview_stage.add_child(sprite)
+
+
 func _show_settings_screen() -> void:
 	var page := _begin_screen("Settings")
 
@@ -2471,7 +2826,7 @@ func _confirm_delete_save() -> void:
 
 
 func _change_starter() -> void:
-	if _debug_mode_enabled:
+	if debug_enabled:
 		_debug_selection_return_page = "settings"
 		_debug_selected_pokemon = _current_starter
 		_show_debug_starter_selection()
@@ -2551,8 +2906,26 @@ func _get_battle_art_size(battle_art_texture: Texture2D) -> Vector2:
 	return _get_scaled_texture_size(battle_art_texture, BATTLE_ART_PIXEL_SCALE)
 
 
-func _get_pokemon_sprite_size(pokemon_texture: Texture2D) -> Vector2:
-	return _get_scaled_texture_size(pokemon_texture, POKEMON_SPRITE_PIXEL_SCALE)
+func _get_pokemon_sprite_size(
+	pokemon_texture: Texture2D,
+	pixel_scale: int = POKEMON_SPRITE_PIXEL_SCALE
+) -> Vector2:
+	return _get_scaled_texture_size(pokemon_texture, clampi(pixel_scale, 1, 16))
+
+
+func _position_pokemon_sprite(
+	sprite: TextureRect,
+	platform_center: Vector2,
+	sprite_size: Vector2,
+	graphics: Dictionary
+) -> void:
+	_set_anchored_rect(sprite, platform_center, sprite_size)
+	var offset_x := int(graphics.get("offset_x", 0))
+	var offset_y := int(graphics.get("offset_y", 0))
+	sprite.offset_left += offset_x
+	sprite.offset_right += offset_x
+	sprite.offset_top = -sprite_size.y + offset_y
+	sprite.offset_bottom = offset_y
 
 
 func _create_pokemon_sprite(pokemon_id: String, target_size: Vector2) -> TextureRect:
