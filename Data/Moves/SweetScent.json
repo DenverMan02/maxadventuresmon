@@ -7,6 +7,6 @@
   "pp": 20,
   "priority": 0,
   "target_stat": "evasion",
-  "target_stage_change": -1,
+  "target_stage_change": -2,
   "target": "opponent"
 }
