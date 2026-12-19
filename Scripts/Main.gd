@@ -2113,6 +2113,15 @@ func _build_party_stats(parent: VBoxContainer, pokemon: Dictionary) -> void:
 			entry[2]
 		)
 
+	# Friendship is displayed as a placeholder until its system is implemented.
+	var friendship_grid := GridContainer.new()
+	friendship_grid.columns = 1
+	friendship_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	friendship_grid.add_theme_constant_override("h_separation", 12)
+	friendship_grid.add_theme_constant_override("v_separation", 12)
+	parent.add_child(friendship_grid)
+	_add_party_stat(friendship_grid, "Friendship", 0, 1, Color8(147, 153, 198), "—")
+
 
 func _build_party_moves(parent: VBoxContainer) -> void:
 	var moves_heading := HBoxContainer.new()
@@ -2229,11 +2238,12 @@ func _add_party_ability_group(parent: GridContainer, heading_text: String, abili
 
 
 func _add_party_stat(
-	parent: GridContainer,
+	parent: Container,
 	label_text: String,
 	value: int,
 	maximum: int,
-	bar_color: Color = COLOR_ACCENT
+	bar_color: Color = COLOR_ACCENT,
+	value_text: String = ""
 ) -> void:
 	var card := PanelContainer.new()
 	card.custom_minimum_size = Vector2(0, 86)
@@ -2265,7 +2275,7 @@ func _add_party_stat(
 	heading.add_child(name_label)
 
 	var value_label := Label.new()
-	value_label.text = str(value)
+	value_label.text = value_text if not value_text.is_empty() else str(value)
 	value_label.add_theme_font_override("font", FONT_PIXEL_BOLD)
 	value_label.add_theme_font_size_override("font_size", 17)
 	value_label.add_theme_color_override("font_color", COLOR_TEXT)
