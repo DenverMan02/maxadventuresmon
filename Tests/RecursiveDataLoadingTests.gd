@@ -168,7 +168,7 @@ func _run_tests() -> void:
 	assert(int(MoveDatabase.get_move("NumericCritMove").get("crit_ratio", -1)) == 1)
 	assert(int(MoveDatabase.get_move("NumericStageMove").get("target_stage_change", 0)) == 2)
 	assert(int(MoveDatabase.get_move("Struggle").get("pp", -1)) == 0)
-	assert(not bool(MoveDatabase.get_move("NumericStageMove").get("is_implemented", false)))
+	assert(bool(MoveDatabase.get_move("NumericStageMove").get("is_implemented", false)))
 
 	var move_pool := MoveDatabase.get_all_moves()
 	var debug_move_in_default_pool := false
