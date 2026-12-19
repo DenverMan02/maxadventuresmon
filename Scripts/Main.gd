@@ -1328,7 +1328,7 @@ func _show_expedition_screen() -> void:
 
 
 func _show_party_screen(section: String = "Summary") -> void:
-	var valid_sections := ["Summary", "Stats", "Moves", "Abilities", "Other"]
+	var valid_sections: Array[String] = ["Summary", "Stats", "Moves", "Abilities", "Other"]
 	var selected_section := section if valid_sections.has(section) else "Summary"
 	var page := _begin_screen("Pokémon")
 
@@ -1804,8 +1804,10 @@ func _build_party_abilities(parent: VBoxContainer, pokemon: Dictionary) -> void:
 	ability_grid.add_theme_constant_override("h_separation", 12)
 	parent.add_child(ability_grid)
 
-	_add_party_ability_group(ability_grid, "Normal abilities", abilities.get("normal", []))
-	_add_party_ability_group(ability_grid, "Hidden ability", abilities.get("hidden", []))
+	var normal_abilities: Array = abilities.get("normal", [])
+	var hidden_abilities: Array = abilities.get("hidden", [])
+	_add_party_ability_group(ability_grid, "Normal abilities", normal_abilities)
+	_add_party_ability_group(ability_grid, "Hidden ability", hidden_abilities)
 
 
 func _add_party_ability_group(parent: GridContainer, heading_text: String, ability_values: Array) -> void:
@@ -1956,8 +1958,6 @@ func _add_party_move(parent: GridContainer, move: Dictionary) -> void:
 	meta_label.add_theme_color_override("font_color", COLOR_MUTED)
 	details.add_child(meta_label)
 
-
-func _show_bag_screen() -> void:
 
 func _show_bag_screen() -> void:
 	var page := _begin_screen("Bag")
