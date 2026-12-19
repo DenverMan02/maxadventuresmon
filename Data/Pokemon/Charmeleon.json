@@ -32,10 +32,10 @@
   "forms": [],
   "generation": 1.0,
   "graphics": {
-    "offset_x": 0,
-    "offset_y": 0,
+    "offset_x": -60,
+    "offset_y": 44,
     "scale": 4,
-    "shadow": 3
+    "shadow": 2
   },
   "growth_rate": "medium_slow",
   "height_m": 1.1,

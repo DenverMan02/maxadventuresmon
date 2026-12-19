@@ -32,8 +32,8 @@
   "forms": [],
   "generation": 1.0,
   "graphics": {
-    "offset_x": 0,
-    "offset_y": 0,
+    "offset_x": -4,
+    "offset_y": 34,
     "scale": 4,
     "shadow": 3
   },

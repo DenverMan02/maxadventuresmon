@@ -26,8 +26,8 @@
   "forms": [],
   "generation": 1.0,
   "graphics": {
-    "offset_x": 0,
-    "offset_y": 0,
+    "offset_x": -16,
+    "offset_y": 16,
     "scale": 4,
     "shadow": 3
   },
