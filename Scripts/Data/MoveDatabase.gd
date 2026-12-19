@@ -11,24 +11,17 @@ func _ready() -> void:
 	reload_data()
 
 
-func reload_data() -> bool:
+func reload_data(data_directory: String = DATA_DIRECTORY) -> bool:
 	_moves_by_id.clear()
 	_load_errors.clear()
 
-	var directory := DirAccess.open(DATA_DIRECTORY)
-	if directory == null:
-		_record_error("Could not open move data directory: %s" % DATA_DIRECTORY)
-		return false
+	var json_files: Array[Dictionary] = []
+	_collect_json_files(data_directory, false, json_files)
 
-	var file_names := directory.get_files()
-	file_names.sort()
-
-	for file_name in file_names:
-		if not file_name.to_lower().ends_with(".json"):
-			continue
-
-		var move_id := file_name.get_basename()
-		var file_path := DATA_DIRECTORY.path_join(file_name)
+	for file_entry in json_files:
+		var file_path := str(file_entry["path"])
+		var move_id := file_path.get_file().get_basename()
+		var lowercase_id := move_id.to_lower()
 		var file := FileAccess.open(file_path, FileAccess.READ)
 		if file == null:
 			_record_error("Could not open %s (error %s)." % [file_path, FileAccess.get_open_error()])
@@ -47,14 +40,51 @@ func reload_data() -> bool:
 			_record_error("%s must contain a JSON object." % file_path)
 			continue
 
+		if _moves_by_id.has(lowercase_id):
+			_record_error("Duplicate move data ID: %s (%s)." % [move_id, file_path])
+			continue
+
 		var move_data: Dictionary = parser.data
 		if not _validate_move(move_id, move_data):
 			continue
 
 		move_data["id"] = move_id
-		_moves_by_id[move_id.to_lower()] = move_data
+		move_data["is_implemented"] = not bool(file_entry["is_unimplemented"])
+		_moves_by_id[lowercase_id] = move_data
 
 	return _load_errors.is_empty()
+
+func _collect_json_files(
+	directory_path: String,
+	inside_unimplemented_folder: bool,
+	output: Array[Dictionary]
+) -> void:
+	var directory := DirAccess.open(directory_path)
+	if directory == null:
+		_record_error("Could not open move data directory: %s" % directory_path)
+		return
+
+	var file_names := directory.get_files()
+	file_names.sort()
+	for file_name in file_names:
+		if file_name.to_lower().ends_with(".json"):
+			output.append({
+				"path": directory_path.path_join(file_name),
+				"is_unimplemented": inside_unimplemented_folder
+			})
+
+	var directory_names := directory.get_directories()
+	directory_names.sort()
+	for directory_name in directory_names:
+		var child_is_unimplemented := (
+			inside_unimplemented_folder
+			or directory_name.to_lower() == "unimplemented"
+		)
+		_collect_json_files(
+			directory_path.path_join(directory_name),
+			child_is_unimplemented,
+			output
+		)
 
 
 func get_move(identifier: String) -> Dictionary:
