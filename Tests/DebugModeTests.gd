@@ -11,6 +11,22 @@ func _run_tests() -> void:
 	var main_screen = MainScreen.new()
 	assert(not main_screen._debug_mode_enabled)
 
+	var pokemon_records: Array = PokemonDatabase.get_all_pokemon(true)
+	assert(pokemon_records.size() == 1025)
+	var dexited_pokemon: Dictionary = PokemonDatabase.get_pokemon("Koraidon")
+	assert(bool(dexited_pokemon.get("is_dexited", false)))
+	assert(not dexited_pokemon.has("starting_moves"))
+	assert(not dexited_pokemon.has("level_up_moves"))
+
+	var mr_mime: Dictionary = PokemonDatabase.get_pokemon("MrMime")
+	assert(str(mr_mime.get("name", "")) == "Mr. Mime")
+	main_screen._reset_player_progress_at_level("MrMime", 42)
+	assert(main_screen._player_level == 42)
+	assert(main_screen._player_experience == ExperienceManager.get_total_experience(
+		str(mr_mime.get("growth_rate", "")), 42
+	))
+	assert(main_screen._player_moves.is_empty())
+
 	assert(not main_screen._advance_debug_sequence(KEY_7))
 	assert(not main_screen._advance_debug_sequence(KEY_3))
 	assert(not main_screen._advance_debug_sequence(KEY_5))
