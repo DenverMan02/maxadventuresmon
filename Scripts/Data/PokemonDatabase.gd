@@ -18,6 +18,7 @@ var _pokemon_by_id: Dictionary = {}
 var _pokemon_file_path_by_id: Dictionary = {}
 var _loaded_data_directory := DATA_DIRECTORY
 var _last_save_error := ""
+var _reload_generation := 0
 var _pokemon_key_by_lowercase: Dictionary = {}
 var _pokemon_id_by_dex: Dictionary = {}
 var _load_errors: Array[String] = []
@@ -28,6 +29,7 @@ func _ready() -> void:
 
 
 func reload_data(data_directory: String = DATA_DIRECTORY) -> bool:
+	_reload_generation += 1
 	_loaded_data_directory = data_directory
 	_pokemon_by_id.clear()
 	_pokemon_file_path_by_id.clear()
@@ -180,7 +182,8 @@ func save_graphics_settings(identifier: String, settings: Dictionary) -> bool:
 		return false
 
 	var pokemon_data: Dictionary = parser.data
-	pokemon_data["graphics"] = _normalize_graphics_settings(settings)
+	var normalized_settings := _normalize_graphics_settings(settings)
+	pokemon_data["graphics"] = normalized_settings
 	var write_file := FileAccess.open(file_path, FileAccess.WRITE)
 	if write_file == null:
 		_last_save_error = "Could not write %s (error %s). Run the project from its writable source folder." % [file_path, FileAccess.get_open_error()]
@@ -189,9 +192,9 @@ func save_graphics_settings(identifier: String, settings: Dictionary) -> bool:
 	write_file.flush()
 	write_file.close()
 
-	if not reload_data(_loaded_data_directory):
-		_last_save_error = "The file was written, but Pokémon data reload reported errors."
-		return false
+	# Only this Pokémon's graphics data changed. Keep the loaded database intact;
+	# reloading every species on each editor adjustment causes avoidable stutter.
+	_pokemon_by_id[pokemon_id]["graphics"] = normalized_settings
 	return true
 
 

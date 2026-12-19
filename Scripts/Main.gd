@@ -64,6 +64,11 @@ var _pokemon_editor_offset_x_input: SpinBox
 var _pokemon_editor_offset_y_input: SpinBox
 var _pokemon_editor_status: Label
 var _pokemon_editor_preview_stage: Control
+var _pokemon_editor_preview_sprite: TextureRect
+var _pokemon_editor_preview_shadow: TextureRect
+var _pokemon_editor_preview_missing_label: Label
+var _pokemon_editor_preview_species_id := ""
+var _pokemon_editor_preview_shadow_id := 0
 var _pokemon_editor_controls_populating := false
 var _pokemon_editor_migration_message := ""
 var _pokemon_editor_migration_failed := false
@@ -462,6 +467,11 @@ func _clear_screen() -> void:
 	_pokemon_editor_offset_y_input = null
 	_pokemon_editor_status = null
 	_pokemon_editor_preview_stage = null
+	_pokemon_editor_preview_sprite = null
+	_pokemon_editor_preview_shadow = null
+	_pokemon_editor_preview_missing_label = null
+	_pokemon_editor_preview_species_id = ""
+	_pokemon_editor_preview_shadow_id = 0
 
 
 func _begin_screen(title_text: String, subtitle_text: String = "") -> VBoxContainer:
@@ -2588,11 +2598,11 @@ func _save_pokemon_editor_graphics() -> void:
 		"offset_x": int(round(_pokemon_editor_offset_x_input.value)),
 		"offset_y": int(round(_pokemon_editor_offset_y_input.value))
 	}
+	_update_pokemon_editor_preview()
 	if PokemonDatabase.save_graphics_settings(_pokemon_editor_selected_id, settings):
 		_update_pokemon_editor_status("Saved · %s" % PokemonDatabase.get_data_path(_pokemon_editor_selected_id))
 	else:
 		_update_pokemon_editor_status(PokemonDatabase.get_last_save_error(), true)
-	_update_pokemon_editor_preview()
 
 
 func _update_pokemon_editor_status(message: String, is_error: bool = false) -> void:
@@ -2605,62 +2615,88 @@ func _update_pokemon_editor_status(message: String, is_error: bool = false) -> v
 func _update_pokemon_editor_preview() -> void:
 	if not is_instance_valid(_pokemon_editor_preview_stage):
 		return
-	for child in _pokemon_editor_preview_stage.get_children():
-		child.queue_free()
-	var background := TextureRect.new()
-	background.texture = load(BATTLE_GRASS_BACKGROUND)
-	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	background.stretch_mode = TextureRect.STRETCH_SCALE
-	background.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_pokemon_editor_preview_stage.add_child(background)
 
 	var pokemon: Dictionary = PokemonDatabase.get_pokemon(_pokemon_editor_selected_id)
 	if pokemon.is_empty():
 		return
 	var graphics := PokemonDatabase.get_graphics_settings(_pokemon_editor_selected_id)
 	var platform_center := Vector2(0.50, 0.78)
-	var platform_texture := load(BATTLE_GRASS_PLATFORM) as Texture2D
-	if platform_texture != null:
-		var platform := TextureRect.new()
-		platform.texture = platform_texture
-		platform.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		platform.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		platform.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		platform.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_set_anchored_rect(platform, platform_center, _get_battle_art_size(platform_texture))
-		_pokemon_editor_preview_stage.add_child(platform)
 
+	# Build the preview scene only once. Controls and their texture resources are
+	# reused for every subsequent slider/SpinBox change.
+	if not is_instance_valid(_pokemon_editor_preview_sprite):
+		var background := TextureRect.new()
+		background.texture = load(BATTLE_GRASS_BACKGROUND)
+		background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		background.stretch_mode = TextureRect.STRETCH_SCALE
+		background.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_pokemon_editor_preview_stage.add_child(background)
+
+		var platform_texture := load(BATTLE_GRASS_PLATFORM) as Texture2D
+		if platform_texture != null:
+			var platform := TextureRect.new()
+			platform.texture = platform_texture
+			platform.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			platform.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			platform.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			platform.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_set_anchored_rect(platform, platform_center, _get_battle_art_size(platform_texture))
+			_pokemon_editor_preview_stage.add_child(platform)
+
+		_pokemon_editor_preview_shadow = TextureRect.new()
+		_pokemon_editor_preview_shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_pokemon_editor_preview_shadow.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_pokemon_editor_preview_shadow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_pokemon_editor_preview_shadow.modulate = Color(1.0, 1.0, 1.0, 0.62)
+		_pokemon_editor_preview_shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_pokemon_editor_preview_stage.add_child(_pokemon_editor_preview_shadow)
+
+		_pokemon_editor_preview_sprite = TextureRect.new()
+		_pokemon_editor_preview_sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_pokemon_editor_preview_sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_pokemon_editor_preview_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_pokemon_editor_preview_sprite.flip_h = true
+		_pokemon_editor_preview_sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_pokemon_editor_preview_stage.add_child(_pokemon_editor_preview_sprite)
+
+		_pokemon_editor_preview_missing_label = Label.new()
+		_pokemon_editor_preview_missing_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+		_pokemon_editor_preview_missing_label.add_theme_color_override("font_color", COLOR_TEXT)
+		_pokemon_editor_preview_stage.add_child(_pokemon_editor_preview_missing_label)
+
+	# Loading the selected species' sprite happens only when the species changes.
+	if _pokemon_editor_preview_species_id != _pokemon_editor_selected_id:
+		var pokemon_path := "res://Assets/Pokemon/Normal/%s.png" % _pokemon_editor_selected_id.to_upper()
+		_pokemon_editor_preview_sprite.texture = load(pokemon_path) as Texture2D
+		_pokemon_editor_preview_species_id = _pokemon_editor_selected_id
+
+	var sprite_texture := _pokemon_editor_preview_sprite.texture
+	_pokemon_editor_preview_sprite.visible = sprite_texture != null
+	_pokemon_editor_preview_missing_label.visible = sprite_texture == null
+	if sprite_texture == null:
+		_pokemon_editor_preview_missing_label.text = "No sprite found for %s" % str(pokemon.get("name", _pokemon_editor_selected_id))
+	else:
+		var sprite_scale := int(graphics.get("scale", 4))
+		var sprite_size := _get_pokemon_sprite_size(sprite_texture, sprite_scale)
+		_pokemon_editor_preview_sprite.custom_minimum_size = sprite_size
+		_position_pokemon_sprite(_pokemon_editor_preview_sprite, platform_center, sprite_size, graphics)
+
+	# The same shadow TextureRect is reused; only swap the texture when needed.
 	var shadow_id := clampi(int(graphics.get("shadow", 3)), 1, 3)
-	var shadow_texture := load("res://Assets/Pokemon/Shadows/%d.png" % shadow_id) as Texture2D
+	if _pokemon_editor_preview_shadow_id != shadow_id:
+		var shadow_path := "res://Assets/Pokemon/Shadows/%d.png" % shadow_id
+		_pokemon_editor_preview_shadow.texture = load(shadow_path) as Texture2D
+		_pokemon_editor_preview_shadow_id = shadow_id
+	var shadow_texture := _pokemon_editor_preview_shadow.texture
+	_pokemon_editor_preview_shadow.visible = shadow_texture != null
 	if shadow_texture != null:
-		var shadow := TextureRect.new()
-		shadow.texture = shadow_texture
-		shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		shadow.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		shadow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		shadow.modulate = Color(1.0, 1.0, 1.0, 0.62)
-		shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_set_anchored_rect(shadow, platform_center, _get_battle_art_size(shadow_texture))
-		_pokemon_editor_preview_stage.add_child(shadow)
-
-	var pokemon_path := "res://Assets/Pokemon/Normal/%s.png" % _pokemon_editor_selected_id.to_upper()
-	var pokemon_texture := load(pokemon_path) as Texture2D
-	if pokemon_texture == null:
-		var missing_label := Label.new()
-		missing_label.text = "No sprite found for %s" % str(pokemon.get("name", _pokemon_editor_selected_id))
-		missing_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-		missing_label.add_theme_color_override("font_color", COLOR_TEXT)
-		_pokemon_editor_preview_stage.add_child(missing_label)
-		return
-	var sprite_scale := int(graphics.get("scale", 4))
-	var sprite_size := _get_pokemon_sprite_size(pokemon_texture, sprite_scale)
-	var sprite := _create_pokemon_sprite(_pokemon_editor_selected_id, sprite_size)
-	sprite.flip_h = true
-	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_position_pokemon_sprite(sprite, platform_center, sprite_size, graphics)
-	_pokemon_editor_preview_stage.add_child(sprite)
+		_set_anchored_rect(
+			_pokemon_editor_preview_shadow,
+			platform_center,
+			_get_battle_art_size(shadow_texture)
+		)
 
 
 func _show_settings_screen() -> void:
