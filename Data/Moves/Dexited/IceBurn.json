@@ -1,0 +1,9 @@
+{
+  "name": "Ice Burn",
+  "type": "Ice",
+  "category": "special",
+  "power": 140,
+  "accuracy": 90,
+  "pp": 5,
+  "priority": 0
+}

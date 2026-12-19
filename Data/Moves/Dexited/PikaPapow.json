@@ -1,0 +1,9 @@
+{
+  "name": "Pika Papow",
+  "type": "Electric",
+  "category": "special",
+  "power": null,
+  "accuracy": 101,
+  "pp": 20,
+  "priority": 0
+}

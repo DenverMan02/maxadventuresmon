@@ -125,6 +125,14 @@ static func perform_move(attacker: Dictionary, defender: Dictionary, move_id: St
 	if slot_index < 0:
 		return {"message": "%s doesn't know %s." % [attacker.get("name", "Pokémon"), move.get("name", move_id)], "damage": 0}
 
+	if bool(move.get("is_dexited", false)):
+		return {
+			"message": "%s cannot be used and should be forgotten. Choose a different move."
+			% str(move.get("name", move_id)),
+			"damage": 0,
+			"dexited": true
+		}
+
 	if not bool(move.get("is_implemented", true)):
 		return {
 			"message": "%s tried to use %s, but its effect has not been implemented yet."

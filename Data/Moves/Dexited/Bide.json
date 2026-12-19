@@ -1,0 +1,9 @@
+{
+  "name": "Bide",
+  "type": "Normal",
+  "category": "physical",
+  "power": null,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 1
+}

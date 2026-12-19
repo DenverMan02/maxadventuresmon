@@ -1,0 +1,9 @@
+{
+  "name": "Grass Whistle",
+  "type": "Grass",
+  "category": "status",
+  "power": 0,
+  "accuracy": 55,
+  "pp": 15,
+  "priority": 0
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Sheer Cold",
+  "type": "Ice",
+  "category": "special",
+  "power": null,
+  "accuracy": 30,
+  "pp": 5,
+  "priority": 0
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Dragon Ascent",
+  "type": "Flying",
+  "category": "physical",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0
+}

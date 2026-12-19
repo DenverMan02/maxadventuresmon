@@ -1,0 +1,9 @@
+{
+  "name": "Blue Flare",
+  "type": "Fire",
+  "category": "special",
+  "power": 130,
+  "accuracy": 85,
+  "pp": 5,
+  "priority": 0
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Rolling Kick",
+  "type": "Fighting",
+  "category": "physical",
+  "power": 60,
+  "accuracy": 85,
+  "pp": 15,
+  "priority": 0
+}

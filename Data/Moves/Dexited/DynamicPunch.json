@@ -1,0 +1,9 @@
+{
+  "name": "Dynamic Punch",
+  "type": "Fighting",
+  "category": "physical",
+  "power": 100,
+  "accuracy": 50,
+  "pp": 5,
+  "priority": 0
+}

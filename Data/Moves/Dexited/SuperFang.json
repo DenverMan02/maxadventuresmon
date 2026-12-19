@@ -1,0 +1,9 @@
+{
+  "name": "Super Fang",
+  "type": "Normal",
+  "category": "physical",
+  "power": null,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": 0
+}

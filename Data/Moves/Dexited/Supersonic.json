@@ -1,0 +1,9 @@
+{
+  "name": "Supersonic",
+  "type": "Normal",
+  "category": "status",
+  "power": 0,
+  "accuracy": 55,
+  "pp": 20,
+  "priority": 0
+}

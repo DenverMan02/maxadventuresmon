@@ -1,0 +1,9 @@
+{
+  "name": "Veevee Volley",
+  "type": "Normal",
+  "category": "physical",
+  "power": null,
+  "accuracy": 101,
+  "pp": 20,
+  "priority": 0
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Parting Shot",
+  "type": "Dark",
+  "category": "status",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+}

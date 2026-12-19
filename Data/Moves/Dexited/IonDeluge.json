@@ -1,0 +1,9 @@
+{
+  "name": "Ion Deluge",
+  "type": "Electric",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 25,
+  "priority": 1
+}

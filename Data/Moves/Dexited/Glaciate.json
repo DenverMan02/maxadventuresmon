@@ -1,0 +1,9 @@
+{
+  "name": "Glaciate",
+  "type": "Ice",
+  "category": "special",
+  "power": 65,
+  "accuracy": 95,
+  "pp": 10,
+  "priority": 0
+}

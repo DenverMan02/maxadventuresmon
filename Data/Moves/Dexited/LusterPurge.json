@@ -1,0 +1,9 @@
+{
+  "name": "Luster Purge",
+  "type": "Psychic",
+  "category": "special",
+  "power": 95,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0
+}

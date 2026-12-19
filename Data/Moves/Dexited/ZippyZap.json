@@ -1,0 +1,9 @@
+{
+  "name": "Zippy Zap",
+  "type": "Electric",
+  "category": "physical",
+  "power": 50,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 2
+}

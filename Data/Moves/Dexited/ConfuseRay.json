@@ -1,0 +1,9 @@
+{
+  "name": "Confuse Ray",
+  "type": "Ghost",
+  "category": "status",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+}

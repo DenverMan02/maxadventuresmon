@@ -1,0 +1,9 @@
+{
+  "name": "Low Kick",
+  "type": "Fighting",
+  "category": "physical",
+  "power": null,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+}

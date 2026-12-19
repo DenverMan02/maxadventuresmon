@@ -76,7 +76,8 @@ This folder collects the game's design decisions and mechanics. Treat confirmed 
 * The currently implemented move effects are limited to ordinary single-target damage, supported critical-hit behavior, guaranteed-hit behavior, and a single stat-stage change targeting the user or one opponent. Spread-target moves, moves whose damage category or attacking stat is selected dynamically, and moves whose additional move-specific effects are unsupported remain unimplemented.
 * Any other move effect or battle-mode-specific behavior remains in `Data/Moves/Unimplemented`. Its basic data is retained, but the move is blocked from executing until its complete effect is implemented.
 * If a move in `Unimplemented` has no defined PP, the temporary battle slot allows one attempt solely to display the unfinished-effect warning. The move is still blocked and never consumes PP.
-* The current import excludes the 157 user-approved Dexit moves. Basic data comes from PokémonDB's move database; PokeAPI effect descriptions are used to identify effects that the current engine can safely represent.
+* The 157 user-approved Dexit moves have basic data under `Data/Moves/Dexited`. They are marked `is_dexited`, rejected before turn order and PP consumption, and prompt the player to forget the move and choose a different one. The opponent AI never selects them.
+* The 934-move catalog is split into 90 implemented moves, 687 unfinished moves, and 157 Dexit moves. Basic data comes from PokémonDB's move database; PokeAPI effect descriptions were used to identify effects that the current engine can safely represent.
 
 ## Pokémon data and form inheritance
 

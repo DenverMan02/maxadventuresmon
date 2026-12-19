@@ -16,7 +16,7 @@ func reload_data(data_directory: String = DATA_DIRECTORY) -> bool:
 	_load_errors.clear()
 
 	var json_files: Array[Dictionary] = []
-	_collect_json_files(data_directory, false, json_files)
+	_collect_json_files(data_directory, false, false, json_files)
 
 	for file_entry in json_files:
 		var file_path := str(file_entry["path"])
@@ -45,11 +45,14 @@ func reload_data(data_directory: String = DATA_DIRECTORY) -> bool:
 			continue
 
 		var move_data: Dictionary = parser.data
-		if not _validate_move(move_id, move_data, bool(file_entry["is_unimplemented"])):
+		var is_unimplemented := bool(file_entry["is_unimplemented"])
+		var is_dexited := bool(file_entry["is_dexited"])
+		if not _validate_move(move_id, move_data, is_unimplemented or is_dexited):
 			continue
 
 		move_data["id"] = move_id
-		move_data["is_implemented"] = not bool(file_entry["is_unimplemented"])
+		move_data["is_implemented"] = not (is_unimplemented or is_dexited)
+		move_data["is_dexited"] = is_dexited
 		_moves_by_id[lowercase_id] = move_data
 
 	return _load_errors.is_empty()
@@ -58,6 +61,7 @@ func reload_data(data_directory: String = DATA_DIRECTORY) -> bool:
 func _collect_json_files(
 	directory_path: String,
 	inside_unimplemented_folder: bool,
+	inside_dexited_folder: bool,
 	output: Array[Dictionary]
 ) -> void:
 	var directory := DirAccess.open(directory_path)
@@ -71,7 +75,8 @@ func _collect_json_files(
 		if file_name.to_lower().ends_with(".json"):
 			output.append({
 				"path": directory_path.path_join(file_name),
-				"is_unimplemented": inside_unimplemented_folder
+				"is_unimplemented": inside_unimplemented_folder,
+				"is_dexited": inside_dexited_folder
 			})
 
 	var directory_names := directory.get_directories()
@@ -81,9 +86,14 @@ func _collect_json_files(
 			inside_unimplemented_folder
 			or directory_name.to_lower() == "unimplemented"
 		)
+		var child_is_dexited := (
+			inside_dexited_folder
+			or directory_name.to_lower() == "dexited"
+		)
 		_collect_json_files(
 			directory_path.path_join(directory_name),
 			child_is_unimplemented,
+			child_is_dexited,
 			output
 		)
 
@@ -118,7 +128,7 @@ func get_load_errors() -> Array[String]:
 func _validate_move(
 	move_id: String,
 	data: Dictionary,
-	allow_unimplemented: bool = false
+	allow_incomplete_data: bool = false
 ) -> bool:
 	var valid := true
 	if typeof(data.get("name")) != TYPE_STRING or str(data.get("name", "")).is_empty():
@@ -130,13 +140,13 @@ func _validate_move(
 
 	var category: Variant = data.get("category")
 	if not VALID_CATEGORIES.has(str(category)):
-		if not (allow_unimplemented and category == null):
+		if not (allow_incomplete_data and category == null):
 			_record_error("%s has an invalid category." % move_id)
 			valid = false
 
 	var power: Variant = data.get("power")
 	if typeof(power) != TYPE_INT and typeof(power) != TYPE_FLOAT:
-		if not (allow_unimplemented and power == null):
+		if not (allow_incomplete_data and power == null):
 			_record_error("%s is missing numeric power." % move_id)
 			valid = false
 	elif float(power) != floor(float(power)) or float(power) < 0.0:
@@ -162,7 +172,7 @@ func _validate_move(
 
 	var pp: Variant = data.get("pp")
 	if typeof(pp) != TYPE_INT and typeof(pp) != TYPE_FLOAT:
-		if not (allow_unimplemented and pp == null):
+		if not (allow_incomplete_data and pp == null):
 			_record_error("%s is missing numeric PP." % move_id)
 			valid = false
 	elif float(pp) != floor(float(pp)) or float(pp) < 1.0:
@@ -191,7 +201,7 @@ func _validate_move(
 		_record_error("%s is a status move and must have zero power." % move_id)
 		valid = false
 
-	if category == "status" and not allow_unimplemented:
+	if category == "status" and not allow_incomplete_data:
 		var valid_stage_stats := [
 			"attack", "defense", "special_attack", "special_defense",
 			"speed", "accuracy", "evasion"

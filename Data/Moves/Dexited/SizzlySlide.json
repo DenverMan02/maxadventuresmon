@@ -1,0 +1,9 @@
+{
+  "name": "Sizzly Slide",
+  "type": "Fire",
+  "category": "physical",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+}

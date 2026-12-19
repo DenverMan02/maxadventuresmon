@@ -1,0 +1,9 @@
+{
+  "name": "Guillotine",
+  "type": "Normal",
+  "category": "physical",
+  "power": null,
+  "accuracy": 30,
+  "pp": 5,
+  "priority": 0
+}

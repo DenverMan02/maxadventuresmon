@@ -1,0 +1,9 @@
+{
+  "name": "Collision Course",
+  "type": "Fighting",
+  "category": "physical",
+  "power": 100,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0
+}

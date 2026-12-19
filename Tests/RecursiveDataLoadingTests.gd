@@ -15,6 +15,7 @@ func _run_tests() -> void:
 	var pokemon_root := TEST_ROOT.path_join("Pokemon")
 	_make_directory(moves_root.path_join("Nested"))
 	_make_directory(moves_root.path_join("Unimplemented/Nested"))
+	_make_directory(moves_root.path_join("Dexited/Nested"))
 	_make_directory(pokemon_root.path_join("Generation999/Nested"))
 
 	_write_json(moves_root.path_join("Nested/RecursiveMove.json"), {
@@ -52,6 +53,15 @@ func _run_tests() -> void:
 		"pp": null,
 		"priority": 0
 	})
+	_write_json(moves_root.path_join("Dexited/Nested/DexitedMove.json"), {
+		"name": "Dexited Move",
+		"type": "Normal",
+		"category": "physical",
+		"power": 40,
+		"accuracy": 100,
+		"pp": 10,
+		"priority": 0
+	})
 	_write_json(pokemon_root.path_join("Generation999/Nested/RecursiveMon.json"), {
 		"nationaldex": 999,
 		"name": "RecursiveMon",
@@ -70,12 +80,27 @@ func _run_tests() -> void:
 	})
 
 	assert(MoveDatabase.reload_data(moves_root))
-	assert(MoveDatabase.get_loaded_count() == 4)
+	assert(MoveDatabase.get_loaded_count() == 5)
 	assert(bool(MoveDatabase.get_move("RecursiveMove").get("is_implemented", false)))
+	assert(not bool(MoveDatabase.get_move("RecursiveMove").get("is_dexited", false)))
 	assert(bool(MoveDatabase.get_move("AlwaysHitMove").get("is_implemented", false)))
 	assert(not bool(MoveDatabase.get_move("UnfinishedMove").get("is_implemented", true)))
 	assert(not bool(MoveDatabase.get_move("IncompleteMove").get("is_implemented", true)))
 	assert(MoveDatabase.get_move("IncompleteMove").get("category") == null)
+	assert(bool(MoveDatabase.get_move("DexitedMove").get("is_dexited", false)))
+	assert(not bool(MoveDatabase.get_move("DexitedMove").get("is_implemented", true)))
+
+	var dexited_attacker := {
+		"name": "Testmon",
+		"moves": [{"id": "DexitedMove", "pp": 10}]
+	}
+	var dexited_defender := {"name": "Target", "current_hp": 30}
+	var dexited_result := BattleRules.perform_move(dexited_attacker, dexited_defender, "DexitedMove")
+	assert(bool(dexited_result.get("dexited", false)))
+	assert(str(dexited_result.get("message", "")).contains("cannot be used"))
+	assert(str(dexited_result.get("message", "")).contains("should be forgotten"))
+	assert(int(dexited_attacker["moves"][0]["pp"]) == 10)
+	assert(int(dexited_defender["current_hp"]) == 30)
 
 	var attacker := {
 		"name": "Testmon",

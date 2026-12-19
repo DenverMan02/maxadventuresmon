@@ -1,0 +1,9 @@
+{
+  "name": "Constrict",
+  "type": "Normal",
+  "category": "physical",
+  "power": 10,
+  "accuracy": 100,
+  "pp": 35,
+  "priority": 0
+}

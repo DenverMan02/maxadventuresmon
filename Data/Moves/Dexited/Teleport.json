@@ -1,0 +1,9 @@
+{
+  "name": "Teleport",
+  "type": "Psychic",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "pp": 20,
+  "priority": -6
+}

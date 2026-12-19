@@ -1,0 +1,9 @@
+{
+  "name": "Clear Smog",
+  "type": "Poison",
+  "category": "special",
+  "power": 50,
+  "accuracy": null,
+  "pp": 15,
+  "priority": 0
+}

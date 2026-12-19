@@ -1,0 +1,9 @@
+{
+  "name": "Incinerate",
+  "type": "Fire",
+  "category": "special",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+}

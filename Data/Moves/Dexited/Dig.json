@@ -1,0 +1,9 @@
+{
+  "name": "Dig",
+  "type": "Ground",
+  "category": "physical",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+}

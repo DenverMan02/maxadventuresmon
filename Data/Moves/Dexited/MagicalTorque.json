@@ -1,0 +1,9 @@
+{
+  "name": "Magical Torque",
+  "type": "Fairy",
+  "category": "physical",
+  "power": 100,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+}

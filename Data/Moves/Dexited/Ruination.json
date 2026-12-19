@@ -1,0 +1,9 @@
+{
+  "name": "Ruination",
+  "type": "Dark",
+  "category": "special",
+  "power": null,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": 0
+}

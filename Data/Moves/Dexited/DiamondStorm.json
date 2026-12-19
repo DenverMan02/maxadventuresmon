@@ -1,0 +1,9 @@
+{
+  "name": "Diamond Storm",
+  "type": "Rock",
+  "category": "physical",
+  "power": 100,
+  "accuracy": 95,
+  "pp": 5,
+  "priority": 0
+}

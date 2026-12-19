@@ -1,0 +1,9 @@
+{
+  "name": "Origin Pulse",
+  "type": "Water",
+  "category": "special",
+  "power": 110,
+  "accuracy": 85,
+  "pp": 10,
+  "priority": 0
+}

@@ -1014,8 +1014,15 @@ func _on_battle_move_selected(move_id: String) -> void:
 	if not _battle_active:
 		return
 
-	var enemy_move_id := _choose_battle_move(_battle_enemy)
 	var player_move := MoveDatabase.get_move(move_id)
+	if bool(player_move.get("is_dexited", false)):
+		_battle_log_text = "%s cannot be used and should be forgotten. Choose a different move." % str(
+			player_move.get("name", move_id)
+		)
+		_render_training_battle()
+		return
+
+	var enemy_move_id := _choose_battle_move(_battle_enemy)
 	var enemy_move := MoveDatabase.get_move(enemy_move_id)
 	var player_priority := int(player_move.get("priority", 0))
 	var enemy_priority := int(enemy_move.get("priority", 0))
@@ -1050,11 +1057,16 @@ func _on_battle_move_selected(move_id: String) -> void:
 func _choose_battle_move(battler: Dictionary) -> String:
 	var available: Array[String] = []
 	for move_slot in battler.get("moves", []):
-		if int(move_slot.get("pp", 0)) > 0:
-			available.append(str(move_slot.get("id", "")))
+		var move_id := str(move_slot.get("id", ""))
+		var move := MoveDatabase.get_move(move_id)
+		if int(move_slot.get("pp", 0)) > 0 and not bool(move.get("is_dexited", false)):
+			available.append(move_id)
 	if available.is_empty():
 		for move_slot in battler.get("moves", []):
-			available.append(str(move_slot.get("id", "")))
+			var move_id := str(move_slot.get("id", ""))
+			var move := MoveDatabase.get_move(move_id)
+			if not bool(move.get("is_dexited", false)):
+				available.append(move_id)
 	if available.is_empty():
 		return ""
 	return available[randi_range(0, available.size() - 1)]

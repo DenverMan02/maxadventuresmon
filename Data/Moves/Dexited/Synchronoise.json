@@ -1,0 +1,9 @@
+{
+  "name": "Synchronoise",
+  "type": "Psychic",
+  "category": "special",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+}

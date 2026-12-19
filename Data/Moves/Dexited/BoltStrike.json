@@ -1,0 +1,9 @@
+{
+  "name": "Bolt Strike",
+  "type": "Electric",
+  "category": "physical",
+  "power": 130,
+  "accuracy": 85,
+  "pp": 5,
+  "priority": 0
+}

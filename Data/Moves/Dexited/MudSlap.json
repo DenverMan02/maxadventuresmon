@@ -1,0 +1,9 @@
+{
+  "name": "Mud-Slap",
+  "type": "Ground",
+  "category": "special",
+  "power": 20,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+}

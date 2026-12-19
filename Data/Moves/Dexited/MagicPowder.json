@@ -1,0 +1,9 @@
+{
+  "name": "Magic Powder",
+  "type": "Psychic",
+  "category": "status",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+}

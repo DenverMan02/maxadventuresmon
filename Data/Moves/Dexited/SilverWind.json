@@ -1,0 +1,9 @@
+{
+  "name": "Silver Wind",
+  "type": "Bug",
+  "category": "special",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0
+}

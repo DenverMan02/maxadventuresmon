@@ -1,0 +1,9 @@
+{
+  "name": "Needle Arm",
+  "type": "Grass",
+  "category": "physical",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+}

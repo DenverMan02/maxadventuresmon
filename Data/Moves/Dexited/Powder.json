@@ -1,0 +1,9 @@
+{
+  "name": "Powder",
+  "type": "Bug",
+  "category": "status",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 1
+}

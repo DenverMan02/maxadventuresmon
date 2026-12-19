@@ -1,0 +1,9 @@
+{
+  "name": "Dark Void",
+  "type": "Dark",
+  "category": "status",
+  "power": 0,
+  "accuracy": 50,
+  "pp": 10,
+  "priority": 0
+}

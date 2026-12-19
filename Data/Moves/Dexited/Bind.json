@@ -1,0 +1,9 @@
+{
+  "name": "Bind",
+  "type": "Normal",
+  "category": "physical",
+  "power": 15,
+  "accuracy": 85,
+  "pp": 20,
+  "priority": 0
+}

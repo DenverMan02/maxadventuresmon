@@ -1,0 +1,9 @@
+{
+  "name": "Smog",
+  "type": "Poison",
+  "category": "special",
+  "power": 30,
+  "accuracy": 70,
+  "pp": 20,
+  "priority": 0
+}

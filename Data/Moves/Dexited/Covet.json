@@ -1,0 +1,9 @@
+{
+  "name": "Covet",
+  "type": "Normal",
+  "category": "physical",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 25,
+  "priority": 0
+}
