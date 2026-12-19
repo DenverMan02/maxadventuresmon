@@ -26,6 +26,14 @@ func _test_neutral_natures() -> void:
 		assert(NatureRules.get_nature_description(nature_name) == "No stat changes.")
 	assert(NatureRules.normalize_nature_name("determined") == "Determined")
 
+	var priority_rng := RandomNumberGenerator.new()
+	priority_rng.seed = 19731228
+	var neutral_priority := NatureRules.resolve_nature_rolls(
+		{"base_stats": {"hp": 50, "attack": 100, "defense": 40}},
+		true, true, true, "Reckless", priority_rng
+	)
+	assert(NatureRules.NEUTRAL_NATURES.has(neutral_priority))
+
 
 func _test_highest_stat_branch() -> void:
 	var highest_attack := {
@@ -37,7 +45,7 @@ func _test_highest_stat_branch() -> void:
 	var high_rng := RandomNumberGenerator.new()
 	high_rng.seed = 19731224
 	var result := NatureRules.resolve_nature_rolls(
-		highest_attack, false, true, false, "", high_rng
+		highest_attack, false, true, true, "Brash", high_rng
 	)
 	assert(NatureRules.get_nature_data(result).get("lowered_stat", "") == "attack")
 
