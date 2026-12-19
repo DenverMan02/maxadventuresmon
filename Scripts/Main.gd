@@ -2087,12 +2087,12 @@ func _build_party_stats(parent: VBoxContainer, pokemon: Dictionary) -> void:
 	var base_stats: Dictionary = pokemon.get("base_stats", {})
 	var stats: Dictionary = BattleEngineScript.calculate_stats(base_stats, _player_level)
 	var stat_info := [
-		["HP", "hp", Color(0.30, 0.78, 0.43, 1.0)],
-		["Attack", "attack", Color(0.88, 0.31, 0.34, 1.0)],
-		["Defense", "defense", Color(0.32, 0.58, 0.91, 1.0)],
-		["Sp. Atk", "special_attack", Color(0.24, 0.78, 0.84, 1.0)],
-		["Sp. Def", "special_defense", Color(0.89, 0.48, 0.69, 1.0)],
-		["Speed", "speed", Color(0.94, 0.76, 0.25, 1.0)]
+		["HP", "hp", Color8(101, 198, 93)], # Determined Mint
+		["Attack", "attack", Color8(247, 73, 66)], # Hardy Mint
+		["Defense", "defense", Color8(94, 115, 251)], # Docile Mint
+		["Sp. Atk", "special_attack", Color8(41, 182, 222)], # Bashful Mint
+		["Sp. Def", "special_defense", Color8(247, 121, 189)], # Quirky Mint
+		["Speed", "speed", Color8(247, 235, 165)] # Serious Mint
 	]
 	var largest_stat := 1
 	for entry in stat_info:
