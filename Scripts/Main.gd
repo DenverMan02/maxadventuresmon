@@ -1664,12 +1664,12 @@ func _build_party_stats(parent: VBoxContainer, pokemon: Dictionary) -> void:
 	var base_stats: Dictionary = pokemon.get("base_stats", {})
 	var stats: Dictionary = BattleEngineScript.calculate_stats(base_stats, _player_level)
 	var stat_info := [
-		["HP", "hp", Color(0.37, 0.77, 0.42, 1.0)],
-		["Attack", "attack", Color(0.87, 0.39, 0.32, 1.0)],
-		["Defense", "defense", Color(0.83, 0.66, 0.32, 1.0)],
-		["Sp. Atk", "special_attack", Color(0.70, 0.48, 0.83, 1.0)],
-		["Sp. Def", "special_defense", Color(0.34, 0.70, 0.78, 1.0)],
-		["Speed", "speed", Color(0.88, 0.73, 0.30, 1.0)]
+		["HP", "hp", Color(0.30, 0.78, 0.43, 1.0)],
+		["Attack", "attack", Color(0.88, 0.31, 0.34, 1.0)],
+		["Defense", "defense", Color(0.32, 0.58, 0.91, 1.0)],
+		["Sp. Atk", "special_attack", Color(0.24, 0.78, 0.84, 1.0)],
+		["Sp. Def", "special_defense", Color(0.89, 0.48, 0.69, 1.0)],
+		["Speed", "speed", Color(0.94, 0.76, 0.25, 1.0)]
 	]
 	var largest_stat := 1
 	for entry in stat_info:
@@ -1841,7 +1841,7 @@ func _add_party_stat(
 	value_label.text = str(value)
 	value_label.add_theme_font_override("font", FONT_PIXEL_BOLD)
 	value_label.add_theme_font_size_override("font_size", 17)
-	value_label.add_theme_color_override("font_color", bar_color)
+	value_label.add_theme_color_override("font_color", COLOR_TEXT)
 	heading.add_child(value_label)
 
 	var bar := ProgressBar.new()
