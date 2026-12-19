@@ -3038,9 +3038,11 @@ func _position_pokemon_shadow(
 		return
 	shadow.visible = true
 	_set_anchored_rect(shadow, platform_center, shadow_rect_size)
-	var offset_x := int(graphics.get("shadow_offset_x", 0))
+	# The silhouette follows the Pokémon's own metrics, then adds the plugin-style
+	# independent shadow metrics on top.
+	var offset_x := int(graphics.get("offset_x", 0)) + int(graphics.get("shadow_offset_x", 0))
 	var shadow_y_key := "shadow_offset_y_player" if is_player_side else "shadow_offset_y_opponent"
-	var offset_y := int(graphics.get(shadow_y_key, 0))
+	var offset_y := int(graphics.get("offset_y", 0)) + int(graphics.get(shadow_y_key, 0))
 	shadow.offset_left += offset_x
 	shadow.offset_right += offset_x
 	# Align the sprite's projected silhouette with the battler's ground position.
