@@ -1653,7 +1653,7 @@ func _build_party_experience(parent: VBoxContainer) -> void:
 
 
 func _format_number(value: int) -> String:
-	return String.num_int64(value)
+	return str(value)
 
 
 func _build_party_summary(parent: VBoxContainer) -> void:
