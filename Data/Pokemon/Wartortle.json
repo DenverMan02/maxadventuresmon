@@ -35,7 +35,10 @@
     "offset_x": -10,
     "offset_y": 19,
     "scale": 4,
-    "shadow": 2
+    "shadow": 1,
+    "shadow_offset_x": 0,
+    "shadow_offset_y_opponent": 0,
+    "shadow_offset_y_player": 5
   },
   "growth_rate": "medium_slow",
   "height_m": 1.0,
