@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wwn3ateox7f3"
-path="res://.godot/imported/machine_tr_WATER.png-140248fe6374d02cbfbd4ebccc257437.ctex"
+uid="uid://btv5gimi10j44"
+path="res://.godot/imported/MAXMUSHROOMS.png-74348de3b4f7a07655dadd9a12bc9447.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Items/Unused/machine_tr_WATER.png"
-dest_files=["res://.godot/imported/machine_tr_WATER.png-140248fe6374d02cbfbd4ebccc257437.ctex"]
+source_file="res://Assets/Items/MAXMUSHROOMS.png"
+dest_files=["res://.godot/imported/MAXMUSHROOMS.png-74348de3b4f7a07655dadd9a12bc9447.ctex"]
 
 [params]
 

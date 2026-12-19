@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bn6tfb6e7xs66"
-path="res://.godot/imported/ZENMINT.png-32fcd37038715adea1738cd611da8a0b.ctex"
+uid="uid://ffsvjy0ctvhj"
+path="res://.godot/imported/DYNAMAXCANDY.png-2d57f857a0bec22825e6375cfd0086c6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Items/Unused/ZENMINT.png"
-dest_files=["res://.godot/imported/ZENMINT.png-32fcd37038715adea1738cd611da8a0b.ctex"]
+source_file="res://Assets/Items/DYNAMAXCANDY.png"
+dest_files=["res://.godot/imported/DYNAMAXCANDY.png-2d57f857a0bec22825e6375cfd0086c6.ctex"]
 
 [params]
 

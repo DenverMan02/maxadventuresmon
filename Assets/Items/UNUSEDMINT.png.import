@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bmoprs5kif5j7"
-path="res://.godot/imported/machine_tr_BUG.png-66630eff5c8a81a361e38689c152ae58.ctex"
+uid="uid://chr42bh8ibr4w"
+path="res://.godot/imported/UNUSEDMINT.png-54d6b1a1ea41d12e78c848844aee8667.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Items/Unused/machine_tr_BUG.png"
-dest_files=["res://.godot/imported/machine_tr_BUG.png-66630eff5c8a81a361e38689c152ae58.ctex"]
+source_file="res://Assets/Items/UNUSEDMINT.png"
+dest_files=["res://.godot/imported/UNUSEDMINT.png-54d6b1a1ea41d12e78c848844aee8667.ctex"]
 
 [params]
 

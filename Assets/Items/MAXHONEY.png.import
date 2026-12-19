@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://pd0kix1kaef2"
-path="res://.godot/imported/machine_tr_PSYCHIC.png-84cf9764387ead50326a3fd87c117a8b.ctex"
+uid="uid://dibmkc4r438rj"
+path="res://.godot/imported/MAXHONEY.png-04d7fbf68bb7e9371970aa9ba8638d62.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Items/Unused/machine_tr_PSYCHIC.png"
-dest_files=["res://.godot/imported/machine_tr_PSYCHIC.png-84cf9764387ead50326a3fd87c117a8b.ctex"]
+source_file="res://Assets/Items/MAXHONEY.png"
+dest_files=["res://.godot/imported/MAXHONEY.png-04d7fbf68bb7e9371970aa9ba8638d62.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cv887jx8jix34"
-path="res://.godot/imported/MAXMUSHROOMS.png-5d1f3f1757b931778c6993147d453ed8.ctex"
+uid="uid://ci6vtsgmxv5s"
+path="res://.godot/imported/DYNAMAXCANDYXL.png-716a60ca797e59baaa46f7355dc229dc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Items/Unused/MAXMUSHROOMS.png"
-dest_files=["res://.godot/imported/MAXMUSHROOMS.png-5d1f3f1757b931778c6993147d453ed8.ctex"]
+source_file="res://Assets/Items/DYNAMAXCANDYXL.png"
+dest_files=["res://.godot/imported/DYNAMAXCANDYXL.png-716a60ca797e59baaa46f7355dc229dc.ctex"]
 
 [params]
 
