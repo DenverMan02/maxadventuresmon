@@ -1835,8 +1835,12 @@ func _add_party_ability_group(parent: GridContainer, heading_text: String, abili
 	heading.add_theme_color_override("font_color", COLOR_ACCENT)
 	column.add_child(heading)
 
+	var ability_names: PackedStringArray = []
+	for ability in ability_values:
+		ability_names.append(str(ability))
+
 	var values_label := Label.new()
-	values_label.text = ", ".join(PackedStringArray(ability_values)) if not ability_values.is_empty() else "None recorded"
+	values_label.text = ", ".join(ability_names) if not ability_names.is_empty() else "None recorded"
 	values_label.add_theme_font_size_override("font_size", 18)
 	values_label.add_theme_color_override("font_color", COLOR_TEXT)
 	column.add_child(values_label)
