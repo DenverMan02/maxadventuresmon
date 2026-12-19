@@ -1589,10 +1589,14 @@ func _add_party_stat(
 	card.custom_minimum_size = Vector2(0, 82)
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	card.add_theme_stylebox_override(
-		"panel",
-		_make_flat_style(Color(0.075, 0.098, 0.135, 1.0), Color(0.16, 0.23, 0.28, 1.0), 1, 4)
+	var card_style := _make_flat_style(
+		Color(0.075, 0.098, 0.135, 1.0),
+		Color(0.16, 0.23, 0.28, 1.0),
+		1,
+		4
 	)
+	card_style.set_content_margin_all(12.0)
+	card.add_theme_stylebox_override("panel", card_style)
 	parent.add_child(card)
 
 	var column := VBoxContainer.new()
@@ -1641,10 +1645,14 @@ func _add_party_move(parent: GridContainer, move: Dictionary) -> void:
 	card.custom_minimum_size = Vector2(0, 88)
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	card.add_theme_stylebox_override(
-		"panel",
-		_make_flat_style(Color(0.075, 0.098, 0.135, 1.0), Color(0.16, 0.23, 0.28, 1.0), 1, 4)
+	var card_style := _make_flat_style(
+		Color(0.075, 0.098, 0.135, 1.0),
+		Color(0.16, 0.23, 0.28, 1.0),
+		1,
+		4
 	)
+	card_style.set_content_margin_all(12.0)
+	card.add_theme_stylebox_override("panel", card_style)
 	parent.add_child(card)
 
 	var row := HBoxContainer.new()
