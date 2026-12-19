@@ -65,6 +65,8 @@ var _pokemon_editor_offset_y_input: SpinBox
 var _pokemon_editor_status: Label
 var _pokemon_editor_preview_stage: Control
 var _pokemon_editor_controls_populating := false
+var _pokemon_editor_migration_message := ""
+var _pokemon_editor_migration_failed := false
 var _active_screen_title := ""
 
 var _selected_starter := ""
@@ -2339,6 +2341,14 @@ func _show_bag_screen() -> void:
 
 
 func _show_pokemon_editor() -> void:
+	var initialized_count := PokemonDatabase.ensure_graphics_settings_in_files()
+	_pokemon_editor_migration_failed = initialized_count < 0
+	if initialized_count < 0:
+		_pokemon_editor_migration_message = PokemonDatabase.get_last_save_error()
+	elif initialized_count > 0:
+		_pokemon_editor_migration_message = "Added graphics defaults to %d Pokémon data files." % initialized_count
+	else:
+		_pokemon_editor_migration_message = "All Pokémon graphics data is already initialized."
 	_pokemon_editor_records = PokemonDatabase.get_all_pokemon(true)
 	if _pokemon_editor_records.is_empty():
 		_show_main_menu()
@@ -2552,7 +2562,10 @@ func _load_pokemon_editor_values() -> void:
 			break
 	_pokemon_editor_controls_populating = false
 	_update_pokemon_editor_preview()
-	_update_pokemon_editor_status("Editing %s · %s" % [str(pokemon.get("name", _pokemon_editor_selected_id)), PokemonDatabase.get_data_path(_pokemon_editor_selected_id)])
+	var status_text := "Editing %s · %s" % [str(pokemon.get("name", _pokemon_editor_selected_id)), PokemonDatabase.get_data_path(_pokemon_editor_selected_id)]
+	if not _pokemon_editor_migration_message.is_empty():
+		status_text += "\n" + _pokemon_editor_migration_message
+	_update_pokemon_editor_status(status_text, _pokemon_editor_migration_failed)
 
 
 func _on_pokemon_editor_number_changed(_value: float) -> void:

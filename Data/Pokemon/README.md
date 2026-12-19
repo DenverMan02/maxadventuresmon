@@ -14,7 +14,7 @@ Each loaded Pokémon record has a `graphics` object with these settings:
 - `shadow`: shadow texture number (1, 2, or 3; default 3).
 - `offset_x` and `offset_y`: integer screen-pixel offsets for sprite placement (default 0).
 
-The database supplies these defaults for existing records that omit `graphics`. The in-game Pokémon Editor persists changes to the selected Pokémon's own JSON file, then reloads the database. Alternate forms inherit the base form's graphics settings unless they explicitly define their own `graphics` object.
+The database supplies defaults for existing records that omit `graphics`. The first time the in-game Pokémon Editor is opened, it writes the default `graphics` object into every base Pokémon JSON file (including Dexited species). Subsequent edits are written immediately to the selected Pokémon's own JSON file, then the database is reloaded. Alternate forms inherit the base form's graphics settings unless they explicitly define their own `graphics` object.
 
 ## Dexit
 

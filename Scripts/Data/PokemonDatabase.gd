@@ -195,6 +195,47 @@ func save_graphics_settings(identifier: String, settings: Dictionary) -> bool:
 	return true
 
 
+func ensure_graphics_settings_in_files() -> int:
+	_last_save_error = ""
+	var changed_count := 0
+	var pokemon_ids: Array = _pokemon_file_path_by_id.keys()
+	pokemon_ids.sort()
+	for pokemon_value in pokemon_ids:
+		var pokemon_id := str(pokemon_value)
+		var file_path := str(_pokemon_file_path_by_id[pokemon_id])
+		var input_file := FileAccess.open(file_path, FileAccess.READ)
+		if input_file == null:
+			_last_save_error = "Could not read %s (error %s)." % [file_path, FileAccess.get_open_error()]
+			return -1
+		var parser := JSON.new()
+		var parse_result := parser.parse(input_file.get_as_text())
+		input_file.close()
+		if parse_result != OK or typeof(parser.data) != TYPE_DICTIONARY:
+			_last_save_error = "Could not parse the Pokémon data file for %s." % pokemon_id
+			return -1
+
+		var pokemon_data: Dictionary = parser.data
+		if pokemon_data.has("base_form"):
+			continue
+		var normalized := _normalize_graphics_settings(pokemon_data.get("graphics", DEFAULT_GRAPHICS_SETTINGS))
+		if pokemon_data.get("graphics", {}) == normalized:
+			continue
+		pokemon_data["graphics"] = normalized
+		var output_file := FileAccess.open(file_path, FileAccess.WRITE)
+		if output_file == null:
+			_last_save_error = "Could not write %s (error %s). Run the project from its writable source folder." % [file_path, FileAccess.get_open_error()]
+			return -1
+		output_file.store_string(JSON.stringify(pokemon_data, "  ") + "\n")
+		output_file.flush()
+		output_file.close()
+		changed_count += 1
+
+	if changed_count > 0 and not reload_data(_loaded_data_directory):
+		_last_save_error = "Graphics defaults were written, but Pokémon data reload reported errors."
+		return -1
+	return changed_count
+
+
 func _normalize_graphics_settings(value: Variant) -> Dictionary:
 	var source: Dictionary = value if typeof(value) == TYPE_DICTIONARY else {}
 	return {

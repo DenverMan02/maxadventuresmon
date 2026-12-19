@@ -42,6 +42,19 @@ func _run_tests() -> void:
 		"offset_x": 0,
 		"offset_y": 0
 	})
+	assert(database.ensure_graphics_settings_in_files() == 1)
+
+	var migrated_file := FileAccess.open(file_path, FileAccess.READ)
+	assert(migrated_file != null)
+	var migrated_parser := JSON.new()
+	assert(migrated_parser.parse(migrated_file.get_as_text()) == OK)
+	migrated_file.close()
+	assert(migrated_parser.data["graphics"] == {
+		"scale": 4,
+		"shadow": 3,
+		"offset_x": 0,
+		"offset_y": 0
+	})
 
 	var requested_settings := {"scale": 7, "shadow": 1, "offset_x": -18, "offset_y": 26}
 	assert(database.save_graphics_settings("Testmon", requested_settings))
