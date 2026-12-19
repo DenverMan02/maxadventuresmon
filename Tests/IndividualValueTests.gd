@@ -9,6 +9,7 @@ func _initialize() -> void:
 
 func _run_tests() -> void:
 	_test_roll_reduction_rules()
+	_test_generation_wide_permission_roll()
 	_test_guaranteed_iv_caps()
 	_test_generated_iv_ranges()
 	_test_iv_normalization()
@@ -25,6 +26,54 @@ func _test_roll_reduction_rules() -> void:
 	assert(IndividualValueRules.resolve_iv_roll(31, true) == 31)
 	assert(IndividualValueRules.resolve_iv_roll(31, false, false) == 15)
 	assert(IndividualValueRules.resolve_iv_roll(31, false, true) == 16)
+
+
+func _test_generation_wide_permission_roll() -> void:
+	var actual_rng := RandomNumberGenerator.new()
+	actual_rng.seed = 19731223
+	var expected_rng := RandomNumberGenerator.new()
+	expected_rng.seed = 19731223
+
+	# The first random draw is the one global permission roll.
+	var global_permission := (
+		expected_rng.randi_range(1, 100)
+		<= IndividualValueRules.HIGH_IV_SUCCESS_CHANCE_PERCENT
+	)
+	var expected_ivs: Dictionary = {}
+	for stat_name in IndividualValueRules.STAT_KEYS:
+		expected_ivs[stat_name] = IndividualValueRules.roll_iv(
+			expected_rng,
+			global_permission
+		)
+
+	var actual_ivs := IndividualValueRules.generate_ivs(0, actual_rng)
+	assert(actual_ivs == expected_ivs)
+
+	# Find a seed where an individual high-IV check would pass, then prove
+	# a failed global permission still forces that stat down by 16.
+	var forced_failure_seed := 0
+	var forced_failure_initial := 0
+	for seed_value in range(1, 10000):
+		var probe := RandomNumberGenerator.new()
+		probe.seed = seed_value
+		var initial_roll := probe.randi_range(0, 31)
+		var individual_roll := probe.randi_range(1, 100)
+		if (
+			initial_roll > 16
+			and initial_roll < 31
+			and individual_roll <= IndividualValueRules.HIGH_IV_SUCCESS_CHANCE_PERCENT
+		):
+			forced_failure_seed = seed_value
+			forced_failure_initial = initial_roll
+			break
+	assert(forced_failure_seed > 0)
+
+	var forced_failure_rng := RandomNumberGenerator.new()
+	forced_failure_rng.seed = forced_failure_seed
+	assert(
+		IndividualValueRules.roll_iv(forced_failure_rng, false)
+		== forced_failure_initial - 16
+	)
 
 
 func _test_guaranteed_iv_caps() -> void:

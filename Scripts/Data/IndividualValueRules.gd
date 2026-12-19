@@ -15,14 +15,18 @@ const HIGH_IV_SUCCESS_CHANCE_PERCENT := 50
 const MAX_EGG_OR_HUNT_GUARANTEED_PERFECT_IVS := 3
 
 
-static func roll_iv(rng: RandomNumberGenerator = null) -> int:
+static func roll_iv(
+	rng: RandomNumberGenerator = null,
+	high_iv_permission: bool = true
+) -> int:
 	var initial_roll := _roll_inclusive(0, MAX_IV, rng)
 	if initial_roll <= HIGH_IV_THRESHOLD:
 		return initial_roll
 
-	var high_roll_succeeded := (
+	var individual_high_roll_succeeded := (
 		_roll_inclusive(1, 100, rng) <= HIGH_IV_SUCCESS_CHANCE_PERCENT
 	)
+	var high_roll_succeeded := high_iv_permission and individual_high_roll_succeeded
 	var boundary_roll_succeeded := false
 	if initial_roll == MAX_IV and not high_roll_succeeded:
 		boundary_roll_succeeded = (
@@ -52,11 +56,20 @@ static func generate_ivs(
 	rng: RandomNumberGenerator = null,
 	guaranteed_limit: int = 6
 ) -> Dictionary:
+	# This single roll happens before any of the six stat IVs are rolled.
+	# Failure forces every per-stat "above 16?" check to fail.
+	var high_iv_permission := (
+		_roll_inclusive(1, 100, rng) <= HIGH_IV_SUCCESS_CHANCE_PERCENT
+	)
 	var guaranteed_stats := get_guaranteed_stat_keys(guaranteed_perfect_count, guaranteed_limit)
 	var result: Dictionary = {}
 	for stat_index in range(STAT_KEYS.size()):
 		var stat_name := STAT_KEYS[stat_index]
-		result[stat_name] = MAX_IV if guaranteed_stats.has(stat_name) else roll_iv(rng)
+		result[stat_name] = (
+			MAX_IV
+			if guaranteed_stats.has(stat_name)
+			else roll_iv(rng, high_iv_permission)
+		)
 	return result
 
 
@@ -98,12 +111,21 @@ static func normalize_ivs(
 	ivs: Dictionary,
 	rng: RandomNumberGenerator = null
 ) -> Dictionary:
-	var result: Dictionary = {}
+	var has_all_stats := true
 	for stat_name in STAT_KEYS:
+		if not ivs.has(stat_name):
+			has_all_stats = false
+			break
+
+	var result: Dictionary = (
+		ivs.duplicate(true)
+		if has_all_stats
+		else generate_ivs(0, rng)
+	)
+	for stat_name in STAT_KEYS:
+		result[stat_name] = clampi(int(result.get(stat_name, 0)), 0, MAX_IV)
 		if ivs.has(stat_name):
 			result[stat_name] = clampi(int(ivs[stat_name]), 0, MAX_IV)
-		else:
-			result[stat_name] = roll_iv(rng)
 	return result
 
 
