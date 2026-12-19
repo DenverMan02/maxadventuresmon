@@ -1955,7 +1955,7 @@ func _show_party_screen(section: String = "Summary") -> void:
 
 	match selected_section:
 		"Summary":
-			_build_party_summary(section_content, pokemon)
+			_build_party_summary(section_content)
 		"Stats":
 			_build_party_stats(section_content, pokemon)
 		"Moves":
@@ -2090,7 +2090,7 @@ func _format_number(value: int) -> String:
 	return str(value)
 
 
-func _build_party_summary(parent: VBoxContainer, pokemon: Dictionary) -> void:
+func _build_party_summary(parent: VBoxContainer) -> void:
 	var nature_heading := Label.new()
 	nature_heading.text = "Nature: %s" % _player_nature
 	nature_heading.add_theme_font_override("font", FONT_BOLD)
@@ -2128,7 +2128,9 @@ func _build_party_stats(parent: VBoxContainer, pokemon: Dictionary) -> void:
 	var stats: Dictionary = BattleEngineScript.calculate_stats(
 		base_stats,
 		_player_level,
-		_player_ivs
+		_player_ivs,
+		{},
+		NatureRules.get_nature_modifiers(_player_nature)
 	)
 	var stat_info := [
 		["HP", "hp", Color8(101, 198, 93)], # Determined Mint
