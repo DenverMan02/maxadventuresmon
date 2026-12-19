@@ -99,10 +99,14 @@ func _input(event: InputEvent) -> void:
 			return
 
 	if _party_screen_active:
-		var page_direction := -1 if direction == Vector2.LEFT or direction == Vector2.UP else 1
-		_change_party_section(page_direction)
-		get_viewport().set_input_as_handled()
-		return
+		if direction == Vector2.LEFT:
+			_change_party_section(-1)
+			get_viewport().set_input_as_handled()
+			return
+		if direction == Vector2.RIGHT:
+			_change_party_section(1)
+			get_viewport().set_input_as_handled()
+			return
 
 	if _move_game_selection(direction):
 		get_viewport().set_input_as_handled()
@@ -1438,13 +1442,6 @@ func _show_party_screen(section: String = "Summary") -> void:
 		empty_icon.add_theme_color_override("font_color", Color(0.32, 0.39, 0.43, 1.0))
 		empty_slot.add_child(empty_icon)
 
-		var empty_label := Label.new()
-		empty_label.text = "Empty slot %d" % (slot_index + 1)
-		empty_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		empty_label.add_theme_font_size_override("font_size", 17)
-		empty_label.add_theme_color_override("font_color", Color(0.42, 0.49, 0.53, 1.0))
-		empty_slot.add_child(empty_label)
-
 	var inspection := VBoxContainer.new()
 	inspection.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	inspection.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -1482,12 +1479,6 @@ func _show_party_screen(section: String = "Summary") -> void:
 	var identity_subrow := HBoxContainer.new()
 	identity_subrow.add_theme_constant_override("separation", 12)
 	identity_details.add_child(identity_subrow)
-
-	var species_label := Label.new()
-	species_label.text = str(pokemon.get("species", ""))
-	species_label.add_theme_font_size_override("font_size", 16)
-	species_label.add_theme_color_override("font_color", COLOR_MUTED)
-	identity_subrow.add_child(species_label)
 
 	var type_row := HBoxContainer.new()
 	type_row.add_theme_constant_override("separation", 4)
@@ -1529,7 +1520,7 @@ func _show_party_screen(section: String = "Summary") -> void:
 		"Abilities":
 			_build_party_abilities(section_content, pokemon)
 		"Other":
-			_build_party_other(section_content, pokemon)
+			_build_party_other(section_content)
 
 	_add_back_button(page)
 
@@ -1663,68 +1654,11 @@ func _build_party_summary(parent: VBoxContainer) -> void:
 	parent.add_child(empty_label)
 
 
-func _build_party_other(parent: VBoxContainer, pokemon: Dictionary) -> void:
-	var heading := Label.new()
-	heading.text = "Pokédex details"
-	heading.add_theme_font_override("font", FONT_BOLD)
-	heading.add_theme_font_size_override("font_size", 22)
-	heading.add_theme_color_override("font_color", COLOR_ACCENT)
-	parent.add_child(heading)
-
-	var detail_grid := GridContainer.new()
-	detail_grid.columns = 3
-	detail_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	detail_grid.add_theme_constant_override("h_separation", 12)
-	detail_grid.add_theme_constant_override("v_separation", 12)
-	parent.add_child(detail_grid)
-
-	_add_party_info_card(
-		detail_grid,
-		"National Dex",
-		"#%03d" % int(pokemon.get("nationaldex", 0))
-	)
-	var height_text := "—"
-	if pokemon.has("height_m"):
-		height_text = "%.1f m" % float(pokemon["height_m"])
-	_add_party_info_card(detail_grid, "Height", height_text)
-
-	var weight_text := "—"
-	if pokemon.has("weight_kg"):
-		weight_text = "%.1f kg" % float(pokemon["weight_kg"])
-	_add_party_info_card(detail_grid, "Weight", weight_text)
-
-func _add_party_info_card(parent: GridContainer, label_text: String, value_text: String) -> void:
-	var card := PanelContainer.new()
-	card.custom_minimum_size = Vector2(0, 78)
-	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var style := _make_flat_style(
-		Color(0.075, 0.098, 0.135, 1.0),
-		Color(0.16, 0.23, 0.28, 1.0),
-		1,
-		4
-	)
-	style.set_content_margin_all(12.0)
-	card.add_theme_stylebox_override("panel", style)
-	parent.add_child(card)
-
-	var column := VBoxContainer.new()
-	column.alignment = BoxContainer.ALIGNMENT_CENTER
-	column.add_theme_constant_override("separation", 3)
-	card.add_child(column)
-
-	var label := Label.new()
-	label.text = label_text
-	label.add_theme_font_override("font", FONT_PIXEL)
-	label.add_theme_font_size_override("font_size", 13)
-	label.add_theme_color_override("font_color", COLOR_MUTED)
-	column.add_child(label)
-
-	var value := Label.new()
-	value.text = value_text
-	value.add_theme_font_override("font", FONT_BOLD)
-	value.add_theme_font_size_override("font_size", 17)
-	value.add_theme_color_override("font_color", COLOR_TEXT)
-	column.add_child(value)
+func _build_party_other(parent: VBoxContainer) -> void:
+	var empty_label := Label.new()
+	empty_label.text = "No additional information yet."
+	empty_label.add_theme_color_override("font_color", COLOR_MUTED)
+	parent.add_child(empty_label)
 
 
 func _build_party_stats(parent: VBoxContainer, pokemon: Dictionary) -> void:
@@ -1805,7 +1739,7 @@ func _build_party_moves(parent: VBoxContainer) -> void:
 
 func _add_party_empty_move(parent: GridContainer, slot_number: int) -> void:
 	var card := PanelContainer.new()
-	card.custom_minimum_size = Vector2(0, 104)
+	card.custom_minimum_size = Vector2(0, 116)
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var style := _make_flat_style(
 		Color(0.055, 0.075, 0.10, 1.0),
@@ -1816,12 +1750,6 @@ func _add_party_empty_move(parent: GridContainer, slot_number: int) -> void:
 	style.set_content_margin_all(14.0)
 	card.add_theme_stylebox_override("panel", style)
 	parent.add_child(card)
-
-	var label := Label.new()
-	label.text = "Empty move slot %d" % slot_number
-	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.add_theme_color_override("font_color", Color(0.42, 0.49, 0.53, 1.0))
-	card.add_child(label)
 
 
 func _build_party_abilities(parent: VBoxContainer, pokemon: Dictionary) -> void:
