@@ -2341,6 +2341,9 @@ func _show_bag_screen() -> void:
 
 
 func _show_pokemon_editor() -> void:
+	if not debug_enabled:
+		_show_main_menu()
+		return
 	var initialized_count := PokemonDatabase.ensure_graphics_settings_in_files()
 	_pokemon_editor_migration_failed = initialized_count < 0
 	if initialized_count < 0:
