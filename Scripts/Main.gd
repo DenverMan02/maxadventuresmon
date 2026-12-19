@@ -1156,13 +1156,14 @@ func _build_trainer_profile(pokemon: Dictionary) -> Control:
 	_set_anchored_rect(platform, Vector2(0.50, 0.78), platform_size)
 	stage.add_child(platform)
 
+	if pokemon_shadow != null:
+		stage.add_child(pokemon_shadow)
+
 	var sprite := _create_pokemon_sprite(_current_starter, pokemon_size)
 	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sprite.flip_h = true
 	_position_pokemon_sprite(sprite, Vector2(0.50, 0.78), pokemon_size, graphics)
 	stage.add_child(sprite)
-	if pokemon_shadow != null:
-		stage.add_child(pokemon_shadow)
 
 	var profile_strip := PanelContainer.new()
 	profile_strip.anchor_left = 0.04
@@ -1553,15 +1554,10 @@ func _add_battlefield_sprite(
 	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_position_pokemon_sprite(sprite, platform_center, sprite_size, graphics)
 
-	# The player's side casts its shadow in front of the battler; the foe's stays behind.
-	if faces_right:
-		parent.add_child(sprite)
-		if pokemon_shadow != null:
-			parent.add_child(pokemon_shadow)
-	else:
-		if pokemon_shadow != null:
-			parent.add_child(pokemon_shadow)
-		parent.add_child(sprite)
+	# The plugin draws battler shadows at a lower z-order than every Pokémon sprite.
+	if pokemon_shadow != null:
+		parent.add_child(pokemon_shadow)
+	parent.add_child(sprite)
 
 func _add_battle_platform(
 	parent: Control,
@@ -2633,9 +2629,8 @@ func _update_pokemon_editor_preview() -> void:
 		_pokemon_editor_preview_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		_pokemon_editor_preview_sprite.flip_h = true
 		_pokemon_editor_preview_sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_pokemon_editor_preview_stage.add_child(_pokemon_editor_preview_sprite)
 
-		# The player's shadow is layered in front, matching the plugin's Gen 5 presentation.
+		# Keep the silhouette behind the Pokémon, as in the plugin's battler z-order.
 		_pokemon_editor_preview_shadow = TextureRect.new()
 		_pokemon_editor_preview_shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		_pokemon_editor_preview_shadow.stretch_mode = TextureRect.STRETCH_SCALE
@@ -2644,6 +2639,8 @@ func _update_pokemon_editor_preview() -> void:
 		_pokemon_editor_preview_shadow.flip_h = true
 		_pokemon_editor_preview_shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_pokemon_editor_preview_stage.add_child(_pokemon_editor_preview_shadow)
+
+		_pokemon_editor_preview_stage.add_child(_pokemon_editor_preview_sprite)
 
 		_pokemon_editor_preview_missing_label = Label.new()
 		_pokemon_editor_preview_missing_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER)

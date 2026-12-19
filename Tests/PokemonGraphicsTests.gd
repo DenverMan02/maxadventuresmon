@@ -60,7 +60,7 @@ func _run_tests() -> void:
 	})
 
 	var requested_settings := {"scale": 7, "shadow": -4, "offset_x": -18, "offset_y": 26}
-	var reload_generation_before_save := database._reload_generation
+	var reload_generation_before_save: int = database._reload_generation
 	assert(database.save_graphics_settings("Testmon", requested_settings))
 	assert(database._reload_generation == reload_generation_before_save)
 	assert(database.get_graphics_settings("Testmon") == requested_settings)
