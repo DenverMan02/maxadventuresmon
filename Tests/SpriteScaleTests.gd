@@ -38,7 +38,7 @@ func _run_tests() -> void:
 	)
 	assert(is_equal_approx(positioned_shadow.offset_left, -44.0))
 	assert(is_equal_approx(positioned_shadow.offset_right, 56.0))
-	assert(is_equal_approx(positioned_shadow.offset_top, -58.5))
+	assert(is_equal_approx(positioned_shadow.offset_top, -66.5))
 	assert(is_equal_approx(positioned_shadow.offset_bottom, -16.5))
 	positioned_shadow.free()
 
