@@ -87,6 +87,7 @@ func reload_data(data_directory: String = DATA_DIRECTORY) -> bool:
 	_validate_form_inheritance()
 	return _load_errors.is_empty()
 
+
 func get_pokemon(identifier: Variant) -> Dictionary:
 	var pokemon_id := ""
 
