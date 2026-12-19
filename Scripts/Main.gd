@@ -65,6 +65,8 @@ var _battle_log_text := ""
 var _battle_experience_awarded := 0
 var _battle_active := false
 var _game_selection_cursor: Control
+var _party_screen_active := false
+var _party_selected_section := "Summary"
 
 
 func _ready() -> void:
@@ -80,7 +82,7 @@ func _input(event: InputEvent) -> void:
 	if not (event is InputEventKey):
 		return
 	var key_event := event as InputEventKey
-	if not key_event.pressed:
+	if not key_event.pressed or key_event.echo:
 		return
 
 	var direction := Vector2.ZERO
@@ -96,9 +98,24 @@ func _input(event: InputEvent) -> void:
 		_:
 			return
 
+	if _party_screen_active:
+		var page_direction := -1 if direction == Vector2.LEFT or direction == Vector2.UP else 1
+		_change_party_section(page_direction)
+		get_viewport().set_input_as_handled()
+		return
+
 	if _move_game_selection(direction):
 		get_viewport().set_input_as_handled()
 
+
+func _change_party_section(direction: int) -> void:
+	var sections: Array[String] = ["Summary", "Stats", "Moves", "Abilities", "Other"]
+	var current_index := sections.find(_party_selected_section)
+	if current_index < 0:
+		current_index = 0
+	var next_index := posmod(current_index + direction, sections.size())
+	_party_selected_section = sections[next_index]
+	call_deferred("_show_party_screen", _party_selected_section)
 
 func _move_game_selection(direction: Vector2) -> bool:
 	var controls: Array[Control] = []
@@ -348,6 +365,7 @@ func _clear_screen() -> void:
 
 
 func _begin_screen(title_text: String, subtitle_text: String = "") -> VBoxContainer:
+	_party_screen_active = false
 	_clear_screen()
 
 	var background := ColorRect.new()
@@ -1331,6 +1349,8 @@ func _show_party_screen(section: String = "Summary") -> void:
 	var valid_sections: Array[String] = ["Summary", "Stats", "Moves", "Abilities", "Other"]
 	var selected_section := section if valid_sections.has(section) else "Summary"
 	var page := _begin_screen("Pokémon")
+	_party_screen_active = true
+	_party_selected_section = selected_section
 
 	var pokemon: Dictionary = PokemonDatabase.get_pokemon(_current_starter)
 	var pokemon_types: Array = pokemon.get("types", [])
@@ -1440,6 +1460,7 @@ func _show_party_screen(section: String = "Summary") -> void:
 		_make_panel_style(Color(0.065, 0.085, 0.12, 1.0), accent, 1)
 	)
 	inspection.add_child(identity_panel)
+	_build_party_experience(inspection)
 
 	var identity_row := HBoxContainer.new()
 	identity_row.add_theme_constant_override("separation", 20)
@@ -1471,7 +1492,7 @@ func _show_party_screen(section: String = "Summary") -> void:
 	var type_row := HBoxContainer.new()
 	type_row.add_theme_constant_override("separation", 4)
 	identity_subrow.add_child(type_row)
-	_add_type_badges(type_row, pokemon_types, Vector2(88, 36))
+	_add_type_badges(type_row, pokemon_types, Vector2(64, 32))
 
 	var navigation := HBoxContainer.new()
 	navigation.add_theme_constant_override("separation", 6)
@@ -1500,7 +1521,7 @@ func _show_party_screen(section: String = "Summary") -> void:
 
 	match selected_section:
 		"Summary":
-			_build_party_summary(section_content, pokemon)
+			_build_party_summary(section_content)
 		"Stats":
 			_build_party_stats(section_content, pokemon)
 		"Moves":
@@ -1508,16 +1529,7 @@ func _show_party_screen(section: String = "Summary") -> void:
 		"Abilities":
 			_build_party_abilities(section_content, pokemon)
 		"Other":
-			var other_heading := Label.new()
-			other_heading.text = "Other information"
-			other_heading.add_theme_font_override("font", FONT_BOLD)
-			other_heading.add_theme_font_size_override("font_size", 22)
-			other_heading.add_theme_color_override("font_color", COLOR_ACCENT)
-			section_content.add_child(other_heading)
-			var other_empty := Label.new()
-			other_empty.text = "No additional information yet."
-			other_empty.add_theme_color_override("font_color", COLOR_MUTED)
-			section_content.add_child(other_empty)
+			_build_party_other(section_content, pokemon)
 
 	_add_back_button(page)
 
@@ -1529,11 +1541,10 @@ func _add_party_section_button(
 ) -> void:
 	var button := Button.new()
 	button.text = section_name
-	button.custom_minimum_size = Vector2(104, 46)
+	button.custom_minimum_size = Vector2(132, 46)
 	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	button.focus_mode = Control.FOCUS_ALL
+	button.focus_mode = Control.FOCUS_NONE
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	button.add_to_group("game_navigation_primary")
 	button.add_theme_font_override("font", FONT_BOLD)
 	button.add_theme_font_size_override("font_size", 15)
 	button.add_theme_color_override("font_color", COLOR_ACCENT if is_selected else COLOR_TEXT)
@@ -1550,8 +1561,8 @@ func _add_party_section_button(
 		4
 	)
 	button.add_theme_stylebox_override("normal", normal_style)
-	button.add_theme_stylebox_override("hover", hover_style)
-	button.add_theme_stylebox_override("focus", hover_style)
+	button.add_theme_stylebox_override("hover", normal_style if is_selected else hover_style)
+	button.add_theme_stylebox_override("focus", normal_style)
 	button.add_theme_stylebox_override("pressed", normal_style)
 	button.pressed.connect(
 		Callable(self, "_show_party_screen").bind(section_name),
@@ -1560,91 +1571,105 @@ func _add_party_section_button(
 	parent.add_child(button)
 
 
-func _build_party_summary(parent: VBoxContainer, pokemon: Dictionary) -> void:
-	var heading := Label.new()
-	heading.text = "Experience"
-	heading.add_theme_font_override("font", FONT_BOLD)
-	heading.add_theme_font_size_override("font_size", 22)
-	heading.add_theme_color_override("font_color", COLOR_ACCENT)
-	parent.add_child(heading)
-
+func _build_party_experience(parent: VBoxContainer) -> void:
 	var growth_rate := _get_growth_rate(_current_starter)
 	var current_level_total := ExperienceManager.get_total_experience(growth_rate, _player_level)
+	var maximum_level := _player_level >= 100
+	var next_level_total := current_level_total
+	if not maximum_level:
+		next_level_total = ExperienceManager.get_total_experience(growth_rate, _player_level + 1)
+
+	var required_experience := maxi(1, next_level_total - current_level_total)
+	var gained_this_level := required_experience if maximum_level else clampi(
+		_player_experience - current_level_total,
+		0,
+		required_experience
+	)
+	var remaining_experience := 0 if maximum_level else maxi(0, next_level_total - _player_experience)
+
 	var experience_panel := PanelContainer.new()
 	experience_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var experience_style := _make_flat_style(
-		Color(0.075, 0.098, 0.135, 1.0),
+		Color(0.065, 0.085, 0.12, 1.0),
 		Color(0.16, 0.23, 0.28, 1.0),
 		1,
 		4
 	)
-	experience_style.set_content_margin_all(14.0)
+	experience_style.set_content_margin_all(12.0)
 	experience_panel.add_theme_stylebox_override("panel", experience_style)
 	parent.add_child(experience_panel)
 
 	var experience_column := VBoxContainer.new()
-	experience_column.add_theme_constant_override("separation", 10)
+	experience_column.add_theme_constant_override("separation", 7)
 	experience_panel.add_child(experience_column)
 
 	var experience_heading := HBoxContainer.new()
 	experience_column.add_child(experience_heading)
 
 	var level_label := Label.new()
-	level_label.text = "Level %d" % _player_level
+	level_label.text = "Lv. %d  ·  %s total EXP" % [_player_level, _format_number(_player_experience)]
 	level_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	level_label.add_theme_font_override("font", FONT_BOLD)
-	level_label.add_theme_font_size_override("font_size", 21)
+	level_label.add_theme_font_size_override("font_size", 18)
 	level_label.add_theme_color_override("font_color", COLOR_TEXT)
 	experience_heading.add_child(level_label)
 
-	if _player_level >= 100:
-		var maximum_label := Label.new()
-		maximum_label.text = "Maximum level"
-		maximum_label.add_theme_color_override("font_color", COLOR_ACCENT)
-		experience_heading.add_child(maximum_label)
-	else:
-		var next_level_total := ExperienceManager.get_total_experience(growth_rate, _player_level + 1)
-		var required_experience := maxi(1, next_level_total - current_level_total)
-		var gained_this_level := clampi(_player_experience - current_level_total, 0, required_experience)
-		var remaining_experience := maxi(0, next_level_total - _player_experience)
+	var remaining_label := Label.new()
+	remaining_label.text = "MAX LEVEL" if maximum_level else "%s EXP to Lv. %d" % [
+		_format_number(remaining_experience),
+		_player_level + 1
+	]
+	remaining_label.add_theme_font_override("font", FONT_PIXEL_BOLD)
+	remaining_label.add_theme_font_size_override("font_size", 15)
+	remaining_label.add_theme_color_override("font_color", COLOR_ACCENT)
+	experience_heading.add_child(remaining_label)
 
-		var remaining_label := Label.new()
-		remaining_label.text = "%d EXP to Lv. %d" % [remaining_experience, _player_level + 1]
-		remaining_label.add_theme_font_override("font", FONT_PIXEL_BOLD)
-		remaining_label.add_theme_font_size_override("font_size", 16)
-		remaining_label.add_theme_color_override("font_color", COLOR_ACCENT)
-		experience_heading.add_child(remaining_label)
+	var experience_bar := ProgressBar.new()
+	experience_bar.min_value = 0
+	experience_bar.max_value = required_experience
+	experience_bar.value = gained_this_level
+	experience_bar.show_percentage = false
+	experience_bar.custom_minimum_size = Vector2(0, 18)
+	experience_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	experience_bar.add_theme_stylebox_override(
+		"background",
+		_make_flat_style(Color(0.025, 0.04, 0.055, 1.0), Color(0.18, 0.24, 0.27, 1.0), 1, 3)
+	)
+	experience_bar.add_theme_stylebox_override(
+		"fill",
+		_make_flat_style(COLOR_ACCENT, COLOR_ACCENT, 0, 3)
+	)
+	experience_column.add_child(experience_bar)
 
-		var experience_bar := ProgressBar.new()
-		experience_bar.min_value = 0
-		experience_bar.max_value = required_experience
-		experience_bar.value = gained_this_level
-		experience_bar.show_percentage = false
-		experience_bar.custom_minimum_size = Vector2(0, 22)
-		experience_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		experience_bar.add_theme_stylebox_override(
-			"background",
-			_make_flat_style(Color(0.025, 0.04, 0.055, 1.0), Color(0.18, 0.24, 0.27, 1.0), 1, 3)
-		)
-		experience_bar.add_theme_stylebox_override(
-			"fill",
-			_make_flat_style(COLOR_ACCENT, COLOR_ACCENT, 0, 3)
-		)
-		experience_column.add_child(experience_bar)
+	var progress_label := Label.new()
+	progress_label.text = "%s / %s EXP this level" % [
+		_format_number(gained_this_level),
+		_format_number(required_experience)
+	]
+	progress_label.add_theme_font_override("font", FONT_PIXEL)
+	progress_label.add_theme_font_size_override("font_size", 12)
+	progress_label.add_theme_color_override("font_color", COLOR_MUTED)
+	experience_column.add_child(progress_label)
 
-		var progress_label := Label.new()
-		progress_label.text = "%d / %d EXP" % [gained_this_level, required_experience]
-		progress_label.add_theme_font_override("font", FONT_PIXEL)
-		progress_label.add_theme_font_size_override("font_size", 13)
-		progress_label.add_theme_color_override("font_color", COLOR_MUTED)
-		experience_column.add_child(progress_label)
 
-	var details_heading := Label.new()
-	details_heading.text = "Pokémon details"
-	details_heading.add_theme_font_override("font", FONT_BOLD)
-	details_heading.add_theme_font_size_override("font_size", 22)
-	details_heading.add_theme_color_override("font_color", COLOR_ACCENT)
-	parent.add_child(details_heading)
+func _format_number(value: int) -> String:
+	return String.num_int64(value)
+
+
+func _build_party_summary(parent: VBoxContainer) -> void:
+	var empty_label := Label.new()
+	empty_label.text = "No summary information yet."
+	empty_label.add_theme_color_override("font_color", COLOR_MUTED)
+	parent.add_child(empty_label)
+
+
+func _build_party_other(parent: VBoxContainer, pokemon: Dictionary) -> void:
+	var heading := Label.new()
+	heading.text = "Pokédex details"
+	heading.add_theme_font_override("font", FONT_BOLD)
+	heading.add_theme_font_size_override("font_size", 22)
+	heading.add_theme_color_override("font_color", COLOR_ACCENT)
+	parent.add_child(heading)
 
 	var detail_grid := GridContainer.new()
 	detail_grid.columns = 3
@@ -1653,10 +1678,20 @@ func _build_party_summary(parent: VBoxContainer, pokemon: Dictionary) -> void:
 	detail_grid.add_theme_constant_override("v_separation", 12)
 	parent.add_child(detail_grid)
 
-	_add_party_info_card(detail_grid, "Species", str(pokemon.get("species", "—")))
-	_add_party_info_card(detail_grid, "Height", "%.1f m" % float(pokemon.get("height_m", 0.0)))
-	_add_party_info_card(detail_grid, "Weight", "%.1f kg" % float(pokemon.get("weight_kg", 0.0)))
+	_add_party_info_card(
+		detail_grid,
+		"National Dex",
+		"#%03d" % int(pokemon.get("nationaldex", 0))
+	)
+	var height_text := "—"
+	if pokemon.has("height_m"):
+		height_text = "%.1f m" % float(pokemon["height_m"])
+	_add_party_info_card(detail_grid, "Height", height_text)
 
+	var weight_text := "—"
+	if pokemon.has("weight_kg"):
+		weight_text = "%.1f kg" % float(pokemon["weight_kg"])
+	_add_party_info_card(detail_grid, "Weight", weight_text)
 
 func _add_party_info_card(parent: GridContainer, label_text: String, value_text: String) -> void:
 	var card := PanelContainer.new()
