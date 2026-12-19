@@ -2118,10 +2118,10 @@ func _build_party_other(parent: VBoxContainer) -> void:
 
 func _build_party_stats(parent: VBoxContainer, pokemon: Dictionary) -> void:
 	var heading := Label.new()
-	heading.text = "Battle stats"
+	heading.text = "Battle Stats"
 	heading.add_theme_font_override("font", FONT_BOLD)
 	heading.add_theme_font_size_override("font_size", 22)
-	heading.add_theme_color_override("font_color", COLOR_ACCENT)
+	heading.add_theme_color_override("font_color", COLOR_TEXT)
 	parent.add_child(heading)
 
 	var base_stats: Dictionary = pokemon.get("base_stats", {})
@@ -2150,15 +2150,24 @@ func _build_party_stats(parent: VBoxContainer, pokemon: Dictionary) -> void:
 	stat_grid.add_theme_constant_override("h_separation", 12)
 	stat_grid.add_theme_constant_override("v_separation", 12)
 	parent.add_child(stat_grid)
+	var nature_modifiers: Dictionary = NatureRules.get_nature_modifiers(_player_nature)
 	for entry in stat_info:
+		var stat_key := str(entry[1])
+		var nature_modifier := float(nature_modifiers.get(stat_key, 1.0))
+		var stat_text_color := COLOR_TEXT
+		if nature_modifier > 1.0:
+			stat_text_color = Color8(224, 8, 8)
+		elif nature_modifier < 1.0:
+			stat_text_color = Color8(0, 112, 248)
 		_add_party_stat(
 			stat_grid,
 			str(entry[0]),
-			int(stats.get(entry[1], 0)),
+			int(stats.get(stat_key, 0)),
 			largest_stat,
 			entry[2],
 			"",
-			"IV %d / 31" % int(_player_ivs.get(entry[1], 0))
+			"IV %d / 31" % int(_player_ivs.get(stat_key, 0)),
+			stat_text_color
 		)
 
 
@@ -2284,7 +2293,8 @@ func _add_party_stat(
 	maximum: int,
 	bar_color: Color = COLOR_ACCENT,
 	value_text: String = "",
-	detail_text: String = ""
+	detail_text: String = "",
+	stat_text_color: Color = COLOR_TEXT
 ) -> void:
 	var card := PanelContainer.new()
 	card.custom_minimum_size = Vector2(0, 86)
@@ -2312,14 +2322,14 @@ func _add_party_stat(
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name_label.add_theme_font_override("font", FONT_PIXEL)
 	name_label.add_theme_font_size_override("font_size", 15)
-	name_label.add_theme_color_override("font_color", COLOR_TEXT)
+	name_label.add_theme_color_override("font_color", stat_text_color)
 	heading.add_child(name_label)
 
 	var value_label := Label.new()
 	value_label.text = value_text if not value_text.is_empty() else str(value)
 	value_label.add_theme_font_override("font", FONT_PIXEL_BOLD)
 	value_label.add_theme_font_size_override("font_size", 17)
-	value_label.add_theme_color_override("font_color", COLOR_TEXT)
+	value_label.add_theme_color_override("font_color", stat_text_color)
 	heading.add_child(value_label)
 
 	if not detail_text.is_empty():
