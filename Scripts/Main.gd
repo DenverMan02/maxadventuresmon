@@ -66,6 +66,9 @@ var _pokemon_editor_scale_input: SpinBox
 var _pokemon_editor_shadow_size_input: SpinBox
 var _pokemon_editor_offset_x_input: SpinBox
 var _pokemon_editor_offset_y_input: SpinBox
+var _pokemon_editor_shadow_offset_x_input: SpinBox
+var _pokemon_editor_shadow_offset_y_player_input: SpinBox
+var _pokemon_editor_shadow_offset_y_opponent_input: SpinBox
 var _pokemon_editor_status: Label
 var _pokemon_editor_preview_stage: Control
 var _pokemon_editor_preview_sprite: TextureRect
@@ -469,6 +472,9 @@ func _clear_screen() -> void:
 	_pokemon_editor_shadow_size_input = null
 	_pokemon_editor_offset_x_input = null
 	_pokemon_editor_offset_y_input = null
+	_pokemon_editor_shadow_offset_x_input = null
+	_pokemon_editor_shadow_offset_y_player_input = null
+	_pokemon_editor_shadow_offset_y_opponent_input = null
 	_pokemon_editor_status = null
 	_pokemon_editor_preview_stage = null
 	_pokemon_editor_preview_sprite = null
@@ -2419,11 +2425,15 @@ func _show_pokemon_editor() -> void:
 		3
 	)
 
-	_pokemon_editor_offset_x_input = _add_pokemon_editor_spinbox(controls, "X offset", -512, 512, 1, 0)
-	_pokemon_editor_offset_y_input = _add_pokemon_editor_spinbox(controls, "Y offset", -512, 512, 1, 0)
+	_pokemon_editor_offset_x_input = _add_pokemon_editor_spinbox(controls, "Pokémon X offset", -512, 512, 1, 0)
+	_pokemon_editor_offset_y_input = _add_pokemon_editor_spinbox(controls, "Pokémon Y offset", -512, 512, 1, 0)
+
+	_pokemon_editor_shadow_offset_x_input = _add_pokemon_editor_spinbox(controls, "Shadow X offset", -512, 512, 1, 0)
+	_pokemon_editor_shadow_offset_y_player_input = _add_pokemon_editor_spinbox(controls, "Player shadow Y", -512, 512, 1, 0)
+	_pokemon_editor_shadow_offset_y_opponent_input = _add_pokemon_editor_spinbox(controls, "Opponent shadow Y", -512, 512, 1, 0)
 
 	var help_text := Label.new()
-	help_text.text = "Shadow size follows Animated Pokémon System: 0 disables it, positive values widen it, and negative values shrink it. Offsets are on-screen pixels."
+	help_text.text = "Pokémon offsets move the sprite. Shadow offsets move its silhouette independently; X is shared, while player and opponent Y offsets are separate."
 	help_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	help_text.add_theme_font_size_override("font_size", 15)
 	help_text.add_theme_color_override("font_color", COLOR_MUTED)
@@ -2544,7 +2554,7 @@ func _on_pokemon_editor_species_selected(index: int) -> void:
 
 
 func _load_pokemon_editor_values() -> void:
-	if not is_instance_valid(_pokemon_editor_scale_input) or not is_instance_valid(_pokemon_editor_shadow_size_input) or not is_instance_valid(_pokemon_editor_offset_x_input) or not is_instance_valid(_pokemon_editor_offset_y_input):
+	if not is_instance_valid(_pokemon_editor_scale_input) or not is_instance_valid(_pokemon_editor_shadow_size_input) or not is_instance_valid(_pokemon_editor_offset_x_input) or not is_instance_valid(_pokemon_editor_offset_y_input) or not is_instance_valid(_pokemon_editor_shadow_offset_x_input) or not is_instance_valid(_pokemon_editor_shadow_offset_y_player_input) or not is_instance_valid(_pokemon_editor_shadow_offset_y_opponent_input):
 		return
 	var pokemon: Dictionary = PokemonDatabase.get_pokemon(_pokemon_editor_selected_id)
 	if pokemon.is_empty():
@@ -2555,6 +2565,9 @@ func _load_pokemon_editor_values() -> void:
 	_pokemon_editor_offset_x_input.value = int(graphics.get("offset_x", 0))
 	_pokemon_editor_offset_y_input.value = int(graphics.get("offset_y", 0))
 	_pokemon_editor_shadow_size_input.value = int(graphics.get("shadow", 3))
+	_pokemon_editor_shadow_offset_x_input.value = int(graphics.get("shadow_offset_x", 0))
+	_pokemon_editor_shadow_offset_y_player_input.value = int(graphics.get("shadow_offset_y_player", 0))
+	_pokemon_editor_shadow_offset_y_opponent_input.value = int(graphics.get("shadow_offset_y_opponent", 0))
 	_pokemon_editor_controls_populating = false
 	_update_pokemon_editor_preview()
 	var status_text := "Editing %s · %s" % [str(pokemon.get("name", _pokemon_editor_selected_id)), PokemonDatabase.get_data_path(_pokemon_editor_selected_id)]
@@ -2568,13 +2581,16 @@ func _on_pokemon_editor_number_changed(_value: float) -> void:
 
 
 func _save_pokemon_editor_graphics() -> void:
-	if _pokemon_editor_controls_populating or _pokemon_editor_selected_id.is_empty() or not is_instance_valid(_pokemon_editor_scale_input) or not is_instance_valid(_pokemon_editor_shadow_size_input) or not is_instance_valid(_pokemon_editor_offset_x_input) or not is_instance_valid(_pokemon_editor_offset_y_input):
+	if _pokemon_editor_controls_populating or _pokemon_editor_selected_id.is_empty() or not is_instance_valid(_pokemon_editor_scale_input) or not is_instance_valid(_pokemon_editor_shadow_size_input) or not is_instance_valid(_pokemon_editor_offset_x_input) or not is_instance_valid(_pokemon_editor_offset_y_input) or not is_instance_valid(_pokemon_editor_shadow_offset_x_input) or not is_instance_valid(_pokemon_editor_shadow_offset_y_player_input) or not is_instance_valid(_pokemon_editor_shadow_offset_y_opponent_input):
 		return
 	var settings := {
 		"scale": int(round(_pokemon_editor_scale_input.value)),
 		"shadow": int(round(_pokemon_editor_shadow_size_input.value)),
 		"offset_x": int(round(_pokemon_editor_offset_x_input.value)),
-		"offset_y": int(round(_pokemon_editor_offset_y_input.value))
+		"offset_y": int(round(_pokemon_editor_offset_y_input.value)),
+		"shadow_offset_x": int(round(_pokemon_editor_shadow_offset_x_input.value)),
+		"shadow_offset_y_player": int(round(_pokemon_editor_shadow_offset_y_player_input.value)),
+		"shadow_offset_y_opponent": int(round(_pokemon_editor_shadow_offset_y_opponent_input.value))
 	}
 	if PokemonDatabase.save_graphics_settings(_pokemon_editor_selected_id, settings):
 		_update_pokemon_editor_status("Saved · %s" % PokemonDatabase.get_data_path(_pokemon_editor_selected_id))
@@ -2676,7 +2692,8 @@ func _update_pokemon_editor_preview() -> void:
 			_pokemon_editor_preview_shadow,
 			platform_center,
 			sprite_size,
-			graphics
+			graphics,
+			true
 		)
 
 
@@ -3003,7 +3020,7 @@ func _create_pokemon_shadow(
 	shadow.modulate = Color(1.0, 1.0, 1.0, POKEMON_SHADOW_OPACITY)
 	shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shadow.flip_h = flip_h
-	_position_pokemon_shadow(shadow, platform_center, sprite_size, graphics)
+	_position_pokemon_shadow(shadow, platform_center, sprite_size, graphics, flip_h)
 	return shadow
 
 
@@ -3011,7 +3028,8 @@ func _position_pokemon_shadow(
 	shadow: TextureRect,
 	platform_center: Vector2,
 	sprite_size: Vector2,
-	graphics: Dictionary
+	graphics: Dictionary,
+	is_player_side: bool = false
 ) -> void:
 	var shadow_setting := int(graphics.get("shadow", 3))
 	var shadow_rect_size := _get_pokemon_shadow_size(sprite_size, shadow_setting)
@@ -3020,8 +3038,9 @@ func _position_pokemon_shadow(
 		return
 	shadow.visible = true
 	_set_anchored_rect(shadow, platform_center, shadow_rect_size)
-	var offset_x := int(graphics.get("offset_x", 0))
-	var offset_y := int(graphics.get("offset_y", 0))
+	var offset_x := int(graphics.get("shadow_offset_x", 0))
+	var shadow_y_key := "shadow_offset_y_player" if is_player_side else "shadow_offset_y_opponent"
+	var offset_y := int(graphics.get(shadow_y_key, 0))
 	shadow.offset_left += offset_x
 	shadow.offset_right += offset_x
 	# Align the sprite's projected silhouette with the battler's ground position.

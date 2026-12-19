@@ -34,13 +34,40 @@ func _run_tests() -> void:
 		positioned_shadow,
 		Vector2(0.5, 0.78),
 		Vector2(100, 200),
-		{"shadow": 1, "offset_x": 6, "offset_y": -4}
+		{
+			"shadow": 1,
+			"offset_x": 0,
+			"offset_y": 0,
+			"shadow_offset_x": 6,
+			"shadow_offset_y_player": -4,
+			"shadow_offset_y_opponent": 8
+		},
+		true
 	)
 	assert(is_equal_approx(positioned_shadow.offset_left, -44.0))
 	assert(is_equal_approx(positioned_shadow.offset_right, 56.0))
 	assert(is_equal_approx(positioned_shadow.offset_top, -66.5))
 	assert(is_equal_approx(positioned_shadow.offset_bottom, -16.5))
 	positioned_shadow.free()
+
+	var opponent_shadow := TextureRect.new()
+	main_screen._position_pokemon_shadow(
+		opponent_shadow,
+		Vector2(0.5, 0.78),
+		Vector2(100, 200),
+		{
+			"shadow": 1,
+			"shadow_offset_x": 6,
+			"shadow_offset_y_player": -4,
+			"shadow_offset_y_opponent": 8
+		},
+		false
+	)
+	assert(is_equal_approx(opponent_shadow.offset_left, -44.0))
+	assert(is_equal_approx(opponent_shadow.offset_right, 56.0))
+	assert(is_equal_approx(opponent_shadow.offset_top, -54.5))
+	assert(is_equal_approx(opponent_shadow.offset_bottom, -4.5))
+	opponent_shadow.free()
 
 	var silhouette_image := Image.create(2, 1, false, Image.FORMAT_RGBA8)
 	silhouette_image.fill(Color(0.0, 0.0, 0.0, 0.0))

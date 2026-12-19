@@ -1,7 +1,15 @@
 extends Node
 
 const DATA_DIRECTORY := "res://Data/Pokemon"
-const DEFAULT_GRAPHICS_SETTINGS := {"scale": 4, "shadow": 3, "offset_x": 0, "offset_y": 0}
+const DEFAULT_GRAPHICS_SETTINGS := {
+	"scale": 4,
+	"shadow": 3,
+	"offset_x": 0,
+	"offset_y": 0,
+	"shadow_offset_x": 0,
+	"shadow_offset_y_player": 0,
+	"shadow_offset_y_opponent": 0
+}
 const VALID_GROWTH_RATES := [
 	"erratic", "fast", "medium_fast", "medium_slow", "slow", "fluctuating"
 ]
@@ -220,8 +228,22 @@ func ensure_graphics_settings_in_files() -> int:
 		var pokemon_data: Dictionary = parser.data
 		if pokemon_data.has("base_form"):
 			continue
-		var normalized := _normalize_graphics_settings(pokemon_data.get("graphics", DEFAULT_GRAPHICS_SETTINGS))
-		if pokemon_data.get("graphics", {}) == normalized:
+		var source_graphics_value: Variant = pokemon_data.get("graphics", {})
+		var source_graphics: Dictionary = source_graphics_value if typeof(source_graphics_value) == TYPE_DICTIONARY else {}
+		var normalized := _normalize_graphics_settings(source_graphics)
+		# New optional shadow offsets default to zero at load time. Do not rewrite
+		# every existing Pokémon file just because those optional values are absent.
+		var needs_migration := false
+		for required_key in ["scale", "shadow", "offset_x", "offset_y"]:
+			if not source_graphics.has(required_key) or source_graphics[required_key] != normalized[required_key]:
+				needs_migration = true
+				break
+		if not needs_migration:
+			for shadow_offset_key in ["shadow_offset_x", "shadow_offset_y_player", "shadow_offset_y_opponent"]:
+				if source_graphics.has(shadow_offset_key) and source_graphics[shadow_offset_key] != normalized[shadow_offset_key]:
+					needs_migration = true
+					break
+		if not needs_migration:
 			continue
 		pokemon_data["graphics"] = normalized
 		var output_file := FileAccess.open(file_path, FileAccess.WRITE)
@@ -245,7 +267,10 @@ func _normalize_graphics_settings(value: Variant) -> Dictionary:
 		"scale": clampi(int(source.get("scale", DEFAULT_GRAPHICS_SETTINGS["scale"])), 1, 16),
 		"shadow": clampi(int(source.get("shadow", DEFAULT_GRAPHICS_SETTINGS["shadow"])), -9, 9),
 		"offset_x": clampi(int(source.get("offset_x", DEFAULT_GRAPHICS_SETTINGS["offset_x"])), -512, 512),
-		"offset_y": clampi(int(source.get("offset_y", DEFAULT_GRAPHICS_SETTINGS["offset_y"])), -512, 512)
+		"offset_y": clampi(int(source.get("offset_y", DEFAULT_GRAPHICS_SETTINGS["offset_y"])), -512, 512),
+		"shadow_offset_x": clampi(int(source.get("shadow_offset_x", DEFAULT_GRAPHICS_SETTINGS["shadow_offset_x"])), -512, 512),
+		"shadow_offset_y_player": clampi(int(source.get("shadow_offset_y_player", DEFAULT_GRAPHICS_SETTINGS["shadow_offset_y_player"])), -512, 512),
+		"shadow_offset_y_opponent": clampi(int(source.get("shadow_offset_y_opponent", DEFAULT_GRAPHICS_SETTINGS["shadow_offset_y_opponent"])), -512, 512)
 	}
 
 
@@ -260,6 +285,12 @@ func _normalize_graphics_overrides(value: Variant) -> Dictionary:
 		result["offset_x"] = clampi(int(source["offset_x"]), -512, 512)
 	if source.has("offset_y"):
 		result["offset_y"] = clampi(int(source["offset_y"]), -512, 512)
+	if source.has("shadow_offset_x"):
+		result["shadow_offset_x"] = clampi(int(source["shadow_offset_x"]), -512, 512)
+	if source.has("shadow_offset_y_player"):
+		result["shadow_offset_y_player"] = clampi(int(source["shadow_offset_y_player"]), -512, 512)
+	if source.has("shadow_offset_y_opponent"):
+		result["shadow_offset_y_opponent"] = clampi(int(source["shadow_offset_y_opponent"]), -512, 512)
 	return result
 
 
