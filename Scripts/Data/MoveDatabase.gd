@@ -195,11 +195,13 @@ func _validate_move(
 		if not (allow_incomplete_data and pp == null):
 			_record_error("%s is missing numeric PP." % move_id)
 			valid = false
-	elif float(pp) != floor(float(pp)) or float(pp) < 1.0:
-		_record_error("%s has invalid PP." % move_id)
-		valid = false
 	else:
-		data["pp"] = int(pp)
+		var minimum_pp := 0 if move_id.to_lower() == "struggle" else 1
+		if float(pp) != floor(float(pp)) or float(pp) < float(minimum_pp):
+			_record_error("%s has invalid PP." % move_id)
+			valid = false
+		else:
+			data["pp"] = int(pp)
 
 	var priority: Variant = data.get("priority", 0)
 	if typeof(priority) != TYPE_INT and typeof(priority) != TYPE_FLOAT:
@@ -213,9 +215,17 @@ func _validate_move(
 
 	if data.has("crit_ratio"):
 		var crit_ratio: Variant = data["crit_ratio"]
-		if typeof(crit_ratio) != TYPE_INT or int(crit_ratio) < 0 or int(crit_ratio) > 3:
+		if (
+			(typeof(crit_ratio) != TYPE_INT and typeof(crit_ratio) != TYPE_FLOAT)
+			or float(crit_ratio) != floor(float(crit_ratio))
+			or float(crit_ratio) < 0.0
+			or float(crit_ratio) > 3.0
+		):
 			_record_error("%s has an invalid crit_ratio." % move_id)
 			valid = false
+		else:
+			# JSON whole numbers may be parsed as floats; normalize for battle rules.
+			data["crit_ratio"] = int(crit_ratio)
 
 	if category == "status" and (typeof(power) == TYPE_INT or typeof(power) == TYPE_FLOAT) and int(power) != 0:
 		_record_error("%s is a status move and must have zero power." % move_id)
@@ -230,12 +240,22 @@ func _validate_move(
 			not data.has("target_stat")
 			or not valid_stage_stats.has(str(data.get("target_stat", "")))
 			or not data.has("target_stage_change")
-			or typeof(data.get("target_stage_change")) != TYPE_INT
-			or int(data.get("target_stage_change")) == 0
-			or abs(int(data.get("target_stage_change"))) > 6
 		):
 			_record_error("%s status move needs a supported stat-stage effect." % move_id)
 			valid = false
+		else:
+			var stage_change: Variant = data.get("target_stage_change")
+			if (
+				(typeof(stage_change) != TYPE_INT and typeof(stage_change) != TYPE_FLOAT)
+				or float(stage_change) != floor(float(stage_change))
+				or int(stage_change) == 0
+				or abs(int(stage_change)) > 6
+			):
+				_record_error("%s status move needs a whole-number stage change from -6 to 6." % move_id)
+				valid = false
+			else:
+				# Normalize whole-number JSON floats before the battle engine reads them.
+				data["target_stage_change"] = int(stage_change)
 		if not ["self", "opponent"].has(str(data.get("target", "opponent"))):
 			_record_error("%s has an invalid status-move target." % move_id)
 			valid = false

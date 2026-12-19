@@ -84,6 +84,38 @@ func _run_tests() -> void:
 		"pp": 15,
 		"priority": 0
 	})
+
+	_write_json(moves_root.path_join("NumericCritMove.json"), {
+		"name": "Numeric Crit Move",
+		"type": "Flying",
+		"category": "physical",
+		"power": 60,
+		"accuracy": 100,
+		"pp": 15,
+		"priority": 0,
+		"crit_ratio": 1
+	})
+	_write_json(moves_root.path_join("NumericStageMove.json"), {
+		"name": "Numeric Stage Move",
+		"type": "Psychic",
+		"category": "status",
+		"power": 0,
+		"accuracy": null,
+		"pp": 20,
+		"priority": 0,
+		"target_stat": "special_attack",
+		"target_stage_change": 2,
+		"target": "self"
+	})
+	_write_json(moves_root.path_join("Unimplemented/Nested/Struggle.json"), {
+		"name": "Struggle",
+		"type": "Normal",
+		"category": "physical",
+		"power": 50,
+		"accuracy": null,
+		"pp": 0,
+		"priority": 0
+	})
 	_write_json(pokemon_root.path_join("Generation999/Nested/RecursiveMon.json"), {
 		"nationaldex": 999,
 		"name": "RecursiveMon",
@@ -115,7 +147,7 @@ func _run_tests() -> void:
 	})
 
 	assert(MoveDatabase.reload_data(moves_root))
-	assert(MoveDatabase.get_loaded_count() == 7)
+	assert(MoveDatabase.get_loaded_count() == 10)
 	assert(bool(MoveDatabase.get_move("RecursiveMove").get("is_implemented", false)))
 	assert(not bool(MoveDatabase.get_move("RecursiveMove").get("is_dexited", false)))
 	assert(bool(MoveDatabase.get_move("AlwaysHitMove").get("is_implemented", false)))
@@ -133,6 +165,10 @@ func _run_tests() -> void:
 	assert(BattleRules.resolve_move_type(MoveDatabase.get_move("RevelationDance"), ["Water", "Flying"]) == "Water")
 	assert(int(MoveDatabase.get_move("EverybodyMove").get("power", 0)) == 40)
 	assert(int(MoveDatabase.get_move("EverybodyMove").get("accuracy", 0)) == 100)
+	assert(int(MoveDatabase.get_move("NumericCritMove").get("crit_ratio", -1)) == 1)
+	assert(int(MoveDatabase.get_move("NumericStageMove").get("target_stage_change", 0)) == 2)
+	assert(int(MoveDatabase.get_move("Struggle").get("pp", -1)) == 0)
+	assert(not bool(MoveDatabase.get_move("NumericStageMove").get("is_implemented", false)))
 
 	var move_pool := MoveDatabase.get_all_moves()
 	var debug_move_in_default_pool := false
