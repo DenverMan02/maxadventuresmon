@@ -70,10 +70,10 @@ This folder collects the game's design decisions and mechanics. Treat confirmed 
 ## Move data coverage
 
 * Move JSON files use the filename stem as their stable ID and are loaded recursively from `Data/Moves`.
-* Move records preserve the source move name, type, category, base power, accuracy, PP, and priority.
+* Move records preserve the source move name, type, category (null for dynamic categories not yet modeled), base power, accuracy, PP, and priority.
 * Status moves use zero power. A null accuracy or accuracy value of 101 means the move bypasses the ordinary accuracy/evasion check.
 * `crit_ratio` uses the battle engine's supported critical-hit stages: 1 for an increased critical-hit rate and 3 for guaranteed critical hits.
-* The currently implemented move effects are limited to ordinary damage, supported critical-hit behavior, guaranteed-hit behavior, and a single stat-stage change targeting the user or opponent.
+* The currently implemented move effects are limited to ordinary damage, supported critical-hit behavior, guaranteed-hit behavior, and a single stat-stage change targeting the user or opponent. Moves whose damage category or attacking stat is selected dynamically remain unimplemented.
 * Any other move effect or battle-mode-specific behavior remains in `Data/Moves/Unimplemented`. Its basic data is retained, but the move is blocked from executing until its complete effect is implemented.
 * If a move in `Unimplemented` has no defined PP, the temporary battle slot allows one attempt solely to display the unfinished-effect warning. The move is still blocked and never consumes PP.
 * The current import excludes the 157 user-approved Dexit moves. Basic data comes from PokémonDB's move database; PokeAPI effect descriptions are used to identify effects that the current engine can safely represent.
