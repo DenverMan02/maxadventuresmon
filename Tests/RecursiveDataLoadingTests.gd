@@ -79,13 +79,13 @@ func _run_tests() -> void:
 
 	var attacker := {
 		"name": "Testmon",
-		"moves": [{"id": "UnfinishedMove", "pp": 5}]
+		"moves": [{"id": "UnfinishedMove", "pp": 0}]
 	}
 	var defender := {"name": "Target", "current_hp": 30}
 	var battle_result := BattleRules.perform_move(attacker, defender, "UnfinishedMove")
 	assert(bool(battle_result.get("unimplemented", false)))
 	assert(str(battle_result.get("message", "")).contains("has not been implemented yet"))
-	assert(int(attacker["moves"][0]["pp"]) == 5)
+	assert(int(attacker["moves"][0]["pp"]) == 0)
 	assert(int(defender["current_hp"]) == 30)
 
 	var accurate_attacker := {

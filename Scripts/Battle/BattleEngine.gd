@@ -79,7 +79,11 @@ static func create_battler(
 		var move: Dictionary = MoveDatabase.get_move(move_id)
 		if move.is_empty():
 			continue
-		move_slots.append({"id": move_id, "pp": int(move.get("pp", 1))})
+		var move_pp: Variant = move.get("pp", 1)
+		# Unimplemented moves with undefined PP get one attempt so their warning can be shown.
+		if move_pp == null and not bool(move.get("is_implemented", true)):
+			move_pp = 1
+		move_slots.append({"id": move_id, "pp": int(move_pp)})
 
 	var stages: Dictionary = {}
 	for stat_name in STAGE_KEYS:
@@ -121,11 +125,6 @@ static func perform_move(attacker: Dictionary, defender: Dictionary, move_id: St
 	if slot_index < 0:
 		return {"message": "%s doesn't know %s." % [attacker.get("name", "Pokémon"), move.get("name", move_id)], "damage": 0}
 
-	var slot: Dictionary = move_slots[slot_index]
-	var current_pp := int(slot.get("pp", 0))
-	if current_pp <= 0:
-		return {"message": "%s has no PP left!" % move.get("name", move_id), "damage": 0}
-
 	if not bool(move.get("is_implemented", true)):
 		return {
 			"message": "%s tried to use %s, but its effect has not been implemented yet."
@@ -133,6 +132,11 @@ static func perform_move(attacker: Dictionary, defender: Dictionary, move_id: St
 			"damage": 0,
 			"unimplemented": true
 		}
+
+	var slot: Dictionary = move_slots[slot_index]
+	var current_pp := int(slot.get("pp", 0))
+	if current_pp <= 0:
+		return {"message": "%s has no PP left!" % move.get("name", move_id), "damage": 0}
 
 	slot["pp"] = current_pp - 1
 	move_slots[slot_index] = slot

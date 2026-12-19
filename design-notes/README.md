@@ -75,6 +75,7 @@ This folder collects the game's design decisions and mechanics. Treat confirmed 
 * `crit_ratio` uses the battle engine's supported critical-hit stages: 1 for an increased critical-hit rate and 3 for guaranteed critical hits.
 * The currently implemented move effects are limited to ordinary damage, supported critical-hit behavior, guaranteed-hit behavior, and a single stat-stage change targeting the user or opponent.
 * Any other move effect or battle-mode-specific behavior remains in `Data/Moves/Unimplemented`. Its basic data is retained, but the move is blocked from executing until its complete effect is implemented.
+* If a move in `Unimplemented` has no defined PP, the temporary battle slot allows one attempt solely to display the unfinished-effect warning. The move is still blocked and never consumes PP.
 * The current import excludes the 157 user-approved Dexit moves. Basic data comes from PokémonDB's move database; PokeAPI effect descriptions are used to identify effects that the current engine can safely represent.
 
 ## Pokémon data and form inheritance

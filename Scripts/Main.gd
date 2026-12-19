@@ -1277,8 +1277,10 @@ func _create_move_button(move_slot: Dictionary, move: Dictionary) -> Button:
 	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	details.add_child(name_label)
 
-	var category := str(move.get("category", "status")).capitalize()
-	var power := int(move.get("power", 0))
+	var category_value: Variant = move.get("category", "status")
+	var category := "Unimplemented" if category_value == null else str(category_value).capitalize()
+	var power_value: Variant = move.get("power", 0)
+	var power := 0 if power_value == null else int(power_value)
 	var detail_text := category
 	if power > 0:
 		detail_text += " · Power %d" % power
@@ -1291,10 +1293,14 @@ func _create_move_button(move_slot: Dictionary, move: Dictionary) -> Button:
 	details.add_child(detail_label)
 
 	var pp_label := Label.new()
-	pp_label.text = "PP  %d/%d" % [
-		int(move_slot.get("pp", 0)),
-		int(move.get("pp", 0))
-	]
+	var maximum_pp: Variant = move.get("pp")
+	if maximum_pp == null:
+		pp_label.text = "PP  —"
+	else:
+		pp_label.text = "PP  %d/%d" % [
+			int(move_slot.get("pp", 0)),
+			int(maximum_pp)
+		]
 	pp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pp_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	pp_label.add_theme_font_override("font", FONT_PIXEL_BOLD)
