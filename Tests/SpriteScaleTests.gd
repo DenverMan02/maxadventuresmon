@@ -28,6 +28,20 @@ func _run_tests() -> void:
 	assert(main_screen._get_pokemon_shadow_size(Vector2(100, 200), -9) == Vector2(10, 5))
 	assert(main_screen._get_pokemon_shadow_size(Vector2(100, 200), 9) == Vector2(180, 90))
 
+	# Shadows use a bottom-origin ground anchor lifted by one quarter of their height.
+	var positioned_shadow := TextureRect.new()
+	main_screen._position_pokemon_shadow(
+		positioned_shadow,
+		Vector2(0.5, 0.78),
+		Vector2(100, 200),
+		{"shadow": 1, "offset_x": 6, "offset_y": -4}
+	)
+	assert(is_equal_approx(positioned_shadow.offset_left, -44.0))
+	assert(is_equal_approx(positioned_shadow.offset_right, 56.0))
+	assert(is_equal_approx(positioned_shadow.offset_top, -58.5))
+	assert(is_equal_approx(positioned_shadow.offset_bottom, -16.5))
+	positioned_shadow.free()
+
 	var silhouette_image := Image.create(2, 1, false, Image.FORMAT_RGBA8)
 	silhouette_image.fill(Color(0.0, 0.0, 0.0, 0.0))
 	silhouette_image.set_pixel(0, 0, Color(1.0, 0.2, 0.1, 1.0))

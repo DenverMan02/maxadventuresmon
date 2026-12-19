@@ -3028,9 +3028,11 @@ func _position_pokemon_shadow(
 	shadow.offset_left += offset_x
 	shadow.offset_right += offset_x
 	# Align the sprite's projected silhouette with the battler's ground position.
-	var shadow_y_offset := float(offset_y) - (shadow_rect_size.y * 0.25)
-	shadow.offset_top += shadow_y_offset
-	shadow.offset_bottom += shadow_y_offset
+	# RPG Maker battler sprites use a bottom-center origin. The plugin shifts the
+	# shadow up by one quarter of its rendered height from that ground anchor.
+	var shadow_bottom_offset := float(offset_y) - (shadow_rect_size.y * 0.25)
+	shadow.offset_top = shadow_bottom_offset - shadow_rect_size.y
+	shadow.offset_bottom = shadow_bottom_offset
 
 
 func _position_pokemon_sprite(
