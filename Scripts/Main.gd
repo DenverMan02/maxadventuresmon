@@ -48,6 +48,20 @@ const BATTLE_GRASS_PLATFORM := "res://Assets/Backgrounds/Battles/grass_morning_b
 const BattleEngineScript = preload("res://Scripts/Battle/BattleEngine.gd")
 const STARTING_LEVEL := 7
 const SAVE_VERSION := 2
+const DEBUG_INPUT_SEQUENCE := [KEY_7, KEY_3, KEY_4, KEY_6]
+
+var _debug_mode_enabled := false
+var _debug_sequence_progress := 0
+var _debug_selection_return_page := ""
+var _debug_pokemon_records: Array = []
+var _debug_selected_pokemon := ""
+var _debug_pokemon_search: LineEdit
+var _debug_pokemon_selector: OptionButton
+var _debug_level_selector: SpinBox
+var _debug_preview_column: VBoxContainer
+var _debug_selection_status: Label
+var _debug_confirm_button: Button
+var _active_screen_title := ""
 
 var _selected_starter := ""
 var _current_starter := ""
@@ -85,6 +99,17 @@ func _input(event: InputEvent) -> void:
 	if not key_event.pressed or key_event.echo:
 		return
 
+	if not _debug_mode_enabled and _advance_debug_sequence(key_event.keycode):
+		if _active_screen_title == "Settings":
+			_debug_selection_return_page = "settings"
+		elif _current_starter.is_empty():
+			_debug_selection_return_page = "starter_selection"
+		else:
+			_debug_selection_return_page = "main_menu"
+		call_deferred("_show_debug_starter_selection")
+		get_viewport().set_input_as_handled()
+		return
+
 	var direction := Vector2.ZERO
 	match key_event.keycode:
 		KEY_UP:
@@ -110,6 +135,24 @@ func _input(event: InputEvent) -> void:
 
 	if _move_game_selection(direction):
 		get_viewport().set_input_as_handled()
+
+
+func _advance_debug_sequence(keycode: int) -> bool:
+	if _debug_mode_enabled:
+		return false
+
+	var expected_key := int(DEBUG_INPUT_SEQUENCE[_debug_sequence_progress])
+	if keycode == expected_key:
+		_debug_sequence_progress += 1
+	else:
+		_debug_sequence_progress = 1 if keycode == int(DEBUG_INPUT_SEQUENCE[0]) else 0
+
+	if _debug_sequence_progress < DEBUG_INPUT_SEQUENCE.size():
+		return false
+
+	_debug_sequence_progress = 0
+	_debug_mode_enabled = true
+	return true
 
 
 func _change_party_section(direction: int) -> void:
@@ -282,7 +325,11 @@ func _load_player_progress() -> void:
 
 
 func _reset_player_progress(pokemon_id: String) -> void:
-	_player_level = STARTING_LEVEL
+	_reset_player_progress_at_level(pokemon_id, STARTING_LEVEL)
+
+
+func _reset_player_progress_at_level(pokemon_id: String, level: int) -> void:
+	_player_level = clampi(level, 1, 100)
 	var growth_rate := _get_growth_rate(pokemon_id) if not pokemon_id.is_empty() else ExperienceManager.DEFAULT_GROWTH_RATE
 	_player_experience = ExperienceManager.get_total_experience(growth_rate, _player_level)
 	_player_moves = _get_moves_for_level(pokemon_id, _player_level)
@@ -348,7 +395,9 @@ func _load_saved_starter() -> String:
 	if pokemon.is_empty():
 		return ""
 
-	return str(pokemon.get("name", saved_id))
+	# The save stores the stable filename ID, not the display name. Names such as
+	# "Mr. Mime" and "Type: Null" are not valid data IDs.
+	return saved_id
 
 
 func _save_starter(starter_id: String):
@@ -375,9 +424,16 @@ func _clear_screen() -> void:
 	_starter_buttons.clear()
 	_selection_status = null
 	_confirm_starter_button = null
+	_debug_pokemon_search = null
+	_debug_pokemon_selector = null
+	_debug_level_selector = null
+	_debug_preview_column = null
+	_debug_selection_status = null
+	_debug_confirm_button = null
 
 
 func _begin_screen(title_text: String, subtitle_text: String = "") -> VBoxContainer:
+	_active_screen_title = title_text
 	_party_screen_active = false
 	_clear_screen()
 
@@ -616,6 +672,295 @@ func _refresh_starter_cards() -> void:
 			"hover_pressed",
 			_make_flat_style(pressed_fill, pressed_border, 3 if selected else 1, 5)
 		)
+
+
+func _show_debug_starter_selection() -> void:
+	_debug_pokemon_records = PokemonDatabase.get_all_pokemon(true)
+	if _debug_pokemon_records.is_empty():
+		_show_starter_selection()
+		return
+
+	if _debug_selected_pokemon.is_empty():
+		_debug_selected_pokemon = _current_starter if not _current_starter.is_empty() else "Bulbasaur"
+	if PokemonDatabase.get_pokemon(_debug_selected_pokemon).is_empty():
+		_debug_selected_pokemon = "Bulbasaur"
+
+	var subtitle := "Choose any species and starting level."
+	if not _current_starter.is_empty():
+		subtitle = "This replaces your current starter and resets its progress."
+
+	var page := _begin_screen("Debug starter", subtitle)
+	var content := HBoxContainer.new()
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content.add_theme_constant_override("separation", 36)
+	page.add_child(content)
+
+	var controls := VBoxContainer.new()
+	controls.custom_minimum_size.x = 440.0
+	controls.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	controls.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	controls.add_theme_constant_override("separation", 14)
+	content.add_child(controls)
+
+	var pokemon_label := Label.new()
+	pokemon_label.text = "Pokémon"
+	pokemon_label.add_theme_font_override("font", FONT_BOLD)
+	pokemon_label.add_theme_font_size_override("font_size", 20)
+	pokemon_label.add_theme_color_override("font_color", COLOR_TEXT)
+	controls.add_child(pokemon_label)
+
+	_debug_pokemon_search = LineEdit.new()
+	_debug_pokemon_search.placeholder_text = "Search by name or Pokédex number"
+	_debug_pokemon_search.custom_minimum_size.y = 48.0
+	_debug_pokemon_search.add_theme_font_override("font", FONT_TEXT)
+	_debug_pokemon_search.add_theme_font_size_override("font_size", 18)
+	_debug_pokemon_search.text_changed.connect(_on_debug_pokemon_search_changed)
+	controls.add_child(_debug_pokemon_search)
+
+	_debug_pokemon_selector = OptionButton.new()
+	_debug_pokemon_selector.custom_minimum_size.y = 54.0
+	_debug_pokemon_selector.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_debug_pokemon_selector.focus_mode = Control.FOCUS_ALL
+	_debug_pokemon_selector.add_theme_font_override("font", FONT_TEXT)
+	_debug_pokemon_selector.add_theme_font_size_override("font_size", 18)
+	_debug_pokemon_selector.item_selected.connect(_on_debug_pokemon_option_selected)
+	controls.add_child(_debug_pokemon_selector)
+
+	var level_row := HBoxContainer.new()
+	level_row.alignment = BoxContainer.ALIGNMENT_BEGIN
+	level_row.add_theme_constant_override("separation", 16)
+	controls.add_child(level_row)
+
+	var level_label := Label.new()
+	level_label.text = "Starting level"
+	level_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	level_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	level_label.add_theme_font_override("font", FONT_BOLD)
+	level_label.add_theme_font_size_override("font_size", 20)
+	level_label.add_theme_color_override("font_color", COLOR_TEXT)
+	level_row.add_child(level_label)
+
+	_debug_level_selector = SpinBox.new()
+	_debug_level_selector.min_value = 1
+	_debug_level_selector.max_value = 100
+	_debug_level_selector.step = 1
+	_debug_level_selector.value = clampi(_player_level, 1, 100)
+	_debug_level_selector.custom_minimum_size = Vector2(150.0, 52.0)
+	_debug_level_selector.add_theme_font_override("font", FONT_TEXT)
+	_debug_level_selector.add_theme_font_size_override("font_size", 20)
+	level_row.add_child(_debug_level_selector)
+
+	var note := Label.new()
+	note.text = "All National Dex species are available here, including Dexited Pokémon."
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.add_theme_font_size_override("font_size", 16)
+	note.add_theme_color_override("font_color", COLOR_MUTED)
+	controls.add_child(note)
+
+	var preview := PanelContainer.new()
+	preview.custom_minimum_size = Vector2(440.0, 450.0)
+	preview.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	preview.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	preview.add_theme_stylebox_override(
+		"panel",
+		_make_panel_style(Color(0.075, 0.095, 0.135, 1.0), Color(0.27, 0.37, 0.40, 1.0), 1)
+	)
+	content.add_child(preview)
+
+	_debug_preview_column = VBoxContainer.new()
+	_debug_preview_column.alignment = BoxContainer.ALIGNMENT_CENTER
+	_debug_preview_column.add_theme_constant_override("separation", 10)
+	preview.add_child(_debug_preview_column)
+
+	var footer := HBoxContainer.new()
+	footer.alignment = BoxContainer.ALIGNMENT_END
+	footer.add_theme_constant_override("separation", 14)
+	page.add_child(footer)
+
+	_debug_selection_status = Label.new()
+	_debug_selection_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_debug_selection_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_debug_selection_status.visible = false
+	_debug_selection_status.add_theme_font_size_override("font_size", 16)
+	_debug_selection_status.add_theme_color_override("font_color", Color(0.95, 0.48, 0.42, 1.0))
+	footer.add_child(_debug_selection_status)
+
+	var cancel_button := _make_button(
+		"Cancel",
+		Callable(self, "_cancel_debug_starter_selection"),
+		50.0
+	)
+	cancel_button.custom_minimum_size.x = 150.0
+	footer.add_child(cancel_button)
+
+	_debug_confirm_button = _make_button(
+		"Set starter",
+		Callable(self, "_confirm_debug_starter"),
+		50.0
+	)
+	_debug_confirm_button.custom_minimum_size.x = 210.0
+	footer.add_child(_debug_confirm_button)
+
+	_refresh_debug_pokemon_options()
+
+
+func _on_debug_pokemon_search_changed(_search_text: String) -> void:
+	_refresh_debug_pokemon_options()
+
+
+func _refresh_debug_pokemon_options() -> void:
+	if not is_instance_valid(_debug_pokemon_selector):
+		return
+
+	var previous_selection := _debug_selected_pokemon
+	var query := ""
+	if is_instance_valid(_debug_pokemon_search):
+		query = _debug_pokemon_search.text.strip_edges().to_lower()
+
+	_debug_pokemon_selector.clear()
+	var selected_index := -1
+
+	for pokemon_value in _debug_pokemon_records:
+		if typeof(pokemon_value) != TYPE_DICTIONARY:
+			continue
+		var pokemon: Dictionary = pokemon_value
+		var pokemon_id := str(pokemon.get("id", ""))
+		var pokemon_name := str(pokemon.get("name", pokemon_id))
+		var dex_text := str(pokemon.get("nationaldex", ""))
+		if pokemon_id.is_empty():
+			continue
+		if (
+			not query.is_empty()
+			and not pokemon_name.to_lower().contains(query)
+			and not dex_text.contains(query)
+		):
+			continue
+
+		_debug_pokemon_selector.add_item("%04d  %s" % [int(pokemon.get("nationaldex", 0)), pokemon_name])
+		var option_index := _debug_pokemon_selector.item_count - 1
+		_debug_pokemon_selector.set_item_metadata(option_index, pokemon_id)
+		if pokemon_id == previous_selection:
+			selected_index = option_index
+
+	if _debug_pokemon_selector.item_count == 0:
+		_debug_pokemon_selector.add_item("No Pokémon found")
+		_debug_pokemon_selector.disabled = true
+		_debug_selected_pokemon = ""
+		if is_instance_valid(_debug_confirm_button):
+			_debug_confirm_button.disabled = true
+		if is_instance_valid(_debug_selection_status):
+			_debug_selection_status.text = "No Pokémon match that search."
+			_debug_selection_status.visible = true
+		_update_debug_pokemon_preview("")
+		return
+
+	_debug_pokemon_selector.disabled = false
+	if selected_index < 0:
+		selected_index = 0
+	_debug_pokemon_selector.select(selected_index)
+	_debug_selected_pokemon = str(_debug_pokemon_selector.get_item_metadata(selected_index))
+	if is_instance_valid(_debug_confirm_button):
+		_debug_confirm_button.disabled = _debug_selected_pokemon.is_empty()
+	if is_instance_valid(_debug_selection_status):
+		_debug_selection_status.visible = false
+	_update_debug_pokemon_preview(_debug_selected_pokemon)
+
+
+func _on_debug_pokemon_option_selected(index: int) -> void:
+	if not is_instance_valid(_debug_pokemon_selector):
+		return
+	if index < 0 or index >= _debug_pokemon_selector.item_count:
+		return
+	_debug_selected_pokemon = str(_debug_pokemon_selector.get_item_metadata(index))
+	if is_instance_valid(_debug_confirm_button):
+		_debug_confirm_button.disabled = _debug_selected_pokemon.is_empty()
+	if is_instance_valid(_debug_selection_status):
+		_debug_selection_status.visible = false
+	_update_debug_pokemon_preview(_debug_selected_pokemon)
+
+
+func _update_debug_pokemon_preview(pokemon_id: String) -> void:
+	if not is_instance_valid(_debug_preview_column):
+		return
+
+	for child in _debug_preview_column.get_children():
+		child.queue_free()
+
+	var pokemon: Dictionary = PokemonDatabase.get_pokemon(pokemon_id) if not pokemon_id.is_empty() else {}
+	if pokemon.is_empty():
+		return
+
+	var sprite := _create_pokemon_sprite(pokemon_id, Vector2(288.0, 288.0))
+	sprite.flip_h = true
+	if sprite.texture == null:
+		var fallback := _create_item_icon("POKEBALL", Vector2(160.0, 160.0))
+		fallback.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		_debug_preview_column.add_child(fallback)
+	else:
+		sprite.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		_debug_preview_column.add_child(sprite)
+
+	var name_label := Label.new()
+	name_label.text = str(pokemon.get("name", pokemon_id))
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.add_theme_font_override("font", FONT_BOLD)
+	name_label.add_theme_font_size_override("font_size", 30)
+	name_label.add_theme_color_override("font_color", COLOR_TEXT)
+	_debug_preview_column.add_child(name_label)
+
+	var species_label := Label.new()
+	species_label.text = str(pokemon.get("species", ""))
+	species_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	species_label.add_theme_font_size_override("font_size", 16)
+	species_label.add_theme_color_override("font_color", COLOR_MUTED)
+	_debug_preview_column.add_child(species_label)
+
+	var type_row := HBoxContainer.new()
+	type_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	type_row.add_theme_constant_override("separation", 8)
+	_debug_preview_column.add_child(type_row)
+	_add_type_badges(type_row, pokemon.get("types", []))
+
+
+func _confirm_debug_starter() -> void:
+	if _debug_selected_pokemon.is_empty() or not is_instance_valid(_debug_level_selector):
+		return
+	if PokemonDatabase.get_pokemon(_debug_selected_pokemon).is_empty():
+		return
+
+	var previous_level := _player_level
+	var previous_experience := _player_experience
+	var previous_moves: Array[String] = _player_moves.duplicate()
+	_reset_player_progress_at_level(_debug_selected_pokemon, int(_debug_level_selector.value))
+
+	var save_error: int = _save_starter(_debug_selected_pokemon)
+	if save_error != OK:
+		_player_level = previous_level
+		_player_experience = previous_experience
+		_player_moves = previous_moves
+		if is_instance_valid(_debug_selection_status):
+			_debug_selection_status.text = "Couldn't save your choice (error %d)." % save_error
+			_debug_selection_status.visible = true
+		return
+
+	_current_starter = _debug_selected_pokemon
+	_selected_starter = _debug_selected_pokemon
+	_selection_return_page = ""
+	_debug_selection_return_page = ""
+	_show_main_menu()
+
+
+func _cancel_debug_starter_selection() -> void:
+	var destination := _debug_selection_return_page
+	_debug_selection_return_page = ""
+	match destination:
+		"settings":
+			_show_settings_screen()
+		"starter_selection":
+			_show_starter_selection()
+		_:
+			_show_main_menu()
 
 
 func _confirm_starter() -> void:
@@ -2142,6 +2487,12 @@ func _confirm_delete_save() -> void:
 
 
 func _change_starter() -> void:
+	if _debug_mode_enabled:
+		_debug_selection_return_page = "settings"
+		_debug_selected_pokemon = _current_starter
+		_show_debug_starter_selection()
+		return
+
 	_selection_return_page = "settings"
 	_selected_starter = _current_starter
 	_show_starter_selection()
