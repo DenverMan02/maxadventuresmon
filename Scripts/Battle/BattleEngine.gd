@@ -1,5 +1,7 @@
 extends RefCounted
 
+const IndividualValueRules = preload("res://Scripts/Data/IndividualValueRules.gd")
+
 const TYPE_CHART := {
 	"Normal": {"Rock": 0.5, "Ghost": 0.0, "Steel": 0.5},
 	"Fire": {"Fire": 0.5, "Water": 0.5, "Grass": 2.0, "Ice": 2.0, "Bug": 2.0, "Rock": 0.5, "Dragon": 0.5, "Steel": 2.0},
@@ -66,10 +68,11 @@ static func create_battler(
 	if pokemon.is_empty():
 		return {}
 
+	var resolved_ivs := IndividualValueRules.normalize_ivs(ivs)
 	var calculated_stats := calculate_stats(
 		pokemon.get("base_stats", {}),
 		level,
-		ivs,
+		resolved_ivs,
 		evs,
 		nature_modifiers
 	)
@@ -102,7 +105,7 @@ static func create_battler(
 		"level": clampi(level, 1, 100),
 		"types": pokemon.get("types", []).duplicate(),
 		"stats": calculated_stats,
-		"ivs": ivs.duplicate(true),
+		"ivs": resolved_ivs.duplicate(true),
 		"evs": evs.duplicate(true),
 		"nature_modifiers": nature_modifiers.duplicate(true),
 		"current_hp": int(calculated_stats.get("hp", 1)),

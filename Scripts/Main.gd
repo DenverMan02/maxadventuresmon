@@ -43,8 +43,9 @@ const BATTLE_GRASS_BACKGROUND := "res://Assets/Backgrounds/Battles/grass_morning
 const BATTLE_GRASS_PLATFORM := "res://Assets/Backgrounds/Battles/grass_morning_base.png"
 
 const BattleEngineScript = preload("res://Scripts/Battle/BattleEngine.gd")
+const IndividualValueRules = preload("res://Scripts/Data/IndividualValueRules.gd")
 const STARTING_LEVEL := 7
-const SAVE_VERSION := 2
+const SAVE_VERSION := 3
 const DEBUG_INPUT_SEQUENCE := [KEY_7, KEY_3, KEY_4, KEY_6]
 
 var debug_enabled := false
@@ -91,6 +92,7 @@ var _confirm_starter_button: Button
 var _player_level: int = STARTING_LEVEL
 var _player_experience: int = 0
 var _player_moves: Array[String] = []
+var _player_ivs: Dictionary = {}
 var _battle_player: Dictionary = {}
 var _battle_enemy: Dictionary = {}
 var _battle_log_text := ""
@@ -329,7 +331,7 @@ func _load_player_progress() -> void:
 	var save_version := int(config.get_value("player", "save_version", 0))
 	var saved_experience := maxi(int(config.get_value("player", "experience", 0)), 0)
 
-	if save_version < SAVE_VERSION:
+	if save_version < 2:
 		var legacy_level := STARTING_LEVEL
 		if config.has_section_key("player", "experience"):
 			legacy_level = _legacy_level_from_experience(saved_experience)
@@ -338,6 +340,12 @@ func _load_player_progress() -> void:
 	else:
 		_player_experience = saved_experience
 		_player_level = ExperienceManager.get_level_for_experience(growth_rate, _player_experience)
+
+	var saved_ivs_value: Variant = config.get_value("player", "ivs", {})
+	var saved_ivs: Dictionary = (
+		saved_ivs_value if typeof(saved_ivs_value) == TYPE_DICTIONARY else {}
+	)
+	_player_ivs = IndividualValueRules.normalize_ivs(saved_ivs)
 
 	_player_moves.clear()
 	var saved_moves: Variant = config.get_value("player", "moves", [])
@@ -364,6 +372,7 @@ func _reset_player_progress(pokemon_id: String) -> void:
 
 
 func _reset_player_progress_at_level(pokemon_id: String, level: int) -> void:
+	_player_ivs = IndividualValueRules.generate_ivs()
 	_player_level = clampi(level, 1, 100)
 	var growth_rate := _get_growth_rate(pokemon_id) if not pokemon_id.is_empty() else ExperienceManager.DEFAULT_GROWTH_RATE
 	_player_experience = ExperienceManager.get_total_experience(growth_rate, _player_level)
@@ -446,6 +455,7 @@ func _save_starter(starter_id: String):
 	config.set_value("player", "level", _player_level)
 	config.set_value("player", "experience", _player_experience)
 	config.set_value("player", "moves", _player_moves)
+	config.set_value("player", "ivs", _player_ivs)
 	config.set_value("developer", "debug_enabled", debug_enabled)
 	return config.save(SAVE_PATH)
 
@@ -983,6 +993,7 @@ func _confirm_debug_starter() -> void:
 	var previous_level := _player_level
 	var previous_experience := _player_experience
 	var previous_moves: Array[String] = _player_moves.duplicate()
+	var previous_ivs: Dictionary = _player_ivs.duplicate(true)
 	_reset_player_progress_at_level(_debug_selected_pokemon, int(_debug_level_selector.value))
 
 	var save_error: int = _save_starter(_debug_selected_pokemon)
@@ -990,6 +1001,7 @@ func _confirm_debug_starter() -> void:
 		_player_level = previous_level
 		_player_experience = previous_experience
 		_player_moves = previous_moves
+		_player_ivs = previous_ivs
 		if is_instance_valid(_debug_selection_status):
 			_debug_selection_status.text = "Couldn't save your choice (error %d)." % save_error
 			_debug_selection_status.visible = true
@@ -1233,7 +1245,8 @@ func _show_training_battle() -> void:
 	_battle_player = BattleEngineScript.create_battler(
 		_current_starter,
 		_player_level,
-		_player_moves
+		_player_moves,
+		_player_ivs
 	)
 	var opponent_moves := _get_moves_for_level(opponent_id, _player_level)
 	_battle_enemy = BattleEngineScript.create_battler(
@@ -2088,7 +2101,11 @@ func _build_party_stats(parent: VBoxContainer, pokemon: Dictionary) -> void:
 	parent.add_child(heading)
 
 	var base_stats: Dictionary = pokemon.get("base_stats", {})
-	var stats: Dictionary = BattleEngineScript.calculate_stats(base_stats, _player_level)
+	var stats: Dictionary = BattleEngineScript.calculate_stats(
+		base_stats,
+		_player_level,
+		_player_ivs
+	)
 	var stat_info := [
 		["HP", "hp", Color8(101, 198, 93)], # Determined Mint
 		["Attack", "attack", Color8(247, 73, 66)], # Hardy Mint
@@ -2113,7 +2130,9 @@ func _build_party_stats(parent: VBoxContainer, pokemon: Dictionary) -> void:
 			str(entry[0]),
 			int(stats.get(entry[1], 0)),
 			largest_stat,
-			entry[2]
+			entry[2],
+			"",
+			"IV %d / 31" % int(_player_ivs.get(entry[1], 0))
 		)
 
 
@@ -2238,7 +2257,8 @@ func _add_party_stat(
 	value: int,
 	maximum: int,
 	bar_color: Color = COLOR_ACCENT,
-	value_text: String = ""
+	value_text: String = "",
+	detail_text: String = ""
 ) -> void:
 	var card := PanelContainer.new()
 	card.custom_minimum_size = Vector2(0, 86)
@@ -2275,6 +2295,14 @@ func _add_party_stat(
 	value_label.add_theme_font_size_override("font_size", 17)
 	value_label.add_theme_color_override("font_color", COLOR_TEXT)
 	heading.add_child(value_label)
+
+	if not detail_text.is_empty():
+		var detail_label := Label.new()
+		detail_label.text = detail_text
+		detail_label.add_theme_font_override("font", FONT_PIXEL)
+		detail_label.add_theme_font_size_override("font_size", 11)
+		detail_label.add_theme_color_override("font_color", COLOR_MUTED)
+		column.add_child(detail_label)
 
 	var bar := ProgressBar.new()
 	bar.min_value = 0
