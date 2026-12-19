@@ -282,15 +282,30 @@ func _setup_game_navigation() -> void:
 			control.focus_entered.connect(focus_callback)
 
 	var first_control: Control = null
-	for control in controls:
-		if control.is_in_group("game_navigation_primary"):
-			first_control = control
-			break
+	if (
+		_active_screen_title == "Choose a starter"
+		or _active_screen_title == "Choose a different starter"
+	) and not _selected_starter.is_empty():
+		var selected_starter_value: Variant = _starter_buttons.get(_selected_starter)
+		if selected_starter_value is Control:
+			first_control = selected_starter_value as Control
+
+	if first_control == null:
+		for control in controls:
+			if control.is_in_group("game_navigation_primary"):
+				first_control = control
+				break
 	if first_control == null and not controls.is_empty():
 		first_control = controls[0]
 	if first_control != null:
 		first_control.grab_focus()
 		_update_game_selection_cursor(first_control)
+		if (
+			_active_screen_title == "Field Camp"
+			or _active_screen_title == "Choose a starter"
+			or _active_screen_title == "Choose a different starter"
+		):
+			_synchronize_menu_highlights(first_control)
 
 
 func _on_game_control_mouse_entered(control: Control) -> void:
@@ -300,6 +315,28 @@ func _on_game_control_mouse_entered(control: Control) -> void:
 
 func _on_game_control_focus_entered(control: Control) -> void:
 	_update_game_selection_cursor(control)
+	if (
+		_active_screen_title == "Field Camp"
+		or _active_screen_title == "Choose a starter"
+		or _active_screen_title == "Choose a different starter"
+	):
+		_synchronize_menu_highlights(control)
+
+
+func _synchronize_menu_highlights(selected_control: Control) -> void:
+	var controls: Array[Control] = []
+	_collect_game_controls(self, controls)
+	for control in controls:
+		if not (control is Button):
+			continue
+		var normal_style: StyleBox = control.get_theme_stylebox("normal")
+		var focus_style: StyleBox = control.get_theme_stylebox("focus")
+		if normal_style == null:
+			continue
+		var hover_style: StyleBox = (
+			focus_style if control == selected_control and focus_style != null else normal_style
+		)
+		control.add_theme_stylebox_override("hover", hover_style)
 
 
 func _update_game_selection_cursor(control: Control) -> void:
@@ -1070,7 +1107,7 @@ func _show_main_menu() -> void:
 		return
 
 	var starter_data: Dictionary = PokemonDatabase.get_pokemon(_current_starter)
-	var page := _begin_screen("Field camp")
+	var page := _begin_screen("Field Camp")
 
 	var content := HBoxContainer.new()
 	content.add_theme_constant_override("separation", 32)
@@ -2090,7 +2127,7 @@ func _format_number(value: int) -> String:
 	return str(value)
 
 
-func _build_party_summary(parent: VBoxContainer) -> void:
+func _build_party_nature(parent: VBoxContainer) -> void:
 	var nature_heading := Label.new()
 	nature_heading.text = "Nature: %s" % _player_nature
 	nature_heading.add_theme_font_override("font", FONT_BOLD)
@@ -2104,6 +2141,10 @@ func _build_party_summary(parent: VBoxContainer) -> void:
 	nature_description.add_theme_font_size_override("font_size", 17)
 	nature_description.add_theme_color_override("font_color", COLOR_MUTED)
 	parent.add_child(nature_description)
+
+
+func _build_party_summary(parent: VBoxContainer) -> void:
+	_build_party_nature(parent)
 
 
 func _build_party_other(parent: VBoxContainer) -> void:
@@ -2123,6 +2164,7 @@ func _build_party_stats(parent: VBoxContainer, pokemon: Dictionary) -> void:
 	heading.add_theme_font_size_override("font_size", 22)
 	heading.add_theme_color_override("font_color", COLOR_TEXT)
 	parent.add_child(heading)
+	_build_party_nature(parent)
 
 	var base_stats: Dictionary = pokemon.get("base_stats", {})
 	var stats: Dictionary = BattleEngineScript.calculate_stats(
@@ -2156,9 +2198,9 @@ func _build_party_stats(parent: VBoxContainer, pokemon: Dictionary) -> void:
 		var nature_modifier := float(nature_modifiers.get(stat_key, 1.0))
 		var stat_text_color := COLOR_TEXT
 		if nature_modifier > 1.0:
-			stat_text_color = Color8(224, 8, 8)
+			stat_text_color = Color8(245, 128, 148)
 		elif nature_modifier < 1.0:
-			stat_text_color = Color8(0, 112, 248)
+			stat_text_color = Color8(135, 190, 245)
 		_add_party_stat(
 			stat_grid,
 			str(entry[0]),
@@ -2321,7 +2363,7 @@ func _add_party_stat(
 	name_label.text = label_text
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name_label.add_theme_font_override("font", FONT_PIXEL)
-	name_label.add_theme_font_size_override("font_size", 15)
+	name_label.add_theme_font_size_override("font_size", 17)
 	name_label.add_theme_color_override("font_color", stat_text_color)
 	heading.add_child(name_label)
 
