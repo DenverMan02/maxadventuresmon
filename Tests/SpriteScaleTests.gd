@@ -19,6 +19,47 @@ func _run_tests() -> void:
 	assert(MainScreen.POKEMON_SPRITE_PIXEL_SCALE == 4)
 	assert(MainScreen.BATTLE_ART_PIXEL_SCALE == 2)
 
+	# Animated Pokémon System projects the source sprite into a black, flattened silhouette.
+	assert(main_screen._get_pokemon_shadow_size(Vector2(100, 200), 0) == Vector2.ZERO)
+	assert(main_screen._get_pokemon_shadow_size(Vector2(100, 200), 1) == Vector2(100, 50))
+	assert(main_screen._get_pokemon_shadow_size(Vector2(100, 200), 2) == Vector2(110, 55))
+	assert(main_screen._get_pokemon_shadow_size(Vector2(100, 200), 3) == Vector2(120, 60))
+	assert(main_screen._get_pokemon_shadow_size(Vector2(100, 200), -1) == Vector2(90, 45))
+	assert(main_screen._get_pokemon_shadow_size(Vector2(100, 200), -9) == Vector2(10, 5))
+	assert(main_screen._get_pokemon_shadow_size(Vector2(100, 200), 9) == Vector2(180, 90))
+
+	var silhouette_image := Image.create(2, 1, false, Image.FORMAT_RGBA8)
+	silhouette_image.fill(Color(0.0, 0.0, 0.0, 0.0))
+	silhouette_image.set_pixel(0, 0, Color(1.0, 0.2, 0.1, 1.0))
+	silhouette_image.set_pixel(1, 0, Color(0.1, 0.8, 0.2, 0.5))
+	var silhouette_source := ImageTexture.create_from_image(silhouette_image)
+	var silhouette_texture := main_screen._get_pokemon_shadow_texture("SHADOW_TESTMON", silhouette_source)
+	var shadow_image := silhouette_texture.get_image()
+	assert(is_equal_approx(shadow_image.get_pixel(0, 0).r, 0.0))
+	assert(is_equal_approx(shadow_image.get_pixel(0, 0).g, 0.0))
+	assert(is_equal_approx(shadow_image.get_pixel(0, 0).b, 0.0))
+	assert(is_equal_approx(shadow_image.get_pixel(0, 0).a, 1.0))
+	assert(is_equal_approx(shadow_image.get_pixel(1, 0).a, 0.5))
+
+	var preview_shadow := main_screen._create_pokemon_shadow(
+		"SHADOW_TESTMON",
+		silhouette_source,
+		Vector2(100, 200),
+		Vector2(0.5, 0.78),
+		{"shadow": 2, "offset_x": 0, "offset_y": 0}
+	)
+	assert(preview_shadow != null)
+	assert(preview_shadow.stretch_mode == TextureRect.STRETCH_SCALE)
+	assert(is_equal_approx(preview_shadow.modulate.a, MainScreen.POKEMON_SHADOW_OPACITY))
+	preview_shadow.free()
+	assert(main_screen._create_pokemon_shadow(
+		"SHADOW_TESTMON",
+		silhouette_source,
+		Vector2(100, 200),
+		Vector2(0.5, 0.78),
+		{"shadow": 0}
+	) == null)
+
 	var placed_sprite := TextureRect.new()
 	main_screen._position_pokemon_sprite(
 		placed_sprite,
@@ -33,5 +74,5 @@ func _run_tests() -> void:
 	placed_sprite.free()
 
 	main_screen.free()
-	print("All Pokémon and battle-art scale tests passed.")
+	print("All Pokémon, battle-art, and silhouette-shadow tests passed.")
 	quit()

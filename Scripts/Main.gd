@@ -35,6 +35,10 @@ const FONT_BOLD = FONT_PIXEL_BOLD
 const FONT_TEXT = FONT_PIXEL
 const POKEMON_SPRITE_PIXEL_SCALE := 4
 const BATTLE_ART_PIXEL_SCALE := 2
+const POKEMON_SHADOW_OPACITY := 100.0 / 255.0
+const POKEMON_SHADOW_VERTICAL_SCALE := 0.25
+const POKEMON_SHADOW_HORIZONTAL_STEP := 0.1
+const POKEMON_SHADOW_VERTICAL_STEP := 0.025
 const BATTLE_GRASS_BACKGROUND := "res://Assets/Backgrounds/Battles/grass_morning_bg.png"
 const BATTLE_GRASS_PLATFORM := "res://Assets/Backgrounds/Battles/grass_morning_base.png"
 
@@ -59,7 +63,7 @@ var _pokemon_editor_selected_id := ""
 var _pokemon_editor_search: LineEdit
 var _pokemon_editor_selector: OptionButton
 var _pokemon_editor_scale_input: SpinBox
-var _pokemon_editor_shadow_selector: OptionButton
+var _pokemon_editor_shadow_size_input: SpinBox
 var _pokemon_editor_offset_x_input: SpinBox
 var _pokemon_editor_offset_y_input: SpinBox
 var _pokemon_editor_status: Label
@@ -68,7 +72,7 @@ var _pokemon_editor_preview_sprite: TextureRect
 var _pokemon_editor_preview_shadow: TextureRect
 var _pokemon_editor_preview_missing_label: Label
 var _pokemon_editor_preview_species_id := ""
-var _pokemon_editor_preview_shadow_id := 0
+var _pokemon_shadow_texture_cache: Dictionary = {}
 var _pokemon_editor_controls_populating := false
 var _pokemon_editor_migration_message := ""
 var _pokemon_editor_migration_failed := false
@@ -462,7 +466,7 @@ func _clear_screen() -> void:
 	_pokemon_editor_search = null
 	_pokemon_editor_selector = null
 	_pokemon_editor_scale_input = null
-	_pokemon_editor_shadow_selector = null
+	_pokemon_editor_shadow_size_input = null
 	_pokemon_editor_offset_x_input = null
 	_pokemon_editor_offset_y_input = null
 	_pokemon_editor_status = null
@@ -471,7 +475,6 @@ func _clear_screen() -> void:
 	_pokemon_editor_preview_shadow = null
 	_pokemon_editor_preview_missing_label = null
 	_pokemon_editor_preview_species_id = ""
-	_pokemon_editor_preview_shadow_id = 0
 
 
 func _begin_screen(title_text: String, subtitle_text: String = "") -> VBoxContainer:
@@ -1114,9 +1117,14 @@ func _build_trainer_profile(pokemon: Dictionary) -> Control:
 	var platform_texture := load(BATTLE_GRASS_PLATFORM) as Texture2D
 	var platform_size := _get_battle_art_size(platform_texture) if platform_texture != null else Vector2(640, 320)
 
-	var shadow_id := clampi(int(graphics.get("shadow", 3)), 1, 3)
-	var shadow_texture := load("res://Assets/Pokemon/Shadows/%d.png" % shadow_id) as Texture2D
-	var shadow_size := _get_battle_art_size(shadow_texture) if shadow_texture != null else Vector2(350, 70)
+	var pokemon_shadow := _create_pokemon_shadow(
+		_current_starter,
+		pokemon_texture,
+		pokemon_size,
+		Vector2(0.50, 0.78),
+		graphics,
+		true
+	)
 
 	var stage := Control.new()
 	stage.custom_minimum_size.x = 720
@@ -1148,21 +1156,13 @@ func _build_trainer_profile(pokemon: Dictionary) -> Control:
 	_set_anchored_rect(platform, Vector2(0.50, 0.78), platform_size)
 	stage.add_child(platform)
 
-	var shadow := TextureRect.new()
-	shadow.texture = shadow_texture
-	shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	shadow.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	shadow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	shadow.modulate = Color(1.0, 1.0, 1.0, 0.62)
-	_set_anchored_rect(shadow, Vector2(0.50, 0.78), shadow_size)
-	stage.add_child(shadow)
-
 	var sprite := _create_pokemon_sprite(_current_starter, pokemon_size)
 	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sprite.flip_h = true
 	_position_pokemon_sprite(sprite, Vector2(0.50, 0.78), pokemon_size, graphics)
 	stage.add_child(sprite)
+	if pokemon_shadow != null:
+		stage.add_child(pokemon_shadow)
 
 	var profile_strip := PanelContainer.new()
 	profile_strip.anchor_left = 0.04
@@ -1538,27 +1538,30 @@ func _add_battlefield_sprite(
 		return
 
 	var graphics := PokemonDatabase.get_graphics_settings(pokemon_id)
-	var shadow_id := clampi(int(graphics.get("shadow", 3)), 1, 3)
-	var shadow_texture := load("res://Assets/Pokemon/Shadows/%d.png" % shadow_id) as Texture2D
-	if shadow_texture != null:
-		var shadow_size := _get_battle_art_size(shadow_texture)
-		var shadow := TextureRect.new()
-		shadow.texture = shadow_texture
-		shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		shadow.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		shadow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		shadow.modulate = Color(1.0, 1.0, 1.0, 0.65)
-		shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_set_anchored_rect(shadow, platform_center, shadow_size)
-		parent.add_child(shadow)
-
 	var pokemon_scale := int(graphics.get("scale", POKEMON_SPRITE_PIXEL_SCALE))
 	var sprite_size := _get_pokemon_sprite_size(pokemon_texture, pokemon_scale)
+	var pokemon_shadow := _create_pokemon_shadow(
+		pokemon_id,
+		pokemon_texture,
+		sprite_size,
+		platform_center,
+		graphics,
+		faces_right
+	)
 	var sprite := _create_pokemon_sprite(pokemon_id, sprite_size)
 	sprite.flip_h = faces_right
 	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_position_pokemon_sprite(sprite, platform_center, sprite_size, graphics)
-	parent.add_child(sprite)
+
+	# The player's side casts its shadow in front of the battler; the foe's stays behind.
+	if faces_right:
+		parent.add_child(sprite)
+		if pokemon_shadow != null:
+			parent.add_child(pokemon_shadow)
+	else:
+		if pokemon_shadow != null:
+			parent.add_child(pokemon_shadow)
+		parent.add_child(sprite)
 
 func _add_battle_platform(
 	parent: Control,
@@ -2411,33 +2414,20 @@ func _show_pokemon_editor() -> void:
 
 	_pokemon_editor_scale_input = _add_pokemon_editor_spinbox(controls, "Sprite scale", 1, 16, 1, 4)
 
-	var shadow_row := HBoxContainer.new()
-	shadow_row.add_theme_constant_override("separation", 12)
-	controls.add_child(shadow_row)
-	var shadow_label := Label.new()
-	shadow_label.text = "Shadow graphic"
-	shadow_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	shadow_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	shadow_label.add_theme_font_override("font", FONT_BOLD)
-	shadow_label.add_theme_font_size_override("font_size", 18)
-	shadow_label.add_theme_color_override("font_color", COLOR_TEXT)
-	shadow_row.add_child(shadow_label)
-
-	_pokemon_editor_shadow_selector = OptionButton.new()
-	_pokemon_editor_shadow_selector.custom_minimum_size = Vector2(140.0, 48.0)
-	_pokemon_editor_shadow_selector.add_theme_font_override("font", FONT_TEXT)
-	_pokemon_editor_shadow_selector.add_theme_font_size_override("font_size", 18)
-	for shadow_id in [1, 2, 3]:
-		_pokemon_editor_shadow_selector.add_item("Shadow %d" % shadow_id)
-		_pokemon_editor_shadow_selector.set_item_metadata(_pokemon_editor_shadow_selector.item_count - 1, shadow_id)
-	_pokemon_editor_shadow_selector.item_selected.connect(_on_pokemon_editor_shadow_changed)
-	shadow_row.add_child(_pokemon_editor_shadow_selector)
+	_pokemon_editor_shadow_size_input = _add_pokemon_editor_spinbox(
+		controls,
+		"Shadow size",
+		-9,
+		9,
+		1,
+		3
+	)
 
 	_pokemon_editor_offset_x_input = _add_pokemon_editor_spinbox(controls, "X offset", -512, 512, 1, 0)
 	_pokemon_editor_offset_y_input = _add_pokemon_editor_spinbox(controls, "Y offset", -512, 512, 1, 0)
 
 	var help_text := Label.new()
-	help_text.text = "Offsets are on-screen pixels. Positive X moves right; positive Y moves down."
+	help_text.text = "Shadow size follows Animated Pokémon System: 0 disables it, positive values widen it, and negative values shrink it. Offsets are on-screen pixels."
 	help_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	help_text.add_theme_font_size_override("font_size", 15)
 	help_text.add_theme_color_override("font_color", COLOR_MUTED)
@@ -2558,7 +2548,7 @@ func _on_pokemon_editor_species_selected(index: int) -> void:
 
 
 func _load_pokemon_editor_values() -> void:
-	if not is_instance_valid(_pokemon_editor_scale_input) or not is_instance_valid(_pokemon_editor_shadow_selector) or not is_instance_valid(_pokemon_editor_offset_x_input) or not is_instance_valid(_pokemon_editor_offset_y_input):
+	if not is_instance_valid(_pokemon_editor_scale_input) or not is_instance_valid(_pokemon_editor_shadow_size_input) or not is_instance_valid(_pokemon_editor_offset_x_input) or not is_instance_valid(_pokemon_editor_offset_y_input):
 		return
 	var pokemon: Dictionary = PokemonDatabase.get_pokemon(_pokemon_editor_selected_id)
 	if pokemon.is_empty():
@@ -2568,11 +2558,7 @@ func _load_pokemon_editor_values() -> void:
 	_pokemon_editor_scale_input.value = int(graphics.get("scale", 4))
 	_pokemon_editor_offset_x_input.value = int(graphics.get("offset_x", 0))
 	_pokemon_editor_offset_y_input.value = int(graphics.get("offset_y", 0))
-	var wanted_shadow := int(graphics.get("shadow", 3))
-	for i in range(_pokemon_editor_shadow_selector.item_count):
-		if int(_pokemon_editor_shadow_selector.get_item_metadata(i)) == wanted_shadow:
-			_pokemon_editor_shadow_selector.select(i)
-			break
+	_pokemon_editor_shadow_size_input.value = int(graphics.get("shadow", 3))
 	_pokemon_editor_controls_populating = false
 	_update_pokemon_editor_preview()
 	var status_text := "Editing %s · %s" % [str(pokemon.get("name", _pokemon_editor_selected_id)), PokemonDatabase.get_data_path(_pokemon_editor_selected_id)]
@@ -2585,16 +2571,12 @@ func _on_pokemon_editor_number_changed(_value: float) -> void:
 	_save_pokemon_editor_graphics()
 
 
-func _on_pokemon_editor_shadow_changed(_index: int) -> void:
-	_save_pokemon_editor_graphics()
-
-
 func _save_pokemon_editor_graphics() -> void:
-	if _pokemon_editor_controls_populating or _pokemon_editor_selected_id.is_empty() or not is_instance_valid(_pokemon_editor_scale_input) or not is_instance_valid(_pokemon_editor_shadow_selector) or not is_instance_valid(_pokemon_editor_offset_x_input) or not is_instance_valid(_pokemon_editor_offset_y_input):
+	if _pokemon_editor_controls_populating or _pokemon_editor_selected_id.is_empty() or not is_instance_valid(_pokemon_editor_scale_input) or not is_instance_valid(_pokemon_editor_shadow_size_input) or not is_instance_valid(_pokemon_editor_offset_x_input) or not is_instance_valid(_pokemon_editor_offset_y_input):
 		return
 	var settings := {
 		"scale": int(round(_pokemon_editor_scale_input.value)),
-		"shadow": int(_pokemon_editor_shadow_selector.get_selected_metadata()),
+		"shadow": int(round(_pokemon_editor_shadow_size_input.value)),
 		"offset_x": int(round(_pokemon_editor_offset_x_input.value)),
 		"offset_y": int(round(_pokemon_editor_offset_y_input.value))
 	}
@@ -2645,14 +2627,6 @@ func _update_pokemon_editor_preview() -> void:
 			_set_anchored_rect(platform, platform_center, _get_battle_art_size(platform_texture))
 			_pokemon_editor_preview_stage.add_child(platform)
 
-		_pokemon_editor_preview_shadow = TextureRect.new()
-		_pokemon_editor_preview_shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		_pokemon_editor_preview_shadow.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		_pokemon_editor_preview_shadow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		_pokemon_editor_preview_shadow.modulate = Color(1.0, 1.0, 1.0, 0.62)
-		_pokemon_editor_preview_shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_pokemon_editor_preview_stage.add_child(_pokemon_editor_preview_shadow)
-
 		_pokemon_editor_preview_sprite = TextureRect.new()
 		_pokemon_editor_preview_sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		_pokemon_editor_preview_sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -2660,6 +2634,16 @@ func _update_pokemon_editor_preview() -> void:
 		_pokemon_editor_preview_sprite.flip_h = true
 		_pokemon_editor_preview_sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_pokemon_editor_preview_stage.add_child(_pokemon_editor_preview_sprite)
+
+		# The player's shadow is layered in front, matching the plugin's Gen 5 presentation.
+		_pokemon_editor_preview_shadow = TextureRect.new()
+		_pokemon_editor_preview_shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_pokemon_editor_preview_shadow.stretch_mode = TextureRect.STRETCH_SCALE
+		_pokemon_editor_preview_shadow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_pokemon_editor_preview_shadow.modulate = Color(1.0, 1.0, 1.0, POKEMON_SHADOW_OPACITY)
+		_pokemon_editor_preview_shadow.flip_h = true
+		_pokemon_editor_preview_shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_pokemon_editor_preview_stage.add_child(_pokemon_editor_preview_shadow)
 
 		_pokemon_editor_preview_missing_label = Label.new()
 		_pokemon_editor_preview_missing_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
@@ -2675,27 +2659,27 @@ func _update_pokemon_editor_preview() -> void:
 	var sprite_texture := _pokemon_editor_preview_sprite.texture
 	_pokemon_editor_preview_sprite.visible = sprite_texture != null
 	_pokemon_editor_preview_missing_label.visible = sprite_texture == null
+	var sprite_size := Vector2.ZERO
 	if sprite_texture == null:
 		_pokemon_editor_preview_missing_label.text = "No sprite found for %s" % str(pokemon.get("name", _pokemon_editor_selected_id))
 	else:
 		var sprite_scale := int(graphics.get("scale", 4))
-		var sprite_size := _get_pokemon_sprite_size(sprite_texture, sprite_scale)
+		sprite_size = _get_pokemon_sprite_size(sprite_texture, sprite_scale)
 		_pokemon_editor_preview_sprite.custom_minimum_size = sprite_size
 		_position_pokemon_sprite(_pokemon_editor_preview_sprite, platform_center, sprite_size, graphics)
 
-	# The same shadow TextureRect is reused; only swap the texture when needed.
-	var shadow_id := clampi(int(graphics.get("shadow", 3)), 1, 3)
-	if _pokemon_editor_preview_shadow_id != shadow_id:
-		var shadow_path := "res://Assets/Pokemon/Shadows/%d.png" % shadow_id
-		_pokemon_editor_preview_shadow.texture = load(shadow_path) as Texture2D
-		_pokemon_editor_preview_shadow_id = shadow_id
-	var shadow_texture := _pokemon_editor_preview_shadow.texture
+	var shadow_setting := int(graphics.get("shadow", 3))
+	var shadow_texture: Texture2D = null
+	if sprite_texture != null and shadow_setting != 0:
+		shadow_texture = _get_pokemon_shadow_texture(_pokemon_editor_selected_id, sprite_texture)
+	_pokemon_editor_preview_shadow.texture = shadow_texture
 	_pokemon_editor_preview_shadow.visible = shadow_texture != null
 	if shadow_texture != null:
-		_set_anchored_rect(
+		_position_pokemon_shadow(
 			_pokemon_editor_preview_shadow,
 			platform_center,
-			_get_battle_art_size(shadow_texture)
+			sprite_size,
+			graphics
 		)
 
 
@@ -2963,6 +2947,90 @@ func _get_pokemon_sprite_size(
 	pixel_scale: int = POKEMON_SPRITE_PIXEL_SCALE
 ) -> Vector2:
 	return _get_scaled_texture_size(pokemon_texture, clampi(pixel_scale, 1, 16))
+
+
+func _get_pokemon_shadow_size(sprite_size: Vector2, shadow_setting: int) -> Vector2:
+	var normalized_setting := clampi(shadow_setting, -9, 9)
+	if normalized_setting == 0:
+		return Vector2.ZERO
+	# The Essentials plugin subtracts one from positive values before applying its zoom adjustments.
+	var adjusted_setting := normalized_setting - 1 if normalized_setting > 0 else normalized_setting
+	var adjusted_float := float(adjusted_setting)
+	return Vector2(
+		sprite_size.x * (1.0 + adjusted_float * POKEMON_SHADOW_HORIZONTAL_STEP),
+		sprite_size.y * (POKEMON_SHADOW_VERTICAL_SCALE + adjusted_float * POKEMON_SHADOW_VERTICAL_STEP)
+	)
+
+
+func _get_pokemon_shadow_texture(pokemon_id: String, sprite_texture: Texture2D) -> Texture2D:
+	if sprite_texture == null:
+		return null
+	var cache_key := pokemon_id.to_upper()
+	if _pokemon_shadow_texture_cache.has(cache_key):
+		return _pokemon_shadow_texture_cache[cache_key] as Texture2D
+
+	var silhouette_image := sprite_texture.get_image()
+	if silhouette_image == null or silhouette_image.is_empty():
+		return null
+	silhouette_image.convert(Image.FORMAT_RGBA8)
+	for y in range(silhouette_image.get_height()):
+		for x in range(silhouette_image.get_width()):
+			var source_alpha := silhouette_image.get_pixel(x, y).a
+			silhouette_image.set_pixel(x, y, Color(0.0, 0.0, 0.0, source_alpha))
+
+	var shadow_texture := ImageTexture.create_from_image(silhouette_image)
+	_pokemon_shadow_texture_cache[cache_key] = shadow_texture
+	return shadow_texture
+
+
+func _create_pokemon_shadow(
+	pokemon_id: String,
+	sprite_texture: Texture2D,
+	sprite_size: Vector2,
+	platform_center: Vector2,
+	graphics: Dictionary,
+	flip_h: bool = false
+) -> TextureRect:
+	var shadow_setting := int(graphics.get("shadow", 3))
+	if shadow_setting == 0:
+		return null
+	var shadow_texture := _get_pokemon_shadow_texture(pokemon_id, sprite_texture)
+	if shadow_texture == null:
+		return null
+
+	var shadow := TextureRect.new()
+	shadow.texture = shadow_texture
+	shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	shadow.stretch_mode = TextureRect.STRETCH_SCALE
+	shadow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	shadow.modulate = Color(1.0, 1.0, 1.0, POKEMON_SHADOW_OPACITY)
+	shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shadow.flip_h = flip_h
+	_position_pokemon_shadow(shadow, platform_center, sprite_size, graphics)
+	return shadow
+
+
+func _position_pokemon_shadow(
+	shadow: TextureRect,
+	platform_center: Vector2,
+	sprite_size: Vector2,
+	graphics: Dictionary
+) -> void:
+	var shadow_setting := int(graphics.get("shadow", 3))
+	var shadow_rect_size := _get_pokemon_shadow_size(sprite_size, shadow_setting)
+	if shadow_rect_size == Vector2.ZERO:
+		shadow.visible = false
+		return
+	shadow.visible = true
+	_set_anchored_rect(shadow, platform_center, shadow_rect_size)
+	var offset_x := int(graphics.get("offset_x", 0))
+	var offset_y := int(graphics.get("offset_y", 0))
+	shadow.offset_left += offset_x
+	shadow.offset_right += offset_x
+	# Align the sprite's projected silhouette with the battler's ground position.
+	var shadow_y_offset := float(offset_y) - (shadow_rect_size.y * 0.25)
+	shadow.offset_top += shadow_y_offset
+	shadow.offset_bottom += shadow_y_offset
 
 
 func _position_pokemon_sprite(

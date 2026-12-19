@@ -243,7 +243,7 @@ func _normalize_graphics_settings(value: Variant) -> Dictionary:
 	var source: Dictionary = value if typeof(value) == TYPE_DICTIONARY else {}
 	return {
 		"scale": clampi(int(source.get("scale", DEFAULT_GRAPHICS_SETTINGS["scale"])), 1, 16),
-		"shadow": clampi(int(source.get("shadow", DEFAULT_GRAPHICS_SETTINGS["shadow"])), 1, 3),
+		"shadow": clampi(int(source.get("shadow", DEFAULT_GRAPHICS_SETTINGS["shadow"])), -9, 9),
 		"offset_x": clampi(int(source.get("offset_x", DEFAULT_GRAPHICS_SETTINGS["offset_x"])), -512, 512),
 		"offset_y": clampi(int(source.get("offset_y", DEFAULT_GRAPHICS_SETTINGS["offset_y"])), -512, 512)
 	}
@@ -255,7 +255,7 @@ func _normalize_graphics_overrides(value: Variant) -> Dictionary:
 	if source.has("scale"):
 		result["scale"] = clampi(int(source["scale"]), 1, 16)
 	if source.has("shadow"):
-		result["shadow"] = clampi(int(source["shadow"]), 1, 3)
+		result["shadow"] = clampi(int(source["shadow"]), -9, 9)
 	if source.has("offset_x"):
 		result["offset_x"] = clampi(int(source["offset_x"]), -512, 512)
 	if source.has("offset_y"):

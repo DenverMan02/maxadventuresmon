@@ -42,6 +42,9 @@ func _run_tests() -> void:
 		"offset_x": 0,
 		"offset_y": 0
 	})
+	assert(database._normalize_graphics_settings({"shadow": -9})["shadow"] == -9)
+	assert(database._normalize_graphics_settings({"shadow": 0})["shadow"] == 0)
+	assert(database._normalize_graphics_settings({"shadow": 12})["shadow"] == 9)
 	assert(database.ensure_graphics_settings_in_files() == 1)
 
 	var migrated_file := FileAccess.open(file_path, FileAccess.READ)
@@ -56,7 +59,7 @@ func _run_tests() -> void:
 		"offset_y": 0
 	})
 
-	var requested_settings := {"scale": 7, "shadow": 1, "offset_x": -18, "offset_y": 26}
+	var requested_settings := {"scale": 7, "shadow": -4, "offset_x": -18, "offset_y": 26}
 	var reload_generation_before_save := database._reload_generation
 	assert(database.save_graphics_settings("Testmon", requested_settings))
 	assert(database._reload_generation == reload_generation_before_save)
