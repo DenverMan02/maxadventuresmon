@@ -1,41 +1,47 @@
 {
-  "nationaldex": 547,
-  "name": "Whimsicott",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Chlorophyll"
+    ],
+    "normal": [
+      "Prankster",
+      "Infiltrator"
+    ]
+  },
+  "base_stats": {
+    "attack": 67.0,
+    "defense": 85.0,
+    "hp": 60.0,
+    "special_attack": 77.0,
+    "special_defense": 75.0,
+    "speed": 116.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Sun Stone",
+      "method": "use_item",
+      "pokemon": "Cottonee"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.7,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Whimsicott",
+  "nationaldex": 547.0,
   "species": "Windveiled Pokémon",
   "types": [
     "Grass",
     "Fairy"
   ],
-  "height_m": 0.7,
-  "weight_kg": 6.6,
-  "base_stats": {
-    "hp": 60,
-    "attack": 67,
-    "defense": 85,
-    "special_attack": 77,
-    "special_defense": 75,
-    "speed": 116
-  },
-  "abilities": {
-    "normal": [
-      "Prankster",
-      "Infiltrator"
-    ],
-    "hidden": [
-      "Chlorophyll"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Cottonee",
-      "method": "use_item",
-      "item": "Sun Stone"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 6.6
 }

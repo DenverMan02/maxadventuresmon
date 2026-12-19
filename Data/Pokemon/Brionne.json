@@ -1,45 +1,51 @@
 {
-  "nationaldex": 729,
-  "name": "Brionne",
-  "generation": 7,
+  "abilities": {
+    "hidden": [
+      "Liquid Voice"
+    ],
+    "normal": [
+      "Torrent"
+    ]
+  },
+  "base_stats": {
+    "attack": 69.0,
+    "defense": 69.0,
+    "hp": 60.0,
+    "special_attack": 91.0,
+    "special_defense": 81.0,
+    "speed": 50.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 17.0,
+      "method": "level_up",
+      "pokemon": "Popplio"
+    },
+    "to": [
+      {
+        "level": 34.0,
+        "method": "level_up",
+        "pokemon": "Primarina"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Brionne",
+  "nationaldex": 729.0,
   "species": "Pop Star Pokémon",
   "types": [
     "Water"
   ],
-  "height_m": 0.6,
-  "weight_kg": 17.5,
-  "base_stats": {
-    "hp": 60,
-    "attack": 69,
-    "defense": 69,
-    "special_attack": 91,
-    "special_defense": 81,
-    "speed": 50
-  },
-  "abilities": {
-    "normal": [
-      "Torrent"
-    ],
-    "hidden": [
-      "Liquid Voice"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Popplio",
-      "method": "level_up",
-      "level": 17
-    },
-    "to": [
-      {
-        "pokemon": "Primarina",
-        "method": "level_up",
-        "level": 34
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 17.5
 }

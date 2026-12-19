@@ -1,34 +1,40 @@
 {
-  "nationaldex": 896,
-  "name": "Glastrier",
-  "generation": 8,
-  "growth_rate": "slow",
-  "species": "Wild Horse Pokémon",
-  "types": [
-    "Ice"
-  ],
-  "height_m": 2.2,
-  "weight_kg": 800,
-  "base_stats": {
-    "hp": 100,
-    "attack": 145,
-    "defense": 130,
-    "special_attack": 65,
-    "special_defense": 110,
-    "speed": 30
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Chilling Neigh"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": true,
-  "is_mythical": false,
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 145.0,
+    "defense": 130.0,
+    "hp": 100.0,
+    "special_attack": 65.0,
+    "special_defense": 110.0,
+    "speed": 30.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "legendary"
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 2.2,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Glastrier",
+  "nationaldex": 896.0,
+  "species": "Wild Horse Pokémon",
+  "types": [
+    "Ice"
+  ],
+  "weight_kg": 800.0
 }

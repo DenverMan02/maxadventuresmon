@@ -1,46 +1,52 @@
 {
-  "nationaldex": 822,
-  "name": "Corvisquire",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Big Pecks"
+    ],
+    "normal": [
+      "Keen Eye",
+      "Unnerve"
+    ]
+  },
+  "base_stats": {
+    "attack": 67.0,
+    "defense": 55.0,
+    "hp": 68.0,
+    "special_attack": 43.0,
+    "special_defense": 55.0,
+    "speed": 77.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 18.0,
+      "method": "level_up",
+      "pokemon": "Rookidee"
+    },
+    "to": [
+      {
+        "level": 38.0,
+        "method": "level_up",
+        "pokemon": "Corviknight"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Corvisquire",
+  "nationaldex": 822.0,
   "species": "Raven Pokémon",
   "types": [
     "Flying"
   ],
-  "height_m": 0.8,
-  "weight_kg": 16,
-  "base_stats": {
-    "hp": 68,
-    "attack": 67,
-    "defense": 55,
-    "special_attack": 43,
-    "special_defense": 55,
-    "speed": 77
-  },
-  "abilities": {
-    "normal": [
-      "Keen Eye",
-      "Unnerve"
-    ],
-    "hidden": [
-      "Big Pecks"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Rookidee",
-      "method": "level_up",
-      "level": 18
-    },
-    "to": [
-      {
-        "pokemon": "Corviknight",
-        "method": "level_up",
-        "level": 38
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 16.0
 }

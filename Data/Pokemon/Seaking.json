@@ -1,40 +1,46 @@
 {
-  "nationaldex": 119,
-  "name": "Seaking",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Lightning Rod"
+    ],
+    "normal": [
+      "Swift Swim",
+      "Water Veil"
+    ]
+  },
+  "base_stats": {
+    "attack": 92.0,
+    "defense": 65.0,
+    "hp": 80.0,
+    "special_attack": 65.0,
+    "special_defense": 80.0,
+    "speed": 68.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 33.0,
+      "method": "level_up",
+      "pokemon": "Goldeen"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Seaking",
+  "nationaldex": 119.0,
   "species": "Goldfish Pokémon",
   "types": [
     "Water"
   ],
-  "height_m": 1.3,
-  "weight_kg": 39,
-  "base_stats": {
-    "hp": 80,
-    "attack": 92,
-    "defense": 65,
-    "special_attack": 65,
-    "special_defense": 80,
-    "speed": 68
-  },
-  "abilities": {
-    "normal": [
-      "Swift Swim",
-      "Water Veil"
-    ],
-    "hidden": [
-      "Lightning Rod"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Goldeen",
-      "method": "level_up",
-      "level": 33
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 39.0
 }

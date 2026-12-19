@@ -1,40 +1,46 @@
 {
-  "nationaldex": 914,
-  "name": "Quaquaval",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Moxie"
+    ],
+    "normal": [
+      "Torrent"
+    ]
+  },
+  "base_stats": {
+    "attack": 120.0,
+    "defense": 80.0,
+    "hp": 85.0,
+    "special_attack": 85.0,
+    "special_defense": 75.0,
+    "speed": 85.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 36.0,
+      "method": "level_up",
+      "pokemon": "Quaxwell"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Quaquaval",
+  "nationaldex": 914.0,
   "species": "Dancer Pokémon",
   "types": [
     "Water",
     "Fighting"
   ],
-  "height_m": 1.8,
-  "weight_kg": 61.9,
-  "base_stats": {
-    "hp": 85,
-    "attack": 120,
-    "defense": 80,
-    "special_attack": 85,
-    "special_defense": 75,
-    "speed": 85
-  },
-  "abilities": {
-    "normal": [
-      "Torrent"
-    ],
-    "hidden": [
-      "Moxie"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Quaxwell",
-      "method": "level_up",
-      "level": 36
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 61.9
 }

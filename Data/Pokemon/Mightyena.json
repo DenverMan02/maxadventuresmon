@@ -1,40 +1,46 @@
 {
-  "nationaldex": 262,
-  "name": "Mightyena",
-  "generation": 3,
+  "abilities": {
+    "hidden": [
+      "Moxie"
+    ],
+    "normal": [
+      "Intimidate",
+      "Quick Feet"
+    ]
+  },
+  "base_stats": {
+    "attack": 90.0,
+    "defense": 70.0,
+    "hp": 70.0,
+    "special_attack": 60.0,
+    "special_defense": 60.0,
+    "speed": 70.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 18.0,
+      "method": "level_up",
+      "pokemon": "Poochyena"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Mightyena",
+  "nationaldex": 262.0,
   "species": "Bite Pokémon",
   "types": [
     "Dark"
   ],
-  "height_m": 1,
-  "weight_kg": 37,
-  "base_stats": {
-    "hp": 70,
-    "attack": 90,
-    "defense": 70,
-    "special_attack": 60,
-    "special_defense": 60,
-    "speed": 70
-  },
-  "abilities": {
-    "normal": [
-      "Intimidate",
-      "Quick Feet"
-    ],
-    "hidden": [
-      "Moxie"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Poochyena",
-      "method": "level_up",
-      "level": 18
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 37.0
 }

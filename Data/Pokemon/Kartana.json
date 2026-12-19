@@ -1,35 +1,41 @@
 {
-  "nationaldex": 798,
-  "name": "Kartana",
-  "generation": 7,
-  "growth_rate": "slow",
-  "species": "Drawn Sword Pokémon",
-  "types": [
-    "Grass",
-    "Steel"
-  ],
-  "height_m": 0.3,
-  "weight_kg": 0.1,
-  "base_stats": {
-    "hp": 59,
-    "attack": 181,
-    "defense": 131,
-    "special_attack": 59,
-    "special_defense": 31,
-    "speed": 109
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Beast Boost"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_exp_class": "ultra_beast",
+  "base_stats": {
+    "attack": 181.0,
+    "defense": 131.0,
+    "hp": 59.0,
+    "special_attack": 59.0,
+    "special_defense": 31.0,
+    "speed": 109.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "ultra_beast"
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Kartana",
+  "nationaldex": 798.0,
+  "species": "Drawn Sword Pokémon",
+  "types": [
+    "Grass",
+    "Steel"
+  ],
+  "weight_kg": 0.1
 }

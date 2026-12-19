@@ -1,39 +1,45 @@
 {
-  "nationaldex": 792,
-  "name": "Lunala",
-  "generation": 7,
+  "abilities": {
+    "hidden": [],
+    "normal": [
+      "Shadow Shield"
+    ]
+  },
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 113.0,
+    "defense": 89.0,
+    "hp": 137.0,
+    "special_attack": 137.0,
+    "special_defense": 107.0,
+    "speed": 97.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 53.0,
+      "method": "level_up",
+      "pokemon": "Cosmoem"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 4.0,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Lunala",
+  "nationaldex": 792.0,
   "species": "Moone Pokémon",
   "types": [
     "Psychic",
     "Ghost"
   ],
-  "height_m": 4,
-  "weight_kg": 120,
-  "base_stats": {
-    "hp": 137,
-    "attack": 113,
-    "defense": 89,
-    "special_attack": 137,
-    "special_defense": 107,
-    "speed": 97
-  },
-  "abilities": {
-    "normal": [
-      "Shadow Shield"
-    ],
-    "hidden": []
-  },
-  "is_legendary": true,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Cosmoem",
-      "method": "level_up",
-      "level": 53
-    },
-    "to": []
-  },
-  "forms": [],
-  "base_exp_class": "legendary"
+  "weight_kg": 120.0
 }

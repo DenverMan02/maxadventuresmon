@@ -1,40 +1,46 @@
 {
-  "nationaldex": 549,
-  "name": "Lilligant",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Leaf Guard"
+    ],
+    "normal": [
+      "Chlorophyll",
+      "Own Tempo"
+    ]
+  },
+  "base_stats": {
+    "attack": 60.0,
+    "defense": 75.0,
+    "hp": 70.0,
+    "special_attack": 110.0,
+    "special_defense": 75.0,
+    "speed": 90.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Sun Stone",
+      "method": "use_item",
+      "pokemon": "Petilil"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.1,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Lilligant",
+  "nationaldex": 549.0,
   "species": "Flowering Pokémon",
   "types": [
     "Grass"
   ],
-  "height_m": 1.1,
-  "weight_kg": 16.3,
-  "base_stats": {
-    "hp": 70,
-    "attack": 60,
-    "defense": 75,
-    "special_attack": 110,
-    "special_defense": 75,
-    "speed": 90
-  },
-  "abilities": {
-    "normal": [
-      "Chlorophyll",
-      "Own Tempo"
-    ],
-    "hidden": [
-      "Leaf Guard"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Petilil",
-      "method": "use_item",
-      "item": "Sun Stone"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 16.3
 }

@@ -1,39 +1,45 @@
 {
-  "nationaldex": 65,
-  "name": "Alakazam",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Magic Guard"
+    ],
+    "normal": [
+      "Synchronize",
+      "Inner Focus"
+    ]
+  },
+  "base_stats": {
+    "attack": 50.0,
+    "defense": 45.0,
+    "hp": 55.0,
+    "special_attack": 135.0,
+    "special_defense": 95.0,
+    "speed": 120.0
+  },
+  "evolutions": {
+    "from": {
+      "method": "trade",
+      "pokemon": "Kadabra"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Alakazam",
+  "nationaldex": 65.0,
   "species": "Psi Pokémon",
   "types": [
     "Psychic"
   ],
-  "height_m": 1.5,
-  "weight_kg": 48,
-  "base_stats": {
-    "hp": 55,
-    "attack": 50,
-    "defense": 45,
-    "special_attack": 135,
-    "special_defense": 95,
-    "speed": 120
-  },
-  "abilities": {
-    "normal": [
-      "Synchronize",
-      "Inner Focus"
-    ],
-    "hidden": [
-      "Magic Guard"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Kadabra",
-      "method": "trade"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 48.0
 }

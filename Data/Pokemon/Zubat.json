@@ -1,42 +1,48 @@
 {
-  "nationaldex": 41,
-  "name": "Zubat",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Infiltrator"
+    ],
+    "normal": [
+      "Inner Focus"
+    ]
+  },
+  "base_stats": {
+    "attack": 45.0,
+    "defense": 35.0,
+    "hp": 40.0,
+    "special_attack": 30.0,
+    "special_defense": 40.0,
+    "speed": 55.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 22.0,
+        "method": "level_up",
+        "pokemon": "Golbat"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Zubat",
+  "nationaldex": 41.0,
   "species": "Bat Pokémon",
   "types": [
     "Poison",
     "Flying"
   ],
-  "height_m": 0.8,
-  "weight_kg": 7.5,
-  "base_stats": {
-    "hp": 40,
-    "attack": 45,
-    "defense": 35,
-    "special_attack": 30,
-    "special_defense": 40,
-    "speed": 55
-  },
-  "abilities": {
-    "normal": [
-      "Inner Focus"
-    ],
-    "hidden": [
-      "Infiltrator"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Golbat",
-        "method": "level_up",
-        "level": 22
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 7.5
 }

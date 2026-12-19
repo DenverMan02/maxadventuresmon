@@ -1,34 +1,40 @@
 {
-  "nationaldex": 486,
-  "name": "Regigigas",
-  "generation": 4,
-  "growth_rate": "slow",
-  "species": "Colossal Pokémon",
-  "types": [
-    "Normal"
-  ],
-  "height_m": 3.7,
-  "weight_kg": 420,
-  "base_stats": {
-    "hp": 110,
-    "attack": 160,
-    "defense": 110,
-    "special_attack": 80,
-    "special_defense": 110,
-    "speed": 100
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Slow Start"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": true,
-  "is_mythical": false,
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 160.0,
+    "defense": 110.0,
+    "hp": 110.0,
+    "special_attack": 80.0,
+    "special_defense": 110.0,
+    "speed": 100.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "legendary"
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 3.7,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Regigigas",
+  "nationaldex": 486.0,
+  "species": "Colossal Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "weight_kg": 420.0
 }

@@ -1,34 +1,40 @@
 {
-  "nationaldex": 337,
-  "name": "Lunatone",
-  "generation": 3,
+  "abilities": {
+    "hidden": [],
+    "normal": [
+      "Levitate"
+    ]
+  },
+  "base_stats": {
+    "attack": 55.0,
+    "defense": 65.0,
+    "hp": 90.0,
+    "special_attack": 95.0,
+    "special_defense": 85.0,
+    "speed": 70.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fast",
+  "height_m": 1.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Lunatone",
+  "nationaldex": 337.0,
   "species": "Meteorite Pokémon",
   "types": [
     "Rock",
     "Psychic"
   ],
-  "height_m": 1,
-  "weight_kg": 168,
-  "base_stats": {
-    "hp": 90,
-    "attack": 55,
-    "defense": 65,
-    "special_attack": 95,
-    "special_defense": 85,
-    "speed": 70
-  },
-  "abilities": {
-    "normal": [
-      "Levitate"
-    ],
-    "hidden": []
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 168.0
 }

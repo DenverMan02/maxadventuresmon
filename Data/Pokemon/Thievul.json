@@ -1,40 +1,46 @@
 {
-  "nationaldex": 828,
-  "name": "Thievul",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Stakeout"
+    ],
+    "normal": [
+      "Run Away",
+      "Unburden"
+    ]
+  },
+  "base_stats": {
+    "attack": 58.0,
+    "defense": 58.0,
+    "hp": 70.0,
+    "special_attack": 87.0,
+    "special_defense": 92.0,
+    "speed": 90.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 18.0,
+      "method": "level_up",
+      "pokemon": "Nickit"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fast",
+  "height_m": 1.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Thievul",
+  "nationaldex": 828.0,
   "species": "Fox Pokémon",
   "types": [
     "Dark"
   ],
-  "height_m": 1.2,
-  "weight_kg": 19.9,
-  "base_stats": {
-    "hp": 70,
-    "attack": 58,
-    "defense": 58,
-    "special_attack": 87,
-    "special_defense": 92,
-    "speed": 90
-  },
-  "abilities": {
-    "normal": [
-      "Run Away",
-      "Unburden"
-    ],
-    "hidden": [
-      "Stakeout"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Nickit",
-      "method": "level_up",
-      "level": 18
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 19.9
 }

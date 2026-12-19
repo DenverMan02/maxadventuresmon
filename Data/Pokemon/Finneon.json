@@ -1,42 +1,48 @@
 {
-  "nationaldex": 456,
-  "name": "Finneon",
-  "generation": 4,
-  "growth_rate": "fluctuating",
-  "species": "Wing Fish Pokémon",
-  "types": [
-    "Water"
-  ],
-  "height_m": 0.4,
-  "weight_kg": 7,
-  "base_stats": {
-    "hp": 49,
-    "attack": 49,
-    "defense": 56,
-    "special_attack": 49,
-    "special_defense": 61,
-    "speed": 66
-  },
   "abilities": {
+    "hidden": [
+      "Water Veil"
+    ],
     "normal": [
       "Swift Swim",
       "Storm Drain"
-    ],
-    "hidden": [
-      "Water Veil"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 49.0,
+    "defense": 56.0,
+    "hp": 49.0,
+    "special_attack": 49.0,
+    "special_defense": 61.0,
+    "speed": 66.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Lumineon",
+        "level": 31.0,
         "method": "level_up",
-        "level": 31
+        "pokemon": "Lumineon"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "fluctuating",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Finneon",
+  "nationaldex": 456.0,
+  "species": "Wing Fish Pokémon",
+  "types": [
+    "Water"
+  ],
+  "weight_kg": 7.0
 }

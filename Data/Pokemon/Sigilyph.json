@@ -1,37 +1,43 @@
 {
-  "nationaldex": 561,
-  "name": "Sigilyph",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Tinted Lens"
+    ],
+    "normal": [
+      "Wonder Skin",
+      "Magic Guard"
+    ]
+  },
+  "base_stats": {
+    "attack": 58.0,
+    "defense": 80.0,
+    "hp": 72.0,
+    "special_attack": 103.0,
+    "special_defense": 80.0,
+    "speed": 97.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Sigilyph",
+  "nationaldex": 561.0,
   "species": "Avianoid Pokémon",
   "types": [
     "Psychic",
     "Flying"
   ],
-  "height_m": 1.4,
-  "weight_kg": 14,
-  "base_stats": {
-    "hp": 72,
-    "attack": 58,
-    "defense": 80,
-    "special_attack": 103,
-    "special_defense": 80,
-    "speed": 97
-  },
-  "abilities": {
-    "normal": [
-      "Wonder Skin",
-      "Magic Guard"
-    ],
-    "hidden": [
-      "Tinted Lens"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 14.0
 }

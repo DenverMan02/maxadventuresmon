@@ -1,37 +1,43 @@
 {
-  "nationaldex": 1016,
-  "name": "Fezandipiti",
-  "generation": 9,
-  "growth_rate": "slow",
-  "species": "Retainer Pokémon",
-  "types": [
-    "Poison",
-    "Fairy"
-  ],
-  "height_m": 1.4,
-  "weight_kg": 30.1,
-  "base_stats": {
-    "hp": 88,
-    "attack": 91,
-    "defense": 82,
-    "special_attack": 70,
-    "special_defense": 125,
-    "speed": 99
-  },
   "abilities": {
-    "normal": [
-      "Toxic Chain"
-    ],
     "hidden": [
       "Technician"
+    ],
+    "normal": [
+      "Toxic Chain"
     ]
   },
-  "is_legendary": true,
-  "is_mythical": false,
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 91.0,
+    "defense": 82.0,
+    "hp": 88.0,
+    "special_attack": 70.0,
+    "special_defense": 125.0,
+    "speed": 99.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "legendary"
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 1.4,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Fezandipiti",
+  "nationaldex": 1016.0,
+  "species": "Retainer Pokémon",
+  "types": [
+    "Poison",
+    "Fairy"
+  ],
+  "weight_kg": 30.1
 }

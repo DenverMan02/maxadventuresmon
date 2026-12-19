@@ -1,41 +1,47 @@
 {
-  "nationaldex": 279,
-  "name": "Pelipper",
-  "generation": 3,
+  "abilities": {
+    "hidden": [
+      "Rain Dish"
+    ],
+    "normal": [
+      "Keen Eye",
+      "Drizzle"
+    ]
+  },
+  "base_stats": {
+    "attack": 50.0,
+    "defense": 100.0,
+    "hp": 60.0,
+    "special_attack": 95.0,
+    "special_defense": 70.0,
+    "speed": 65.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 25.0,
+      "method": "level_up",
+      "pokemon": "Wingull"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Pelipper",
+  "nationaldex": 279.0,
   "species": "Water Bird Pokémon",
   "types": [
     "Water",
     "Flying"
   ],
-  "height_m": 1.2,
-  "weight_kg": 28,
-  "base_stats": {
-    "hp": 60,
-    "attack": 50,
-    "defense": 100,
-    "special_attack": 95,
-    "special_defense": 70,
-    "speed": 65
-  },
-  "abilities": {
-    "normal": [
-      "Keen Eye",
-      "Drizzle"
-    ],
-    "hidden": [
-      "Rain Dish"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Wingull",
-      "method": "level_up",
-      "level": 25
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 28.0
 }

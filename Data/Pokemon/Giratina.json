@@ -1,37 +1,43 @@
 {
-  "nationaldex": 487,
-  "name": "Giratina",
-  "generation": 4,
-  "growth_rate": "slow",
-  "species": "Renegade Pokémon",
-  "types": [
-    "Ghost",
-    "Dragon"
-  ],
-  "height_m": 4.5,
-  "weight_kg": 750,
-  "base_stats": {
-    "hp": 150,
-    "attack": 100,
-    "defense": 120,
-    "special_attack": 100,
-    "special_defense": 120,
-    "speed": 90
-  },
   "abilities": {
-    "normal": [
-      "Pressure"
-    ],
     "hidden": [
       "Telepathy"
+    ],
+    "normal": [
+      "Pressure"
     ]
   },
-  "is_legendary": true,
-  "is_mythical": false,
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 100.0,
+    "defense": 120.0,
+    "hp": 150.0,
+    "special_attack": 100.0,
+    "special_defense": 120.0,
+    "speed": 90.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "legendary"
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 4.5,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Giratina",
+  "nationaldex": 487.0,
+  "species": "Renegade Pokémon",
+  "types": [
+    "Ghost",
+    "Dragon"
+  ],
+  "weight_kg": 750.0
 }

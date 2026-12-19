@@ -1,41 +1,47 @@
 {
-  "nationaldex": 813,
-  "name": "Scorbunny",
-  "generation": 8,
-  "growth_rate": "medium_slow",
-  "species": "Rabbit Pokémon",
-  "types": [
-    "Fire"
-  ],
-  "height_m": 0.3,
-  "weight_kg": 4.5,
-  "base_stats": {
-    "hp": 50,
-    "attack": 71,
-    "defense": 40,
-    "special_attack": 40,
-    "special_defense": 40,
-    "speed": 69
-  },
   "abilities": {
-    "normal": [
-      "Blaze"
-    ],
     "hidden": [
       "Libero"
+    ],
+    "normal": [
+      "Blaze"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 71.0,
+    "defense": 40.0,
+    "hp": 50.0,
+    "special_attack": 40.0,
+    "special_defense": 40.0,
+    "speed": 69.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Raboot",
+        "level": 16.0,
         "method": "level_up",
-        "level": 16
+        "pokemon": "Raboot"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_slow",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Scorbunny",
+  "nationaldex": 813.0,
+  "species": "Rabbit Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "weight_kg": 4.5
 }

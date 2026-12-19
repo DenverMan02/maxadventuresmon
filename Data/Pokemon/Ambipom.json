@@ -1,39 +1,45 @@
 {
-  "nationaldex": 424,
-  "name": "Ambipom",
-  "generation": 4,
+  "abilities": {
+    "hidden": [
+      "Skill Link"
+    ],
+    "normal": [
+      "Technician",
+      "Pickup"
+    ]
+  },
+  "base_stats": {
+    "attack": 100.0,
+    "defense": 66.0,
+    "hp": 75.0,
+    "special_attack": 60.0,
+    "special_defense": 66.0,
+    "speed": 115.0
+  },
+  "evolutions": {
+    "from": {
+      "method": "level_up",
+      "pokemon": "Aipom"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fast",
+  "height_m": 1.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Ambipom",
+  "nationaldex": 424.0,
   "species": "Long Tail Pokémon",
   "types": [
     "Normal"
   ],
-  "height_m": 1.2,
-  "weight_kg": 20.3,
-  "base_stats": {
-    "hp": 75,
-    "attack": 100,
-    "defense": 66,
-    "special_attack": 60,
-    "special_defense": 66,
-    "speed": 115
-  },
-  "abilities": {
-    "normal": [
-      "Technician",
-      "Pickup"
-    ],
-    "hidden": [
-      "Skill Link"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Aipom",
-      "method": "level_up"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 20.3
 }

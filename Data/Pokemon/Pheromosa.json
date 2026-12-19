@@ -1,35 +1,41 @@
 {
-  "nationaldex": 795,
-  "name": "Pheromosa",
-  "generation": 7,
-  "growth_rate": "slow",
-  "species": "Lissome Pokémon",
-  "types": [
-    "Bug",
-    "Fighting"
-  ],
-  "height_m": 1.8,
-  "weight_kg": 25,
-  "base_stats": {
-    "hp": 71,
-    "attack": 137,
-    "defense": 37,
-    "special_attack": 137,
-    "special_defense": 37,
-    "speed": 151
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Beast Boost"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_exp_class": "ultra_beast",
+  "base_stats": {
+    "attack": 137.0,
+    "defense": 37.0,
+    "hp": 71.0,
+    "special_attack": 137.0,
+    "special_defense": 37.0,
+    "speed": 151.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "ultra_beast"
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 1.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Pheromosa",
+  "nationaldex": 795.0,
+  "species": "Lissome Pokémon",
+  "types": [
+    "Bug",
+    "Fighting"
+  ],
+  "weight_kg": 25.0
 }

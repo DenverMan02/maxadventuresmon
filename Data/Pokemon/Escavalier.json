@@ -1,40 +1,46 @@
 {
-  "nationaldex": 589,
-  "name": "Escavalier",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Overcoat"
+    ],
+    "normal": [
+      "Swarm",
+      "Shell Armor"
+    ]
+  },
+  "base_stats": {
+    "attack": 135.0,
+    "defense": 105.0,
+    "hp": 70.0,
+    "special_attack": 60.0,
+    "special_defense": 105.0,
+    "speed": 20.0
+  },
+  "evolutions": {
+    "from": {
+      "method": "trade",
+      "pokemon": "Karrablast"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Escavalier",
+  "nationaldex": 589.0,
   "species": "Cavalry Pokémon",
   "types": [
     "Bug",
     "Steel"
   ],
-  "height_m": 1,
-  "weight_kg": 33,
-  "base_stats": {
-    "hp": 70,
-    "attack": 135,
-    "defense": 105,
-    "special_attack": 60,
-    "special_defense": 105,
-    "speed": 20
-  },
-  "abilities": {
-    "normal": [
-      "Swarm",
-      "Shell Armor"
-    ],
-    "hidden": [
-      "Overcoat"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Karrablast",
-      "method": "trade"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 33.0
 }

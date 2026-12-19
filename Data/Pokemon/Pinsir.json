@@ -1,36 +1,42 @@
 {
-  "nationaldex": 127,
-  "name": "Pinsir",
-  "generation": 1,
-  "growth_rate": "slow",
-  "species": "Stag Beetle Pokémon",
-  "types": [
-    "Bug"
-  ],
-  "height_m": 1.5,
-  "weight_kg": 55,
-  "base_stats": {
-    "hp": 65,
-    "attack": 125,
-    "defense": 100,
-    "special_attack": 55,
-    "special_defense": 70,
-    "speed": 85
-  },
   "abilities": {
+    "hidden": [
+      "Moxie"
+    ],
     "normal": [
       "Hyper Cutter",
       "Mold Breaker"
-    ],
-    "hidden": [
-      "Moxie"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 125.0,
+    "defense": 100.0,
+    "hp": 65.0,
+    "special_attack": 55.0,
+    "special_defense": 70.0,
+    "speed": 85.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
-  "forms": []
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 1.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Pinsir",
+  "nationaldex": 127.0,
+  "species": "Stag Beetle Pokémon",
+  "types": [
+    "Bug"
+  ],
+  "weight_kg": 55.0
 }

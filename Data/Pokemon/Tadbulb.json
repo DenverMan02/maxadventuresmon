@@ -1,42 +1,48 @@
 {
-  "nationaldex": 938,
-  "name": "Tadbulb",
-  "generation": 9,
-  "growth_rate": "medium_fast",
-  "species": "EleTadpole Pokémon",
-  "types": [
-    "Electric"
-  ],
-  "height_m": 0.3,
-  "weight_kg": 0.4,
-  "base_stats": {
-    "hp": 61,
-    "attack": 31,
-    "defense": 41,
-    "special_attack": 59,
-    "special_defense": 35,
-    "speed": 45
-  },
   "abilities": {
+    "hidden": [
+      "Damp"
+    ],
     "normal": [
       "Own Tempo",
       "Static"
-    ],
-    "hidden": [
-      "Damp"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 31.0,
+    "defense": 41.0,
+    "hp": 61.0,
+    "special_attack": 59.0,
+    "special_defense": 35.0,
+    "speed": 45.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Bellibolt",
+        "item": "Thunder Stone",
         "method": "use_item",
-        "item": "Thunder Stone"
+        "pokemon": "Bellibolt"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Tadbulb",
+  "nationaldex": 938.0,
+  "species": "EleTadpole Pokémon",
+  "types": [
+    "Electric"
+  ],
+  "weight_kg": 0.4
 }

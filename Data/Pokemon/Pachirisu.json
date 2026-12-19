@@ -1,36 +1,42 @@
 {
-  "nationaldex": 417,
-  "name": "Pachirisu",
-  "generation": 4,
-  "growth_rate": "medium_fast",
-  "species": "EleSquirrel Pokémon",
-  "types": [
-    "Electric"
-  ],
-  "height_m": 0.4,
-  "weight_kg": 3.9,
-  "base_stats": {
-    "hp": 60,
-    "attack": 45,
-    "defense": 70,
-    "special_attack": 45,
-    "special_defense": 90,
-    "speed": 95
-  },
   "abilities": {
+    "hidden": [
+      "Volt Absorb"
+    ],
     "normal": [
       "Run Away",
       "Pickup"
-    ],
-    "hidden": [
-      "Volt Absorb"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 45.0,
+    "defense": 70.0,
+    "hp": 60.0,
+    "special_attack": 45.0,
+    "special_defense": 90.0,
+    "speed": 95.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
-  "forms": []
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Pachirisu",
+  "nationaldex": 417.0,
+  "species": "EleSquirrel Pokémon",
+  "types": [
+    "Electric"
+  ],
+  "weight_kg": 3.9
 }

@@ -1,41 +1,47 @@
 {
-  "nationaldex": 900,
-  "name": "Kleavor",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Sharpness"
+    ],
+    "normal": [
+      "Swarm",
+      "Sheer Force"
+    ]
+  },
+  "base_stats": {
+    "attack": 135.0,
+    "defense": 95.0,
+    "hp": 70.0,
+    "special_attack": 45.0,
+    "special_defense": 70.0,
+    "speed": 85.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Black Augurite",
+      "method": "use_item",
+      "pokemon": "Scyther"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Kleavor",
+  "nationaldex": 900.0,
   "species": "Axe Pokémon",
   "types": [
     "Bug",
     "Rock"
   ],
-  "height_m": 1.8,
-  "weight_kg": 89,
-  "base_stats": {
-    "hp": 70,
-    "attack": 135,
-    "defense": 95,
-    "special_attack": 45,
-    "special_defense": 70,
-    "speed": 85
-  },
-  "abilities": {
-    "normal": [
-      "Swarm",
-      "Sheer Force"
-    ],
-    "hidden": [
-      "Sharpness"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Scyther",
-      "method": "use_item",
-      "item": "Black Augurite"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 89.0
 }

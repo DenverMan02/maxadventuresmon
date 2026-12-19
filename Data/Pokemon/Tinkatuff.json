@@ -1,47 +1,53 @@
 {
-  "nationaldex": 958,
-  "name": "Tinkatuff",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Pickpocket"
+    ],
+    "normal": [
+      "Mold Breaker",
+      "Own Tempo"
+    ]
+  },
+  "base_stats": {
+    "attack": 55.0,
+    "defense": 55.0,
+    "hp": 65.0,
+    "special_attack": 45.0,
+    "special_defense": 82.0,
+    "speed": 78.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 24.0,
+      "method": "level_up",
+      "pokemon": "Tinkatink"
+    },
+    "to": [
+      {
+        "level": 38.0,
+        "method": "level_up",
+        "pokemon": "Tinkaton"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.7,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Tinkatuff",
+  "nationaldex": 958.0,
   "species": "Hammer Pokémon",
   "types": [
     "Fairy",
     "Steel"
   ],
-  "height_m": 0.7,
-  "weight_kg": 59.1,
-  "base_stats": {
-    "hp": 65,
-    "attack": 55,
-    "defense": 55,
-    "special_attack": 45,
-    "special_defense": 82,
-    "speed": 78
-  },
-  "abilities": {
-    "normal": [
-      "Mold Breaker",
-      "Own Tempo"
-    ],
-    "hidden": [
-      "Pickpocket"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Tinkatink",
-      "method": "level_up",
-      "level": 24
-    },
-    "to": [
-      {
-        "pokemon": "Tinkaton",
-        "method": "level_up",
-        "level": 38
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 59.1
 }

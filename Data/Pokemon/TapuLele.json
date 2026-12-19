@@ -1,37 +1,43 @@
 {
-  "nationaldex": 786,
-  "name": "Tapu Lele",
-  "generation": 7,
-  "growth_rate": "slow",
-  "species": "Land Spirit Pokémon",
-  "types": [
-    "Psychic",
-    "Fairy"
-  ],
-  "height_m": 1.2,
-  "weight_kg": 18.6,
-  "base_stats": {
-    "hp": 70,
-    "attack": 85,
-    "defense": 75,
-    "special_attack": 130,
-    "special_defense": 115,
-    "speed": 95
-  },
   "abilities": {
-    "normal": [
-      "Psychic Surge"
-    ],
     "hidden": [
       "Telepathy"
+    ],
+    "normal": [
+      "Psychic Surge"
     ]
   },
-  "is_legendary": true,
-  "is_mythical": false,
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 85.0,
+    "defense": 75.0,
+    "hp": 70.0,
+    "special_attack": 130.0,
+    "special_defense": 115.0,
+    "speed": 95.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "legendary"
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 1.2,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Tapu Lele",
+  "nationaldex": 786.0,
+  "species": "Land Spirit Pokémon",
+  "types": [
+    "Psychic",
+    "Fairy"
+  ],
+  "weight_kg": 18.6
 }

@@ -1,40 +1,46 @@
 {
-  "nationaldex": 606,
-  "name": "Beheeyem",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Analytic"
+    ],
+    "normal": [
+      "Telepathy",
+      "Synchronize"
+    ]
+  },
+  "base_stats": {
+    "attack": 75.0,
+    "defense": 75.0,
+    "hp": 75.0,
+    "special_attack": 125.0,
+    "special_defense": 95.0,
+    "speed": 40.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 42.0,
+      "method": "level_up",
+      "pokemon": "Elgyem"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Beheeyem",
+  "nationaldex": 606.0,
   "species": "Cerebral Pokémon",
   "types": [
     "Psychic"
   ],
-  "height_m": 1,
-  "weight_kg": 34.5,
-  "base_stats": {
-    "hp": 75,
-    "attack": 75,
-    "defense": 75,
-    "special_attack": 125,
-    "special_defense": 95,
-    "speed": 40
-  },
-  "abilities": {
-    "normal": [
-      "Telepathy",
-      "Synchronize"
-    ],
-    "hidden": [
-      "Analytic"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Elgyem",
-      "method": "level_up",
-      "level": 42
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 34.5
 }

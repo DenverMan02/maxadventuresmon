@@ -1,41 +1,47 @@
 {
-  "nationaldex": 545,
-  "name": "Scolipede",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Speed Boost"
+    ],
+    "normal": [
+      "Poison Point",
+      "Swarm"
+    ]
+  },
+  "base_stats": {
+    "attack": 100.0,
+    "defense": 89.0,
+    "hp": 60.0,
+    "special_attack": 55.0,
+    "special_defense": 69.0,
+    "speed": 112.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 30.0,
+      "method": "level_up",
+      "pokemon": "Whirlipede"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 2.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Scolipede",
+  "nationaldex": 545.0,
   "species": "Megapede Pokémon",
   "types": [
     "Bug",
     "Poison"
   ],
-  "height_m": 2.5,
-  "weight_kg": 200.5,
-  "base_stats": {
-    "hp": 60,
-    "attack": 100,
-    "defense": 89,
-    "special_attack": 55,
-    "special_defense": 69,
-    "speed": 112
-  },
-  "abilities": {
-    "normal": [
-      "Poison Point",
-      "Swarm"
-    ],
-    "hidden": [
-      "Speed Boost"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Whirlipede",
-      "method": "level_up",
-      "level": 30
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 200.5
 }

@@ -1,43 +1,49 @@
 {
-  "nationaldex": 690,
-  "name": "Skrelp",
-  "generation": 6,
+  "abilities": {
+    "hidden": [
+      "Adaptability"
+    ],
+    "normal": [
+      "Poison Point",
+      "Poison Touch"
+    ]
+  },
+  "base_stats": {
+    "attack": 60.0,
+    "defense": 60.0,
+    "hp": 50.0,
+    "special_attack": 60.0,
+    "special_defense": 60.0,
+    "speed": 30.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 48.0,
+        "method": "level_up",
+        "pokemon": "Dragalge"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 6.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Skrelp",
+  "nationaldex": 690.0,
   "species": "Mock Kelp Pokémon",
   "types": [
     "Poison",
     "Water"
   ],
-  "height_m": 0.5,
-  "weight_kg": 7.3,
-  "base_stats": {
-    "hp": 50,
-    "attack": 60,
-    "defense": 60,
-    "special_attack": 60,
-    "special_defense": 60,
-    "speed": 30
-  },
-  "abilities": {
-    "normal": [
-      "Poison Point",
-      "Poison Touch"
-    ],
-    "hidden": [
-      "Adaptability"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Dragalge",
-        "method": "level_up",
-        "level": 48
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 7.3
 }

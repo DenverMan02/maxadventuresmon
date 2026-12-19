@@ -1,41 +1,47 @@
 {
-  "nationaldex": 255,
-  "name": "Torchic",
-  "generation": 3,
-  "growth_rate": "medium_slow",
-  "species": "Chick Pokémon",
-  "types": [
-    "Fire"
-  ],
-  "height_m": 0.4,
-  "weight_kg": 2.5,
-  "base_stats": {
-    "hp": 45,
-    "attack": 60,
-    "defense": 40,
-    "special_attack": 70,
-    "special_defense": 50,
-    "speed": 45
-  },
   "abilities": {
-    "normal": [
-      "Blaze"
-    ],
     "hidden": [
       "Speed Boost"
+    ],
+    "normal": [
+      "Blaze"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 60.0,
+    "defense": 40.0,
+    "hp": 45.0,
+    "special_attack": 70.0,
+    "special_defense": 50.0,
+    "speed": 45.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Combusken",
+        "level": 16.0,
         "method": "level_up",
-        "level": 16
+        "pokemon": "Combusken"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_slow",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Torchic",
+  "nationaldex": 255.0,
+  "species": "Chick Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "weight_kg": 2.5
 }

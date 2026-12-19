@@ -1,39 +1,45 @@
 {
-  "nationaldex": 685,
-  "name": "Slurpuff",
-  "generation": 6,
+  "abilities": {
+    "hidden": [
+      "Unburden"
+    ],
+    "normal": [
+      "Sweet Veil"
+    ]
+  },
+  "base_stats": {
+    "attack": 80.0,
+    "defense": 86.0,
+    "hp": 82.0,
+    "special_attack": 85.0,
+    "special_defense": 75.0,
+    "speed": 72.0
+  },
+  "evolutions": {
+    "from": {
+      "held_item": "Whipped Dream",
+      "method": "trade",
+      "pokemon": "Swirlix"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 6.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Slurpuff",
+  "nationaldex": 685.0,
   "species": "Meringue Pokémon",
   "types": [
     "Fairy"
   ],
-  "height_m": 0.8,
-  "weight_kg": 5,
-  "base_stats": {
-    "hp": 82,
-    "attack": 80,
-    "defense": 86,
-    "special_attack": 85,
-    "special_defense": 75,
-    "speed": 72
-  },
-  "abilities": {
-    "normal": [
-      "Sweet Veil"
-    ],
-    "hidden": [
-      "Unburden"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Swirlix",
-      "method": "trade",
-      "held_item": "Whipped Dream"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 5.0
 }

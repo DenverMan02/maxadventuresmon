@@ -1,37 +1,43 @@
 {
-  "nationaldex": 701,
-  "name": "Hawlucha",
-  "generation": 6,
+  "abilities": {
+    "hidden": [
+      "Mold Breaker"
+    ],
+    "normal": [
+      "Limber",
+      "Unburden"
+    ]
+  },
+  "base_stats": {
+    "attack": 92.0,
+    "defense": 75.0,
+    "hp": 78.0,
+    "special_attack": 74.0,
+    "special_defense": 63.0,
+    "speed": 118.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "generation": 6.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Hawlucha",
+  "nationaldex": 701.0,
   "species": "Wrestling Pokémon",
   "types": [
     "Fighting",
     "Flying"
   ],
-  "height_m": 0.8,
-  "weight_kg": 21.5,
-  "base_stats": {
-    "hp": 78,
-    "attack": 92,
-    "defense": 75,
-    "special_attack": 74,
-    "special_defense": 63,
-    "speed": 118
-  },
-  "abilities": {
-    "normal": [
-      "Limber",
-      "Unburden"
-    ],
-    "hidden": [
-      "Mold Breaker"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 21.5
 }

@@ -1,42 +1,48 @@
 {
-  "nationaldex": 942,
-  "name": "Maschiff",
-  "generation": 9,
-  "growth_rate": "medium_slow",
-  "species": "Rascal Pokémon",
-  "types": [
-    "Dark"
-  ],
-  "height_m": 0.5,
-  "weight_kg": 16,
-  "base_stats": {
-    "hp": 60,
-    "attack": 78,
-    "defense": 60,
-    "special_attack": 40,
-    "special_defense": 51,
-    "speed": 51
-  },
   "abilities": {
+    "hidden": [
+      "Stakeout"
+    ],
     "normal": [
       "Intimidate",
       "Run Away"
-    ],
-    "hidden": [
-      "Stakeout"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 78.0,
+    "defense": 60.0,
+    "hp": 60.0,
+    "special_attack": 40.0,
+    "special_defense": 51.0,
+    "speed": 51.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Mabosstiff",
+        "level": 30.0,
         "method": "level_up",
-        "level": 30
+        "pokemon": "Mabosstiff"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_slow",
+  "height_m": 0.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Maschiff",
+  "nationaldex": 942.0,
+  "species": "Rascal Pokémon",
+  "types": [
+    "Dark"
+  ],
+  "weight_kg": 16.0
 }

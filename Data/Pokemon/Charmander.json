@@ -1,41 +1,47 @@
 {
-  "nationaldex": 4,
-  "name": "Charmander",
-  "generation": 1,
-  "growth_rate": "medium_slow",
-  "species": "Lizard Pokémon",
-  "types": [
-    "Fire"
-  ],
-  "height_m": 0.6,
-  "weight_kg": 8.5,
-  "base_stats": {
-    "hp": 39,
-    "attack": 52,
-    "defense": 43,
-    "special_attack": 60,
-    "special_defense": 50,
-    "speed": 65
-  },
   "abilities": {
-    "normal": [
-      "Blaze"
-    ],
     "hidden": [
       "Solar Power"
+    ],
+    "normal": [
+      "Blaze"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 52.0,
+    "defense": 43.0,
+    "hp": 39.0,
+    "special_attack": 60.0,
+    "special_defense": 50.0,
+    "speed": 65.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Charmeleon",
+        "level": 16.0,
         "method": "level_up",
-        "level": 16
+        "pokemon": "Charmeleon"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": -8,
+    "offset_y": 8,
+    "scale": 4,
+    "shadow": 2
+  },
+  "growth_rate": "medium_slow",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Charmander",
+  "nationaldex": 4.0,
+  "species": "Lizard Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "weight_kg": 8.5
 }

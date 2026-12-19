@@ -1,36 +1,42 @@
 {
-  "nationaldex": 977,
-  "name": "Dondozo",
-  "generation": 9,
-  "growth_rate": "slow",
-  "species": "Big Catfish Pokémon",
-  "types": [
-    "Water"
-  ],
-  "height_m": 12,
-  "weight_kg": 220,
-  "base_stats": {
-    "hp": 150,
-    "attack": 100,
-    "defense": 115,
-    "special_attack": 65,
-    "special_defense": 65,
-    "speed": 35
-  },
   "abilities": {
+    "hidden": [
+      "Water Veil"
+    ],
     "normal": [
       "Unaware",
       "Oblivious"
-    ],
-    "hidden": [
-      "Water Veil"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 100.0,
+    "defense": 115.0,
+    "hp": 150.0,
+    "special_attack": 65.0,
+    "special_defense": 65.0,
+    "speed": 35.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
-  "forms": []
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 12.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Dondozo",
+  "nationaldex": 977.0,
+  "species": "Big Catfish Pokémon",
+  "types": [
+    "Water"
+  ],
+  "weight_kg": 220.0
 }

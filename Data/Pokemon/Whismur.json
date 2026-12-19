@@ -1,41 +1,47 @@
 {
-  "nationaldex": 293,
-  "name": "Whismur",
-  "generation": 3,
-  "growth_rate": "medium_slow",
-  "species": "Whisper Pokémon",
-  "types": [
-    "Normal"
-  ],
-  "height_m": 0.6,
-  "weight_kg": 16.3,
-  "base_stats": {
-    "hp": 64,
-    "attack": 51,
-    "defense": 23,
-    "special_attack": 51,
-    "special_defense": 23,
-    "speed": 28
-  },
   "abilities": {
-    "normal": [
-      "Soundproof"
-    ],
     "hidden": [
       "Rattled"
+    ],
+    "normal": [
+      "Soundproof"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 51.0,
+    "defense": 23.0,
+    "hp": 64.0,
+    "special_attack": 51.0,
+    "special_defense": 23.0,
+    "speed": 28.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Loudred",
+        "level": 20.0,
         "method": "level_up",
-        "level": 20
+        "pokemon": "Loudred"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_slow",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Whismur",
+  "nationaldex": 293.0,
+  "species": "Whisper Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "weight_kg": 16.3
 }

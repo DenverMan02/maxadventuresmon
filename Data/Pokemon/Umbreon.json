@@ -1,40 +1,46 @@
 {
-  "nationaldex": 197,
-  "name": "Umbreon",
-  "generation": 2,
+  "abilities": {
+    "hidden": [
+      "Inner Focus"
+    ],
+    "normal": [
+      "Synchronize"
+    ]
+  },
+  "base_stats": {
+    "attack": 65.0,
+    "defense": 110.0,
+    "hp": 95.0,
+    "special_attack": 60.0,
+    "special_defense": 130.0,
+    "speed": 65.0
+  },
+  "evolutions": {
+    "from": {
+      "happiness": 160.0,
+      "method": "level_up",
+      "pokemon": "Eevee",
+      "time_of_day": "night"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Umbreon",
+  "nationaldex": 197.0,
   "species": "Moonlight Pokémon",
   "types": [
     "Dark"
   ],
-  "height_m": 1,
-  "weight_kg": 27,
-  "base_stats": {
-    "hp": 95,
-    "attack": 65,
-    "defense": 110,
-    "special_attack": 60,
-    "special_defense": 130,
-    "speed": 65
-  },
-  "abilities": {
-    "normal": [
-      "Synchronize"
-    ],
-    "hidden": [
-      "Inner Focus"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Eevee",
-      "method": "level_up",
-      "time_of_day": "night",
-      "happiness": 160
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 27.0
 }

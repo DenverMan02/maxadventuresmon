@@ -1,43 +1,49 @@
 {
-  "nationaldex": 885,
-  "name": "Dreepy",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Cursed Body"
+    ],
+    "normal": [
+      "Clear Body",
+      "Infiltrator"
+    ]
+  },
+  "base_stats": {
+    "attack": 60.0,
+    "defense": 30.0,
+    "hp": 28.0,
+    "special_attack": 40.0,
+    "special_defense": 30.0,
+    "speed": 82.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 50.0,
+        "method": "level_up",
+        "pokemon": "Drakloak"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 0.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Dreepy",
+  "nationaldex": 885.0,
   "species": "Lingering Pokémon",
   "types": [
     "Dragon",
     "Ghost"
   ],
-  "height_m": 0.5,
-  "weight_kg": 2,
-  "base_stats": {
-    "hp": 28,
-    "attack": 60,
-    "defense": 30,
-    "special_attack": 40,
-    "special_defense": 30,
-    "speed": 82
-  },
-  "abilities": {
-    "normal": [
-      "Clear Body",
-      "Infiltrator"
-    ],
-    "hidden": [
-      "Cursed Body"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Drakloak",
-        "method": "level_up",
-        "level": 50
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 2.0
 }

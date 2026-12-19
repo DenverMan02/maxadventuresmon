@@ -1,44 +1,50 @@
 {
-  "nationaldex": 247,
-  "name": "Pupitar",
-  "generation": 2,
+  "abilities": {
+    "hidden": [],
+    "normal": [
+      "Shed Skin"
+    ]
+  },
+  "base_stats": {
+    "attack": 84.0,
+    "defense": 70.0,
+    "hp": 70.0,
+    "special_attack": 65.0,
+    "special_defense": 70.0,
+    "speed": 51.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 30.0,
+      "method": "level_up",
+      "pokemon": "Larvitar"
+    },
+    "to": [
+      {
+        "level": 55.0,
+        "method": "level_up",
+        "pokemon": "Tyranitar"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 1.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Pupitar",
+  "nationaldex": 247.0,
   "species": "Hard Shell Pokémon",
   "types": [
     "Rock",
     "Ground"
   ],
-  "height_m": 1.2,
-  "weight_kg": 152,
-  "base_stats": {
-    "hp": 70,
-    "attack": 84,
-    "defense": 70,
-    "special_attack": 65,
-    "special_defense": 70,
-    "speed": 51
-  },
-  "abilities": {
-    "normal": [
-      "Shed Skin"
-    ],
-    "hidden": []
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Larvitar",
-      "method": "level_up",
-      "level": 30
-    },
-    "to": [
-      {
-        "pokemon": "Tyranitar",
-        "method": "level_up",
-        "level": 55
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 152.0
 }

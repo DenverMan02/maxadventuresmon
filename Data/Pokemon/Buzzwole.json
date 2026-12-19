@@ -1,35 +1,41 @@
 {
-  "nationaldex": 794,
-  "name": "Buzzwole",
-  "generation": 7,
-  "growth_rate": "slow",
-  "species": "Swollen Pokémon",
-  "types": [
-    "Bug",
-    "Fighting"
-  ],
-  "height_m": 2.4,
-  "weight_kg": 333.6,
-  "base_stats": {
-    "hp": 107,
-    "attack": 139,
-    "defense": 139,
-    "special_attack": 53,
-    "special_defense": 53,
-    "speed": 79
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Beast Boost"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_exp_class": "ultra_beast",
+  "base_stats": {
+    "attack": 139.0,
+    "defense": 139.0,
+    "hp": 107.0,
+    "special_attack": 53.0,
+    "special_defense": 53.0,
+    "speed": 79.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "ultra_beast"
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 2.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Buzzwole",
+  "nationaldex": 794.0,
+  "species": "Swollen Pokémon",
+  "types": [
+    "Bug",
+    "Fighting"
+  ],
+  "weight_kg": 333.6
 }

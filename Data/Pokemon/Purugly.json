@@ -1,40 +1,46 @@
 {
-  "nationaldex": 432,
-  "name": "Purugly",
-  "generation": 4,
+  "abilities": {
+    "hidden": [
+      "Defiant"
+    ],
+    "normal": [
+      "Thick Fat",
+      "Own Tempo"
+    ]
+  },
+  "base_stats": {
+    "attack": 82.0,
+    "defense": 64.0,
+    "hp": 71.0,
+    "special_attack": 64.0,
+    "special_defense": 59.0,
+    "speed": 112.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 38.0,
+      "method": "level_up",
+      "pokemon": "Glameow"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fast",
+  "height_m": 1.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Purugly",
+  "nationaldex": 432.0,
   "species": "Tiger Cat Pokémon",
   "types": [
     "Normal"
   ],
-  "height_m": 1,
-  "weight_kg": 43.8,
-  "base_stats": {
-    "hp": 71,
-    "attack": 82,
-    "defense": 64,
-    "special_attack": 64,
-    "special_defense": 59,
-    "speed": 112
-  },
-  "abilities": {
-    "normal": [
-      "Thick Fat",
-      "Own Tempo"
-    ],
-    "hidden": [
-      "Defiant"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Glameow",
-      "method": "level_up",
-      "level": 38
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 43.8
 }

@@ -1,40 +1,46 @@
 {
-  "nationaldex": 770,
-  "name": "Palossand",
-  "generation": 7,
+  "abilities": {
+    "hidden": [
+      "Sand Veil"
+    ],
+    "normal": [
+      "Water Compaction"
+    ]
+  },
+  "base_stats": {
+    "attack": 75.0,
+    "defense": 110.0,
+    "hp": 85.0,
+    "special_attack": 100.0,
+    "special_defense": 75.0,
+    "speed": 35.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 42.0,
+      "method": "level_up",
+      "pokemon": "Sandygast"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Palossand",
+  "nationaldex": 770.0,
   "species": "Sand Castle Pokémon",
   "types": [
     "Ghost",
     "Ground"
   ],
-  "height_m": 1.3,
-  "weight_kg": 250,
-  "base_stats": {
-    "hp": 85,
-    "attack": 75,
-    "defense": 110,
-    "special_attack": 100,
-    "special_defense": 75,
-    "speed": 35
-  },
-  "abilities": {
-    "normal": [
-      "Water Compaction"
-    ],
-    "hidden": [
-      "Sand Veil"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Sandygast",
-      "method": "level_up",
-      "level": 42
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 250.0
 }

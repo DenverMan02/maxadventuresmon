@@ -1,43 +1,49 @@
 {
-  "nationaldex": 694,
-  "name": "Helioptile",
-  "generation": 6,
+  "abilities": {
+    "hidden": [
+      "Solar Power"
+    ],
+    "normal": [
+      "Dry Skin",
+      "Sand Veil"
+    ]
+  },
+  "base_stats": {
+    "attack": 38.0,
+    "defense": 33.0,
+    "hp": 44.0,
+    "special_attack": 61.0,
+    "special_defense": 43.0,
+    "speed": 70.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "item": "Sun Stone",
+        "method": "use_item",
+        "pokemon": "Heliolisk"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 6.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Helioptile",
+  "nationaldex": 694.0,
   "species": "Generator Pokémon",
   "types": [
     "Electric",
     "Normal"
   ],
-  "height_m": 0.5,
-  "weight_kg": 6,
-  "base_stats": {
-    "hp": 44,
-    "attack": 38,
-    "defense": 33,
-    "special_attack": 61,
-    "special_defense": 43,
-    "speed": 70
-  },
-  "abilities": {
-    "normal": [
-      "Dry Skin",
-      "Sand Veil"
-    ],
-    "hidden": [
-      "Solar Power"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Heliolisk",
-        "method": "use_item",
-        "item": "Sun Stone"
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 6.0
 }

@@ -1,40 +1,46 @@
 {
-  "nationaldex": 210,
-  "name": "Granbull",
-  "generation": 2,
+  "abilities": {
+    "hidden": [
+      "Rattled"
+    ],
+    "normal": [
+      "Intimidate",
+      "Quick Feet"
+    ]
+  },
+  "base_stats": {
+    "attack": 120.0,
+    "defense": 75.0,
+    "hp": 90.0,
+    "special_attack": 60.0,
+    "special_defense": 60.0,
+    "speed": 45.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 23.0,
+      "method": "level_up",
+      "pokemon": "Snubbull"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fast",
+  "height_m": 1.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Granbull",
+  "nationaldex": 210.0,
   "species": "Fairy Pokémon",
   "types": [
     "Fairy"
   ],
-  "height_m": 1.4,
-  "weight_kg": 48.7,
-  "base_stats": {
-    "hp": 90,
-    "attack": 120,
-    "defense": 75,
-    "special_attack": 60,
-    "special_defense": 60,
-    "speed": 45
-  },
-  "abilities": {
-    "normal": [
-      "Intimidate",
-      "Quick Feet"
-    ],
-    "hidden": [
-      "Rattled"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Snubbull",
-      "method": "level_up",
-      "level": 23
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 48.7
 }

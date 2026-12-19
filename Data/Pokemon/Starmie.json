@@ -1,41 +1,47 @@
 {
-  "nationaldex": 121,
-  "name": "Starmie",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Analytic"
+    ],
+    "normal": [
+      "Illuminate",
+      "Natural Cure"
+    ]
+  },
+  "base_stats": {
+    "attack": 75.0,
+    "defense": 85.0,
+    "hp": 60.0,
+    "special_attack": 100.0,
+    "special_defense": 85.0,
+    "speed": 115.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Water Stone",
+      "method": "use_item",
+      "pokemon": "Staryu"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 1.1,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Starmie",
+  "nationaldex": 121.0,
   "species": "Mysterious Pokémon",
   "types": [
     "Water",
     "Psychic"
   ],
-  "height_m": 1.1,
-  "weight_kg": 80,
-  "base_stats": {
-    "hp": 60,
-    "attack": 75,
-    "defense": 85,
-    "special_attack": 100,
-    "special_defense": 85,
-    "speed": 115
-  },
-  "abilities": {
-    "normal": [
-      "Illuminate",
-      "Natural Cure"
-    ],
-    "hidden": [
-      "Analytic"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Staryu",
-      "method": "use_item",
-      "item": "Water Stone"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 80.0
 }

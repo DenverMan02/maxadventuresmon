@@ -1,41 +1,47 @@
 {
-  "nationaldex": 542,
-  "name": "Leavanny",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Overcoat"
+    ],
+    "normal": [
+      "Swarm",
+      "Chlorophyll"
+    ]
+  },
+  "base_stats": {
+    "attack": 103.0,
+    "defense": 80.0,
+    "hp": 75.0,
+    "special_attack": 70.0,
+    "special_defense": 80.0,
+    "speed": 92.0
+  },
+  "evolutions": {
+    "from": {
+      "happiness": 220.0,
+      "method": "level_up",
+      "pokemon": "Swadloon"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Leavanny",
+  "nationaldex": 542.0,
   "species": "Nurturing Pokémon",
   "types": [
     "Bug",
     "Grass"
   ],
-  "height_m": 1.2,
-  "weight_kg": 20.5,
-  "base_stats": {
-    "hp": 75,
-    "attack": 103,
-    "defense": 80,
-    "special_attack": 70,
-    "special_defense": 80,
-    "speed": 92
-  },
-  "abilities": {
-    "normal": [
-      "Swarm",
-      "Chlorophyll"
-    ],
-    "hidden": [
-      "Overcoat"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Swadloon",
-      "method": "level_up",
-      "happiness": 220
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 20.5
 }

@@ -1,38 +1,44 @@
 {
-  "nationaldex": 567,
-  "name": "Archeops",
-  "generation": 5,
+  "abilities": {
+    "hidden": [],
+    "normal": [
+      "Defeatist"
+    ]
+  },
+  "base_stats": {
+    "attack": 140.0,
+    "defense": 65.0,
+    "hp": 75.0,
+    "special_attack": 112.0,
+    "special_defense": 65.0,
+    "speed": 110.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 37.0,
+      "method": "level_up",
+      "pokemon": "Archen"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Archeops",
+  "nationaldex": 567.0,
   "species": "First Bird Pokémon",
   "types": [
     "Rock",
     "Flying"
   ],
-  "height_m": 1.4,
-  "weight_kg": 32,
-  "base_stats": {
-    "hp": 75,
-    "attack": 140,
-    "defense": 65,
-    "special_attack": 112,
-    "special_defense": 65,
-    "speed": 110
-  },
-  "abilities": {
-    "normal": [
-      "Defeatist"
-    ],
-    "hidden": []
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Archen",
-      "method": "level_up",
-      "level": 37
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 32.0
 }

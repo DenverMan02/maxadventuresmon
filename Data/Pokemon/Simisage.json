@@ -1,39 +1,45 @@
 {
-  "nationaldex": 512,
-  "name": "Simisage",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Overgrow"
+    ],
+    "normal": [
+      "Gluttony"
+    ]
+  },
+  "base_stats": {
+    "attack": 98.0,
+    "defense": 63.0,
+    "hp": 75.0,
+    "special_attack": 98.0,
+    "special_defense": 63.0,
+    "speed": 101.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Leaf Stone",
+      "method": "use_item",
+      "pokemon": "Pansage"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.1,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Simisage",
+  "nationaldex": 512.0,
   "species": "Thorn Monkey Pokémon",
   "types": [
     "Grass"
   ],
-  "height_m": 1.1,
-  "weight_kg": 30.5,
-  "base_stats": {
-    "hp": 75,
-    "attack": 98,
-    "defense": 63,
-    "special_attack": 98,
-    "special_defense": 63,
-    "speed": 101
-  },
-  "abilities": {
-    "normal": [
-      "Gluttony"
-    ],
-    "hidden": [
-      "Overgrow"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Pansage",
-      "method": "use_item",
-      "item": "Leaf Stone"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 30.5
 }

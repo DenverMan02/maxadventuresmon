@@ -1,41 +1,47 @@
 {
-  "nationaldex": 184,
-  "name": "Azumarill",
-  "generation": 2,
+  "abilities": {
+    "hidden": [
+      "Sap Sipper"
+    ],
+    "normal": [
+      "Thick Fat",
+      "Huge Power"
+    ]
+  },
+  "base_stats": {
+    "attack": 50.0,
+    "defense": 80.0,
+    "hp": 100.0,
+    "special_attack": 60.0,
+    "special_defense": 80.0,
+    "speed": 50.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 18.0,
+      "method": "level_up",
+      "pokemon": "Marill"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fast",
+  "height_m": 0.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Azumarill",
+  "nationaldex": 184.0,
   "species": "Aqua Rabbit Pokémon",
   "types": [
     "Water",
     "Fairy"
   ],
-  "height_m": 0.8,
-  "weight_kg": 28.5,
-  "base_stats": {
-    "hp": 100,
-    "attack": 50,
-    "defense": 80,
-    "special_attack": 60,
-    "special_defense": 80,
-    "speed": 50
-  },
-  "abilities": {
-    "normal": [
-      "Thick Fat",
-      "Huge Power"
-    ],
-    "hidden": [
-      "Sap Sipper"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Marill",
-      "method": "level_up",
-      "level": 18
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 28.5
 }

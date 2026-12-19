@@ -1,40 +1,46 @@
 {
-  "nationaldex": 772,
-  "name": "Type: Null",
-  "generation": 7,
-  "growth_rate": "slow",
-  "species": "Synthetic Pokémon",
-  "types": [
-    "Normal"
-  ],
-  "height_m": 1.9,
-  "weight_kg": 120.5,
-  "base_stats": {
-    "hp": 95,
-    "attack": 95,
-    "defense": 95,
-    "special_attack": 95,
-    "special_defense": 95,
-    "speed": 59
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Battle Armor"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": true,
-  "is_mythical": false,
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 95.0,
+    "defense": 95.0,
+    "hp": 95.0,
+    "special_attack": 95.0,
+    "special_defense": 95.0,
+    "speed": 59.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Silvally",
+        "happiness": 160.0,
         "method": "level_up",
-        "happiness": 160
+        "pokemon": "Silvally"
       }
     ]
   },
   "forms": [],
-  "base_exp_class": "legendary"
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 1.9,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Type: Null",
+  "nationaldex": 772.0,
+  "species": "Synthetic Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "weight_kg": 120.5
 }

@@ -1,35 +1,41 @@
 {
-  "nationaldex": 1001,
-  "name": "Wo-Chien",
-  "generation": 9,
-  "growth_rate": "slow",
-  "species": "Ruinous Pokémon",
-  "types": [
-    "Dark",
-    "Grass"
-  ],
-  "height_m": 1.5,
-  "weight_kg": 74.2,
-  "base_stats": {
-    "hp": 85,
-    "attack": 85,
-    "defense": 100,
-    "special_attack": 95,
-    "special_defense": 135,
-    "speed": 70
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Tablets of Ruin"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": true,
-  "is_mythical": false,
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 85.0,
+    "defense": 100.0,
+    "hp": 85.0,
+    "special_attack": 95.0,
+    "special_defense": 135.0,
+    "speed": 70.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "legendary"
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 1.5,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Wo-Chien",
+  "nationaldex": 1001.0,
+  "species": "Ruinous Pokémon",
+  "types": [
+    "Dark",
+    "Grass"
+  ],
+  "weight_kg": 74.2
 }

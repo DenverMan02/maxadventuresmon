@@ -1,37 +1,43 @@
 {
-  "nationaldex": 693,
-  "name": "Clawitzer",
-  "generation": 6,
+  "abilities": {
+    "hidden": [],
+    "normal": [
+      "Mega Launcher"
+    ]
+  },
+  "base_stats": {
+    "attack": 73.0,
+    "defense": 88.0,
+    "hp": 71.0,
+    "special_attack": 120.0,
+    "special_defense": 89.0,
+    "speed": 59.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 37.0,
+      "method": "level_up",
+      "pokemon": "Clauncher"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 6.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 1.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Clawitzer",
+  "nationaldex": 693.0,
   "species": "Howitzer Pokémon",
   "types": [
     "Water"
   ],
-  "height_m": 1.3,
-  "weight_kg": 35.3,
-  "base_stats": {
-    "hp": 71,
-    "attack": 73,
-    "defense": 88,
-    "special_attack": 120,
-    "special_defense": 89,
-    "speed": 59
-  },
-  "abilities": {
-    "normal": [
-      "Mega Launcher"
-    ],
-    "hidden": []
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Clauncher",
-      "method": "level_up",
-      "level": 37
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 35.3
 }

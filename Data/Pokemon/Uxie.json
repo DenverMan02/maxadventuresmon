@@ -1,34 +1,40 @@
 {
-  "nationaldex": 480,
-  "name": "Uxie",
-  "generation": 4,
-  "growth_rate": "slow",
-  "species": "Knowledge Pokémon",
-  "types": [
-    "Psychic"
-  ],
-  "height_m": 0.3,
-  "weight_kg": 0.3,
-  "base_stats": {
-    "hp": 75,
-    "attack": 75,
-    "defense": 130,
-    "special_attack": 75,
-    "special_defense": 130,
-    "speed": 95
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Levitate"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": true,
-  "is_mythical": false,
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 75.0,
+    "defense": 130.0,
+    "hp": 75.0,
+    "special_attack": 75.0,
+    "special_defense": 130.0,
+    "speed": 95.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "legendary"
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 0.3,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Uxie",
+  "nationaldex": 480.0,
+  "species": "Knowledge Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "weight_kg": 0.3
 }

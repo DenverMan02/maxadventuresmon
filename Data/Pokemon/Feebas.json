@@ -1,42 +1,48 @@
 {
-  "nationaldex": 349,
-  "name": "Feebas",
-  "generation": 3,
-  "growth_rate": "fluctuating",
-  "species": "Fish Pokémon",
-  "types": [
-    "Water"
-  ],
-  "height_m": 0.6,
-  "weight_kg": 7.4,
-  "base_stats": {
-    "hp": 20,
-    "attack": 15,
-    "defense": 20,
-    "special_attack": 10,
-    "special_defense": 55,
-    "speed": 80
-  },
   "abilities": {
+    "hidden": [
+      "Adaptability"
+    ],
     "normal": [
       "Swift Swim",
       "Oblivious"
-    ],
-    "hidden": [
-      "Adaptability"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 15.0,
+    "defense": 20.0,
+    "hp": 20.0,
+    "special_attack": 10.0,
+    "special_defense": 55.0,
+    "speed": 80.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Milotic",
+        "held_item": "Prism Scale",
         "method": "trade",
-        "held_item": "Prism Scale"
+        "pokemon": "Milotic"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "fluctuating",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Feebas",
+  "nationaldex": 349.0,
+  "species": "Fish Pokémon",
+  "types": [
+    "Water"
+  ],
+  "weight_kg": 7.4
 }

@@ -1,39 +1,45 @@
 {
-  "nationaldex": 791,
-  "name": "Solgaleo",
-  "generation": 7,
+  "abilities": {
+    "hidden": [],
+    "normal": [
+      "Full Metal Body"
+    ]
+  },
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 137.0,
+    "defense": 107.0,
+    "hp": 137.0,
+    "special_attack": 113.0,
+    "special_defense": 89.0,
+    "speed": 97.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 53.0,
+      "method": "level_up",
+      "pokemon": "Cosmoem"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 3.4,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Solgaleo",
+  "nationaldex": 791.0,
   "species": "Sunne Pokémon",
   "types": [
     "Psychic",
     "Steel"
   ],
-  "height_m": 3.4,
-  "weight_kg": 230,
-  "base_stats": {
-    "hp": 137,
-    "attack": 137,
-    "defense": 107,
-    "special_attack": 113,
-    "special_defense": 89,
-    "speed": 97
-  },
-  "abilities": {
-    "normal": [
-      "Full Metal Body"
-    ],
-    "hidden": []
-  },
-  "is_legendary": true,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Cosmoem",
-      "method": "level_up",
-      "level": 53
-    },
-    "to": []
-  },
-  "forms": [],
-  "base_exp_class": "legendary"
+  "weight_kg": 230.0
 }

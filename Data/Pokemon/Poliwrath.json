@@ -1,41 +1,47 @@
 {
-  "nationaldex": 62,
-  "name": "Poliwrath",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Swift Swim"
+    ],
+    "normal": [
+      "Water Absorb",
+      "Damp"
+    ]
+  },
+  "base_stats": {
+    "attack": 95.0,
+    "defense": 95.0,
+    "hp": 90.0,
+    "special_attack": 70.0,
+    "special_defense": 90.0,
+    "speed": 70.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Water Stone",
+      "method": "use_item",
+      "pokemon": "Poliwhirl"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Poliwrath",
+  "nationaldex": 62.0,
   "species": "Tadpole Pokémon",
   "types": [
     "Water",
     "Fighting"
   ],
-  "height_m": 1.3,
-  "weight_kg": 54,
-  "base_stats": {
-    "hp": 90,
-    "attack": 95,
-    "defense": 95,
-    "special_attack": 70,
-    "special_defense": 90,
-    "speed": 70
-  },
-  "abilities": {
-    "normal": [
-      "Water Absorb",
-      "Damp"
-    ],
-    "hidden": [
-      "Swift Swim"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Poliwhirl",
-      "method": "use_item",
-      "item": "Water Stone"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 54.0
 }

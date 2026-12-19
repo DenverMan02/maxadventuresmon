@@ -1,35 +1,41 @@
 {
-  "nationaldex": 871,
-  "name": "Pincurchin",
-  "generation": 8,
-  "growth_rate": "medium_fast",
-  "species": "Sea Urchin Pokémon",
-  "types": [
-    "Electric"
-  ],
-  "height_m": 0.3,
-  "weight_kg": 1,
-  "base_stats": {
-    "hp": 48,
-    "attack": 101,
-    "defense": 95,
-    "special_attack": 91,
-    "special_defense": 85,
-    "speed": 15
-  },
   "abilities": {
-    "normal": [
-      "Lightning Rod"
-    ],
     "hidden": [
       "Electric Surge"
+    ],
+    "normal": [
+      "Lightning Rod"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 101.0,
+    "defense": 95.0,
+    "hp": 48.0,
+    "special_attack": 91.0,
+    "special_defense": 85.0,
+    "speed": 15.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
-  "forms": []
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Pincurchin",
+  "nationaldex": 871.0,
+  "species": "Sea Urchin Pokémon",
+  "types": [
+    "Electric"
+  ],
+  "weight_kg": 1.0
 }

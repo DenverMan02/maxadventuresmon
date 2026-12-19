@@ -1,37 +1,43 @@
 {
-  "nationaldex": 292,
-  "name": "Shedinja",
-  "generation": 3,
+  "abilities": {
+    "hidden": [],
+    "normal": [
+      "Wonder Guard"
+    ]
+  },
+  "base_stats": {
+    "attack": 90.0,
+    "defense": 45.0,
+    "hp": 1.0,
+    "special_attack": 30.0,
+    "special_defense": 30.0,
+    "speed": 40.0
+  },
+  "evolutions": {
+    "from": {
+      "method": "shed",
+      "pokemon": "Nincada"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fluctuating",
+  "height_m": 0.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Shedinja",
+  "nationaldex": 292.0,
   "species": "Shed Pokémon",
   "types": [
     "Bug",
     "Ghost"
   ],
-  "height_m": 0.8,
-  "weight_kg": 1.2,
-  "base_stats": {
-    "hp": 1,
-    "attack": 90,
-    "defense": 45,
-    "special_attack": 30,
-    "special_defense": 30,
-    "speed": 40
-  },
-  "abilities": {
-    "normal": [
-      "Wonder Guard"
-    ],
-    "hidden": []
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Nincada",
-      "method": "shed"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 1.2
 }

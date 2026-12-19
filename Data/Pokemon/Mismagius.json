@@ -1,37 +1,43 @@
 {
-  "nationaldex": 429,
-  "name": "Mismagius",
-  "generation": 4,
+  "abilities": {
+    "hidden": [],
+    "normal": [
+      "Levitate"
+    ]
+  },
+  "base_stats": {
+    "attack": 60.0,
+    "defense": 60.0,
+    "hp": 60.0,
+    "special_attack": 105.0,
+    "special_defense": 105.0,
+    "speed": 105.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Dusk Stone",
+      "method": "use_item",
+      "pokemon": "Misdreavus"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fast",
+  "height_m": 0.9,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Mismagius",
+  "nationaldex": 429.0,
   "species": "Magical Pokémon",
   "types": [
     "Ghost"
   ],
-  "height_m": 0.9,
-  "weight_kg": 4.4,
-  "base_stats": {
-    "hp": 60,
-    "attack": 60,
-    "defense": 60,
-    "special_attack": 105,
-    "special_defense": 105,
-    "speed": 105
-  },
-  "abilities": {
-    "normal": [
-      "Levitate"
-    ],
-    "hidden": []
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Misdreavus",
-      "method": "use_item",
-      "item": "Dusk Stone"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 4.4
 }

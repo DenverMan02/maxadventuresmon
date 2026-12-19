@@ -1,45 +1,51 @@
 {
-  "nationaldex": 814,
-  "name": "Raboot",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Libero"
+    ],
+    "normal": [
+      "Blaze"
+    ]
+  },
+  "base_stats": {
+    "attack": 86.0,
+    "defense": 60.0,
+    "hp": 65.0,
+    "special_attack": 55.0,
+    "special_defense": 60.0,
+    "speed": 94.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 16.0,
+      "method": "level_up",
+      "pokemon": "Scorbunny"
+    },
+    "to": [
+      {
+        "level": 35.0,
+        "method": "level_up",
+        "pokemon": "Cinderace"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Raboot",
+  "nationaldex": 814.0,
   "species": "Rabbit Pokémon",
   "types": [
     "Fire"
   ],
-  "height_m": 0.6,
-  "weight_kg": 9,
-  "base_stats": {
-    "hp": 65,
-    "attack": 86,
-    "defense": 60,
-    "special_attack": 55,
-    "special_defense": 60,
-    "speed": 94
-  },
-  "abilities": {
-    "normal": [
-      "Blaze"
-    ],
-    "hidden": [
-      "Libero"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Scorbunny",
-      "method": "level_up",
-      "level": 16
-    },
-    "to": [
-      {
-        "pokemon": "Cinderace",
-        "method": "level_up",
-        "level": 35
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 9.0
 }

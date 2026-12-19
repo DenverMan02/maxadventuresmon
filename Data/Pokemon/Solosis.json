@@ -1,42 +1,48 @@
 {
-  "nationaldex": 577,
-  "name": "Solosis",
-  "generation": 5,
-  "growth_rate": "medium_slow",
-  "species": "Cell Pokémon",
-  "types": [
-    "Psychic"
-  ],
-  "height_m": 0.3,
-  "weight_kg": 1,
-  "base_stats": {
-    "hp": 45,
-    "attack": 30,
-    "defense": 40,
-    "special_attack": 105,
-    "special_defense": 50,
-    "speed": 20
-  },
   "abilities": {
+    "hidden": [
+      "Regenerator"
+    ],
     "normal": [
       "Overcoat",
       "Magic Guard"
-    ],
-    "hidden": [
-      "Regenerator"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 30.0,
+    "defense": 40.0,
+    "hp": 45.0,
+    "special_attack": 105.0,
+    "special_defense": 50.0,
+    "speed": 20.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Duosion",
+        "level": 32.0,
         "method": "level_up",
-        "level": 32
+        "pokemon": "Duosion"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_slow",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Solosis",
+  "nationaldex": 577.0,
+  "species": "Cell Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "weight_kg": 1.0
 }

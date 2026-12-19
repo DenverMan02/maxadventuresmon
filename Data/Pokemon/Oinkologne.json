@@ -1,40 +1,46 @@
 {
-  "nationaldex": 916,
-  "name": "Oinkologne",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Thick Fat"
+    ],
+    "normal": [
+      "Lingering Aroma",
+      "Gluttony"
+    ]
+  },
+  "base_stats": {
+    "attack": 100.0,
+    "defense": 75.0,
+    "hp": 110.0,
+    "special_attack": 59.0,
+    "special_defense": 80.0,
+    "speed": 65.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 18.0,
+      "method": "level_up",
+      "pokemon": "Lechonk"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Oinkologne",
+  "nationaldex": 916.0,
   "species": "Hog Pokémon",
   "types": [
     "Normal"
   ],
-  "height_m": 1,
-  "weight_kg": 120,
-  "base_stats": {
-    "hp": 110,
-    "attack": 100,
-    "defense": 75,
-    "special_attack": 59,
-    "special_defense": 80,
-    "speed": 65
-  },
-  "abilities": {
-    "normal": [
-      "Lingering Aroma",
-      "Gluttony"
-    ],
-    "hidden": [
-      "Thick Fat"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Lechonk",
-      "method": "level_up",
-      "level": 18
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 120.0
 }

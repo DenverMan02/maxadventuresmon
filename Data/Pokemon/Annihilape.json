@@ -1,40 +1,46 @@
 {
-  "nationaldex": 979,
-  "name": "Annihilape",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Defiant"
+    ],
+    "normal": [
+      "Vital Spirit",
+      "Inner Focus"
+    ]
+  },
+  "base_stats": {
+    "attack": 115.0,
+    "defense": 80.0,
+    "hp": 110.0,
+    "special_attack": 50.0,
+    "special_defense": 90.0,
+    "speed": 90.0
+  },
+  "evolutions": {
+    "from": {
+      "method": "use_move",
+      "pokemon": "Primeape"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Annihilape",
+  "nationaldex": 979.0,
   "species": "Rage Monkey Pokémon",
   "types": [
     "Fighting",
     "Ghost"
   ],
-  "height_m": 1.2,
-  "weight_kg": 56,
-  "base_stats": {
-    "hp": 110,
-    "attack": 115,
-    "defense": 80,
-    "special_attack": 50,
-    "special_defense": 90,
-    "speed": 90
-  },
-  "abilities": {
-    "normal": [
-      "Vital Spirit",
-      "Inner Focus"
-    ],
-    "hidden": [
-      "Defiant"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Primeape",
-      "method": "use_move"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 56.0
 }

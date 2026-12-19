@@ -1,42 +1,48 @@
 {
-  "nationaldex": 120,
-  "name": "Staryu",
-  "generation": 1,
-  "growth_rate": "slow",
-  "species": "Star Shape Pokémon",
-  "types": [
-    "Water"
-  ],
-  "height_m": 0.8,
-  "weight_kg": 34.5,
-  "base_stats": {
-    "hp": 30,
-    "attack": 45,
-    "defense": 55,
-    "special_attack": 70,
-    "special_defense": 55,
-    "speed": 85
-  },
   "abilities": {
+    "hidden": [
+      "Analytic"
+    ],
     "normal": [
       "Illuminate",
       "Natural Cure"
-    ],
-    "hidden": [
-      "Analytic"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 45.0,
+    "defense": 55.0,
+    "hp": 30.0,
+    "special_attack": 70.0,
+    "special_defense": 55.0,
+    "speed": 85.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Starmie",
+        "item": "Water Stone",
         "method": "use_item",
-        "item": "Water Stone"
+        "pokemon": "Starmie"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 0.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Staryu",
+  "nationaldex": 120.0,
+  "species": "Star Shape Pokémon",
+  "types": [
+    "Water"
+  ],
+  "weight_kg": 34.5
 }

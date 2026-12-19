@@ -1,45 +1,51 @@
 {
-  "nationaldex": 496,
-  "name": "Servine",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Contrary"
+    ],
+    "normal": [
+      "Overgrow"
+    ]
+  },
+  "base_stats": {
+    "attack": 60.0,
+    "defense": 75.0,
+    "hp": 60.0,
+    "special_attack": 60.0,
+    "special_defense": 75.0,
+    "speed": 83.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 17.0,
+      "method": "level_up",
+      "pokemon": "Snivy"
+    },
+    "to": [
+      {
+        "level": 36.0,
+        "method": "level_up",
+        "pokemon": "Serperior"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Servine",
+  "nationaldex": 496.0,
   "species": "Grass Snake Pokémon",
   "types": [
     "Grass"
   ],
-  "height_m": 0.8,
-  "weight_kg": 16,
-  "base_stats": {
-    "hp": 60,
-    "attack": 60,
-    "defense": 75,
-    "special_attack": 60,
-    "special_defense": 75,
-    "speed": 83
-  },
-  "abilities": {
-    "normal": [
-      "Overgrow"
-    ],
-    "hidden": [
-      "Contrary"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Snivy",
-      "method": "level_up",
-      "level": 17
-    },
-    "to": [
-      {
-        "pokemon": "Serperior",
-        "method": "level_up",
-        "level": 36
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 16.0
 }

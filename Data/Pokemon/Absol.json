@@ -1,36 +1,42 @@
 {
-  "nationaldex": 359,
-  "name": "Absol",
-  "generation": 3,
-  "growth_rate": "medium_slow",
-  "species": "Disaster Pokémon",
-  "types": [
-    "Dark"
-  ],
-  "height_m": 1.2,
-  "weight_kg": 47,
-  "base_stats": {
-    "hp": 65,
-    "attack": 130,
-    "defense": 60,
-    "special_attack": 75,
-    "special_defense": 60,
-    "speed": 75
-  },
   "abilities": {
+    "hidden": [
+      "Justified"
+    ],
     "normal": [
       "Pressure",
       "Super Luck"
-    ],
-    "hidden": [
-      "Justified"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 130.0,
+    "defense": 60.0,
+    "hp": 65.0,
+    "special_attack": 75.0,
+    "special_defense": 60.0,
+    "speed": 75.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
-  "forms": []
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_slow",
+  "height_m": 1.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Absol",
+  "nationaldex": 359.0,
+  "species": "Disaster Pokémon",
+  "types": [
+    "Dark"
+  ],
+  "weight_kg": 47.0
 }

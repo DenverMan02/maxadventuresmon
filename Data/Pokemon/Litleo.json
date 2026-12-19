@@ -1,43 +1,49 @@
 {
-  "nationaldex": 667,
-  "name": "Litleo",
-  "generation": 6,
+  "abilities": {
+    "hidden": [
+      "Moxie"
+    ],
+    "normal": [
+      "Rivalry",
+      "Unnerve"
+    ]
+  },
+  "base_stats": {
+    "attack": 50.0,
+    "defense": 58.0,
+    "hp": 62.0,
+    "special_attack": 73.0,
+    "special_defense": 54.0,
+    "speed": 72.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 35.0,
+        "method": "level_up",
+        "pokemon": "Pyroar"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 6.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Litleo",
+  "nationaldex": 667.0,
   "species": "Lion Cub Pokémon",
   "types": [
     "Fire",
     "Normal"
   ],
-  "height_m": 0.6,
-  "weight_kg": 13.5,
-  "base_stats": {
-    "hp": 62,
-    "attack": 50,
-    "defense": 58,
-    "special_attack": 73,
-    "special_defense": 54,
-    "speed": 72
-  },
-  "abilities": {
-    "normal": [
-      "Rivalry",
-      "Unnerve"
-    ],
-    "hidden": [
-      "Moxie"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Pyroar",
-        "method": "level_up",
-        "level": 35
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 13.5
 }

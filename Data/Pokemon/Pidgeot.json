@@ -1,41 +1,47 @@
 {
-  "nationaldex": 18,
-  "name": "Pidgeot",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Big Pecks"
+    ],
+    "normal": [
+      "Keen Eye",
+      "Tangled Feet"
+    ]
+  },
+  "base_stats": {
+    "attack": 80.0,
+    "defense": 75.0,
+    "hp": 83.0,
+    "special_attack": 70.0,
+    "special_defense": 70.0,
+    "speed": 101.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 36.0,
+      "method": "level_up",
+      "pokemon": "Pidgeotto"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Pidgeot",
+  "nationaldex": 18.0,
   "species": "Bird Pokémon",
   "types": [
     "Normal",
     "Flying"
   ],
-  "height_m": 1.5,
-  "weight_kg": 39.5,
-  "base_stats": {
-    "hp": 83,
-    "attack": 80,
-    "defense": 75,
-    "special_attack": 70,
-    "special_defense": 70,
-    "speed": 101
-  },
-  "abilities": {
-    "normal": [
-      "Keen Eye",
-      "Tangled Feet"
-    ],
-    "hidden": [
-      "Big Pecks"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Pidgeotto",
-      "method": "level_up",
-      "level": 36
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 39.5
 }

@@ -1,44 +1,50 @@
 {
-  "nationaldex": 634,
-  "name": "Zweilous",
-  "generation": 5,
+  "abilities": {
+    "hidden": [],
+    "normal": [
+      "Hustle"
+    ]
+  },
+  "base_stats": {
+    "attack": 85.0,
+    "defense": 70.0,
+    "hp": 72.0,
+    "special_attack": 65.0,
+    "special_defense": 70.0,
+    "speed": 58.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 50.0,
+      "method": "level_up",
+      "pokemon": "Deino"
+    },
+    "to": [
+      {
+        "level": 64.0,
+        "method": "level_up",
+        "pokemon": "Hydreigon"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 1.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Zweilous",
+  "nationaldex": 634.0,
   "species": "Hostile Pokémon",
   "types": [
     "Dark",
     "Dragon"
   ],
-  "height_m": 1.4,
-  "weight_kg": 50,
-  "base_stats": {
-    "hp": 72,
-    "attack": 85,
-    "defense": 70,
-    "special_attack": 65,
-    "special_defense": 70,
-    "speed": 58
-  },
-  "abilities": {
-    "normal": [
-      "Hustle"
-    ],
-    "hidden": []
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Deino",
-      "method": "level_up",
-      "level": 50
-    },
-    "to": [
-      {
-        "pokemon": "Hydreigon",
-        "method": "level_up",
-        "level": 64
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 50.0
 }

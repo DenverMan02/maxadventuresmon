@@ -1,36 +1,42 @@
 {
-  "nationaldex": 594,
-  "name": "Alomomola",
-  "generation": 5,
-  "growth_rate": "fast",
-  "species": "Caring Pokémon",
-  "types": [
-    "Water"
-  ],
-  "height_m": 1.2,
-  "weight_kg": 31.6,
-  "base_stats": {
-    "hp": 165,
-    "attack": 75,
-    "defense": 80,
-    "special_attack": 40,
-    "special_defense": 45,
-    "speed": 65
-  },
   "abilities": {
+    "hidden": [
+      "Regenerator"
+    ],
     "normal": [
       "Healer",
       "Hydration"
-    ],
-    "hidden": [
-      "Regenerator"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 75.0,
+    "defense": 80.0,
+    "hp": 165.0,
+    "special_attack": 40.0,
+    "special_defense": 45.0,
+    "speed": 65.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
-  "forms": []
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "fast",
+  "height_m": 1.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Alomomola",
+  "nationaldex": 594.0,
+  "species": "Caring Pokémon",
+  "types": [
+    "Water"
+  ],
+  "weight_kg": 31.6
 }

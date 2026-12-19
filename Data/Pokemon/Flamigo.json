@@ -1,37 +1,43 @@
 {
-  "nationaldex": 973,
-  "name": "Flamigo",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Costar"
+    ],
+    "normal": [
+      "Scrappy",
+      "Tangled Feet"
+    ]
+  },
+  "base_stats": {
+    "attack": 115.0,
+    "defense": 74.0,
+    "hp": 82.0,
+    "special_attack": 75.0,
+    "special_defense": 64.0,
+    "speed": 90.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Flamigo",
+  "nationaldex": 973.0,
   "species": "Synchronize Pokémon",
   "types": [
     "Flying",
     "Fighting"
   ],
-  "height_m": 1.6,
-  "weight_kg": 37,
-  "base_stats": {
-    "hp": 82,
-    "attack": 115,
-    "defense": 74,
-    "special_attack": 75,
-    "special_defense": 64,
-    "speed": 90
-  },
-  "abilities": {
-    "normal": [
-      "Scrappy",
-      "Tangled Feet"
-    ],
-    "hidden": [
-      "Costar"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 37.0
 }

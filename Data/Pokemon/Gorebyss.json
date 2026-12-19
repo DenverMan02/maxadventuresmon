@@ -1,39 +1,45 @@
 {
-  "nationaldex": 368,
-  "name": "Gorebyss",
-  "generation": 3,
+  "abilities": {
+    "hidden": [
+      "Hydration"
+    ],
+    "normal": [
+      "Swift Swim"
+    ]
+  },
+  "base_stats": {
+    "attack": 84.0,
+    "defense": 105.0,
+    "hp": 55.0,
+    "special_attack": 114.0,
+    "special_defense": 75.0,
+    "speed": 52.0
+  },
+  "evolutions": {
+    "from": {
+      "held_item": "Deep Sea Scale",
+      "method": "trade",
+      "pokemon": "Clamperl"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fluctuating",
+  "height_m": 1.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Gorebyss",
+  "nationaldex": 368.0,
   "species": "South Sea Pokémon",
   "types": [
     "Water"
   ],
-  "height_m": 1.8,
-  "weight_kg": 22.6,
-  "base_stats": {
-    "hp": 55,
-    "attack": 84,
-    "defense": 105,
-    "special_attack": 114,
-    "special_defense": 75,
-    "speed": 52
-  },
-  "abilities": {
-    "normal": [
-      "Swift Swim"
-    ],
-    "hidden": [
-      "Hydration"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Clamperl",
-      "method": "trade",
-      "held_item": "Deep Sea Scale"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 22.6
 }

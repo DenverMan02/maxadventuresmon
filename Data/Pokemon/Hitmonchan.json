@@ -1,41 +1,47 @@
 {
-  "nationaldex": 107,
-  "name": "Hitmonchan",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Inner Focus"
+    ],
+    "normal": [
+      "Keen Eye",
+      "Iron Fist"
+    ]
+  },
+  "base_stats": {
+    "attack": 105.0,
+    "defense": 79.0,
+    "hp": 50.0,
+    "special_attack": 35.0,
+    "special_defense": 110.0,
+    "speed": 76.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 20.0,
+      "method": "level_up",
+      "pokemon": "Tyrogue",
+      "relative_physical_stats": -1.0
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Hitmonchan",
+  "nationaldex": 107.0,
   "species": "Punching Pokémon",
   "types": [
     "Fighting"
   ],
-  "height_m": 1.4,
-  "weight_kg": 50.2,
-  "base_stats": {
-    "hp": 50,
-    "attack": 105,
-    "defense": 79,
-    "special_attack": 35,
-    "special_defense": 110,
-    "speed": 76
-  },
-  "abilities": {
-    "normal": [
-      "Keen Eye",
-      "Iron Fist"
-    ],
-    "hidden": [
-      "Inner Focus"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Tyrogue",
-      "method": "level_up",
-      "level": 20,
-      "relative_physical_stats": -1
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 50.2
 }

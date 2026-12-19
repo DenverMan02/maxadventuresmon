@@ -1,37 +1,43 @@
 {
-  "nationaldex": 931,
-  "name": "Squawkabilly",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Guts"
+    ],
+    "normal": [
+      "Intimidate",
+      "Hustle"
+    ]
+  },
+  "base_stats": {
+    "attack": 96.0,
+    "defense": 51.0,
+    "hp": 82.0,
+    "special_attack": 45.0,
+    "special_defense": 51.0,
+    "speed": 92.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fluctuating",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Squawkabilly",
+  "nationaldex": 931.0,
   "species": "Parrot Pokémon",
   "types": [
     "Normal",
     "Flying"
   ],
-  "height_m": 0.6,
-  "weight_kg": 2.4,
-  "base_stats": {
-    "hp": 82,
-    "attack": 96,
-    "defense": 51,
-    "special_attack": 45,
-    "special_defense": 51,
-    "speed": 92
-  },
-  "abilities": {
-    "normal": [
-      "Intimidate",
-      "Hustle"
-    ],
-    "hidden": [
-      "Guts"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 2.4
 }

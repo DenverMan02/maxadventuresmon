@@ -1,41 +1,47 @@
 {
-  "nationaldex": 684,
-  "name": "Swirlix",
-  "generation": 6,
-  "growth_rate": "medium_fast",
-  "species": "Cotton Candy Pokémon",
-  "types": [
-    "Fairy"
-  ],
-  "height_m": 0.4,
-  "weight_kg": 3.5,
-  "base_stats": {
-    "hp": 62,
-    "attack": 48,
-    "defense": 66,
-    "special_attack": 59,
-    "special_defense": 57,
-    "speed": 49
-  },
   "abilities": {
-    "normal": [
-      "Sweet Veil"
-    ],
     "hidden": [
       "Unburden"
+    ],
+    "normal": [
+      "Sweet Veil"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 48.0,
+    "defense": 66.0,
+    "hp": 62.0,
+    "special_attack": 59.0,
+    "special_defense": 57.0,
+    "speed": 49.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Slurpuff",
+        "held_item": "Whipped Dream",
         "method": "trade",
-        "held_item": "Whipped Dream"
+        "pokemon": "Slurpuff"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 6.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Swirlix",
+  "nationaldex": 684.0,
+  "species": "Cotton Candy Pokémon",
+  "types": [
+    "Fairy"
+  ],
+  "weight_kg": 3.5
 }

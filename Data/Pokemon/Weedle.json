@@ -1,42 +1,48 @@
 {
-  "nationaldex": 13,
-  "name": "Weedle",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Run Away"
+    ],
+    "normal": [
+      "Shield Dust"
+    ]
+  },
+  "base_stats": {
+    "attack": 35.0,
+    "defense": 30.0,
+    "hp": 40.0,
+    "special_attack": 20.0,
+    "special_defense": 20.0,
+    "speed": 50.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 7.0,
+        "method": "level_up",
+        "pokemon": "Kakuna"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Weedle",
+  "nationaldex": 13.0,
   "species": "Hairy Bug Pokémon",
   "types": [
     "Bug",
     "Poison"
   ],
-  "height_m": 0.3,
-  "weight_kg": 3.2,
-  "base_stats": {
-    "hp": 40,
-    "attack": 35,
-    "defense": 30,
-    "special_attack": 20,
-    "special_defense": 20,
-    "speed": 50
-  },
-  "abilities": {
-    "normal": [
-      "Shield Dust"
-    ],
-    "hidden": [
-      "Run Away"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Kakuna",
-        "method": "level_up",
-        "level": 7
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 3.2
 }

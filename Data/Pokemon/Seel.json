@@ -1,42 +1,48 @@
 {
-  "nationaldex": 86,
-  "name": "Seel",
-  "generation": 1,
-  "growth_rate": "medium_fast",
-  "species": "Sea Lion Pokémon",
-  "types": [
-    "Water"
-  ],
-  "height_m": 1.1,
-  "weight_kg": 90,
-  "base_stats": {
-    "hp": 65,
-    "attack": 45,
-    "defense": 55,
-    "special_attack": 45,
-    "special_defense": 70,
-    "speed": 45
-  },
   "abilities": {
+    "hidden": [
+      "Ice Body"
+    ],
     "normal": [
       "Thick Fat",
       "Hydration"
-    ],
-    "hidden": [
-      "Ice Body"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 45.0,
+    "defense": 55.0,
+    "hp": 65.0,
+    "special_attack": 45.0,
+    "special_defense": 70.0,
+    "speed": 45.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Dewgong",
+        "level": 34.0,
         "method": "level_up",
-        "level": 34
+        "pokemon": "Dewgong"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 1.1,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Seel",
+  "nationaldex": 86.0,
+  "species": "Sea Lion Pokémon",
+  "types": [
+    "Water"
+  ],
+  "weight_kg": 90.0
 }

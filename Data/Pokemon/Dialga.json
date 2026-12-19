@@ -1,37 +1,43 @@
 {
-  "nationaldex": 483,
-  "name": "Dialga",
-  "generation": 4,
-  "growth_rate": "slow",
-  "species": "Temporal Pokémon",
-  "types": [
-    "Steel",
-    "Dragon"
-  ],
-  "height_m": 5.4,
-  "weight_kg": 683,
-  "base_stats": {
-    "hp": 100,
-    "attack": 120,
-    "defense": 120,
-    "special_attack": 150,
-    "special_defense": 100,
-    "speed": 90
-  },
   "abilities": {
-    "normal": [
-      "Pressure"
-    ],
     "hidden": [
       "Telepathy"
+    ],
+    "normal": [
+      "Pressure"
     ]
   },
-  "is_legendary": true,
-  "is_mythical": false,
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 120.0,
+    "defense": 120.0,
+    "hp": 100.0,
+    "special_attack": 150.0,
+    "special_defense": 100.0,
+    "speed": 90.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "legendary"
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 5.4,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Dialga",
+  "nationaldex": 483.0,
+  "species": "Temporal Pokémon",
+  "types": [
+    "Steel",
+    "Dragon"
+  ],
+  "weight_kg": 683.0
 }

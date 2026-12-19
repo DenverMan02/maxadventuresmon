@@ -1,40 +1,46 @@
 {
-  "nationaldex": 105,
-  "name": "Marowak",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Battle Armor"
+    ],
+    "normal": [
+      "Rock Head",
+      "Lightning Rod"
+    ]
+  },
+  "base_stats": {
+    "attack": 80.0,
+    "defense": 110.0,
+    "hp": 60.0,
+    "special_attack": 50.0,
+    "special_defense": 80.0,
+    "speed": 45.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 28.0,
+      "method": "level_up",
+      "pokemon": "Cubone"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Marowak",
+  "nationaldex": 105.0,
   "species": "Bone Keeper Pokémon",
   "types": [
     "Ground"
   ],
-  "height_m": 1,
-  "weight_kg": 45,
-  "base_stats": {
-    "hp": 60,
-    "attack": 80,
-    "defense": 110,
-    "special_attack": 50,
-    "special_defense": 80,
-    "speed": 45
-  },
-  "abilities": {
-    "normal": [
-      "Rock Head",
-      "Lightning Rod"
-    ],
-    "hidden": [
-      "Battle Armor"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Cubone",
-      "method": "level_up",
-      "level": 28
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 45.0
 }

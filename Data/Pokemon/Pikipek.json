@@ -1,43 +1,49 @@
 {
-  "nationaldex": 731,
-  "name": "Pikipek",
-  "generation": 7,
+  "abilities": {
+    "hidden": [
+      "Pickup"
+    ],
+    "normal": [
+      "Keen Eye",
+      "Skill Link"
+    ]
+  },
+  "base_stats": {
+    "attack": 75.0,
+    "defense": 30.0,
+    "hp": 35.0,
+    "special_attack": 30.0,
+    "special_defense": 30.0,
+    "speed": 65.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 14.0,
+        "method": "level_up",
+        "pokemon": "Trumbeak"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Pikipek",
+  "nationaldex": 731.0,
   "species": "Woodpecker Pokémon",
   "types": [
     "Normal",
     "Flying"
   ],
-  "height_m": 0.3,
-  "weight_kg": 1.2,
-  "base_stats": {
-    "hp": 35,
-    "attack": 75,
-    "defense": 30,
-    "special_attack": 30,
-    "special_defense": 30,
-    "speed": 65
-  },
-  "abilities": {
-    "normal": [
-      "Keen Eye",
-      "Skill Link"
-    ],
-    "hidden": [
-      "Pickup"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Trumbeak",
-        "method": "level_up",
-        "level": 14
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 1.2
 }

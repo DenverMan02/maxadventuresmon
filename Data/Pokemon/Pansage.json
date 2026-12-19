@@ -1,41 +1,47 @@
 {
-  "nationaldex": 511,
-  "name": "Pansage",
-  "generation": 5,
-  "growth_rate": "medium_fast",
-  "species": "Grass Monkey Pokémon",
-  "types": [
-    "Grass"
-  ],
-  "height_m": 0.6,
-  "weight_kg": 10.5,
-  "base_stats": {
-    "hp": 50,
-    "attack": 53,
-    "defense": 48,
-    "special_attack": 53,
-    "special_defense": 48,
-    "speed": 64
-  },
   "abilities": {
-    "normal": [
-      "Gluttony"
-    ],
     "hidden": [
       "Overgrow"
+    ],
+    "normal": [
+      "Gluttony"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 53.0,
+    "defense": 48.0,
+    "hp": 50.0,
+    "special_attack": 53.0,
+    "special_defense": 48.0,
+    "speed": 64.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Simisage",
+        "item": "Leaf Stone",
         "method": "use_item",
-        "item": "Leaf Stone"
+        "pokemon": "Simisage"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Pansage",
+  "nationaldex": 511.0,
+  "species": "Grass Monkey Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "weight_kg": 10.5
 }

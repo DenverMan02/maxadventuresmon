@@ -1,36 +1,42 @@
 {
-  "nationaldex": 587,
-  "name": "Emolga",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Motor Drive"
+    ],
+    "normal": [
+      "Static"
+    ]
+  },
+  "base_stats": {
+    "attack": 75.0,
+    "defense": 60.0,
+    "hp": 55.0,
+    "special_attack": 75.0,
+    "special_defense": 60.0,
+    "speed": 103.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Emolga",
+  "nationaldex": 587.0,
   "species": "Sky Squirrel Pokémon",
   "types": [
     "Electric",
     "Flying"
   ],
-  "height_m": 0.4,
-  "weight_kg": 5,
-  "base_stats": {
-    "hp": 55,
-    "attack": 75,
-    "defense": 60,
-    "special_attack": 75,
-    "special_defense": 60,
-    "speed": 103
-  },
-  "abilities": {
-    "normal": [
-      "Static"
-    ],
-    "hidden": [
-      "Motor Drive"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 5.0
 }

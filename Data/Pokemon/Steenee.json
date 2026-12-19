@@ -1,45 +1,51 @@
 {
-  "nationaldex": 762,
-  "name": "Steenee",
-  "generation": 7,
+  "abilities": {
+    "hidden": [
+      "Sweet Veil"
+    ],
+    "normal": [
+      "Leaf Guard",
+      "Oblivious"
+    ]
+  },
+  "base_stats": {
+    "attack": 40.0,
+    "defense": 48.0,
+    "hp": 52.0,
+    "special_attack": 40.0,
+    "special_defense": 48.0,
+    "speed": 62.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 18.0,
+      "method": "level_up",
+      "pokemon": "Bounsweet"
+    },
+    "to": [
+      {
+        "method": "level_up",
+        "pokemon": "Tsareena"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.7,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Steenee",
+  "nationaldex": 762.0,
   "species": "Fruit Pokémon",
   "types": [
     "Grass"
   ],
-  "height_m": 0.7,
-  "weight_kg": 8.2,
-  "base_stats": {
-    "hp": 52,
-    "attack": 40,
-    "defense": 48,
-    "special_attack": 40,
-    "special_defense": 48,
-    "speed": 62
-  },
-  "abilities": {
-    "normal": [
-      "Leaf Guard",
-      "Oblivious"
-    ],
-    "hidden": [
-      "Sweet Veil"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Bounsweet",
-      "method": "level_up",
-      "level": 18
-    },
-    "to": [
-      {
-        "pokemon": "Tsareena",
-        "method": "level_up"
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 8.2
 }

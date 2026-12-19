@@ -1,42 +1,48 @@
 {
-  "nationaldex": 951,
-  "name": "Capsakid",
-  "generation": 9,
-  "growth_rate": "medium_fast",
-  "species": "Spicy Pepper Pokémon",
-  "types": [
-    "Grass"
-  ],
-  "height_m": 0.3,
-  "weight_kg": 3,
-  "base_stats": {
-    "hp": 50,
-    "attack": 62,
-    "defense": 40,
-    "special_attack": 62,
-    "special_defense": 40,
-    "speed": 50
-  },
   "abilities": {
+    "hidden": [
+      "Klutz"
+    ],
     "normal": [
       "Chlorophyll",
       "Insomnia"
-    ],
-    "hidden": [
-      "Klutz"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 62.0,
+    "defense": 40.0,
+    "hp": 50.0,
+    "special_attack": 62.0,
+    "special_defense": 40.0,
+    "speed": 50.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Scovillain",
+        "item": "Fire Stone",
         "method": "use_item",
-        "item": "Fire Stone"
+        "pokemon": "Scovillain"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Capsakid",
+  "nationaldex": 951.0,
+  "species": "Spicy Pepper Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "weight_kg": 3.0
 }

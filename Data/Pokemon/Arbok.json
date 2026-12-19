@@ -1,40 +1,46 @@
 {
-  "nationaldex": 24,
-  "name": "Arbok",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Unnerve"
+    ],
+    "normal": [
+      "Intimidate",
+      "Shed Skin"
+    ]
+  },
+  "base_stats": {
+    "attack": 95.0,
+    "defense": 69.0,
+    "hp": 60.0,
+    "special_attack": 65.0,
+    "special_defense": 79.0,
+    "speed": 80.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 22.0,
+      "method": "level_up",
+      "pokemon": "Ekans"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 3.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Arbok",
+  "nationaldex": 24.0,
   "species": "Cobra Pokémon",
   "types": [
     "Poison"
   ],
-  "height_m": 3.5,
-  "weight_kg": 65,
-  "base_stats": {
-    "hp": 60,
-    "attack": 95,
-    "defense": 69,
-    "special_attack": 65,
-    "special_defense": 79,
-    "speed": 80
-  },
-  "abilities": {
-    "normal": [
-      "Intimidate",
-      "Shed Skin"
-    ],
-    "hidden": [
-      "Unnerve"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Ekans",
-      "method": "level_up",
-      "level": 22
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 65.0
 }

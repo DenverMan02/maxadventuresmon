@@ -1,41 +1,47 @@
 {
-  "nationaldex": 675,
-  "name": "Pangoro",
-  "generation": 6,
+  "abilities": {
+    "hidden": [
+      "Scrappy"
+    ],
+    "normal": [
+      "Iron Fist",
+      "Mold Breaker"
+    ]
+  },
+  "base_stats": {
+    "attack": 124.0,
+    "defense": 78.0,
+    "hp": 95.0,
+    "special_attack": 69.0,
+    "special_defense": 71.0,
+    "speed": 58.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 32.0,
+      "method": "level_up",
+      "pokemon": "Pancham"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 6.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 2.1,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Pangoro",
+  "nationaldex": 675.0,
   "species": "Daunting Pokémon",
   "types": [
     "Fighting",
     "Dark"
   ],
-  "height_m": 2.1,
-  "weight_kg": 136,
-  "base_stats": {
-    "hp": 95,
-    "attack": 124,
-    "defense": 78,
-    "special_attack": 69,
-    "special_defense": 71,
-    "speed": 58
-  },
-  "abilities": {
-    "normal": [
-      "Iron Fist",
-      "Mold Breaker"
-    ],
-    "hidden": [
-      "Scrappy"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Pancham",
-      "method": "level_up",
-      "level": 32
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 136.0
 }

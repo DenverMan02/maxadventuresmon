@@ -1,36 +1,42 @@
 {
-  "nationaldex": 626,
-  "name": "Bouffalant",
-  "generation": 5,
-  "growth_rate": "medium_fast",
-  "species": "Bash Buffalo Pokémon",
-  "types": [
-    "Normal"
-  ],
-  "height_m": 1.6,
-  "weight_kg": 94.6,
-  "base_stats": {
-    "hp": 95,
-    "attack": 110,
-    "defense": 95,
-    "special_attack": 40,
-    "special_defense": 95,
-    "speed": 55
-  },
   "abilities": {
+    "hidden": [
+      "Soundproof"
+    ],
     "normal": [
       "Reckless",
       "Sap Sipper"
-    ],
-    "hidden": [
-      "Soundproof"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 110.0,
+    "defense": 95.0,
+    "hp": 95.0,
+    "special_attack": 40.0,
+    "special_defense": 95.0,
+    "speed": 55.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
-  "forms": []
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 1.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Bouffalant",
+  "nationaldex": 626.0,
+  "species": "Bash Buffalo Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "weight_kg": 94.6
 }

@@ -1,40 +1,46 @@
 {
-  "nationaldex": 727,
-  "name": "Incineroar",
-  "generation": 7,
+  "abilities": {
+    "hidden": [
+      "Intimidate"
+    ],
+    "normal": [
+      "Blaze"
+    ]
+  },
+  "base_stats": {
+    "attack": 115.0,
+    "defense": 90.0,
+    "hp": 95.0,
+    "special_attack": 80.0,
+    "special_defense": 90.0,
+    "speed": 60.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 34.0,
+      "method": "level_up",
+      "pokemon": "Torracat"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Incineroar",
+  "nationaldex": 727.0,
   "species": "Heel Pokémon",
   "types": [
     "Fire",
     "Dark"
   ],
-  "height_m": 1.8,
-  "weight_kg": 83,
-  "base_stats": {
-    "hp": 95,
-    "attack": 115,
-    "defense": 90,
-    "special_attack": 80,
-    "special_defense": 90,
-    "speed": 60
-  },
-  "abilities": {
-    "normal": [
-      "Blaze"
-    ],
-    "hidden": [
-      "Intimidate"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Torracat",
-      "method": "level_up",
-      "level": 34
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 83.0
 }

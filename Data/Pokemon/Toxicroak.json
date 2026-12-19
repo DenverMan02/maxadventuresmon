@@ -1,41 +1,47 @@
 {
-  "nationaldex": 454,
-  "name": "Toxicroak",
-  "generation": 4,
+  "abilities": {
+    "hidden": [
+      "Poison Touch"
+    ],
+    "normal": [
+      "Anticipation",
+      "Dry Skin"
+    ]
+  },
+  "base_stats": {
+    "attack": 106.0,
+    "defense": 65.0,
+    "hp": 83.0,
+    "special_attack": 86.0,
+    "special_defense": 65.0,
+    "speed": 85.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 37.0,
+      "method": "level_up",
+      "pokemon": "Croagunk"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Toxicroak",
+  "nationaldex": 454.0,
   "species": "Toxic Mouth Pokémon",
   "types": [
     "Poison",
     "Fighting"
   ],
-  "height_m": 1.3,
-  "weight_kg": 44.4,
-  "base_stats": {
-    "hp": 83,
-    "attack": 106,
-    "defense": 65,
-    "special_attack": 86,
-    "special_defense": 65,
-    "speed": 85
-  },
-  "abilities": {
-    "normal": [
-      "Anticipation",
-      "Dry Skin"
-    ],
-    "hidden": [
-      "Poison Touch"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Croagunk",
-      "method": "level_up",
-      "level": 37
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 44.4
 }

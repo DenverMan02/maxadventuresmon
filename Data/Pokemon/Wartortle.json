@@ -1,45 +1,51 @@
 {
-  "nationaldex": 8,
-  "name": "Wartortle",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Rain Dish"
+    ],
+    "normal": [
+      "Torrent"
+    ]
+  },
+  "base_stats": {
+    "attack": 63.0,
+    "defense": 80.0,
+    "hp": 59.0,
+    "special_attack": 65.0,
+    "special_defense": 80.0,
+    "speed": 58.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 16.0,
+      "method": "level_up",
+      "pokemon": "Squirtle"
+    },
+    "to": [
+      {
+        "level": 36.0,
+        "method": "level_up",
+        "pokemon": "Blastoise"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Wartortle",
+  "nationaldex": 8.0,
   "species": "Turtle Pokémon",
   "types": [
     "Water"
   ],
-  "height_m": 1,
-  "weight_kg": 22.5,
-  "base_stats": {
-    "hp": 59,
-    "attack": 63,
-    "defense": 80,
-    "special_attack": 65,
-    "special_defense": 80,
-    "speed": 58
-  },
-  "abilities": {
-    "normal": [
-      "Torrent"
-    ],
-    "hidden": [
-      "Rain Dish"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Squirtle",
-      "method": "level_up",
-      "level": 16
-    },
-    "to": [
-      {
-        "pokemon": "Blastoise",
-        "method": "level_up",
-        "level": 36
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 22.5
 }

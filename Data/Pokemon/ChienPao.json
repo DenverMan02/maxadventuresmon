@@ -1,35 +1,41 @@
 {
-  "nationaldex": 1002,
-  "name": "Chien-Pao",
-  "generation": 9,
-  "growth_rate": "slow",
-  "species": "Ruinous Pokémon",
-  "types": [
-    "Dark",
-    "Ice"
-  ],
-  "height_m": 1.9,
-  "weight_kg": 152.2,
-  "base_stats": {
-    "hp": 80,
-    "attack": 120,
-    "defense": 80,
-    "special_attack": 90,
-    "special_defense": 65,
-    "speed": 135
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Sword of Ruin"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": true,
-  "is_mythical": false,
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 120.0,
+    "defense": 80.0,
+    "hp": 80.0,
+    "special_attack": 90.0,
+    "special_defense": 65.0,
+    "speed": 135.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "legendary"
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 1.9,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Chien-Pao",
+  "nationaldex": 1002.0,
+  "species": "Ruinous Pokémon",
+  "types": [
+    "Dark",
+    "Ice"
+  ],
+  "weight_kg": 152.2
 }

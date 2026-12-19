@@ -1,41 +1,47 @@
 {
-  "nationaldex": 141,
-  "name": "Kabutops",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Weak Armor"
+    ],
+    "normal": [
+      "Swift Swim",
+      "Battle Armor"
+    ]
+  },
+  "base_stats": {
+    "attack": 115.0,
+    "defense": 105.0,
+    "hp": 60.0,
+    "special_attack": 65.0,
+    "special_defense": 70.0,
+    "speed": 80.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 40.0,
+      "method": "level_up",
+      "pokemon": "Kabuto"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Kabutops",
+  "nationaldex": 141.0,
   "species": "Shellfish Pokémon",
   "types": [
     "Rock",
     "Water"
   ],
-  "height_m": 1.3,
-  "weight_kg": 40.5,
-  "base_stats": {
-    "hp": 60,
-    "attack": 115,
-    "defense": 105,
-    "special_attack": 65,
-    "special_defense": 70,
-    "speed": 80
-  },
-  "abilities": {
-    "normal": [
-      "Swift Swim",
-      "Battle Armor"
-    ],
-    "hidden": [
-      "Weak Armor"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Kabuto",
-      "method": "level_up",
-      "level": 40
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 40.5
 }

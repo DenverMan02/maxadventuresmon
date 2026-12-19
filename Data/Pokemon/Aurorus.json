@@ -1,41 +1,47 @@
 {
-  "nationaldex": 699,
-  "name": "Aurorus",
-  "generation": 6,
+  "abilities": {
+    "hidden": [
+      "Snow Warning"
+    ],
+    "normal": [
+      "Refrigerate"
+    ]
+  },
+  "base_stats": {
+    "attack": 77.0,
+    "defense": 72.0,
+    "hp": 123.0,
+    "special_attack": 99.0,
+    "special_defense": 92.0,
+    "speed": 58.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 39.0,
+      "method": "level_up",
+      "pokemon": "Amaura",
+      "time_of_day": "night"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 6.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 2.7,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Aurorus",
+  "nationaldex": 699.0,
   "species": "Tundra Pokémon",
   "types": [
     "Rock",
     "Ice"
   ],
-  "height_m": 2.7,
-  "weight_kg": 225,
-  "base_stats": {
-    "hp": 123,
-    "attack": 77,
-    "defense": 72,
-    "special_attack": 99,
-    "special_defense": 92,
-    "speed": 58
-  },
-  "abilities": {
-    "normal": [
-      "Refrigerate"
-    ],
-    "hidden": [
-      "Snow Warning"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Amaura",
-      "method": "level_up",
-      "level": 39,
-      "time_of_day": "night"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 225.0
 }

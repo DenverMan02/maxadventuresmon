@@ -1,40 +1,46 @@
 {
-  "nationaldex": 332,
-  "name": "Cacturne",
-  "generation": 3,
+  "abilities": {
+    "hidden": [
+      "Water Absorb"
+    ],
+    "normal": [
+      "Sand Veil"
+    ]
+  },
+  "base_stats": {
+    "attack": 115.0,
+    "defense": 60.0,
+    "hp": 70.0,
+    "special_attack": 115.0,
+    "special_defense": 60.0,
+    "speed": 55.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 32.0,
+      "method": "level_up",
+      "pokemon": "Cacnea"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Cacturne",
+  "nationaldex": 332.0,
   "species": "Scarecrow Pokémon",
   "types": [
     "Grass",
     "Dark"
   ],
-  "height_m": 1.3,
-  "weight_kg": 77.4,
-  "base_stats": {
-    "hp": 70,
-    "attack": 115,
-    "defense": 60,
-    "special_attack": 115,
-    "special_defense": 60,
-    "speed": 55
-  },
-  "abilities": {
-    "normal": [
-      "Sand Veil"
-    ],
-    "hidden": [
-      "Water Absorb"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Cacnea",
-      "method": "level_up",
-      "level": 32
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 77.4
 }

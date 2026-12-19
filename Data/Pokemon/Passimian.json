@@ -1,35 +1,41 @@
 {
-  "nationaldex": 766,
-  "name": "Passimian",
-  "generation": 7,
-  "growth_rate": "slow",
-  "species": "Teamwork Pokémon",
-  "types": [
-    "Fighting"
-  ],
-  "height_m": 2,
-  "weight_kg": 82.8,
-  "base_stats": {
-    "hp": 100,
-    "attack": 120,
-    "defense": 90,
-    "special_attack": 40,
-    "special_defense": 60,
-    "speed": 80
-  },
   "abilities": {
-    "normal": [
-      "Receiver"
-    ],
     "hidden": [
       "Defiant"
+    ],
+    "normal": [
+      "Receiver"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 120.0,
+    "defense": 90.0,
+    "hp": 100.0,
+    "special_attack": 40.0,
+    "special_defense": 60.0,
+    "speed": 80.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
-  "forms": []
+  "forms": [],
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 2.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Passimian",
+  "nationaldex": 766.0,
+  "species": "Teamwork Pokémon",
+  "types": [
+    "Fighting"
+  ],
+  "weight_kg": 82.8
 }

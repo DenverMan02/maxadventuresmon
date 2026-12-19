@@ -1,37 +1,43 @@
 {
-  "nationaldex": 94,
-  "name": "Gengar",
-  "generation": 1,
+  "abilities": {
+    "hidden": [],
+    "normal": [
+      "Cursed Body"
+    ]
+  },
+  "base_stats": {
+    "attack": 65.0,
+    "defense": 60.0,
+    "hp": 60.0,
+    "special_attack": 130.0,
+    "special_defense": 75.0,
+    "speed": 110.0
+  },
+  "evolutions": {
+    "from": {
+      "method": "trade",
+      "pokemon": "Haunter"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Gengar",
+  "nationaldex": 94.0,
   "species": "Shadow Pokémon",
   "types": [
     "Ghost",
     "Poison"
   ],
-  "height_m": 1.5,
-  "weight_kg": 40.5,
-  "base_stats": {
-    "hp": 60,
-    "attack": 65,
-    "defense": 60,
-    "special_attack": 130,
-    "special_defense": 75,
-    "speed": 110
-  },
-  "abilities": {
-    "normal": [
-      "Cursed Body"
-    ],
-    "hidden": []
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Haunter",
-      "method": "trade"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 40.5
 }

@@ -1,49 +1,55 @@
 {
-  "nationaldex": 790,
-  "name": "Cosmoem",
-  "generation": 7,
-  "growth_rate": "slow",
-  "species": "Protostar Pokémon",
-  "types": [
-    "Psychic"
-  ],
-  "height_m": 0.1,
-  "weight_kg": 999.9,
-  "base_stats": {
-    "hp": 43,
-    "attack": 29,
-    "defense": 131,
-    "special_attack": 29,
-    "special_defense": 131,
-    "speed": 37
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Sturdy"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": true,
-  "is_mythical": false,
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 29.0,
+    "defense": 131.0,
+    "hp": 43.0,
+    "special_attack": 29.0,
+    "special_defense": 131.0,
+    "speed": 37.0
+  },
   "evolutions": {
     "from": {
-      "pokemon": "Cosmog",
+      "level": 43.0,
       "method": "level_up",
-      "level": 43
+      "pokemon": "Cosmog"
     },
     "to": [
       {
-        "pokemon": "Solgaleo",
+        "level": 53.0,
         "method": "level_up",
-        "level": 53
+        "pokemon": "Solgaleo"
       },
       {
-        "pokemon": "Lunala",
+        "level": 53.0,
         "method": "level_up",
-        "level": 53
+        "pokemon": "Lunala"
       }
     ]
   },
   "forms": [],
-  "base_exp_class": "legendary"
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 0.1,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Cosmoem",
+  "nationaldex": 790.0,
+  "species": "Protostar Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "weight_kg": 999.9
 }

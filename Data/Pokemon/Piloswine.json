@@ -1,46 +1,52 @@
 {
-  "nationaldex": 221,
-  "name": "Piloswine",
-  "generation": 2,
+  "abilities": {
+    "hidden": [
+      "Thick Fat"
+    ],
+    "normal": [
+      "Oblivious",
+      "Snow Cloak"
+    ]
+  },
+  "base_stats": {
+    "attack": 100.0,
+    "defense": 80.0,
+    "hp": 100.0,
+    "special_attack": 60.0,
+    "special_defense": 60.0,
+    "speed": 50.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 33.0,
+      "method": "level_up",
+      "pokemon": "Swinub"
+    },
+    "to": [
+      {
+        "method": "level_up",
+        "pokemon": "Mamoswine"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 1.1,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Piloswine",
+  "nationaldex": 221.0,
   "species": "Swine Pokémon",
   "types": [
     "Ice",
     "Ground"
   ],
-  "height_m": 1.1,
-  "weight_kg": 55.8,
-  "base_stats": {
-    "hp": 100,
-    "attack": 100,
-    "defense": 80,
-    "special_attack": 60,
-    "special_defense": 60,
-    "speed": 50
-  },
-  "abilities": {
-    "normal": [
-      "Oblivious",
-      "Snow Cloak"
-    ],
-    "hidden": [
-      "Thick Fat"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Swinub",
-      "method": "level_up",
-      "level": 33
-    },
-    "to": [
-      {
-        "pokemon": "Mamoswine",
-        "method": "level_up"
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 55.8
 }

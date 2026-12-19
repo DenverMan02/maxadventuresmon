@@ -1,42 +1,48 @@
 {
-  "nationaldex": 862,
-  "name": "Obstagoon",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Defiant"
+    ],
+    "normal": [
+      "Reckless",
+      "Guts"
+    ]
+  },
+  "base_stats": {
+    "attack": 90.0,
+    "defense": 101.0,
+    "hp": 93.0,
+    "special_attack": 60.0,
+    "special_defense": 81.0,
+    "speed": 95.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 35.0,
+      "method": "level_up",
+      "pokemon": "Linoone",
+      "time_of_day": "night"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Obstagoon",
+  "nationaldex": 862.0,
   "species": "Blocking Pokémon",
   "types": [
     "Dark",
     "Normal"
   ],
-  "height_m": 1.6,
-  "weight_kg": 46,
-  "base_stats": {
-    "hp": 93,
-    "attack": 90,
-    "defense": 101,
-    "special_attack": 60,
-    "special_defense": 81,
-    "speed": 95
-  },
-  "abilities": {
-    "normal": [
-      "Reckless",
-      "Guts"
-    ],
-    "hidden": [
-      "Defiant"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Linoone",
-      "method": "level_up",
-      "level": 35,
-      "time_of_day": "night"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 46.0
 }

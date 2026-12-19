@@ -1,37 +1,43 @@
 {
-  "nationaldex": 618,
-  "name": "Stunfisk",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Sand Veil"
+    ],
+    "normal": [
+      "Static",
+      "Limber"
+    ]
+  },
+  "base_stats": {
+    "attack": 66.0,
+    "defense": 84.0,
+    "hp": 109.0,
+    "special_attack": 81.0,
+    "special_defense": 99.0,
+    "speed": 32.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.7,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Stunfisk",
+  "nationaldex": 618.0,
   "species": "Trap Pokémon",
   "types": [
     "Ground",
     "Electric"
   ],
-  "height_m": 0.7,
-  "weight_kg": 11,
-  "base_stats": {
-    "hp": 109,
-    "attack": 66,
-    "defense": 84,
-    "special_attack": 81,
-    "special_defense": 99,
-    "speed": 32
-  },
-  "abilities": {
-    "normal": [
-      "Static",
-      "Limber"
-    ],
-    "hidden": [
-      "Sand Veil"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 11.0
 }

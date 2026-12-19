@@ -1,43 +1,49 @@
 {
-  "nationaldex": 81,
-  "name": "Magnemite",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Analytic"
+    ],
+    "normal": [
+      "Magnet Pull",
+      "Sturdy"
+    ]
+  },
+  "base_stats": {
+    "attack": 35.0,
+    "defense": 70.0,
+    "hp": 25.0,
+    "special_attack": 95.0,
+    "special_defense": 55.0,
+    "speed": 45.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 30.0,
+        "method": "level_up",
+        "pokemon": "Magneton"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Magnemite",
+  "nationaldex": 81.0,
   "species": "Magnet Pokémon",
   "types": [
     "Electric",
     "Steel"
   ],
-  "height_m": 0.3,
-  "weight_kg": 6,
-  "base_stats": {
-    "hp": 25,
-    "attack": 35,
-    "defense": 70,
-    "special_attack": 95,
-    "special_defense": 55,
-    "speed": 45
-  },
-  "abilities": {
-    "normal": [
-      "Magnet Pull",
-      "Sturdy"
-    ],
-    "hidden": [
-      "Analytic"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Magneton",
-        "method": "level_up",
-        "level": 30
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 6.0
 }

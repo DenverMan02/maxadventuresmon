@@ -1,41 +1,47 @@
 {
-  "nationaldex": 155,
-  "name": "Cyndaquil",
-  "generation": 2,
-  "growth_rate": "medium_slow",
-  "species": "Fire Mouse Pokémon",
-  "types": [
-    "Fire"
-  ],
-  "height_m": 0.5,
-  "weight_kg": 7.9,
-  "base_stats": {
-    "hp": 39,
-    "attack": 52,
-    "defense": 43,
-    "special_attack": 60,
-    "special_defense": 50,
-    "speed": 65
-  },
   "abilities": {
-    "normal": [
-      "Blaze"
-    ],
     "hidden": [
       "Flash Fire"
+    ],
+    "normal": [
+      "Blaze"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 52.0,
+    "defense": 43.0,
+    "hp": 39.0,
+    "special_attack": 60.0,
+    "special_defense": 50.0,
+    "speed": 65.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Quilava",
+        "level": 14.0,
         "method": "level_up",
-        "level": 14
+        "pokemon": "Quilava"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_slow",
+  "height_m": 0.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Cyndaquil",
+  "nationaldex": 155.0,
+  "species": "Fire Mouse Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "weight_kg": 7.9
 }

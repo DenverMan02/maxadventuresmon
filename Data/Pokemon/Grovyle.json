@@ -1,45 +1,51 @@
 {
-  "nationaldex": 253,
-  "name": "Grovyle",
-  "generation": 3,
+  "abilities": {
+    "hidden": [
+      "Unburden"
+    ],
+    "normal": [
+      "Overgrow"
+    ]
+  },
+  "base_stats": {
+    "attack": 65.0,
+    "defense": 45.0,
+    "hp": 50.0,
+    "special_attack": 85.0,
+    "special_defense": 65.0,
+    "speed": 95.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 16.0,
+      "method": "level_up",
+      "pokemon": "Treecko"
+    },
+    "to": [
+      {
+        "level": 36.0,
+        "method": "level_up",
+        "pokemon": "Sceptile"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.9,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Grovyle",
+  "nationaldex": 253.0,
   "species": "Wood Gecko Pokémon",
   "types": [
     "Grass"
   ],
-  "height_m": 0.9,
-  "weight_kg": 21.6,
-  "base_stats": {
-    "hp": 50,
-    "attack": 65,
-    "defense": 45,
-    "special_attack": 85,
-    "special_defense": 65,
-    "speed": 95
-  },
-  "abilities": {
-    "normal": [
-      "Overgrow"
-    ],
-    "hidden": [
-      "Unburden"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Treecko",
-      "method": "level_up",
-      "level": 16
-    },
-    "to": [
-      {
-        "pokemon": "Sceptile",
-        "method": "level_up",
-        "level": 36
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 21.6
 }

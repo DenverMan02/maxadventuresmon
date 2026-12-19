@@ -1,43 +1,49 @@
 {
-  "nationaldex": 167,
-  "name": "Spinarak",
-  "generation": 2,
+  "abilities": {
+    "hidden": [
+      "Sniper"
+    ],
+    "normal": [
+      "Swarm",
+      "Insomnia"
+    ]
+  },
+  "base_stats": {
+    "attack": 60.0,
+    "defense": 40.0,
+    "hp": 40.0,
+    "special_attack": 40.0,
+    "special_defense": 40.0,
+    "speed": 30.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 22.0,
+        "method": "level_up",
+        "pokemon": "Ariados"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fast",
+  "height_m": 0.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Spinarak",
+  "nationaldex": 167.0,
   "species": "String Spit Pokémon",
   "types": [
     "Bug",
     "Poison"
   ],
-  "height_m": 0.5,
-  "weight_kg": 8.5,
-  "base_stats": {
-    "hp": 40,
-    "attack": 60,
-    "defense": 40,
-    "special_attack": 40,
-    "special_defense": 40,
-    "speed": 30
-  },
-  "abilities": {
-    "normal": [
-      "Swarm",
-      "Insomnia"
-    ],
-    "hidden": [
-      "Sniper"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Ariados",
-        "method": "level_up",
-        "level": 22
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 8.5
 }

@@ -1,41 +1,47 @@
 {
-  "nationaldex": 234,
-  "name": "Stantler",
-  "generation": 2,
-  "growth_rate": "slow",
-  "species": "Big Horn Pokémon",
-  "types": [
-    "Normal"
-  ],
-  "height_m": 1.4,
-  "weight_kg": 71.2,
-  "base_stats": {
-    "hp": 73,
-    "attack": 95,
-    "defense": 62,
-    "special_attack": 85,
-    "special_defense": 65,
-    "speed": 85
-  },
   "abilities": {
+    "hidden": [
+      "Sap Sipper"
+    ],
     "normal": [
       "Intimidate",
       "Frisk"
-    ],
-    "hidden": [
-      "Sap Sipper"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 95.0,
+    "defense": 62.0,
+    "hp": 73.0,
+    "special_attack": 85.0,
+    "special_defense": 65.0,
+    "speed": 85.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Wyrdeer",
-        "method": "agile_style_move"
+        "method": "agile_style_move",
+        "pokemon": "Wyrdeer"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 1.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Stantler",
+  "nationaldex": 234.0,
+  "species": "Big Horn Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "weight_kg": 71.2
 }

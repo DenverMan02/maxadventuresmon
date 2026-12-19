@@ -1,42 +1,48 @@
 {
-  "nationaldex": 504,
-  "name": "Patrat",
-  "generation": 5,
-  "growth_rate": "medium_fast",
-  "species": "Scout Pokémon",
-  "types": [
-    "Normal"
-  ],
-  "height_m": 0.5,
-  "weight_kg": 11.6,
-  "base_stats": {
-    "hp": 45,
-    "attack": 55,
-    "defense": 39,
-    "special_attack": 35,
-    "special_defense": 39,
-    "speed": 42
-  },
   "abilities": {
+    "hidden": [
+      "Analytic"
+    ],
     "normal": [
       "Run Away",
       "Keen Eye"
-    ],
-    "hidden": [
-      "Analytic"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 55.0,
+    "defense": 39.0,
+    "hp": 45.0,
+    "special_attack": 35.0,
+    "special_defense": 39.0,
+    "speed": 42.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Watchog",
+        "level": 20.0,
         "method": "level_up",
-        "level": 20
+        "pokemon": "Watchog"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 0.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Patrat",
+  "nationaldex": 504.0,
+  "species": "Scout Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "weight_kg": 11.6
 }

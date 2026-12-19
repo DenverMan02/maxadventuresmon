@@ -1,41 +1,47 @@
 {
-  "nationaldex": 106,
-  "name": "Hitmonlee",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Unburden"
+    ],
+    "normal": [
+      "Limber",
+      "Reckless"
+    ]
+  },
+  "base_stats": {
+    "attack": 120.0,
+    "defense": 53.0,
+    "hp": 50.0,
+    "special_attack": 35.0,
+    "special_defense": 110.0,
+    "speed": 87.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 20.0,
+      "method": "level_up",
+      "pokemon": "Tyrogue",
+      "relative_physical_stats": 1.0
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Hitmonlee",
+  "nationaldex": 106.0,
   "species": "Kicking Pokémon",
   "types": [
     "Fighting"
   ],
-  "height_m": 1.5,
-  "weight_kg": 49.8,
-  "base_stats": {
-    "hp": 50,
-    "attack": 120,
-    "defense": 53,
-    "special_attack": 35,
-    "special_defense": 110,
-    "speed": 87
-  },
-  "abilities": {
-    "normal": [
-      "Limber",
-      "Reckless"
-    ],
-    "hidden": [
-      "Unburden"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Tyrogue",
-      "method": "level_up",
-      "level": 20,
-      "relative_physical_stats": 1
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 49.8
 }

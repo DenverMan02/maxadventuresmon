@@ -1,34 +1,40 @@
 {
-  "nationaldex": 741,
-  "name": "Oricorio",
-  "generation": 7,
+  "abilities": {
+    "hidden": [],
+    "normal": [
+      "Dancer"
+    ]
+  },
+  "base_stats": {
+    "attack": 70.0,
+    "defense": 70.0,
+    "hp": 75.0,
+    "special_attack": 98.0,
+    "special_defense": 70.0,
+    "speed": 93.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Oricorio",
+  "nationaldex": 741.0,
   "species": "Dancing Pokémon",
   "types": [
     "Fire",
     "Flying"
   ],
-  "height_m": 0.6,
-  "weight_kg": 3.4,
-  "base_stats": {
-    "hp": 75,
-    "attack": 70,
-    "defense": 70,
-    "special_attack": 98,
-    "special_defense": 70,
-    "speed": 93
-  },
-  "abilities": {
-    "normal": [
-      "Dancer"
-    ],
-    "hidden": []
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 3.4
 }

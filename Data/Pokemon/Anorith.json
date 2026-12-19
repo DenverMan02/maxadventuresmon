@@ -1,42 +1,48 @@
 {
-  "nationaldex": 347,
-  "name": "Anorith",
-  "generation": 3,
+  "abilities": {
+    "hidden": [
+      "Swift Swim"
+    ],
+    "normal": [
+      "Battle Armor"
+    ]
+  },
+  "base_stats": {
+    "attack": 95.0,
+    "defense": 50.0,
+    "hp": 45.0,
+    "special_attack": 40.0,
+    "special_defense": 50.0,
+    "speed": 75.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 40.0,
+        "method": "level_up",
+        "pokemon": "Armaldo"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fluctuating",
+  "height_m": 0.7,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Anorith",
+  "nationaldex": 347.0,
   "species": "Old Shrimp Pokémon",
   "types": [
     "Rock",
     "Bug"
   ],
-  "height_m": 0.7,
-  "weight_kg": 12.5,
-  "base_stats": {
-    "hp": 45,
-    "attack": 95,
-    "defense": 50,
-    "special_attack": 40,
-    "special_defense": 50,
-    "speed": 75
-  },
-  "abilities": {
-    "normal": [
-      "Battle Armor"
-    ],
-    "hidden": [
-      "Swift Swim"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Armaldo",
-        "method": "level_up",
-        "level": 40
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 12.5
 }

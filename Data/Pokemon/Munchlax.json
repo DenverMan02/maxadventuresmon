@@ -1,42 +1,48 @@
 {
-  "nationaldex": 446,
-  "name": "Munchlax",
-  "generation": 4,
-  "growth_rate": "slow",
-  "species": "Big Eater Pokémon",
-  "types": [
-    "Normal"
-  ],
-  "height_m": 0.6,
-  "weight_kg": 105,
-  "base_stats": {
-    "hp": 135,
-    "attack": 85,
-    "defense": 40,
-    "special_attack": 40,
-    "special_defense": 85,
-    "speed": 5
-  },
   "abilities": {
+    "hidden": [
+      "Gluttony"
+    ],
     "normal": [
       "Pickup",
       "Thick Fat"
-    ],
-    "hidden": [
-      "Gluttony"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 85.0,
+    "defense": 40.0,
+    "hp": 135.0,
+    "special_attack": 40.0,
+    "special_defense": 85.0,
+    "speed": 5.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Snorlax",
+        "happiness": 160.0,
         "method": "level_up",
-        "happiness": 160
+        "pokemon": "Snorlax"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Munchlax",
+  "nationaldex": 446.0,
+  "species": "Big Eater Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "weight_kg": 105.0
 }

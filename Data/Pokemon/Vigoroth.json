@@ -1,43 +1,49 @@
 {
-  "nationaldex": 288,
-  "name": "Vigoroth",
-  "generation": 3,
+  "abilities": {
+    "hidden": [],
+    "normal": [
+      "Vital Spirit"
+    ]
+  },
+  "base_stats": {
+    "attack": 80.0,
+    "defense": 80.0,
+    "hp": 80.0,
+    "special_attack": 55.0,
+    "special_defense": 55.0,
+    "speed": 90.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 18.0,
+      "method": "level_up",
+      "pokemon": "Slakoth"
+    },
+    "to": [
+      {
+        "level": 36.0,
+        "method": "level_up",
+        "pokemon": "Slaking"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 1.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Vigoroth",
+  "nationaldex": 288.0,
   "species": "Wild Monkey Pokémon",
   "types": [
     "Normal"
   ],
-  "height_m": 1.4,
-  "weight_kg": 46.5,
-  "base_stats": {
-    "hp": 80,
-    "attack": 80,
-    "defense": 80,
-    "special_attack": 55,
-    "special_defense": 55,
-    "speed": 90
-  },
-  "abilities": {
-    "normal": [
-      "Vital Spirit"
-    ],
-    "hidden": []
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Slakoth",
-      "method": "level_up",
-      "level": 18
-    },
-    "to": [
-      {
-        "pokemon": "Slaking",
-        "method": "level_up",
-        "level": 36
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 46.5
 }

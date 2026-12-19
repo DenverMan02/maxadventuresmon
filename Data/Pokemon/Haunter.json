@@ -1,43 +1,49 @@
 {
-  "nationaldex": 93,
-  "name": "Haunter",
-  "generation": 1,
+  "abilities": {
+    "hidden": [],
+    "normal": [
+      "Levitate"
+    ]
+  },
+  "base_stats": {
+    "attack": 50.0,
+    "defense": 45.0,
+    "hp": 45.0,
+    "special_attack": 115.0,
+    "special_defense": 55.0,
+    "speed": 95.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 25.0,
+      "method": "level_up",
+      "pokemon": "Gastly"
+    },
+    "to": [
+      {
+        "method": "trade",
+        "pokemon": "Gengar"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Haunter",
+  "nationaldex": 93.0,
   "species": "Gas Pokémon",
   "types": [
     "Ghost",
     "Poison"
   ],
-  "height_m": 1.6,
-  "weight_kg": 0.1,
-  "base_stats": {
-    "hp": 45,
-    "attack": 50,
-    "defense": 45,
-    "special_attack": 115,
-    "special_defense": 55,
-    "speed": 95
-  },
-  "abilities": {
-    "normal": [
-      "Levitate"
-    ],
-    "hidden": []
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Gastly",
-      "method": "level_up",
-      "level": 25
-    },
-    "to": [
-      {
-        "pokemon": "Gengar",
-        "method": "trade"
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 0.1
 }

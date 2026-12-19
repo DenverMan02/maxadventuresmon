@@ -1,36 +1,42 @@
 {
-  "nationaldex": 976,
-  "name": "Veluza",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Sharpness"
+    ],
+    "normal": [
+      "Mold Breaker"
+    ]
+  },
+  "base_stats": {
+    "attack": 102.0,
+    "defense": 73.0,
+    "hp": 90.0,
+    "special_attack": 78.0,
+    "special_defense": 65.0,
+    "speed": 70.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fast",
+  "height_m": 2.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Veluza",
+  "nationaldex": 976.0,
   "species": "Jettison Pokémon",
   "types": [
     "Water",
     "Psychic"
   ],
-  "height_m": 2.5,
-  "weight_kg": 90,
-  "base_stats": {
-    "hp": 90,
-    "attack": 102,
-    "defense": 73,
-    "special_attack": 78,
-    "special_defense": 65,
-    "speed": 70
-  },
-  "abilities": {
-    "normal": [
-      "Mold Breaker"
-    ],
-    "hidden": [
-      "Sharpness"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 90.0
 }

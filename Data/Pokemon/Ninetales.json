@@ -1,39 +1,45 @@
 {
-  "nationaldex": 38,
-  "name": "Ninetales",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Drought"
+    ],
+    "normal": [
+      "Flash Fire"
+    ]
+  },
+  "base_stats": {
+    "attack": 76.0,
+    "defense": 75.0,
+    "hp": 73.0,
+    "special_attack": 81.0,
+    "special_defense": 100.0,
+    "speed": 100.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Fire Stone",
+      "method": "use_item",
+      "pokemon": "Vulpix"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.1,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Ninetales",
+  "nationaldex": 38.0,
   "species": "Fox Pokémon",
   "types": [
     "Fire"
   ],
-  "height_m": 1.1,
-  "weight_kg": 19.9,
-  "base_stats": {
-    "hp": 73,
-    "attack": 76,
-    "defense": 75,
-    "special_attack": 81,
-    "special_defense": 100,
-    "speed": 100
-  },
-  "abilities": {
-    "normal": [
-      "Flash Fire"
-    ],
-    "hidden": [
-      "Drought"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Vulpix",
-      "method": "use_item",
-      "item": "Fire Stone"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 19.9
 }

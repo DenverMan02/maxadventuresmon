@@ -1,33 +1,39 @@
 {
-  "nationaldex": 874,
-  "name": "Stonjourner",
-  "generation": 8,
-  "growth_rate": "slow",
-  "species": "Big Rock Pokémon",
-  "types": [
-    "Rock"
-  ],
-  "height_m": 2.5,
-  "weight_kg": 520,
-  "base_stats": {
-    "hp": 100,
-    "attack": 125,
-    "defense": 135,
-    "special_attack": 20,
-    "special_defense": 20,
-    "speed": 70
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Power Spot"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 125.0,
+    "defense": 135.0,
+    "hp": 100.0,
+    "special_attack": 20.0,
+    "special_defense": 20.0,
+    "speed": 70.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
-  "forms": []
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 2.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Stonjourner",
+  "nationaldex": 874.0,
+  "species": "Big Rock Pokémon",
+  "types": [
+    "Rock"
+  ],
+  "weight_kg": 520.0
 }

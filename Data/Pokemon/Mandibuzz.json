@@ -1,41 +1,47 @@
 {
-  "nationaldex": 630,
-  "name": "Mandibuzz",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Weak Armor"
+    ],
+    "normal": [
+      "Big Pecks",
+      "Overcoat"
+    ]
+  },
+  "base_stats": {
+    "attack": 65.0,
+    "defense": 105.0,
+    "hp": 110.0,
+    "special_attack": 55.0,
+    "special_defense": 95.0,
+    "speed": 80.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 54.0,
+      "method": "level_up",
+      "pokemon": "Vullaby"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 1.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Mandibuzz",
+  "nationaldex": 630.0,
   "species": "Bone Vulture Pokémon",
   "types": [
     "Dark",
     "Flying"
   ],
-  "height_m": 1.2,
-  "weight_kg": 39.5,
-  "base_stats": {
-    "hp": 110,
-    "attack": 65,
-    "defense": 105,
-    "special_attack": 55,
-    "special_defense": 95,
-    "speed": 80
-  },
-  "abilities": {
-    "normal": [
-      "Big Pecks",
-      "Overcoat"
-    ],
-    "hidden": [
-      "Weak Armor"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Vullaby",
-      "method": "level_up",
-      "level": 54
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 39.5
 }

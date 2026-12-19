@@ -1,41 +1,47 @@
 {
-  "nationaldex": 926,
-  "name": "Fidough",
-  "generation": 9,
-  "growth_rate": "medium_slow",
-  "species": "Puppy Pokémon",
-  "types": [
-    "Fairy"
-  ],
-  "height_m": 0.3,
-  "weight_kg": 10.9,
-  "base_stats": {
-    "hp": 37,
-    "attack": 55,
-    "defense": 70,
-    "special_attack": 30,
-    "special_defense": 55,
-    "speed": 65
-  },
   "abilities": {
-    "normal": [
-      "Own Tempo"
-    ],
     "hidden": [
       "Klutz"
+    ],
+    "normal": [
+      "Own Tempo"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 55.0,
+    "defense": 70.0,
+    "hp": 37.0,
+    "special_attack": 30.0,
+    "special_defense": 55.0,
+    "speed": 65.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Dachsbun",
+        "level": 26.0,
         "method": "level_up",
-        "level": 26
+        "pokemon": "Dachsbun"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_slow",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Fidough",
+  "nationaldex": 926.0,
+  "species": "Puppy Pokémon",
+  "types": [
+    "Fairy"
+  ],
+  "weight_kg": 10.9
 }

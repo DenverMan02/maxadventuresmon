@@ -1,45 +1,51 @@
 {
-  "nationaldex": 910,
-  "name": "Crocalor",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Unaware"
+    ],
+    "normal": [
+      "Blaze"
+    ]
+  },
+  "base_stats": {
+    "attack": 55.0,
+    "defense": 78.0,
+    "hp": 81.0,
+    "special_attack": 90.0,
+    "special_defense": 58.0,
+    "speed": 49.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 16.0,
+      "method": "level_up",
+      "pokemon": "Fuecoco"
+    },
+    "to": [
+      {
+        "level": 36.0,
+        "method": "level_up",
+        "pokemon": "Skeledirge"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Crocalor",
+  "nationaldex": 910.0,
   "species": "Fire Croc Pokémon",
   "types": [
     "Fire"
   ],
-  "height_m": 1,
-  "weight_kg": 30.7,
-  "base_stats": {
-    "hp": 81,
-    "attack": 55,
-    "defense": 78,
-    "special_attack": 90,
-    "special_defense": 58,
-    "speed": 49
-  },
-  "abilities": {
-    "normal": [
-      "Blaze"
-    ],
-    "hidden": [
-      "Unaware"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Fuecoco",
-      "method": "level_up",
-      "level": 16
-    },
-    "to": [
-      {
-        "pokemon": "Skeledirge",
-        "method": "level_up",
-        "level": 36
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 30.7
 }

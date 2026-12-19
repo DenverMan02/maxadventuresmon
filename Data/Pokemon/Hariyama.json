@@ -1,40 +1,46 @@
 {
-  "nationaldex": 297,
-  "name": "Hariyama",
-  "generation": 3,
+  "abilities": {
+    "hidden": [
+      "Sheer Force"
+    ],
+    "normal": [
+      "Thick Fat",
+      "Guts"
+    ]
+  },
+  "base_stats": {
+    "attack": 120.0,
+    "defense": 60.0,
+    "hp": 144.0,
+    "special_attack": 40.0,
+    "special_defense": 60.0,
+    "speed": 50.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 24.0,
+      "method": "level_up",
+      "pokemon": "Makuhita"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "erratic",
+  "height_m": 2.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Hariyama",
+  "nationaldex": 297.0,
   "species": "Arm Thrust Pokémon",
   "types": [
     "Fighting"
   ],
-  "height_m": 2.3,
-  "weight_kg": 253.8,
-  "base_stats": {
-    "hp": 144,
-    "attack": 120,
-    "defense": 60,
-    "special_attack": 40,
-    "special_defense": 60,
-    "speed": 50
-  },
-  "abilities": {
-    "normal": [
-      "Thick Fat",
-      "Guts"
-    ],
-    "hidden": [
-      "Sheer Force"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Makuhita",
-      "method": "level_up",
-      "level": 24
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 253.8
 }

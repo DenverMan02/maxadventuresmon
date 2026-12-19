@@ -1,35 +1,41 @@
 {
-  "nationaldex": 995,
-  "name": "Iron Thorns",
-  "generation": 9,
-  "growth_rate": "slow",
-  "species": "Paradox Pokémon",
-  "types": [
-    "Rock",
-    "Electric"
-  ],
-  "height_m": 1.6,
-  "weight_kg": 303,
-  "base_stats": {
-    "hp": 100,
-    "attack": 134,
-    "defense": 110,
-    "special_attack": 70,
-    "special_defense": 84,
-    "speed": 72
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Quark Drive"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_exp_class": "paradox",
+  "base_stats": {
+    "attack": 134.0,
+    "defense": 110.0,
+    "hp": 100.0,
+    "special_attack": 70.0,
+    "special_defense": 84.0,
+    "speed": 72.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "paradox"
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 1.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Iron Thorns",
+  "nationaldex": 995.0,
+  "species": "Paradox Pokémon",
+  "types": [
+    "Rock",
+    "Electric"
+  ],
+  "weight_kg": 303.0
 }

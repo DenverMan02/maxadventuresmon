@@ -1,46 +1,52 @@
 {
-  "nationaldex": 1011,
-  "name": "Dipplin",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Sticky Hold"
+    ],
+    "normal": [
+      "Supersweet Syrup",
+      "Gluttony"
+    ]
+  },
+  "base_stats": {
+    "attack": 80.0,
+    "defense": 110.0,
+    "hp": 80.0,
+    "special_attack": 95.0,
+    "special_defense": 80.0,
+    "speed": 40.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Syrupy Apple",
+      "method": "use_item",
+      "pokemon": "Applin"
+    },
+    "to": [
+      {
+        "method": "level_up",
+        "pokemon": "Hydrapple"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Dipplin",
+  "nationaldex": 1011.0,
   "species": "Candy Apple Pokémon",
   "types": [
     "Grass",
     "Dragon"
   ],
-  "height_m": 0.4,
-  "weight_kg": 4.4,
-  "base_stats": {
-    "hp": 80,
-    "attack": 80,
-    "defense": 110,
-    "special_attack": 95,
-    "special_defense": 80,
-    "speed": 40
-  },
-  "abilities": {
-    "normal": [
-      "Supersweet Syrup",
-      "Gluttony"
-    ],
-    "hidden": [
-      "Sticky Hold"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Applin",
-      "method": "use_item",
-      "item": "Syrupy Apple"
-    },
-    "to": [
-      {
-        "pokemon": "Hydrapple",
-        "method": "level_up"
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 4.4
 }

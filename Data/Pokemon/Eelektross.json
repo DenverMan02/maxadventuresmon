@@ -1,37 +1,43 @@
 {
-  "nationaldex": 604,
-  "name": "Eelektross",
-  "generation": 5,
+  "abilities": {
+    "hidden": [],
+    "normal": [
+      "Levitate"
+    ]
+  },
+  "base_stats": {
+    "attack": 115.0,
+    "defense": 80.0,
+    "hp": 85.0,
+    "special_attack": 105.0,
+    "special_defense": 80.0,
+    "speed": 50.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Thunder Stone",
+      "method": "use_item",
+      "pokemon": "Eelektrik"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 2.1,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Eelektross",
+  "nationaldex": 604.0,
   "species": "EleFish Pokémon",
   "types": [
     "Electric"
   ],
-  "height_m": 2.1,
-  "weight_kg": 80.5,
-  "base_stats": {
-    "hp": 85,
-    "attack": 115,
-    "defense": 80,
-    "special_attack": 105,
-    "special_defense": 80,
-    "speed": 50
-  },
-  "abilities": {
-    "normal": [
-      "Levitate"
-    ],
-    "hidden": []
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Eelektrik",
-      "method": "use_item",
-      "item": "Thunder Stone"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 80.5
 }

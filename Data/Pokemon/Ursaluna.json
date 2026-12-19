@@ -1,42 +1,48 @@
 {
-  "nationaldex": 901,
-  "name": "Ursaluna",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Unnerve"
+    ],
+    "normal": [
+      "Guts",
+      "Bulletproof"
+    ]
+  },
+  "base_stats": {
+    "attack": 140.0,
+    "defense": 105.0,
+    "hp": 130.0,
+    "special_attack": 45.0,
+    "special_defense": 80.0,
+    "speed": 50.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Peat Block",
+      "method": "use_item",
+      "pokemon": "Ursaring",
+      "time_of_day": "full-moon"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 2.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Ursaluna",
+  "nationaldex": 901.0,
   "species": "Peat Pokémon",
   "types": [
     "Ground",
     "Normal"
   ],
-  "height_m": 2.4,
-  "weight_kg": 290,
-  "base_stats": {
-    "hp": 130,
-    "attack": 140,
-    "defense": 105,
-    "special_attack": 45,
-    "special_defense": 80,
-    "speed": 50
-  },
-  "abilities": {
-    "normal": [
-      "Guts",
-      "Bulletproof"
-    ],
-    "hidden": [
-      "Unnerve"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Ursaring",
-      "method": "use_item",
-      "item": "Peat Block",
-      "time_of_day": "full-moon"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 290.0
 }

@@ -1,40 +1,46 @@
 {
-  "nationaldex": 961,
-  "name": "Wugtrio",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Sand Veil"
+    ],
+    "normal": [
+      "Gooey",
+      "Rattled"
+    ]
+  },
+  "base_stats": {
+    "attack": 100.0,
+    "defense": 50.0,
+    "hp": 35.0,
+    "special_attack": 50.0,
+    "special_defense": 70.0,
+    "speed": 120.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 26.0,
+      "method": "level_up",
+      "pokemon": "Wiglett"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Wugtrio",
+  "nationaldex": 961.0,
   "species": "Garden Eel Pokémon",
   "types": [
     "Water"
   ],
-  "height_m": 1.2,
-  "weight_kg": 5.4,
-  "base_stats": {
-    "hp": 35,
-    "attack": 100,
-    "defense": 50,
-    "special_attack": 50,
-    "special_defense": 70,
-    "speed": 120
-  },
-  "abilities": {
-    "normal": [
-      "Gooey",
-      "Rattled"
-    ],
-    "hidden": [
-      "Sand Veil"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Wiglett",
-      "method": "level_up",
-      "level": 26
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 5.4
 }

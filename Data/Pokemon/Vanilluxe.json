@@ -1,40 +1,46 @@
 {
-  "nationaldex": 584,
-  "name": "Vanilluxe",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Weak Armor"
+    ],
+    "normal": [
+      "Ice Body",
+      "Snow Warning"
+    ]
+  },
+  "base_stats": {
+    "attack": 95.0,
+    "defense": 85.0,
+    "hp": 71.0,
+    "special_attack": 110.0,
+    "special_defense": 95.0,
+    "speed": 79.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 47.0,
+      "method": "level_up",
+      "pokemon": "Vanillish"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 1.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Vanilluxe",
+  "nationaldex": 584.0,
   "species": "Snowstorm Pokémon",
   "types": [
     "Ice"
   ],
-  "height_m": 1.3,
-  "weight_kg": 57.5,
-  "base_stats": {
-    "hp": 71,
-    "attack": 95,
-    "defense": 85,
-    "special_attack": 110,
-    "special_defense": 95,
-    "speed": 79
-  },
-  "abilities": {
-    "normal": [
-      "Ice Body",
-      "Snow Warning"
-    ],
-    "hidden": [
-      "Weak Armor"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Vanillish",
-      "method": "level_up",
-      "level": 47
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 57.5
 }

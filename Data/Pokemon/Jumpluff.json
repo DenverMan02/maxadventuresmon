@@ -1,41 +1,47 @@
 {
-  "nationaldex": 189,
-  "name": "Jumpluff",
-  "generation": 2,
+  "abilities": {
+    "hidden": [
+      "Infiltrator"
+    ],
+    "normal": [
+      "Chlorophyll",
+      "Leaf Guard"
+    ]
+  },
+  "base_stats": {
+    "attack": 55.0,
+    "defense": 70.0,
+    "hp": 75.0,
+    "special_attack": 55.0,
+    "special_defense": 95.0,
+    "speed": 110.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 27.0,
+      "method": "level_up",
+      "pokemon": "Skiploom"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Jumpluff",
+  "nationaldex": 189.0,
   "species": "Cottonweed Pokémon",
   "types": [
     "Grass",
     "Flying"
   ],
-  "height_m": 0.8,
-  "weight_kg": 3,
-  "base_stats": {
-    "hp": 75,
-    "attack": 55,
-    "defense": 70,
-    "special_attack": 55,
-    "special_defense": 95,
-    "speed": 110
-  },
-  "abilities": {
-    "normal": [
-      "Chlorophyll",
-      "Leaf Guard"
-    ],
-    "hidden": [
-      "Infiltrator"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Skiploom",
-      "method": "level_up",
-      "level": 27
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 3.0
 }

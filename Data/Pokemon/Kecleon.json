@@ -1,35 +1,41 @@
 {
-  "nationaldex": 352,
-  "name": "Kecleon",
-  "generation": 3,
-  "growth_rate": "medium_slow",
-  "species": "Color Swap Pokémon",
-  "types": [
-    "Normal"
-  ],
-  "height_m": 1,
-  "weight_kg": 22,
-  "base_stats": {
-    "hp": 60,
-    "attack": 90,
-    "defense": 70,
-    "special_attack": 60,
-    "special_defense": 120,
-    "speed": 40
-  },
   "abilities": {
-    "normal": [
-      "Color Change"
-    ],
     "hidden": [
       "Protean"
+    ],
+    "normal": [
+      "Color Change"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 90.0,
+    "defense": 70.0,
+    "hp": 60.0,
+    "special_attack": 60.0,
+    "special_defense": 120.0,
+    "speed": 40.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
-  "forms": []
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_slow",
+  "height_m": 1.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Kecleon",
+  "nationaldex": 352.0,
+  "species": "Color Swap Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "weight_kg": 22.0
 }

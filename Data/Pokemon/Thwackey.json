@@ -1,45 +1,51 @@
 {
-  "nationaldex": 811,
-  "name": "Thwackey",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Grassy Surge"
+    ],
+    "normal": [
+      "Overgrow"
+    ]
+  },
+  "base_stats": {
+    "attack": 85.0,
+    "defense": 70.0,
+    "hp": 70.0,
+    "special_attack": 55.0,
+    "special_defense": 60.0,
+    "speed": 80.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 16.0,
+      "method": "level_up",
+      "pokemon": "Grookey"
+    },
+    "to": [
+      {
+        "level": 35.0,
+        "method": "level_up",
+        "pokemon": "Rillaboom"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.7,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Thwackey",
+  "nationaldex": 811.0,
   "species": "Beat Pokémon",
   "types": [
     "Grass"
   ],
-  "height_m": 0.7,
-  "weight_kg": 14,
-  "base_stats": {
-    "hp": 70,
-    "attack": 85,
-    "defense": 70,
-    "special_attack": 55,
-    "special_defense": 60,
-    "speed": 80
-  },
-  "abilities": {
-    "normal": [
-      "Overgrow"
-    ],
-    "hidden": [
-      "Grassy Surge"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Grookey",
-      "method": "level_up",
-      "level": 16
-    },
-    "to": [
-      {
-        "pokemon": "Rillaboom",
-        "method": "level_up",
-        "level": 35
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 14.0
 }

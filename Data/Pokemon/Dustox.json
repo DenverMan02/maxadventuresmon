@@ -1,40 +1,46 @@
 {
-  "nationaldex": 269,
-  "name": "Dustox",
-  "generation": 3,
+  "abilities": {
+    "hidden": [
+      "Compound Eyes"
+    ],
+    "normal": [
+      "Shield Dust"
+    ]
+  },
+  "base_stats": {
+    "attack": 50.0,
+    "defense": 70.0,
+    "hp": 60.0,
+    "special_attack": 50.0,
+    "special_defense": 90.0,
+    "speed": 65.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 10.0,
+      "method": "level_up",
+      "pokemon": "Cascoon"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Dustox",
+  "nationaldex": 269.0,
   "species": "Poison Moth Pokémon",
   "types": [
     "Bug",
     "Poison"
   ],
-  "height_m": 1.2,
-  "weight_kg": 31.6,
-  "base_stats": {
-    "hp": 60,
-    "attack": 50,
-    "defense": 70,
-    "special_attack": 50,
-    "special_defense": 90,
-    "speed": 65
-  },
-  "abilities": {
-    "normal": [
-      "Shield Dust"
-    ],
-    "hidden": [
-      "Compound Eyes"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Cascoon",
-      "method": "level_up",
-      "level": 10
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 31.6
 }

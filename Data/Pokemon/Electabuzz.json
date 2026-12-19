@@ -1,45 +1,51 @@
 {
-  "nationaldex": 125,
-  "name": "Electabuzz",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Vital Spirit"
+    ],
+    "normal": [
+      "Static"
+    ]
+  },
+  "base_stats": {
+    "attack": 83.0,
+    "defense": 57.0,
+    "hp": 65.0,
+    "special_attack": 95.0,
+    "special_defense": 85.0,
+    "speed": 105.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 30.0,
+      "method": "level_up",
+      "pokemon": "Elekid"
+    },
+    "to": [
+      {
+        "held_item": "Electirizer",
+        "method": "trade",
+        "pokemon": "Electivire"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.1,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Electabuzz",
+  "nationaldex": 125.0,
   "species": "Electric Pokémon",
   "types": [
     "Electric"
   ],
-  "height_m": 1.1,
-  "weight_kg": 30,
-  "base_stats": {
-    "hp": 65,
-    "attack": 83,
-    "defense": 57,
-    "special_attack": 95,
-    "special_defense": 85,
-    "speed": 105
-  },
-  "abilities": {
-    "normal": [
-      "Static"
-    ],
-    "hidden": [
-      "Vital Spirit"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Elekid",
-      "method": "level_up",
-      "level": 30
-    },
-    "to": [
-      {
-        "pokemon": "Electivire",
-        "method": "trade",
-        "held_item": "Electirizer"
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 30.0
 }

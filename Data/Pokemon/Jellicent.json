@@ -1,41 +1,47 @@
 {
-  "nationaldex": 593,
-  "name": "Jellicent",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Damp"
+    ],
+    "normal": [
+      "Water Absorb",
+      "Cursed Body"
+    ]
+  },
+  "base_stats": {
+    "attack": 60.0,
+    "defense": 70.0,
+    "hp": 100.0,
+    "special_attack": 85.0,
+    "special_defense": 105.0,
+    "speed": 60.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 40.0,
+      "method": "level_up",
+      "pokemon": "Frillish"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 2.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Jellicent",
+  "nationaldex": 593.0,
   "species": "Floating Pokémon",
   "types": [
     "Water",
     "Ghost"
   ],
-  "height_m": 2.2,
-  "weight_kg": 135,
-  "base_stats": {
-    "hp": 100,
-    "attack": 60,
-    "defense": 70,
-    "special_attack": 85,
-    "special_defense": 105,
-    "speed": 60
-  },
-  "abilities": {
-    "normal": [
-      "Water Absorb",
-      "Cursed Body"
-    ],
-    "hidden": [
-      "Damp"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Frillish",
-      "method": "level_up",
-      "level": 40
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 135.0
 }

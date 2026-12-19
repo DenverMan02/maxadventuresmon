@@ -1,40 +1,46 @@
 {
-  "nationaldex": 478,
-  "name": "Froslass",
-  "generation": 4,
+  "abilities": {
+    "hidden": [
+      "Cursed Body"
+    ],
+    "normal": [
+      "Snow Cloak"
+    ]
+  },
+  "base_stats": {
+    "attack": 80.0,
+    "defense": 70.0,
+    "hp": 70.0,
+    "special_attack": 80.0,
+    "special_defense": 70.0,
+    "speed": 110.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Dawn Stone",
+      "method": "use_item",
+      "pokemon": "Snorunt"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Froslass",
+  "nationaldex": 478.0,
   "species": "Snow Land Pokémon",
   "types": [
     "Ice",
     "Ghost"
   ],
-  "height_m": 1.3,
-  "weight_kg": 26.6,
-  "base_stats": {
-    "hp": 70,
-    "attack": 80,
-    "defense": 70,
-    "special_attack": 80,
-    "special_defense": 70,
-    "speed": 110
-  },
-  "abilities": {
-    "normal": [
-      "Snow Cloak"
-    ],
-    "hidden": [
-      "Cursed Body"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Snorunt",
-      "method": "use_item",
-      "item": "Dawn Stone"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 26.6
 }

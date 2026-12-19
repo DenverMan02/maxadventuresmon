@@ -1,48 +1,54 @@
 {
-  "nationaldex": 123,
-  "name": "Scyther",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Steadfast"
+    ],
+    "normal": [
+      "Swarm",
+      "Technician"
+    ]
+  },
+  "base_stats": {
+    "attack": 110.0,
+    "defense": 80.0,
+    "hp": 70.0,
+    "special_attack": 55.0,
+    "special_defense": 80.0,
+    "speed": 105.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "held_item": "Metal Coat",
+        "method": "trade",
+        "pokemon": "Scizor"
+      },
+      {
+        "item": "Black Augurite",
+        "method": "use_item",
+        "pokemon": "Kleavor"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Scyther",
+  "nationaldex": 123.0,
   "species": "Mantis Pokémon",
   "types": [
     "Bug",
     "Flying"
   ],
-  "height_m": 1.5,
-  "weight_kg": 56,
-  "base_stats": {
-    "hp": 70,
-    "attack": 110,
-    "defense": 80,
-    "special_attack": 55,
-    "special_defense": 80,
-    "speed": 105
-  },
-  "abilities": {
-    "normal": [
-      "Swarm",
-      "Technician"
-    ],
-    "hidden": [
-      "Steadfast"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Scizor",
-        "method": "trade",
-        "held_item": "Metal Coat"
-      },
-      {
-        "pokemon": "Kleavor",
-        "method": "use_item",
-        "item": "Black Augurite"
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 56.0
 }

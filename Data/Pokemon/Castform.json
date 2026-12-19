@@ -1,33 +1,39 @@
 {
-  "nationaldex": 351,
-  "name": "Castform",
-  "generation": 3,
-  "growth_rate": "medium_fast",
-  "species": "Weather Pokémon",
-  "types": [
-    "Normal"
-  ],
-  "height_m": 0.3,
-  "weight_kg": 0.8,
-  "base_stats": {
-    "hp": 70,
-    "attack": 70,
-    "defense": 70,
-    "special_attack": 70,
-    "special_defense": 70,
-    "speed": 70
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Forecast"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 70.0,
+    "defense": 70.0,
+    "hp": 70.0,
+    "special_attack": 70.0,
+    "special_defense": 70.0,
+    "speed": 70.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
-  "forms": []
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Castform",
+  "nationaldex": 351.0,
+  "species": "Weather Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "weight_kg": 0.8
 }

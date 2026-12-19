@@ -1,43 +1,49 @@
 {
-  "nationaldex": 559,
-  "name": "Scraggy",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Intimidate"
+    ],
+    "normal": [
+      "Shed Skin",
+      "Moxie"
+    ]
+  },
+  "base_stats": {
+    "attack": 75.0,
+    "defense": 70.0,
+    "hp": 50.0,
+    "special_attack": 35.0,
+    "special_defense": 70.0,
+    "speed": 48.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 39.0,
+        "method": "level_up",
+        "pokemon": "Scrafty"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Scraggy",
+  "nationaldex": 559.0,
   "species": "Shedding Pokémon",
   "types": [
     "Dark",
     "Fighting"
   ],
-  "height_m": 0.6,
-  "weight_kg": 11.8,
-  "base_stats": {
-    "hp": 50,
-    "attack": 75,
-    "defense": 70,
-    "special_attack": 35,
-    "special_defense": 70,
-    "speed": 48
-  },
-  "abilities": {
-    "normal": [
-      "Shed Skin",
-      "Moxie"
-    ],
-    "hidden": [
-      "Intimidate"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Scrafty",
-        "method": "level_up",
-        "level": 39
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 11.8
 }

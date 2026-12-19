@@ -1,38 +1,44 @@
 {
-  "nationaldex": 804,
-  "name": "Naganadel",
-  "generation": 7,
+  "abilities": {
+    "hidden": [],
+    "normal": [
+      "Beast Boost"
+    ]
+  },
+  "base_exp_class": "ultra_beast",
+  "base_stats": {
+    "attack": 73.0,
+    "defense": 73.0,
+    "hp": 73.0,
+    "special_attack": 127.0,
+    "special_defense": 73.0,
+    "speed": 121.0
+  },
+  "evolutions": {
+    "from": {
+      "method": "level_up",
+      "pokemon": "Poipole"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 3.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Naganadel",
+  "nationaldex": 804.0,
   "species": "Poison Pin Pokémon",
   "types": [
     "Poison",
     "Dragon"
   ],
-  "height_m": 3.6,
-  "weight_kg": 150,
-  "base_stats": {
-    "hp": 73,
-    "attack": 73,
-    "defense": 73,
-    "special_attack": 127,
-    "special_defense": 73,
-    "speed": 121
-  },
-  "abilities": {
-    "normal": [
-      "Beast Boost"
-    ],
-    "hidden": []
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Poipole",
-      "method": "level_up"
-    },
-    "to": []
-  },
-  "forms": [],
-  "base_exp_class": "ultra_beast"
+  "weight_kg": 150.0
 }

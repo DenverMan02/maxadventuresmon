@@ -1,46 +1,52 @@
 {
-  "nationaldex": 997,
-  "name": "Arctibax",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Ice Body"
+    ],
+    "normal": [
+      "Thermal Exchange"
+    ]
+  },
+  "base_stats": {
+    "attack": 95.0,
+    "defense": 66.0,
+    "hp": 90.0,
+    "special_attack": 45.0,
+    "special_defense": 65.0,
+    "speed": 62.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 35.0,
+      "method": "level_up",
+      "pokemon": "Frigibax"
+    },
+    "to": [
+      {
+        "level": 54.0,
+        "method": "level_up",
+        "pokemon": "Baxcalibur"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 0.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Arctibax",
+  "nationaldex": 997.0,
   "species": "Ice Fin Pokémon",
   "types": [
     "Dragon",
     "Ice"
   ],
-  "height_m": 0.8,
-  "weight_kg": 30,
-  "base_stats": {
-    "hp": 90,
-    "attack": 95,
-    "defense": 66,
-    "special_attack": 45,
-    "special_defense": 65,
-    "speed": 62
-  },
-  "abilities": {
-    "normal": [
-      "Thermal Exchange"
-    ],
-    "hidden": [
-      "Ice Body"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Frigibax",
-      "method": "level_up",
-      "level": 35
-    },
-    "to": [
-      {
-        "pokemon": "Baxcalibur",
-        "method": "level_up",
-        "level": 54
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 30.0
 }

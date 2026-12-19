@@ -1,41 +1,47 @@
 {
-  "nationaldex": 515,
-  "name": "Panpour",
-  "generation": 5,
-  "growth_rate": "medium_fast",
-  "species": "Spray Pokémon",
-  "types": [
-    "Water"
-  ],
-  "height_m": 0.6,
-  "weight_kg": 13.5,
-  "base_stats": {
-    "hp": 50,
-    "attack": 53,
-    "defense": 48,
-    "special_attack": 53,
-    "special_defense": 48,
-    "speed": 64
-  },
   "abilities": {
-    "normal": [
-      "Gluttony"
-    ],
     "hidden": [
       "Torrent"
+    ],
+    "normal": [
+      "Gluttony"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 53.0,
+    "defense": 48.0,
+    "hp": 50.0,
+    "special_attack": 53.0,
+    "special_defense": 48.0,
+    "speed": 64.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Simipour",
+        "item": "Water Stone",
         "method": "use_item",
-        "item": "Water Stone"
+        "pokemon": "Simipour"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Panpour",
+  "nationaldex": 515.0,
+  "species": "Spray Pokémon",
+  "types": [
+    "Water"
+  ],
+  "weight_kg": 13.5
 }

@@ -1,34 +1,40 @@
 {
-  "nationaldex": 888,
-  "name": "Zacian",
-  "generation": 8,
-  "growth_rate": "slow",
-  "species": "Warrior Pokémon",
-  "types": [
-    "Fairy"
-  ],
-  "height_m": 2.8,
-  "weight_kg": 110,
-  "base_stats": {
-    "hp": 92,
-    "attack": 120,
-    "defense": 115,
-    "special_attack": 80,
-    "special_defense": 115,
-    "speed": 138
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Intrepid Sword"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": true,
-  "is_mythical": false,
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 120.0,
+    "defense": 115.0,
+    "hp": 92.0,
+    "special_attack": 80.0,
+    "special_defense": 115.0,
+    "speed": 138.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "legendary"
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 2.8,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Zacian",
+  "nationaldex": 888.0,
+  "species": "Warrior Pokémon",
+  "types": [
+    "Fairy"
+  ],
+  "weight_kg": 110.0
 }

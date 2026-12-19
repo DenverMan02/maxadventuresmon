@@ -1,51 +1,57 @@
 {
-  "nationaldex": 44,
-  "name": "Gloom",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Stench"
+    ],
+    "normal": [
+      "Chlorophyll"
+    ]
+  },
+  "base_stats": {
+    "attack": 65.0,
+    "defense": 70.0,
+    "hp": 60.0,
+    "special_attack": 85.0,
+    "special_defense": 75.0,
+    "speed": 40.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 21.0,
+      "method": "level_up",
+      "pokemon": "Oddish"
+    },
+    "to": [
+      {
+        "item": "Leaf Stone",
+        "method": "use_item",
+        "pokemon": "Vileplume"
+      },
+      {
+        "item": "Sun Stone",
+        "method": "use_item",
+        "pokemon": "Bellossom"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Gloom",
+  "nationaldex": 44.0,
   "species": "Weed Pokémon",
   "types": [
     "Grass",
     "Poison"
   ],
-  "height_m": 0.8,
-  "weight_kg": 8.6,
-  "base_stats": {
-    "hp": 60,
-    "attack": 65,
-    "defense": 70,
-    "special_attack": 85,
-    "special_defense": 75,
-    "speed": 40
-  },
-  "abilities": {
-    "normal": [
-      "Chlorophyll"
-    ],
-    "hidden": [
-      "Stench"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Oddish",
-      "method": "level_up",
-      "level": 21
-    },
-    "to": [
-      {
-        "pokemon": "Vileplume",
-        "method": "use_item",
-        "item": "Leaf Stone"
-      },
-      {
-        "pokemon": "Bellossom",
-        "method": "use_item",
-        "item": "Sun Stone"
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 8.6
 }

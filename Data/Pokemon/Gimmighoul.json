@@ -1,38 +1,44 @@
 {
-  "nationaldex": 999,
-  "name": "Gimmighoul",
-  "generation": 9,
-  "growth_rate": "slow",
-  "species": "Coin Chest Pokémon",
-  "types": [
-    "Ghost"
-  ],
-  "height_m": 0.3,
-  "weight_kg": 5,
-  "base_stats": {
-    "hp": 45,
-    "attack": 30,
-    "defense": 70,
-    "special_attack": 75,
-    "special_defense": 70,
-    "speed": 10
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Rattled"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 30.0,
+    "defense": 70.0,
+    "hp": 45.0,
+    "special_attack": 75.0,
+    "special_defense": 70.0,
+    "speed": 10.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Gholdengo",
-        "method": "gimmighoul_coins"
+        "method": "gimmighoul_coins",
+        "pokemon": "Gholdengo"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Gimmighoul",
+  "nationaldex": 999.0,
+  "species": "Coin Chest Pokémon",
+  "types": [
+    "Ghost"
+  ],
+  "weight_kg": 5.0
 }

@@ -1,41 +1,47 @@
 {
-  "nationaldex": 147,
-  "name": "Dratini",
-  "generation": 1,
-  "growth_rate": "slow",
-  "species": "Dragon Pokémon",
-  "types": [
-    "Dragon"
-  ],
-  "height_m": 1.8,
-  "weight_kg": 3.3,
-  "base_stats": {
-    "hp": 41,
-    "attack": 64,
-    "defense": 45,
-    "special_attack": 50,
-    "special_defense": 50,
-    "speed": 50
-  },
   "abilities": {
-    "normal": [
-      "Shed Skin"
-    ],
     "hidden": [
       "Marvel Scale"
+    ],
+    "normal": [
+      "Shed Skin"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 64.0,
+    "defense": 45.0,
+    "hp": 41.0,
+    "special_attack": 50.0,
+    "special_defense": 50.0,
+    "speed": 50.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Dragonair",
+        "level": 30.0,
         "method": "level_up",
-        "level": 30
+        "pokemon": "Dragonair"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 1.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Dratini",
+  "nationaldex": 147.0,
+  "species": "Dragon Pokémon",
+  "types": [
+    "Dragon"
+  ],
+  "weight_kg": 3.3
 }

@@ -1,35 +1,41 @@
 {
-  "nationaldex": 251,
-  "name": "Celebi",
-  "generation": 2,
-  "growth_rate": "medium_slow",
-  "species": "Time Travel Pokémon",
-  "types": [
-    "Psychic",
-    "Grass"
-  ],
-  "height_m": 0.6,
-  "weight_kg": 5,
-  "base_stats": {
-    "hp": 100,
-    "attack": 100,
-    "defense": 100,
-    "special_attack": 100,
-    "special_defense": 100,
-    "speed": 100
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Natural Cure"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": false,
-  "is_mythical": true,
+  "base_exp_class": "mythical",
+  "base_stats": {
+    "attack": 100.0,
+    "defense": 100.0,
+    "hp": 100.0,
+    "special_attack": 100.0,
+    "special_defense": 100.0,
+    "speed": 100.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "mythical"
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_slow",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": true,
+  "name": "Celebi",
+  "nationaldex": 251.0,
+  "species": "Time Travel Pokémon",
+  "types": [
+    "Psychic",
+    "Grass"
+  ],
+  "weight_kg": 5.0
 }

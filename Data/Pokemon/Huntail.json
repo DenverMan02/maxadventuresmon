@@ -1,39 +1,45 @@
 {
-  "nationaldex": 367,
-  "name": "Huntail",
-  "generation": 3,
+  "abilities": {
+    "hidden": [
+      "Water Veil"
+    ],
+    "normal": [
+      "Swift Swim"
+    ]
+  },
+  "base_stats": {
+    "attack": 104.0,
+    "defense": 105.0,
+    "hp": 55.0,
+    "special_attack": 94.0,
+    "special_defense": 75.0,
+    "speed": 52.0
+  },
+  "evolutions": {
+    "from": {
+      "held_item": "Deep Sea Tooth",
+      "method": "trade",
+      "pokemon": "Clamperl"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fluctuating",
+  "height_m": 1.7,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Huntail",
+  "nationaldex": 367.0,
   "species": "Deep Sea Pokémon",
   "types": [
     "Water"
   ],
-  "height_m": 1.7,
-  "weight_kg": 27,
-  "base_stats": {
-    "hp": 55,
-    "attack": 104,
-    "defense": 105,
-    "special_attack": 94,
-    "special_defense": 75,
-    "speed": 52
-  },
-  "abilities": {
-    "normal": [
-      "Swift Swim"
-    ],
-    "hidden": [
-      "Water Veil"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Clamperl",
-      "method": "trade",
-      "held_item": "Deep Sea Tooth"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 27.0
 }

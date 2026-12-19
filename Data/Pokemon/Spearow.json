@@ -1,42 +1,48 @@
 {
-  "nationaldex": 21,
-  "name": "Spearow",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Sniper"
+    ],
+    "normal": [
+      "Keen Eye"
+    ]
+  },
+  "base_stats": {
+    "attack": 60.0,
+    "defense": 30.0,
+    "hp": 40.0,
+    "special_attack": 31.0,
+    "special_defense": 31.0,
+    "speed": 70.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 20.0,
+        "method": "level_up",
+        "pokemon": "Fearow"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Spearow",
+  "nationaldex": 21.0,
   "species": "Tiny Bird Pokémon",
   "types": [
     "Normal",
     "Flying"
   ],
-  "height_m": 0.3,
-  "weight_kg": 2,
-  "base_stats": {
-    "hp": 40,
-    "attack": 60,
-    "defense": 30,
-    "special_attack": 31,
-    "special_defense": 31,
-    "speed": 70
-  },
-  "abilities": {
-    "normal": [
-      "Keen Eye"
-    ],
-    "hidden": [
-      "Sniper"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Fearow",
-        "method": "level_up",
-        "level": 20
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 2.0
 }

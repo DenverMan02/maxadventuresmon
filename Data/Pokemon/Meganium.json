@@ -1,39 +1,45 @@
 {
-  "nationaldex": 154,
-  "name": "Meganium",
-  "generation": 2,
+  "abilities": {
+    "hidden": [
+      "Leaf Guard"
+    ],
+    "normal": [
+      "Overgrow"
+    ]
+  },
+  "base_stats": {
+    "attack": 82.0,
+    "defense": 100.0,
+    "hp": 80.0,
+    "special_attack": 83.0,
+    "special_defense": 100.0,
+    "speed": 80.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 32.0,
+      "method": "level_up",
+      "pokemon": "Bayleef"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Meganium",
+  "nationaldex": 154.0,
   "species": "Herb Pokémon",
   "types": [
     "Grass"
   ],
-  "height_m": 1.8,
-  "weight_kg": 100.5,
-  "base_stats": {
-    "hp": 80,
-    "attack": 82,
-    "defense": 100,
-    "special_attack": 83,
-    "special_defense": 100,
-    "speed": 80
-  },
-  "abilities": {
-    "normal": [
-      "Overgrow"
-    ],
-    "hidden": [
-      "Leaf Guard"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Bayleef",
-      "method": "level_up",
-      "level": 32
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 100.5
 }

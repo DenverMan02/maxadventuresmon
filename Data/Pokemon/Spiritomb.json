@@ -1,36 +1,42 @@
 {
-  "nationaldex": 442,
-  "name": "Spiritomb",
-  "generation": 4,
+  "abilities": {
+    "hidden": [
+      "Infiltrator"
+    ],
+    "normal": [
+      "Pressure"
+    ]
+  },
+  "base_stats": {
+    "attack": 92.0,
+    "defense": 108.0,
+    "hp": 50.0,
+    "special_attack": 92.0,
+    "special_defense": 108.0,
+    "speed": 35.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Spiritomb",
+  "nationaldex": 442.0,
   "species": "Forbidden Pokémon",
   "types": [
     "Ghost",
     "Dark"
   ],
-  "height_m": 1,
-  "weight_kg": 108,
-  "base_stats": {
-    "hp": 50,
-    "attack": 92,
-    "defense": 108,
-    "special_attack": 92,
-    "special_defense": 108,
-    "speed": 35
-  },
-  "abilities": {
-    "normal": [
-      "Pressure"
-    ],
-    "hidden": [
-      "Infiltrator"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 108.0
 }

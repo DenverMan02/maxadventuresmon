@@ -1,40 +1,46 @@
 {
-  "nationaldex": 445,
-  "name": "Garchomp",
-  "generation": 4,
+  "abilities": {
+    "hidden": [
+      "Rough Skin"
+    ],
+    "normal": [
+      "Sand Veil"
+    ]
+  },
+  "base_stats": {
+    "attack": 130.0,
+    "defense": 95.0,
+    "hp": 108.0,
+    "special_attack": 80.0,
+    "special_defense": 85.0,
+    "speed": 102.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 48.0,
+      "method": "level_up",
+      "pokemon": "Gabite"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 1.9,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Garchomp",
+  "nationaldex": 445.0,
   "species": "Mach Pokémon",
   "types": [
     "Dragon",
     "Ground"
   ],
-  "height_m": 1.9,
-  "weight_kg": 95,
-  "base_stats": {
-    "hp": 108,
-    "attack": 130,
-    "defense": 95,
-    "special_attack": 80,
-    "special_defense": 85,
-    "speed": 102
-  },
-  "abilities": {
-    "normal": [
-      "Sand Veil"
-    ],
-    "hidden": [
-      "Rough Skin"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Gabite",
-      "method": "level_up",
-      "level": 48
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 95.0
 }

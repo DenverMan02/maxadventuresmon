@@ -1,41 +1,47 @@
 {
-  "nationaldex": 124,
-  "name": "Jynx",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Dry Skin"
+    ],
+    "normal": [
+      "Oblivious",
+      "Forewarn"
+    ]
+  },
+  "base_stats": {
+    "attack": 50.0,
+    "defense": 35.0,
+    "hp": 65.0,
+    "special_attack": 115.0,
+    "special_defense": 95.0,
+    "speed": 95.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 30.0,
+      "method": "level_up",
+      "pokemon": "Smoochum"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Jynx",
+  "nationaldex": 124.0,
   "species": "Human Shape Pokémon",
   "types": [
     "Ice",
     "Psychic"
   ],
-  "height_m": 1.4,
-  "weight_kg": 40.6,
-  "base_stats": {
-    "hp": 65,
-    "attack": 50,
-    "defense": 35,
-    "special_attack": 115,
-    "special_defense": 95,
-    "speed": 95
-  },
-  "abilities": {
-    "normal": [
-      "Oblivious",
-      "Forewarn"
-    ],
-    "hidden": [
-      "Dry Skin"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Smoochum",
-      "method": "level_up",
-      "level": 30
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 40.6
 }

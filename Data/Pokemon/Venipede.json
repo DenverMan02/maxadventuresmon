@@ -1,43 +1,49 @@
 {
-  "nationaldex": 543,
-  "name": "Venipede",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Speed Boost"
+    ],
+    "normal": [
+      "Poison Point",
+      "Swarm"
+    ]
+  },
+  "base_stats": {
+    "attack": 45.0,
+    "defense": 59.0,
+    "hp": 30.0,
+    "special_attack": 30.0,
+    "special_defense": 39.0,
+    "speed": 57.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 22.0,
+        "method": "level_up",
+        "pokemon": "Whirlipede"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Venipede",
+  "nationaldex": 543.0,
   "species": "Centipede Pokémon",
   "types": [
     "Bug",
     "Poison"
   ],
-  "height_m": 0.4,
-  "weight_kg": 5.3,
-  "base_stats": {
-    "hp": 30,
-    "attack": 45,
-    "defense": 59,
-    "special_attack": 30,
-    "special_defense": 39,
-    "speed": 57
-  },
-  "abilities": {
-    "normal": [
-      "Poison Point",
-      "Swarm"
-    ],
-    "hidden": [
-      "Speed Boost"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Whirlipede",
-        "method": "level_up",
-        "level": 22
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 5.3
 }

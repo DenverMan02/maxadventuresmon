@@ -1,43 +1,49 @@
 {
-  "nationaldex": 434,
-  "name": "Stunky",
-  "generation": 4,
+  "abilities": {
+    "hidden": [
+      "Keen Eye"
+    ],
+    "normal": [
+      "Stench",
+      "Aftermath"
+    ]
+  },
+  "base_stats": {
+    "attack": 63.0,
+    "defense": 47.0,
+    "hp": 63.0,
+    "special_attack": 41.0,
+    "special_defense": 41.0,
+    "speed": 74.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 34.0,
+        "method": "level_up",
+        "pokemon": "Skuntank"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Stunky",
+  "nationaldex": 434.0,
   "species": "Skunk Pokémon",
   "types": [
     "Poison",
     "Dark"
   ],
-  "height_m": 0.4,
-  "weight_kg": 19.2,
-  "base_stats": {
-    "hp": 63,
-    "attack": 63,
-    "defense": 47,
-    "special_attack": 41,
-    "special_defense": 41,
-    "speed": 74
-  },
-  "abilities": {
-    "normal": [
-      "Stench",
-      "Aftermath"
-    ],
-    "hidden": [
-      "Keen Eye"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Skuntank",
-        "method": "level_up",
-        "level": 34
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 19.2
 }

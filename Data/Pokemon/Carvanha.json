@@ -1,42 +1,48 @@
 {
-  "nationaldex": 318,
-  "name": "Carvanha",
-  "generation": 3,
+  "abilities": {
+    "hidden": [
+      "Speed Boost"
+    ],
+    "normal": [
+      "Rough Skin"
+    ]
+  },
+  "base_stats": {
+    "attack": 90.0,
+    "defense": 20.0,
+    "hp": 45.0,
+    "special_attack": 65.0,
+    "special_defense": 20.0,
+    "speed": 65.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 30.0,
+        "method": "level_up",
+        "pokemon": "Sharpedo"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 0.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Carvanha",
+  "nationaldex": 318.0,
   "species": "Savage Pokémon",
   "types": [
     "Water",
     "Dark"
   ],
-  "height_m": 0.8,
-  "weight_kg": 20.8,
-  "base_stats": {
-    "hp": 45,
-    "attack": 90,
-    "defense": 20,
-    "special_attack": 65,
-    "special_defense": 20,
-    "speed": 65
-  },
-  "abilities": {
-    "normal": [
-      "Rough Skin"
-    ],
-    "hidden": [
-      "Speed Boost"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Sharpedo",
-        "method": "level_up",
-        "level": 30
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 20.8
 }

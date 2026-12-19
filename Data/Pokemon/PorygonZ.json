@@ -1,40 +1,46 @@
 {
-  "nationaldex": 474,
-  "name": "Porygon-Z",
-  "generation": 4,
+  "abilities": {
+    "hidden": [
+      "Analytic"
+    ],
+    "normal": [
+      "Adaptability",
+      "Download"
+    ]
+  },
+  "base_stats": {
+    "attack": 80.0,
+    "defense": 70.0,
+    "hp": 85.0,
+    "special_attack": 135.0,
+    "special_defense": 75.0,
+    "speed": 90.0
+  },
+  "evolutions": {
+    "from": {
+      "held_item": "Dubious Disc",
+      "method": "trade",
+      "pokemon": "Porygon2"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.9,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Porygon-Z",
+  "nationaldex": 474.0,
   "species": "Virtual Pokémon",
   "types": [
     "Normal"
   ],
-  "height_m": 0.9,
-  "weight_kg": 34,
-  "base_stats": {
-    "hp": 85,
-    "attack": 80,
-    "defense": 70,
-    "special_attack": 135,
-    "special_defense": 75,
-    "speed": 90
-  },
-  "abilities": {
-    "normal": [
-      "Adaptability",
-      "Download"
-    ],
-    "hidden": [
-      "Analytic"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Porygon2",
-      "method": "trade",
-      "held_item": "Dubious Disc"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 34.0
 }

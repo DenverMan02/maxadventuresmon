@@ -1,39 +1,45 @@
 {
-  "nationaldex": 182,
-  "name": "Bellossom",
-  "generation": 2,
+  "abilities": {
+    "hidden": [
+      "Healer"
+    ],
+    "normal": [
+      "Chlorophyll"
+    ]
+  },
+  "base_stats": {
+    "attack": 80.0,
+    "defense": 95.0,
+    "hp": 75.0,
+    "special_attack": 90.0,
+    "special_defense": 100.0,
+    "speed": 50.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Sun Stone",
+      "method": "use_item",
+      "pokemon": "Gloom"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Bellossom",
+  "nationaldex": 182.0,
   "species": "Flower Pokémon",
   "types": [
     "Grass"
   ],
-  "height_m": 0.4,
-  "weight_kg": 5.8,
-  "base_stats": {
-    "hp": 75,
-    "attack": 80,
-    "defense": 95,
-    "special_attack": 90,
-    "special_defense": 100,
-    "speed": 50
-  },
-  "abilities": {
-    "normal": [
-      "Chlorophyll"
-    ],
-    "hidden": [
-      "Healer"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Gloom",
-      "method": "use_item",
-      "item": "Sun Stone"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 5.8
 }

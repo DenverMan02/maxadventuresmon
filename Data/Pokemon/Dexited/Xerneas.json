@@ -1,34 +1,40 @@
 {
-  "nationaldex": 716,
-  "name": "Xerneas",
-  "generation": 6,
-  "growth_rate": "slow",
-  "species": "Life Pokémon",
-  "types": [
-    "Fairy"
-  ],
-  "height_m": 3,
-  "weight_kg": 215,
-  "base_stats": {
-    "hp": 126,
-    "attack": 131,
-    "defense": 95,
-    "special_attack": 131,
-    "special_defense": 98,
-    "speed": 99
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Fairy Aura"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": true,
-  "is_mythical": false,
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 131.0,
+    "defense": 95.0,
+    "hp": 126.0,
+    "special_attack": 131.0,
+    "special_defense": 98.0,
+    "speed": 99.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "legendary"
+  "generation": 6.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 3.0,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Xerneas",
+  "nationaldex": 716.0,
+  "species": "Life Pokémon",
+  "types": [
+    "Fairy"
+  ],
+  "weight_kg": 215.0
 }

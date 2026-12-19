@@ -1,35 +1,41 @@
 {
-  "nationaldex": 647,
-  "name": "Keldeo",
-  "generation": 5,
-  "growth_rate": "slow",
-  "species": "Colt Pokémon",
-  "types": [
-    "Water",
-    "Fighting"
-  ],
-  "height_m": 1.4,
-  "weight_kg": 48.5,
-  "base_stats": {
-    "hp": 91,
-    "attack": 72,
-    "defense": 90,
-    "special_attack": 129,
-    "special_defense": 90,
-    "speed": 108
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Justified"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": false,
-  "is_mythical": true,
+  "base_exp_class": "mythical",
+  "base_stats": {
+    "attack": 72.0,
+    "defense": 90.0,
+    "hp": 91.0,
+    "special_attack": 129.0,
+    "special_defense": 90.0,
+    "speed": 108.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "mythical"
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 1.4,
+  "is_legendary": false,
+  "is_mythical": true,
+  "name": "Keldeo",
+  "nationaldex": 647.0,
+  "species": "Colt Pokémon",
+  "types": [
+    "Water",
+    "Fighting"
+  ],
+  "weight_kg": 48.5
 }

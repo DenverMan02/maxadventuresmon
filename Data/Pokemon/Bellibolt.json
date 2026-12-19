@@ -1,40 +1,46 @@
 {
-  "nationaldex": 939,
-  "name": "Bellibolt",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Damp"
+    ],
+    "normal": [
+      "Electromorphosis",
+      "Static"
+    ]
+  },
+  "base_stats": {
+    "attack": 64.0,
+    "defense": 91.0,
+    "hp": 109.0,
+    "special_attack": 103.0,
+    "special_defense": 83.0,
+    "speed": 45.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Thunder Stone",
+      "method": "use_item",
+      "pokemon": "Tadbulb"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Bellibolt",
+  "nationaldex": 939.0,
   "species": "EleFrog Pokémon",
   "types": [
     "Electric"
   ],
-  "height_m": 1.2,
-  "weight_kg": 113,
-  "base_stats": {
-    "hp": 109,
-    "attack": 64,
-    "defense": 91,
-    "special_attack": 103,
-    "special_defense": 83,
-    "speed": 45
-  },
-  "abilities": {
-    "normal": [
-      "Electromorphosis",
-      "Static"
-    ],
-    "hidden": [
-      "Damp"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Tadbulb",
-      "method": "use_item",
-      "item": "Thunder Stone"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 113.0
 }

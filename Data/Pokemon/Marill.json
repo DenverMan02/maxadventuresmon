@@ -1,47 +1,53 @@
 {
-  "nationaldex": 183,
-  "name": "Marill",
-  "generation": 2,
+  "abilities": {
+    "hidden": [
+      "Sap Sipper"
+    ],
+    "normal": [
+      "Thick Fat",
+      "Huge Power"
+    ]
+  },
+  "base_stats": {
+    "attack": 20.0,
+    "defense": 50.0,
+    "hp": 70.0,
+    "special_attack": 20.0,
+    "special_defense": 50.0,
+    "speed": 40.0
+  },
+  "evolutions": {
+    "from": {
+      "happiness": 160.0,
+      "method": "level_up",
+      "pokemon": "Azurill"
+    },
+    "to": [
+      {
+        "level": 18.0,
+        "method": "level_up",
+        "pokemon": "Azumarill"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fast",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Marill",
+  "nationaldex": 183.0,
   "species": "Aqua Mouse Pokémon",
   "types": [
     "Water",
     "Fairy"
   ],
-  "height_m": 0.4,
-  "weight_kg": 8.5,
-  "base_stats": {
-    "hp": 70,
-    "attack": 20,
-    "defense": 50,
-    "special_attack": 20,
-    "special_defense": 50,
-    "speed": 40
-  },
-  "abilities": {
-    "normal": [
-      "Thick Fat",
-      "Huge Power"
-    ],
-    "hidden": [
-      "Sap Sipper"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Azurill",
-      "method": "level_up",
-      "happiness": 160
-    },
-    "to": [
-      {
-        "pokemon": "Azumarill",
-        "method": "level_up",
-        "level": 18
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 8.5
 }

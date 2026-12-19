@@ -1,37 +1,43 @@
 {
-  "nationaldex": 962,
-  "name": "Bombirdier",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Rocky Payload"
+    ],
+    "normal": [
+      "Big Pecks",
+      "Keen Eye"
+    ]
+  },
+  "base_stats": {
+    "attack": 103.0,
+    "defense": 85.0,
+    "hp": 70.0,
+    "special_attack": 60.0,
+    "special_defense": 85.0,
+    "speed": 82.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 1.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Bombirdier",
+  "nationaldex": 962.0,
   "species": "Item Drop Pokémon",
   "types": [
     "Flying",
     "Dark"
   ],
-  "height_m": 1.5,
-  "weight_kg": 42.9,
-  "base_stats": {
-    "hp": 70,
-    "attack": 103,
-    "defense": 85,
-    "special_attack": 60,
-    "special_defense": 85,
-    "speed": 82
-  },
-  "abilities": {
-    "normal": [
-      "Big Pecks",
-      "Keen Eye"
-    ],
-    "hidden": [
-      "Rocky Payload"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 42.9
 }

@@ -1,41 +1,47 @@
 {
-  "nationaldex": 438,
-  "name": "Bonsly",
-  "generation": 4,
-  "growth_rate": "medium_fast",
-  "species": "Bonsai Pokémon",
-  "types": [
-    "Rock"
-  ],
-  "height_m": 0.5,
-  "weight_kg": 15,
-  "base_stats": {
-    "hp": 50,
-    "attack": 80,
-    "defense": 95,
-    "special_attack": 10,
-    "special_defense": 45,
-    "speed": 10
-  },
   "abilities": {
+    "hidden": [
+      "Rattled"
+    ],
     "normal": [
       "Sturdy",
       "Rock Head"
-    ],
-    "hidden": [
-      "Rattled"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 80.0,
+    "defense": 95.0,
+    "hp": 50.0,
+    "special_attack": 10.0,
+    "special_defense": 45.0,
+    "speed": 10.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Sudowoodo",
-        "method": "level_up"
+        "method": "level_up",
+        "pokemon": "Sudowoodo"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 0.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Bonsly",
+  "nationaldex": 438.0,
+  "species": "Bonsai Pokémon",
+  "types": [
+    "Rock"
+  ],
+  "weight_kg": 15.0
 }

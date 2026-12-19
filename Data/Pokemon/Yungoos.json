@@ -1,43 +1,49 @@
 {
-  "nationaldex": 734,
-  "name": "Yungoos",
-  "generation": 7,
-  "growth_rate": "medium_fast",
-  "species": "Loitering Pokémon",
-  "types": [
-    "Normal"
-  ],
-  "height_m": 0.4,
-  "weight_kg": 6,
-  "base_stats": {
-    "hp": 48,
-    "attack": 70,
-    "defense": 30,
-    "special_attack": 30,
-    "special_defense": 30,
-    "speed": 45
-  },
   "abilities": {
+    "hidden": [
+      "Adaptability"
+    ],
     "normal": [
       "Stakeout",
       "Strong Jaw"
-    ],
-    "hidden": [
-      "Adaptability"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 70.0,
+    "defense": 30.0,
+    "hp": 48.0,
+    "special_attack": 30.0,
+    "special_defense": 30.0,
+    "speed": 45.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Gumshoos",
+        "level": 20.0,
         "method": "level_up",
-        "level": 20,
+        "pokemon": "Gumshoos",
         "time_of_day": "day"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Yungoos",
+  "nationaldex": 734.0,
+  "species": "Loitering Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "weight_kg": 6.0
 }

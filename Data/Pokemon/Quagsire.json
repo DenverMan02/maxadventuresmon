@@ -1,41 +1,47 @@
 {
-  "nationaldex": 195,
-  "name": "Quagsire",
-  "generation": 2,
+  "abilities": {
+    "hidden": [
+      "Unaware"
+    ],
+    "normal": [
+      "Damp",
+      "Water Absorb"
+    ]
+  },
+  "base_stats": {
+    "attack": 85.0,
+    "defense": 85.0,
+    "hp": 95.0,
+    "special_attack": 65.0,
+    "special_defense": 65.0,
+    "speed": 35.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 20.0,
+      "method": "level_up",
+      "pokemon": "Wooper"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Quagsire",
+  "nationaldex": 195.0,
   "species": "Water Fish Pokémon",
   "types": [
     "Water",
     "Ground"
   ],
-  "height_m": 1.4,
-  "weight_kg": 75,
-  "base_stats": {
-    "hp": 95,
-    "attack": 85,
-    "defense": 85,
-    "special_attack": 65,
-    "special_defense": 65,
-    "speed": 35
-  },
-  "abilities": {
-    "normal": [
-      "Damp",
-      "Water Absorb"
-    ],
-    "hidden": [
-      "Unaware"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Wooper",
-      "method": "level_up",
-      "level": 20
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 75.0
 }

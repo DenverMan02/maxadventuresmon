@@ -1,40 +1,46 @@
 {
-  "nationaldex": 395,
-  "name": "Empoleon",
-  "generation": 4,
+  "abilities": {
+    "hidden": [
+      "Competitive"
+    ],
+    "normal": [
+      "Torrent"
+    ]
+  },
+  "base_stats": {
+    "attack": 86.0,
+    "defense": 88.0,
+    "hp": 84.0,
+    "special_attack": 111.0,
+    "special_defense": 101.0,
+    "speed": 60.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 36.0,
+      "method": "level_up",
+      "pokemon": "Prinplup"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.7,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Empoleon",
+  "nationaldex": 395.0,
   "species": "Emperor Pokémon",
   "types": [
     "Water",
     "Steel"
   ],
-  "height_m": 1.7,
-  "weight_kg": 84.5,
-  "base_stats": {
-    "hp": 84,
-    "attack": 86,
-    "defense": 88,
-    "special_attack": 111,
-    "special_defense": 101,
-    "speed": 60
-  },
-  "abilities": {
-    "normal": [
-      "Torrent"
-    ],
-    "hidden": [
-      "Competitive"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Prinplup",
-      "method": "level_up",
-      "level": 36
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 84.5
 }

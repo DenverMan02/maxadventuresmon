@@ -1,41 +1,47 @@
 {
-  "nationaldex": 31,
-  "name": "Nidoqueen",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Sheer Force"
+    ],
+    "normal": [
+      "Poison Point",
+      "Rivalry"
+    ]
+  },
+  "base_stats": {
+    "attack": 92.0,
+    "defense": 87.0,
+    "hp": 90.0,
+    "special_attack": 75.0,
+    "special_defense": 85.0,
+    "speed": 76.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Moon Stone",
+      "method": "use_item",
+      "pokemon": "Nidorina"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Nidoqueen",
+  "nationaldex": 31.0,
   "species": "Drill Pokémon",
   "types": [
     "Poison",
     "Ground"
   ],
-  "height_m": 1.3,
-  "weight_kg": 60,
-  "base_stats": {
-    "hp": 90,
-    "attack": 92,
-    "defense": 87,
-    "special_attack": 75,
-    "special_defense": 85,
-    "speed": 76
-  },
-  "abilities": {
-    "normal": [
-      "Poison Point",
-      "Rivalry"
-    ],
-    "hidden": [
-      "Sheer Force"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Nidorina",
-      "method": "use_item",
-      "item": "Moon Stone"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 60.0
 }

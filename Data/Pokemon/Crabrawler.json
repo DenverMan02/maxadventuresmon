@@ -1,42 +1,48 @@
 {
-  "nationaldex": 739,
-  "name": "Crabrawler",
-  "generation": 7,
-  "growth_rate": "medium_fast",
-  "species": "Boxing Pokémon",
-  "types": [
-    "Fighting"
-  ],
-  "height_m": 0.6,
-  "weight_kg": 7,
-  "base_stats": {
-    "hp": 47,
-    "attack": 82,
-    "defense": 57,
-    "special_attack": 42,
-    "special_defense": 47,
-    "speed": 63
-  },
   "abilities": {
+    "hidden": [
+      "Anger Point"
+    ],
     "normal": [
       "Hyper Cutter",
       "Iron Fist"
-    ],
-    "hidden": [
-      "Anger Point"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 82.0,
+    "defense": 57.0,
+    "hp": 47.0,
+    "special_attack": 42.0,
+    "special_defense": 47.0,
+    "speed": 63.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Crabominable",
+        "item": "Ice Stone",
         "method": "use_item",
-        "item": "Ice Stone"
+        "pokemon": "Crabominable"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Crabrawler",
+  "nationaldex": 739.0,
+  "species": "Boxing Pokémon",
+  "types": [
+    "Fighting"
+  ],
+  "weight_kg": 7.0
 }

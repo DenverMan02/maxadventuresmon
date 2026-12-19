@@ -1,42 +1,48 @@
 {
-  "nationaldex": 636,
-  "name": "Larvesta",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Swarm"
+    ],
+    "normal": [
+      "Flame Body"
+    ]
+  },
+  "base_stats": {
+    "attack": 85.0,
+    "defense": 55.0,
+    "hp": 55.0,
+    "special_attack": 50.0,
+    "special_defense": 55.0,
+    "speed": 60.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 59.0,
+        "method": "level_up",
+        "pokemon": "Volcarona"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 1.1,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Larvesta",
+  "nationaldex": 636.0,
   "species": "Torch Pokémon",
   "types": [
     "Bug",
     "Fire"
   ],
-  "height_m": 1.1,
-  "weight_kg": 28.8,
-  "base_stats": {
-    "hp": 55,
-    "attack": 85,
-    "defense": 55,
-    "special_attack": 50,
-    "special_defense": 55,
-    "speed": 60
-  },
-  "abilities": {
-    "normal": [
-      "Flame Body"
-    ],
-    "hidden": [
-      "Swarm"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Volcarona",
-        "method": "level_up",
-        "level": 59
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 28.8
 }

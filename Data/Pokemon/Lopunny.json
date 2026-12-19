@@ -1,40 +1,46 @@
 {
-  "nationaldex": 428,
-  "name": "Lopunny",
-  "generation": 4,
+  "abilities": {
+    "hidden": [
+      "Limber"
+    ],
+    "normal": [
+      "Cute Charm",
+      "Klutz"
+    ]
+  },
+  "base_stats": {
+    "attack": 76.0,
+    "defense": 84.0,
+    "hp": 65.0,
+    "special_attack": 54.0,
+    "special_defense": 96.0,
+    "speed": 105.0
+  },
+  "evolutions": {
+    "from": {
+      "happiness": 160.0,
+      "method": "level_up",
+      "pokemon": "Buneary"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Lopunny",
+  "nationaldex": 428.0,
   "species": "Rabbit Pokémon",
   "types": [
     "Normal"
   ],
-  "height_m": 1.2,
-  "weight_kg": 33.3,
-  "base_stats": {
-    "hp": 65,
-    "attack": 76,
-    "defense": 84,
-    "special_attack": 54,
-    "special_defense": 96,
-    "speed": 105
-  },
-  "abilities": {
-    "normal": [
-      "Cute Charm",
-      "Klutz"
-    ],
-    "hidden": [
-      "Limber"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Buneary",
-      "method": "level_up",
-      "happiness": 160
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 33.3
 }

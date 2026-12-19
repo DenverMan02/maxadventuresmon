@@ -1,41 +1,47 @@
 {
-  "nationaldex": 282,
-  "name": "Gardevoir",
-  "generation": 3,
+  "abilities": {
+    "hidden": [
+      "Telepathy"
+    ],
+    "normal": [
+      "Synchronize",
+      "Trace"
+    ]
+  },
+  "base_stats": {
+    "attack": 65.0,
+    "defense": 65.0,
+    "hp": 68.0,
+    "special_attack": 125.0,
+    "special_defense": 115.0,
+    "speed": 80.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 30.0,
+      "method": "level_up",
+      "pokemon": "Kirlia"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 1.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Gardevoir",
+  "nationaldex": 282.0,
   "species": "Embrace Pokémon",
   "types": [
     "Psychic",
     "Fairy"
   ],
-  "height_m": 1.6,
-  "weight_kg": 48.4,
-  "base_stats": {
-    "hp": 68,
-    "attack": 65,
-    "defense": 65,
-    "special_attack": 125,
-    "special_defense": 115,
-    "speed": 80
-  },
-  "abilities": {
-    "normal": [
-      "Synchronize",
-      "Trace"
-    ],
-    "hidden": [
-      "Telepathy"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Kirlia",
-      "method": "level_up",
-      "level": 30
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 48.4
 }

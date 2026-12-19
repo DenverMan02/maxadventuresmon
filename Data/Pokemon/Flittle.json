@@ -1,42 +1,48 @@
 {
-  "nationaldex": 955,
-  "name": "Flittle",
-  "generation": 9,
-  "growth_rate": "medium_slow",
-  "species": "Frill Pokémon",
-  "types": [
-    "Psychic"
-  ],
-  "height_m": 0.2,
-  "weight_kg": 1.5,
-  "base_stats": {
-    "hp": 30,
-    "attack": 35,
-    "defense": 30,
-    "special_attack": 55,
-    "special_defense": 30,
-    "speed": 75
-  },
   "abilities": {
+    "hidden": [
+      "Speed Boost"
+    ],
     "normal": [
       "Anticipation",
       "Frisk"
-    ],
-    "hidden": [
-      "Speed Boost"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 35.0,
+    "defense": 30.0,
+    "hp": 30.0,
+    "special_attack": 55.0,
+    "special_defense": 30.0,
+    "speed": 75.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Espathra",
+        "level": 35.0,
         "method": "level_up",
-        "level": 35
+        "pokemon": "Espathra"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_slow",
+  "height_m": 0.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Flittle",
+  "nationaldex": 955.0,
+  "species": "Frill Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "weight_kg": 1.5
 }

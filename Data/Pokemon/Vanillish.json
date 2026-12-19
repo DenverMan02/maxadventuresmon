@@ -1,46 +1,52 @@
 {
-  "nationaldex": 583,
-  "name": "Vanillish",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Weak Armor"
+    ],
+    "normal": [
+      "Ice Body",
+      "Snow Cloak"
+    ]
+  },
+  "base_stats": {
+    "attack": 65.0,
+    "defense": 65.0,
+    "hp": 51.0,
+    "special_attack": 80.0,
+    "special_defense": 75.0,
+    "speed": 59.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 35.0,
+      "method": "level_up",
+      "pokemon": "Vanillite"
+    },
+    "to": [
+      {
+        "level": 47.0,
+        "method": "level_up",
+        "pokemon": "Vanilluxe"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 1.1,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Vanillish",
+  "nationaldex": 583.0,
   "species": "Icy Snow Pokémon",
   "types": [
     "Ice"
   ],
-  "height_m": 1.1,
-  "weight_kg": 41,
-  "base_stats": {
-    "hp": 51,
-    "attack": 65,
-    "defense": 65,
-    "special_attack": 80,
-    "special_defense": 75,
-    "speed": 59
-  },
-  "abilities": {
-    "normal": [
-      "Ice Body",
-      "Snow Cloak"
-    ],
-    "hidden": [
-      "Weak Armor"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Vanillite",
-      "method": "level_up",
-      "level": 35
-    },
-    "to": [
-      {
-        "pokemon": "Vanilluxe",
-        "method": "level_up",
-        "level": 47
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 41.0
 }

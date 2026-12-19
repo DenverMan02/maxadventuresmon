@@ -1,43 +1,49 @@
 {
-  "nationaldex": 859,
-  "name": "Impidimp",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Pickpocket"
+    ],
+    "normal": [
+      "Prankster",
+      "Frisk"
+    ]
+  },
+  "base_stats": {
+    "attack": 45.0,
+    "defense": 30.0,
+    "hp": 45.0,
+    "special_attack": 55.0,
+    "special_defense": 40.0,
+    "speed": 50.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 32.0,
+        "method": "level_up",
+        "pokemon": "Morgrem"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Impidimp",
+  "nationaldex": 859.0,
   "species": "Wily Pokémon",
   "types": [
     "Dark",
     "Fairy"
   ],
-  "height_m": 0.4,
-  "weight_kg": 5.5,
-  "base_stats": {
-    "hp": 45,
-    "attack": 45,
-    "defense": 30,
-    "special_attack": 55,
-    "special_defense": 40,
-    "speed": 50
-  },
-  "abilities": {
-    "normal": [
-      "Prankster",
-      "Frisk"
-    ],
-    "hidden": [
-      "Pickpocket"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Morgrem",
-        "method": "level_up",
-        "level": 32
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 5.5
 }

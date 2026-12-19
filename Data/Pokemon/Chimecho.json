@@ -1,38 +1,44 @@
 {
-  "nationaldex": 358,
-  "name": "Chimecho",
-  "generation": 3,
+  "abilities": {
+    "hidden": [],
+    "normal": [
+      "Levitate"
+    ]
+  },
+  "base_stats": {
+    "attack": 50.0,
+    "defense": 80.0,
+    "hp": 75.0,
+    "special_attack": 95.0,
+    "special_defense": 90.0,
+    "speed": 65.0
+  },
+  "evolutions": {
+    "from": {
+      "happiness": 220.0,
+      "method": "level_up",
+      "pokemon": "Chingling",
+      "time_of_day": "night"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fast",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Chimecho",
+  "nationaldex": 358.0,
   "species": "Wind Chime Pokémon",
   "types": [
     "Psychic"
   ],
-  "height_m": 0.6,
-  "weight_kg": 1,
-  "base_stats": {
-    "hp": 75,
-    "attack": 50,
-    "defense": 80,
-    "special_attack": 95,
-    "special_defense": 90,
-    "speed": 65
-  },
-  "abilities": {
-    "normal": [
-      "Levitate"
-    ],
-    "hidden": []
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Chingling",
-      "method": "level_up",
-      "time_of_day": "night",
-      "happiness": 220
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 1.0
 }

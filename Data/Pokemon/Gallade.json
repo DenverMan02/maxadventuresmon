@@ -1,41 +1,47 @@
 {
-  "nationaldex": 475,
-  "name": "Gallade",
-  "generation": 4,
+  "abilities": {
+    "hidden": [
+      "Justified"
+    ],
+    "normal": [
+      "Steadfast",
+      "Sharpness"
+    ]
+  },
+  "base_stats": {
+    "attack": 125.0,
+    "defense": 65.0,
+    "hp": 68.0,
+    "special_attack": 65.0,
+    "special_defense": 115.0,
+    "speed": 80.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Dawn Stone",
+      "method": "use_item",
+      "pokemon": "Kirlia"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 1.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Gallade",
+  "nationaldex": 475.0,
   "species": "Blade Pokémon",
   "types": [
     "Psychic",
     "Fighting"
   ],
-  "height_m": 1.6,
-  "weight_kg": 52,
-  "base_stats": {
-    "hp": 68,
-    "attack": 125,
-    "defense": 65,
-    "special_attack": 65,
-    "special_defense": 115,
-    "speed": 80
-  },
-  "abilities": {
-    "normal": [
-      "Steadfast",
-      "Sharpness"
-    ],
-    "hidden": [
-      "Justified"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Kirlia",
-      "method": "use_item",
-      "item": "Dawn Stone"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 52.0
 }

@@ -1,41 +1,47 @@
 {
-  "nationaldex": 842,
-  "name": "Appletun",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Thick Fat"
+    ],
+    "normal": [
+      "Ripen",
+      "Gluttony"
+    ]
+  },
+  "base_stats": {
+    "attack": 85.0,
+    "defense": 80.0,
+    "hp": 110.0,
+    "special_attack": 100.0,
+    "special_defense": 80.0,
+    "speed": 30.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Sweet Apple",
+      "method": "use_item",
+      "pokemon": "Applin"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fluctuating",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Appletun",
+  "nationaldex": 842.0,
   "species": "Apple Nectar Pokémon",
   "types": [
     "Grass",
     "Dragon"
   ],
-  "height_m": 0.4,
-  "weight_kg": 13,
-  "base_stats": {
-    "hp": 110,
-    "attack": 85,
-    "defense": 80,
-    "special_attack": 100,
-    "special_defense": 80,
-    "speed": 30
-  },
-  "abilities": {
-    "normal": [
-      "Ripen",
-      "Gluttony"
-    ],
-    "hidden": [
-      "Thick Fat"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Applin",
-      "method": "use_item",
-      "item": "Sweet Apple"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 13.0
 }

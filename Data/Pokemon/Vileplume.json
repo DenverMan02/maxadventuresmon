@@ -1,40 +1,46 @@
 {
-  "nationaldex": 45,
-  "name": "Vileplume",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Effect Spore"
+    ],
+    "normal": [
+      "Chlorophyll"
+    ]
+  },
+  "base_stats": {
+    "attack": 80.0,
+    "defense": 85.0,
+    "hp": 75.0,
+    "special_attack": 110.0,
+    "special_defense": 90.0,
+    "speed": 50.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Leaf Stone",
+      "method": "use_item",
+      "pokemon": "Gloom"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Vileplume",
+  "nationaldex": 45.0,
   "species": "Flower Pokémon",
   "types": [
     "Grass",
     "Poison"
   ],
-  "height_m": 1.2,
-  "weight_kg": 18.6,
-  "base_stats": {
-    "hp": 75,
-    "attack": 80,
-    "defense": 85,
-    "special_attack": 110,
-    "special_defense": 90,
-    "speed": 50
-  },
-  "abilities": {
-    "normal": [
-      "Chlorophyll"
-    ],
-    "hidden": [
-      "Effect Spore"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Gloom",
-      "method": "use_item",
-      "item": "Leaf Stone"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 18.6
 }

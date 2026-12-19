@@ -1,41 +1,47 @@
 {
-  "nationaldex": 408,
-  "name": "Cranidos",
-  "generation": 4,
-  "growth_rate": "fluctuating",
-  "species": "Head Butt Pokémon",
-  "types": [
-    "Rock"
-  ],
-  "height_m": 0.9,
-  "weight_kg": 31.5,
-  "base_stats": {
-    "hp": 67,
-    "attack": 125,
-    "defense": 40,
-    "special_attack": 30,
-    "special_defense": 30,
-    "speed": 58
-  },
   "abilities": {
-    "normal": [
-      "Mold Breaker"
-    ],
     "hidden": [
       "Sheer Force"
+    ],
+    "normal": [
+      "Mold Breaker"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 125.0,
+    "defense": 40.0,
+    "hp": 67.0,
+    "special_attack": 30.0,
+    "special_defense": 30.0,
+    "speed": 58.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Rampardos",
+        "level": 30.0,
         "method": "level_up",
-        "level": 30
+        "pokemon": "Rampardos"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "fluctuating",
+  "height_m": 0.9,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Cranidos",
+  "nationaldex": 408.0,
+  "species": "Head Butt Pokémon",
+  "types": [
+    "Rock"
+  ],
+  "weight_kg": 31.5
 }

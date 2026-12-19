@@ -1,41 +1,47 @@
 {
-  "nationaldex": 1018,
-  "name": "Archaludon",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Stalwart"
+    ],
+    "normal": [
+      "Stamina",
+      "Sturdy"
+    ]
+  },
+  "base_stats": {
+    "attack": 105.0,
+    "defense": 130.0,
+    "hp": 90.0,
+    "special_attack": 125.0,
+    "special_defense": 65.0,
+    "speed": 85.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Metal Alloy",
+      "method": "use_item",
+      "pokemon": "Duraludon"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 2.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Archaludon",
+  "nationaldex": 1018.0,
   "species": "Alloy Pokémon",
   "types": [
     "Steel",
     "Dragon"
   ],
-  "height_m": 2,
-  "weight_kg": 60,
-  "base_stats": {
-    "hp": 90,
-    "attack": 105,
-    "defense": 130,
-    "special_attack": 125,
-    "special_defense": 65,
-    "speed": 85
-  },
-  "abilities": {
-    "normal": [
-      "Stamina",
-      "Sturdy"
-    ],
-    "hidden": [
-      "Stalwart"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Duraludon",
-      "method": "use_item",
-      "item": "Metal Alloy"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 60.0
 }

@@ -1,39 +1,45 @@
 {
-  "nationaldex": 134,
-  "name": "Vaporeon",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Hydration"
+    ],
+    "normal": [
+      "Water Absorb"
+    ]
+  },
+  "base_stats": {
+    "attack": 65.0,
+    "defense": 60.0,
+    "hp": 130.0,
+    "special_attack": 110.0,
+    "special_defense": 95.0,
+    "speed": 65.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Water Stone",
+      "method": "use_item",
+      "pokemon": "Eevee"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Vaporeon",
+  "nationaldex": 134.0,
   "species": "Bubble Jet Pokémon",
   "types": [
     "Water"
   ],
-  "height_m": 1,
-  "weight_kg": 29,
-  "base_stats": {
-    "hp": 130,
-    "attack": 65,
-    "defense": 60,
-    "special_attack": 110,
-    "special_defense": 95,
-    "speed": 65
-  },
-  "abilities": {
-    "normal": [
-      "Water Absorb"
-    ],
-    "hidden": [
-      "Hydration"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Eevee",
-      "method": "use_item",
-      "item": "Water Stone"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 29.0
 }

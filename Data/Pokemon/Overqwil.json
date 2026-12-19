@@ -1,40 +1,46 @@
 {
-  "nationaldex": 904,
-  "name": "Overqwil",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Intimidate"
+    ],
+    "normal": [
+      "Poison Point",
+      "Swift Swim"
+    ]
+  },
+  "base_stats": {
+    "attack": 115.0,
+    "defense": 95.0,
+    "hp": 85.0,
+    "special_attack": 65.0,
+    "special_defense": 65.0,
+    "speed": 85.0
+  },
+  "evolutions": {
+    "from": {
+      "method": "level_up",
+      "pokemon": "Qwilfish"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 2.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Overqwil",
+  "nationaldex": 904.0,
   "species": "Pin Cluster Pokémon",
   "types": [
     "Dark",
     "Poison"
   ],
-  "height_m": 2.5,
-  "weight_kg": 60.5,
-  "base_stats": {
-    "hp": 85,
-    "attack": 115,
-    "defense": 95,
-    "special_attack": 65,
-    "special_defense": 65,
-    "speed": 85
-  },
-  "abilities": {
-    "normal": [
-      "Poison Point",
-      "Swift Swim"
-    ],
-    "hidden": [
-      "Intimidate"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Qwilfish",
-      "method": "level_up"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 60.5
 }

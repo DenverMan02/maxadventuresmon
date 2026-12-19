@@ -1,39 +1,45 @@
 {
-  "nationaldex": 26,
-  "name": "Raichu",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Lightning Rod"
+    ],
+    "normal": [
+      "Static"
+    ]
+  },
+  "base_stats": {
+    "attack": 90.0,
+    "defense": 55.0,
+    "hp": 60.0,
+    "special_attack": 90.0,
+    "special_defense": 80.0,
+    "speed": 110.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Thunder Stone",
+      "method": "use_item",
+      "pokemon": "Pikachu"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Raichu",
+  "nationaldex": 26.0,
   "species": "Mouse Pokémon",
   "types": [
     "Electric"
   ],
-  "height_m": 0.8,
-  "weight_kg": 30,
-  "base_stats": {
-    "hp": 60,
-    "attack": 90,
-    "defense": 55,
-    "special_attack": 90,
-    "special_defense": 80,
-    "speed": 110
-  },
-  "abilities": {
-    "normal": [
-      "Static"
-    ],
-    "hidden": [
-      "Lightning Rod"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Pikachu",
-      "method": "use_item",
-      "item": "Thunder Stone"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 30.0
 }

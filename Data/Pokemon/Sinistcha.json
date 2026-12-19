@@ -1,40 +1,46 @@
 {
-  "nationaldex": 1013,
-  "name": "Sinistcha",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Heatproof"
+    ],
+    "normal": [
+      "Hospitality"
+    ]
+  },
+  "base_stats": {
+    "attack": 60.0,
+    "defense": 106.0,
+    "hp": 71.0,
+    "special_attack": 121.0,
+    "special_defense": 80.0,
+    "speed": 70.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Unremarkable Teacup",
+      "method": "use_item",
+      "pokemon": "Poltchageist"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 0.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Sinistcha",
+  "nationaldex": 1013.0,
   "species": "Matcha Pokémon",
   "types": [
     "Grass",
     "Ghost"
   ],
-  "height_m": 0.2,
-  "weight_kg": 2.2,
-  "base_stats": {
-    "hp": 71,
-    "attack": 60,
-    "defense": 106,
-    "special_attack": 121,
-    "special_defense": 80,
-    "speed": 70
-  },
-  "abilities": {
-    "normal": [
-      "Hospitality"
-    ],
-    "hidden": [
-      "Heatproof"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Poltchageist",
-      "method": "use_item",
-      "item": "Unremarkable Teacup"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 2.2
 }

@@ -1,40 +1,46 @@
 {
-  "nationaldex": 149,
-  "name": "Dragonite",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Multiscale"
+    ],
+    "normal": [
+      "Inner Focus"
+    ]
+  },
+  "base_stats": {
+    "attack": 134.0,
+    "defense": 95.0,
+    "hp": 91.0,
+    "special_attack": 100.0,
+    "special_defense": 100.0,
+    "speed": 80.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 55.0,
+      "method": "level_up",
+      "pokemon": "Dragonair"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 2.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Dragonite",
+  "nationaldex": 149.0,
   "species": "Dragon Pokémon",
   "types": [
     "Dragon",
     "Flying"
   ],
-  "height_m": 2.2,
-  "weight_kg": 210,
-  "base_stats": {
-    "hp": 91,
-    "attack": 134,
-    "defense": 95,
-    "special_attack": 100,
-    "special_defense": 100,
-    "speed": 80
-  },
-  "abilities": {
-    "normal": [
-      "Inner Focus"
-    ],
-    "hidden": [
-      "Multiscale"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Dragonair",
-      "method": "level_up",
-      "level": 55
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 210.0
 }

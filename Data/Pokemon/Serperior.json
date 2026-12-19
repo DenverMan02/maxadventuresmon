@@ -1,39 +1,45 @@
 {
-  "nationaldex": 497,
-  "name": "Serperior",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Contrary"
+    ],
+    "normal": [
+      "Overgrow"
+    ]
+  },
+  "base_stats": {
+    "attack": 75.0,
+    "defense": 95.0,
+    "hp": 75.0,
+    "special_attack": 75.0,
+    "special_defense": 95.0,
+    "speed": 113.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 36.0,
+      "method": "level_up",
+      "pokemon": "Servine"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 3.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Serperior",
+  "nationaldex": 497.0,
   "species": "Regal Pokémon",
   "types": [
     "Grass"
   ],
-  "height_m": 3.3,
-  "weight_kg": 63,
-  "base_stats": {
-    "hp": 75,
-    "attack": 75,
-    "defense": 95,
-    "special_attack": 75,
-    "special_defense": 95,
-    "speed": 113
-  },
-  "abilities": {
-    "normal": [
-      "Overgrow"
-    ],
-    "hidden": [
-      "Contrary"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Servine",
-      "method": "level_up",
-      "level": 36
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 63.0
 }

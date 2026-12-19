@@ -1,40 +1,46 @@
 {
-  "nationaldex": 601,
-  "name": "Klinklang",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Clear Body"
+    ],
+    "normal": [
+      "Plus",
+      "Minus"
+    ]
+  },
+  "base_stats": {
+    "attack": 100.0,
+    "defense": 115.0,
+    "hp": 60.0,
+    "special_attack": 70.0,
+    "special_defense": 85.0,
+    "speed": 90.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 49.0,
+      "method": "level_up",
+      "pokemon": "Klang"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Klinklang",
+  "nationaldex": 601.0,
   "species": "Gear Pokémon",
   "types": [
     "Steel"
   ],
-  "height_m": 0.6,
-  "weight_kg": 81,
-  "base_stats": {
-    "hp": 60,
-    "attack": 100,
-    "defense": 115,
-    "special_attack": 70,
-    "special_defense": 85,
-    "speed": 90
-  },
-  "abilities": {
-    "normal": [
-      "Plus",
-      "Minus"
-    ],
-    "hidden": [
-      "Clear Body"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Klang",
-      "method": "level_up",
-      "level": 49
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 81.0
 }

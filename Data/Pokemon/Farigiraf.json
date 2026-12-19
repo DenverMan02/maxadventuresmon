@@ -1,40 +1,46 @@
 {
-  "nationaldex": 981,
-  "name": "Farigiraf",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Sap Sipper"
+    ],
+    "normal": [
+      "Cud Chew",
+      "Armor Tail"
+    ]
+  },
+  "base_stats": {
+    "attack": 90.0,
+    "defense": 70.0,
+    "hp": 120.0,
+    "special_attack": 110.0,
+    "special_defense": 70.0,
+    "speed": 60.0
+  },
+  "evolutions": {
+    "from": {
+      "method": "level_up",
+      "pokemon": "Girafarig"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 3.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Farigiraf",
+  "nationaldex": 981.0,
   "species": "Long Neck Pokémon",
   "types": [
     "Normal",
     "Psychic"
   ],
-  "height_m": 3.2,
-  "weight_kg": 160,
-  "base_stats": {
-    "hp": 120,
-    "attack": 90,
-    "defense": 70,
-    "special_attack": 110,
-    "special_defense": 70,
-    "speed": 60
-  },
-  "abilities": {
-    "normal": [
-      "Cud Chew",
-      "Armor Tail"
-    ],
-    "hidden": [
-      "Sap Sipper"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Girafarig",
-      "method": "level_up"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 160.0
 }

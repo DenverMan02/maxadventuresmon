@@ -1,40 +1,46 @@
 {
-  "nationaldex": 767,
-  "name": "Wimpod",
-  "generation": 7,
+  "abilities": {
+    "hidden": [],
+    "normal": [
+      "Wimp Out"
+    ]
+  },
+  "base_stats": {
+    "attack": 35.0,
+    "defense": 40.0,
+    "hp": 25.0,
+    "special_attack": 20.0,
+    "special_defense": 30.0,
+    "speed": 80.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 30.0,
+        "method": "level_up",
+        "pokemon": "Golisopod"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Wimpod",
+  "nationaldex": 767.0,
   "species": "Turn Tail Pokémon",
   "types": [
     "Bug",
     "Water"
   ],
-  "height_m": 0.5,
-  "weight_kg": 12,
-  "base_stats": {
-    "hp": 25,
-    "attack": 35,
-    "defense": 40,
-    "special_attack": 20,
-    "special_defense": 30,
-    "speed": 80
-  },
-  "abilities": {
-    "normal": [
-      "Wimp Out"
-    ],
-    "hidden": []
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Golisopod",
-        "method": "level_up",
-        "level": 30
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 12.0
 }

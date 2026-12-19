@@ -1,41 +1,47 @@
 {
-  "nationaldex": 841,
-  "name": "Flapple",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Hustle"
+    ],
+    "normal": [
+      "Ripen",
+      "Gluttony"
+    ]
+  },
+  "base_stats": {
+    "attack": 110.0,
+    "defense": 80.0,
+    "hp": 70.0,
+    "special_attack": 95.0,
+    "special_defense": 60.0,
+    "speed": 70.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Tart Apple",
+      "method": "use_item",
+      "pokemon": "Applin"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fluctuating",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Flapple",
+  "nationaldex": 841.0,
   "species": "Apple Wing Pokémon",
   "types": [
     "Grass",
     "Dragon"
   ],
-  "height_m": 0.3,
-  "weight_kg": 1,
-  "base_stats": {
-    "hp": 70,
-    "attack": 110,
-    "defense": 80,
-    "special_attack": 95,
-    "special_defense": 60,
-    "speed": 70
-  },
-  "abilities": {
-    "normal": [
-      "Ripen",
-      "Gluttony"
-    ],
-    "hidden": [
-      "Hustle"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Applin",
-      "method": "use_item",
-      "item": "Tart Apple"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 1.0
 }

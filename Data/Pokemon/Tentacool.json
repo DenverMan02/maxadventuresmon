@@ -1,43 +1,49 @@
 {
-  "nationaldex": 72,
-  "name": "Tentacool",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Rain Dish"
+    ],
+    "normal": [
+      "Clear Body",
+      "Liquid Ooze"
+    ]
+  },
+  "base_stats": {
+    "attack": 40.0,
+    "defense": 35.0,
+    "hp": 40.0,
+    "special_attack": 50.0,
+    "special_defense": 100.0,
+    "speed": 70.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 30.0,
+        "method": "level_up",
+        "pokemon": "Tentacruel"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 0.9,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Tentacool",
+  "nationaldex": 72.0,
   "species": "Jellyfish Pokémon",
   "types": [
     "Water",
     "Poison"
   ],
-  "height_m": 0.9,
-  "weight_kg": 45.5,
-  "base_stats": {
-    "hp": 40,
-    "attack": 40,
-    "defense": 35,
-    "special_attack": 50,
-    "special_defense": 100,
-    "speed": 70
-  },
-  "abilities": {
-    "normal": [
-      "Clear Body",
-      "Liquid Ooze"
-    ],
-    "hidden": [
-      "Rain Dish"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Tentacruel",
-        "method": "level_up",
-        "level": 30
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 45.5
 }

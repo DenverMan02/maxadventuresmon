@@ -1,40 +1,46 @@
 {
-  "nationaldex": 71,
-  "name": "Victreebel",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Gluttony"
+    ],
+    "normal": [
+      "Chlorophyll"
+    ]
+  },
+  "base_stats": {
+    "attack": 105.0,
+    "defense": 65.0,
+    "hp": 80.0,
+    "special_attack": 100.0,
+    "special_defense": 70.0,
+    "speed": 70.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Leaf Stone",
+      "method": "use_item",
+      "pokemon": "Weepinbell"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.7,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Victreebel",
+  "nationaldex": 71.0,
   "species": "Flycatcher Pokémon",
   "types": [
     "Grass",
     "Poison"
   ],
-  "height_m": 1.7,
-  "weight_kg": 15.5,
-  "base_stats": {
-    "hp": 80,
-    "attack": 105,
-    "defense": 65,
-    "special_attack": 100,
-    "special_defense": 70,
-    "speed": 70
-  },
-  "abilities": {
-    "normal": [
-      "Chlorophyll"
-    ],
-    "hidden": [
-      "Gluttony"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Weepinbell",
-      "method": "use_item",
-      "item": "Leaf Stone"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 15.5
 }

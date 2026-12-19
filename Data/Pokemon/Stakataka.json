@@ -1,35 +1,41 @@
 {
-  "nationaldex": 805,
-  "name": "Stakataka",
-  "generation": 7,
-  "growth_rate": "slow",
-  "species": "Rampart Pokémon",
-  "types": [
-    "Rock",
-    "Steel"
-  ],
-  "height_m": 5.5,
-  "weight_kg": 820,
-  "base_stats": {
-    "hp": 61,
-    "attack": 131,
-    "defense": 211,
-    "special_attack": 53,
-    "special_defense": 101,
-    "speed": 13
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Beast Boost"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_exp_class": "ultra_beast",
+  "base_stats": {
+    "attack": 131.0,
+    "defense": 211.0,
+    "hp": 61.0,
+    "special_attack": 53.0,
+    "special_defense": 101.0,
+    "speed": 13.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "ultra_beast"
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 5.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Stakataka",
+  "nationaldex": 805.0,
+  "species": "Rampart Pokémon",
+  "types": [
+    "Rock",
+    "Steel"
+  ],
+  "weight_kg": 820.0
 }

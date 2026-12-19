@@ -1,42 +1,48 @@
 {
-  "nationaldex": 328,
-  "name": "Trapinch",
-  "generation": 3,
-  "growth_rate": "medium_slow",
-  "species": "Ant Pit Pokémon",
-  "types": [
-    "Ground"
-  ],
-  "height_m": 0.7,
-  "weight_kg": 15,
-  "base_stats": {
-    "hp": 45,
-    "attack": 100,
-    "defense": 45,
-    "special_attack": 45,
-    "special_defense": 45,
-    "speed": 10
-  },
   "abilities": {
+    "hidden": [
+      "Sheer Force"
+    ],
     "normal": [
       "Hyper Cutter",
       "Arena Trap"
-    ],
-    "hidden": [
-      "Sheer Force"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 100.0,
+    "defense": 45.0,
+    "hp": 45.0,
+    "special_attack": 45.0,
+    "special_defense": 45.0,
+    "speed": 10.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Vibrava",
+        "level": 35.0,
         "method": "level_up",
-        "level": 35
+        "pokemon": "Vibrava"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_slow",
+  "height_m": 0.7,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Trapinch",
+  "nationaldex": 328.0,
+  "species": "Ant Pit Pokémon",
+  "types": [
+    "Ground"
+  ],
+  "weight_kg": 15.0
 }

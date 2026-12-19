@@ -1,40 +1,46 @@
 {
-  "nationaldex": 205,
-  "name": "Forretress",
-  "generation": 2,
+  "abilities": {
+    "hidden": [
+      "Overcoat"
+    ],
+    "normal": [
+      "Sturdy"
+    ]
+  },
+  "base_stats": {
+    "attack": 90.0,
+    "defense": 140.0,
+    "hp": 75.0,
+    "special_attack": 60.0,
+    "special_defense": 60.0,
+    "speed": 40.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 31.0,
+      "method": "level_up",
+      "pokemon": "Pineco"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Forretress",
+  "nationaldex": 205.0,
   "species": "Bagworm Pokémon",
   "types": [
     "Bug",
     "Steel"
   ],
-  "height_m": 1.2,
-  "weight_kg": 125.8,
-  "base_stats": {
-    "hp": 75,
-    "attack": 90,
-    "defense": 140,
-    "special_attack": 60,
-    "special_defense": 60,
-    "speed": 40
-  },
-  "abilities": {
-    "normal": [
-      "Sturdy"
-    ],
-    "hidden": [
-      "Overcoat"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Pineco",
-      "method": "level_up",
-      "level": 31
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 125.8
 }

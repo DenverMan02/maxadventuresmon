@@ -1,47 +1,53 @@
 {
-  "nationaldex": 39,
-  "name": "Jigglypuff",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Friend Guard"
+    ],
+    "normal": [
+      "Cute Charm",
+      "Competitive"
+    ]
+  },
+  "base_stats": {
+    "attack": 45.0,
+    "defense": 20.0,
+    "hp": 115.0,
+    "special_attack": 45.0,
+    "special_defense": 25.0,
+    "speed": 20.0
+  },
+  "evolutions": {
+    "from": {
+      "happiness": 160.0,
+      "method": "level_up",
+      "pokemon": "Igglybuff"
+    },
+    "to": [
+      {
+        "item": "Moon Stone",
+        "method": "use_item",
+        "pokemon": "Wigglytuff"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fast",
+  "height_m": 0.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Jigglypuff",
+  "nationaldex": 39.0,
   "species": "Balloon Pokémon",
   "types": [
     "Normal",
     "Fairy"
   ],
-  "height_m": 0.5,
-  "weight_kg": 5.5,
-  "base_stats": {
-    "hp": 115,
-    "attack": 45,
-    "defense": 20,
-    "special_attack": 45,
-    "special_defense": 25,
-    "speed": 20
-  },
-  "abilities": {
-    "normal": [
-      "Cute Charm",
-      "Competitive"
-    ],
-    "hidden": [
-      "Friend Guard"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Igglybuff",
-      "method": "level_up",
-      "happiness": 160
-    },
-    "to": [
-      {
-        "pokemon": "Wigglytuff",
-        "method": "use_item",
-        "item": "Moon Stone"
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 5.5
 }

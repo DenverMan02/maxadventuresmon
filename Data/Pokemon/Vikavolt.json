@@ -1,38 +1,44 @@
 {
-  "nationaldex": 738,
-  "name": "Vikavolt",
-  "generation": 7,
+  "abilities": {
+    "hidden": [],
+    "normal": [
+      "Levitate"
+    ]
+  },
+  "base_stats": {
+    "attack": 70.0,
+    "defense": 90.0,
+    "hp": 77.0,
+    "special_attack": 145.0,
+    "special_defense": 75.0,
+    "speed": 43.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Thunder Stone",
+      "method": "use_item",
+      "pokemon": "Charjabug"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Vikavolt",
+  "nationaldex": 738.0,
   "species": "Stag Beetle Pokémon",
   "types": [
     "Bug",
     "Electric"
   ],
-  "height_m": 1.5,
-  "weight_kg": 45,
-  "base_stats": {
-    "hp": 77,
-    "attack": 70,
-    "defense": 90,
-    "special_attack": 145,
-    "special_defense": 75,
-    "speed": 43
-  },
-  "abilities": {
-    "normal": [
-      "Levitate"
-    ],
-    "hidden": []
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Charjabug",
-      "method": "use_item",
-      "item": "Thunder Stone"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 45.0
 }

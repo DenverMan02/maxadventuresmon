@@ -1,48 +1,54 @@
 {
-  "nationaldex": 79,
-  "name": "Slowpoke",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Regenerator"
+    ],
+    "normal": [
+      "Oblivious",
+      "Own Tempo"
+    ]
+  },
+  "base_stats": {
+    "attack": 65.0,
+    "defense": 65.0,
+    "hp": 90.0,
+    "special_attack": 40.0,
+    "special_defense": 40.0,
+    "speed": 15.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 37.0,
+        "method": "level_up",
+        "pokemon": "Slowbro"
+      },
+      {
+        "held_item": "King’s Rock",
+        "method": "trade",
+        "pokemon": "Slowking"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Slowpoke",
+  "nationaldex": 79.0,
   "species": "Dopey Pokémon",
   "types": [
     "Water",
     "Psychic"
   ],
-  "height_m": 1.2,
-  "weight_kg": 36,
-  "base_stats": {
-    "hp": 90,
-    "attack": 65,
-    "defense": 65,
-    "special_attack": 40,
-    "special_defense": 40,
-    "speed": 15
-  },
-  "abilities": {
-    "normal": [
-      "Oblivious",
-      "Own Tempo"
-    ],
-    "hidden": [
-      "Regenerator"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Slowbro",
-        "method": "level_up",
-        "level": 37
-      },
-      {
-        "pokemon": "Slowking",
-        "method": "trade",
-        "held_item": "King’s Rock"
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 36.0
 }

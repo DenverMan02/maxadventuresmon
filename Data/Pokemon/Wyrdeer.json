@@ -1,40 +1,46 @@
 {
-  "nationaldex": 899,
-  "name": "Wyrdeer",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Sap Sipper"
+    ],
+    "normal": [
+      "Intimidate",
+      "Frisk"
+    ]
+  },
+  "base_stats": {
+    "attack": 105.0,
+    "defense": 72.0,
+    "hp": 103.0,
+    "special_attack": 105.0,
+    "special_defense": 75.0,
+    "speed": 65.0
+  },
+  "evolutions": {
+    "from": {
+      "method": "agile_style_move",
+      "pokemon": "Stantler"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 1.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Wyrdeer",
+  "nationaldex": 899.0,
   "species": "Big Horn Pokémon",
   "types": [
     "Normal",
     "Psychic"
   ],
-  "height_m": 1.8,
-  "weight_kg": 95.1,
-  "base_stats": {
-    "hp": 103,
-    "attack": 105,
-    "defense": 72,
-    "special_attack": 105,
-    "special_defense": 75,
-    "speed": 65
-  },
-  "abilities": {
-    "normal": [
-      "Intimidate",
-      "Frisk"
-    ],
-    "hidden": [
-      "Sap Sipper"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Stantler",
-      "method": "agile_style_move"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 95.1
 }

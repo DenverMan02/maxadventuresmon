@@ -1,47 +1,53 @@
 {
-  "nationaldex": 838,
-  "name": "Carkol",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Flash Fire"
+    ],
+    "normal": [
+      "Steam Engine",
+      "Flame Body"
+    ]
+  },
+  "base_stats": {
+    "attack": 60.0,
+    "defense": 90.0,
+    "hp": 80.0,
+    "special_attack": 60.0,
+    "special_defense": 70.0,
+    "speed": 50.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 18.0,
+      "method": "level_up",
+      "pokemon": "Rolycoly"
+    },
+    "to": [
+      {
+        "level": 34.0,
+        "method": "level_up",
+        "pokemon": "Coalossal"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.1,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Carkol",
+  "nationaldex": 838.0,
   "species": "Coal Pokémon",
   "types": [
     "Rock",
     "Fire"
   ],
-  "height_m": 1.1,
-  "weight_kg": 78,
-  "base_stats": {
-    "hp": 80,
-    "attack": 60,
-    "defense": 90,
-    "special_attack": 60,
-    "special_defense": 70,
-    "speed": 50
-  },
-  "abilities": {
-    "normal": [
-      "Steam Engine",
-      "Flame Body"
-    ],
-    "hidden": [
-      "Flash Fire"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Rolycoly",
-      "method": "level_up",
-      "level": 18
-    },
-    "to": [
-      {
-        "pokemon": "Coalossal",
-        "method": "level_up",
-        "level": 34
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 78.0
 }

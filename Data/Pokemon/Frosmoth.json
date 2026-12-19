@@ -1,41 +1,47 @@
 {
-  "nationaldex": 873,
-  "name": "Frosmoth",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Ice Scales"
+    ],
+    "normal": [
+      "Shield Dust"
+    ]
+  },
+  "base_stats": {
+    "attack": 65.0,
+    "defense": 60.0,
+    "hp": 70.0,
+    "special_attack": 125.0,
+    "special_defense": 90.0,
+    "speed": 65.0
+  },
+  "evolutions": {
+    "from": {
+      "happiness": 160.0,
+      "method": "level_up",
+      "pokemon": "Snom",
+      "time_of_day": "night"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Frosmoth",
+  "nationaldex": 873.0,
   "species": "Frost Moth Pokémon",
   "types": [
     "Ice",
     "Bug"
   ],
-  "height_m": 1.3,
-  "weight_kg": 42,
-  "base_stats": {
-    "hp": 70,
-    "attack": 65,
-    "defense": 60,
-    "special_attack": 125,
-    "special_defense": 90,
-    "speed": 65
-  },
-  "abilities": {
-    "normal": [
-      "Shield Dust"
-    ],
-    "hidden": [
-      "Ice Scales"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Snom",
-      "method": "level_up",
-      "time_of_day": "night",
-      "happiness": 160
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 42.0
 }

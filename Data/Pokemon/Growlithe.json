@@ -1,42 +1,48 @@
 {
-  "nationaldex": 58,
-  "name": "Growlithe",
-  "generation": 1,
-  "growth_rate": "slow",
-  "species": "Puppy Pokémon",
-  "types": [
-    "Fire"
-  ],
-  "height_m": 0.7,
-  "weight_kg": 19,
-  "base_stats": {
-    "hp": 55,
-    "attack": 70,
-    "defense": 45,
-    "special_attack": 70,
-    "special_defense": 50,
-    "speed": 60
-  },
   "abilities": {
+    "hidden": [
+      "Justified"
+    ],
     "normal": [
       "Intimidate",
       "Flash Fire"
-    ],
-    "hidden": [
-      "Justified"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 70.0,
+    "defense": 45.0,
+    "hp": 55.0,
+    "special_attack": 70.0,
+    "special_defense": 50.0,
+    "speed": 60.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Arcanine",
+        "item": "Fire Stone",
         "method": "use_item",
-        "item": "Fire Stone"
+        "pokemon": "Arcanine"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 0.7,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Growlithe",
+  "nationaldex": 58.0,
+  "species": "Puppy Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "weight_kg": 19.0
 }

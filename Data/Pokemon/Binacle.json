@@ -1,43 +1,49 @@
 {
-  "nationaldex": 688,
-  "name": "Binacle",
-  "generation": 6,
+  "abilities": {
+    "hidden": [
+      "Pickpocket"
+    ],
+    "normal": [
+      "Tough Claws",
+      "Sniper"
+    ]
+  },
+  "base_stats": {
+    "attack": 52.0,
+    "defense": 67.0,
+    "hp": 42.0,
+    "special_attack": 39.0,
+    "special_defense": 56.0,
+    "speed": 50.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 39.0,
+        "method": "level_up",
+        "pokemon": "Barbaracle"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 6.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Binacle",
+  "nationaldex": 688.0,
   "species": "Two-Handed Pokémon",
   "types": [
     "Rock",
     "Water"
   ],
-  "height_m": 0.5,
-  "weight_kg": 31,
-  "base_stats": {
-    "hp": 42,
-    "attack": 52,
-    "defense": 67,
-    "special_attack": 39,
-    "special_defense": 56,
-    "speed": 50
-  },
-  "abilities": {
-    "normal": [
-      "Tough Claws",
-      "Sniper"
-    ],
-    "hidden": [
-      "Pickpocket"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Barbaracle",
-        "method": "level_up",
-        "level": 39
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 31.0
 }

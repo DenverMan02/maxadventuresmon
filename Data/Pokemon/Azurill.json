@@ -1,43 +1,49 @@
 {
-  "nationaldex": 298,
-  "name": "Azurill",
-  "generation": 3,
+  "abilities": {
+    "hidden": [
+      "Sap Sipper"
+    ],
+    "normal": [
+      "Thick Fat",
+      "Huge Power"
+    ]
+  },
+  "base_stats": {
+    "attack": 20.0,
+    "defense": 40.0,
+    "hp": 50.0,
+    "special_attack": 20.0,
+    "special_defense": 40.0,
+    "speed": 20.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "happiness": 160.0,
+        "method": "level_up",
+        "pokemon": "Marill"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fast",
+  "height_m": 0.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Azurill",
+  "nationaldex": 298.0,
   "species": "Polka Dot Pokémon",
   "types": [
     "Normal",
     "Fairy"
   ],
-  "height_m": 0.2,
-  "weight_kg": 2,
-  "base_stats": {
-    "hp": 50,
-    "attack": 20,
-    "defense": 40,
-    "special_attack": 20,
-    "special_defense": 40,
-    "speed": 20
-  },
-  "abilities": {
-    "normal": [
-      "Thick Fat",
-      "Huge Power"
-    ],
-    "hidden": [
-      "Sap Sipper"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Marill",
-        "method": "level_up",
-        "happiness": 160
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 2.0
 }

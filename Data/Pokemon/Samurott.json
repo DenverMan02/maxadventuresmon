@@ -1,39 +1,45 @@
 {
-  "nationaldex": 503,
-  "name": "Samurott",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Shell Armor"
+    ],
+    "normal": [
+      "Torrent"
+    ]
+  },
+  "base_stats": {
+    "attack": 100.0,
+    "defense": 85.0,
+    "hp": 95.0,
+    "special_attack": 108.0,
+    "special_defense": 70.0,
+    "speed": 70.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 36.0,
+      "method": "level_up",
+      "pokemon": "Dewott"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Samurott",
+  "nationaldex": 503.0,
   "species": "Formidable Pokémon",
   "types": [
     "Water"
   ],
-  "height_m": 1.5,
-  "weight_kg": 94.6,
-  "base_stats": {
-    "hp": 95,
-    "attack": 100,
-    "defense": 85,
-    "special_attack": 108,
-    "special_defense": 70,
-    "speed": 70
-  },
-  "abilities": {
-    "normal": [
-      "Torrent"
-    ],
-    "hidden": [
-      "Shell Armor"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Dewott",
-      "method": "level_up",
-      "level": 36
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 94.6
 }

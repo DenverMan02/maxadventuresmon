@@ -1,43 +1,49 @@
 {
-  "nationaldex": 238,
-  "name": "Smoochum",
-  "generation": 2,
+  "abilities": {
+    "hidden": [
+      "Hydration"
+    ],
+    "normal": [
+      "Oblivious",
+      "Forewarn"
+    ]
+  },
+  "base_stats": {
+    "attack": 30.0,
+    "defense": 15.0,
+    "hp": 45.0,
+    "special_attack": 85.0,
+    "special_defense": 65.0,
+    "speed": 65.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 30.0,
+        "method": "level_up",
+        "pokemon": "Jynx"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Smoochum",
+  "nationaldex": 238.0,
   "species": "Kiss Pokémon",
   "types": [
     "Ice",
     "Psychic"
   ],
-  "height_m": 0.4,
-  "weight_kg": 6,
-  "base_stats": {
-    "hp": 45,
-    "attack": 30,
-    "defense": 15,
-    "special_attack": 85,
-    "special_defense": 65,
-    "speed": 65
-  },
-  "abilities": {
-    "normal": [
-      "Oblivious",
-      "Forewarn"
-    ],
-    "hidden": [
-      "Hydration"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Jynx",
-        "method": "level_up",
-        "level": 30
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 6.0
 }

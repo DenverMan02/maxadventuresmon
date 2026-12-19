@@ -1,41 +1,47 @@
 {
-  "nationaldex": 528,
-  "name": "Swoobat",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Simple"
+    ],
+    "normal": [
+      "Unaware",
+      "Klutz"
+    ]
+  },
+  "base_stats": {
+    "attack": 57.0,
+    "defense": 55.0,
+    "hp": 67.0,
+    "special_attack": 77.0,
+    "special_defense": 55.0,
+    "speed": 114.0
+  },
+  "evolutions": {
+    "from": {
+      "happiness": 160.0,
+      "method": "level_up",
+      "pokemon": "Woobat"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.9,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Swoobat",
+  "nationaldex": 528.0,
   "species": "Courting Pokémon",
   "types": [
     "Psychic",
     "Flying"
   ],
-  "height_m": 0.9,
-  "weight_kg": 10.5,
-  "base_stats": {
-    "hp": 67,
-    "attack": 57,
-    "defense": 55,
-    "special_attack": 77,
-    "special_defense": 55,
-    "speed": 114
-  },
-  "abilities": {
-    "normal": [
-      "Unaware",
-      "Klutz"
-    ],
-    "hidden": [
-      "Simple"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Woobat",
-      "method": "level_up",
-      "happiness": 160
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 10.5
 }

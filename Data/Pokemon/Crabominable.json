@@ -1,41 +1,47 @@
 {
-  "nationaldex": 740,
-  "name": "Crabominable",
-  "generation": 7,
+  "abilities": {
+    "hidden": [
+      "Anger Point"
+    ],
+    "normal": [
+      "Hyper Cutter",
+      "Iron Fist"
+    ]
+  },
+  "base_stats": {
+    "attack": 132.0,
+    "defense": 77.0,
+    "hp": 97.0,
+    "special_attack": 62.0,
+    "special_defense": 67.0,
+    "speed": 43.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Ice Stone",
+      "method": "use_item",
+      "pokemon": "Crabrawler"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.7,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Crabominable",
+  "nationaldex": 740.0,
   "species": "Woolly Crab Pokémon",
   "types": [
     "Fighting",
     "Ice"
   ],
-  "height_m": 1.7,
-  "weight_kg": 180,
-  "base_stats": {
-    "hp": 97,
-    "attack": 132,
-    "defense": 77,
-    "special_attack": 62,
-    "special_defense": 67,
-    "speed": 43
-  },
-  "abilities": {
-    "normal": [
-      "Hyper Cutter",
-      "Iron Fist"
-    ],
-    "hidden": [
-      "Anger Point"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Crabrawler",
-      "method": "use_item",
-      "item": "Ice Stone"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 180.0
 }

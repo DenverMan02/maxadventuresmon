@@ -1,46 +1,52 @@
 {
-  "nationaldex": 33,
-  "name": "Nidorino",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Hustle"
+    ],
+    "normal": [
+      "Poison Point",
+      "Rivalry"
+    ]
+  },
+  "base_stats": {
+    "attack": 72.0,
+    "defense": 57.0,
+    "hp": 61.0,
+    "special_attack": 55.0,
+    "special_defense": 55.0,
+    "speed": 65.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 16.0,
+      "method": "level_up",
+      "pokemon": "NidoranM"
+    },
+    "to": [
+      {
+        "item": "Moon Stone",
+        "method": "use_item",
+        "pokemon": "Nidoking"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.9,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Nidorino",
+  "nationaldex": 33.0,
   "species": "Poison Pin Pokémon",
   "types": [
     "Poison"
   ],
-  "height_m": 0.9,
-  "weight_kg": 19.5,
-  "base_stats": {
-    "hp": 61,
-    "attack": 72,
-    "defense": 57,
-    "special_attack": 55,
-    "special_defense": 55,
-    "speed": 65
-  },
-  "abilities": {
-    "normal": [
-      "Poison Point",
-      "Rivalry"
-    ],
-    "hidden": [
-      "Hustle"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "NidoranM",
-      "method": "level_up",
-      "level": 16
-    },
-    "to": [
-      {
-        "pokemon": "Nidoking",
-        "method": "use_item",
-        "item": "Moon Stone"
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 19.5
 }

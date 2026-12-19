@@ -1,40 +1,46 @@
 {
-  "nationaldex": 405,
-  "name": "Luxray",
-  "generation": 4,
+  "abilities": {
+    "hidden": [
+      "Guts"
+    ],
+    "normal": [
+      "Rivalry",
+      "Intimidate"
+    ]
+  },
+  "base_stats": {
+    "attack": 120.0,
+    "defense": 79.0,
+    "hp": 80.0,
+    "special_attack": 95.0,
+    "special_defense": 79.0,
+    "speed": 70.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 30.0,
+      "method": "level_up",
+      "pokemon": "Luxio"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Luxray",
+  "nationaldex": 405.0,
   "species": "Gleam Eyes Pokémon",
   "types": [
     "Electric"
   ],
-  "height_m": 1.4,
-  "weight_kg": 42,
-  "base_stats": {
-    "hp": 80,
-    "attack": 120,
-    "defense": 79,
-    "special_attack": 95,
-    "special_defense": 79,
-    "speed": 70
-  },
-  "abilities": {
-    "normal": [
-      "Rivalry",
-      "Intimidate"
-    ],
-    "hidden": [
-      "Guts"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Luxio",
-      "method": "level_up",
-      "level": 30
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 42.0
 }

@@ -1,41 +1,47 @@
 {
-  "nationaldex": 468,
-  "name": "Togekiss",
-  "generation": 4,
+  "abilities": {
+    "hidden": [
+      "Super Luck"
+    ],
+    "normal": [
+      "Hustle",
+      "Serene Grace"
+    ]
+  },
+  "base_stats": {
+    "attack": 50.0,
+    "defense": 95.0,
+    "hp": 85.0,
+    "special_attack": 120.0,
+    "special_defense": 115.0,
+    "speed": 80.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Shiny Stone",
+      "method": "use_item",
+      "pokemon": "Togetic"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fast",
+  "height_m": 1.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Togekiss",
+  "nationaldex": 468.0,
   "species": "Jubilee Pokémon",
   "types": [
     "Fairy",
     "Flying"
   ],
-  "height_m": 1.5,
-  "weight_kg": 38,
-  "base_stats": {
-    "hp": 85,
-    "attack": 50,
-    "defense": 95,
-    "special_attack": 120,
-    "special_defense": 115,
-    "speed": 80
-  },
-  "abilities": {
-    "normal": [
-      "Hustle",
-      "Serene Grace"
-    ],
-    "hidden": [
-      "Super Luck"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Togetic",
-      "method": "use_item",
-      "item": "Shiny Stone"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 38.0
 }

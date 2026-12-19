@@ -1,45 +1,51 @@
 {
-  "nationaldex": 654,
-  "name": "Braixen",
-  "generation": 6,
+  "abilities": {
+    "hidden": [
+      "Magician"
+    ],
+    "normal": [
+      "Blaze"
+    ]
+  },
+  "base_stats": {
+    "attack": 59.0,
+    "defense": 58.0,
+    "hp": 59.0,
+    "special_attack": 90.0,
+    "special_defense": 70.0,
+    "speed": 73.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 16.0,
+      "method": "level_up",
+      "pokemon": "Fennekin"
+    },
+    "to": [
+      {
+        "level": 36.0,
+        "method": "level_up",
+        "pokemon": "Delphox"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 6.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Braixen",
+  "nationaldex": 654.0,
   "species": "Fox Pokémon",
   "types": [
     "Fire"
   ],
-  "height_m": 1,
-  "weight_kg": 14.5,
-  "base_stats": {
-    "hp": 59,
-    "attack": 59,
-    "defense": 58,
-    "special_attack": 90,
-    "special_defense": 70,
-    "speed": 73
-  },
-  "abilities": {
-    "normal": [
-      "Blaze"
-    ],
-    "hidden": [
-      "Magician"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Fennekin",
-      "method": "level_up",
-      "level": 16
-    },
-    "to": [
-      {
-        "pokemon": "Delphox",
-        "method": "level_up",
-        "level": 36
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 14.5
 }

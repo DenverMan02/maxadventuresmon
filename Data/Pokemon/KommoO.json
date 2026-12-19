@@ -1,41 +1,47 @@
 {
-  "nationaldex": 784,
-  "name": "Kommo-o",
-  "generation": 7,
+  "abilities": {
+    "hidden": [
+      "Overcoat"
+    ],
+    "normal": [
+      "Bulletproof",
+      "Soundproof"
+    ]
+  },
+  "base_stats": {
+    "attack": 110.0,
+    "defense": 125.0,
+    "hp": 75.0,
+    "special_attack": 100.0,
+    "special_defense": 105.0,
+    "speed": 85.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 45.0,
+      "method": "level_up",
+      "pokemon": "HakamoO"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 1.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Kommo-o",
+  "nationaldex": 784.0,
   "species": "Scaly Pokémon",
   "types": [
     "Dragon",
     "Fighting"
   ],
-  "height_m": 1.6,
-  "weight_kg": 78.2,
-  "base_stats": {
-    "hp": 75,
-    "attack": 110,
-    "defense": 125,
-    "special_attack": 100,
-    "special_defense": 105,
-    "speed": 85
-  },
-  "abilities": {
-    "normal": [
-      "Bulletproof",
-      "Soundproof"
-    ],
-    "hidden": [
-      "Overcoat"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "HakamoO",
-      "method": "level_up",
-      "level": 45
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 78.2
 }

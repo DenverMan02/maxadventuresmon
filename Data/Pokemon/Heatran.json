@@ -1,37 +1,43 @@
 {
-  "nationaldex": 485,
-  "name": "Heatran",
-  "generation": 4,
-  "growth_rate": "slow",
-  "species": "Lava Dome Pokémon",
-  "types": [
-    "Fire",
-    "Steel"
-  ],
-  "height_m": 1.7,
-  "weight_kg": 430,
-  "base_stats": {
-    "hp": 91,
-    "attack": 90,
-    "defense": 106,
-    "special_attack": 130,
-    "special_defense": 106,
-    "speed": 77
-  },
   "abilities": {
-    "normal": [
-      "Flash Fire"
-    ],
     "hidden": [
       "Flame Body"
+    ],
+    "normal": [
+      "Flash Fire"
     ]
   },
-  "is_legendary": true,
-  "is_mythical": false,
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 90.0,
+    "defense": 106.0,
+    "hp": 91.0,
+    "special_attack": 130.0,
+    "special_defense": 106.0,
+    "speed": 77.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "legendary"
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 1.7,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Heatran",
+  "nationaldex": 485.0,
+  "species": "Lava Dome Pokémon",
+  "types": [
+    "Fire",
+    "Steel"
+  ],
+  "weight_kg": 430.0
 }

@@ -1,41 +1,47 @@
 {
-  "nationaldex": 7,
-  "name": "Squirtle",
-  "generation": 1,
-  "growth_rate": "medium_slow",
-  "species": "Tiny Turtle Pokémon",
-  "types": [
-    "Water"
-  ],
-  "height_m": 0.5,
-  "weight_kg": 9,
-  "base_stats": {
-    "hp": 44,
-    "attack": 48,
-    "defense": 65,
-    "special_attack": 50,
-    "special_defense": 64,
-    "speed": 43
-  },
   "abilities": {
-    "normal": [
-      "Torrent"
-    ],
     "hidden": [
       "Rain Dish"
+    ],
+    "normal": [
+      "Torrent"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 48.0,
+    "defense": 65.0,
+    "hp": 44.0,
+    "special_attack": 50.0,
+    "special_defense": 64.0,
+    "speed": 43.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Wartortle",
+        "level": 16.0,
         "method": "level_up",
-        "level": 16
+        "pokemon": "Wartortle"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_slow",
+  "height_m": 0.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Squirtle",
+  "nationaldex": 7.0,
+  "species": "Tiny Turtle Pokémon",
+  "types": [
+    "Water"
+  ],
+  "weight_kg": 9.0
 }

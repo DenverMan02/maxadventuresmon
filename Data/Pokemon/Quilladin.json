@@ -1,45 +1,51 @@
 {
-  "nationaldex": 651,
-  "name": "Quilladin",
-  "generation": 6,
+  "abilities": {
+    "hidden": [
+      "Bulletproof"
+    ],
+    "normal": [
+      "Overgrow"
+    ]
+  },
+  "base_stats": {
+    "attack": 78.0,
+    "defense": 95.0,
+    "hp": 61.0,
+    "special_attack": 56.0,
+    "special_defense": 58.0,
+    "speed": 57.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 16.0,
+      "method": "level_up",
+      "pokemon": "Chespin"
+    },
+    "to": [
+      {
+        "level": 36.0,
+        "method": "level_up",
+        "pokemon": "Chesnaught"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 6.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.7,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Quilladin",
+  "nationaldex": 651.0,
   "species": "Spiny Armor Pokémon",
   "types": [
     "Grass"
   ],
-  "height_m": 0.7,
-  "weight_kg": 29,
-  "base_stats": {
-    "hp": 61,
-    "attack": 78,
-    "defense": 95,
-    "special_attack": 56,
-    "special_defense": 58,
-    "speed": 57
-  },
-  "abilities": {
-    "normal": [
-      "Overgrow"
-    ],
-    "hidden": [
-      "Bulletproof"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Chespin",
-      "method": "level_up",
-      "level": 16
-    },
-    "to": [
-      {
-        "pokemon": "Chesnaught",
-        "method": "level_up",
-        "level": 36
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 29.0
 }

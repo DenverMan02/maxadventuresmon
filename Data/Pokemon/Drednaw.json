@@ -1,41 +1,47 @@
 {
-  "nationaldex": 834,
-  "name": "Drednaw",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Swift Swim"
+    ],
+    "normal": [
+      "Strong Jaw",
+      "Shell Armor"
+    ]
+  },
+  "base_stats": {
+    "attack": 115.0,
+    "defense": 90.0,
+    "hp": 90.0,
+    "special_attack": 48.0,
+    "special_defense": 68.0,
+    "speed": 74.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 22.0,
+      "method": "level_up",
+      "pokemon": "Chewtle"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Drednaw",
+  "nationaldex": 834.0,
   "species": "Bite Pokémon",
   "types": [
     "Water",
     "Rock"
   ],
-  "height_m": 1,
-  "weight_kg": 115.5,
-  "base_stats": {
-    "hp": 90,
-    "attack": 115,
-    "defense": 90,
-    "special_attack": 48,
-    "special_defense": 68,
-    "speed": 74
-  },
-  "abilities": {
-    "normal": [
-      "Strong Jaw",
-      "Shell Armor"
-    ],
-    "hidden": [
-      "Swift Swim"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Chewtle",
-      "method": "level_up",
-      "level": 22
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 115.5
 }

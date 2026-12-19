@@ -1,43 +1,49 @@
 {
-  "nationaldex": 95,
-  "name": "Onix",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Weak Armor"
+    ],
+    "normal": [
+      "Rock Head",
+      "Sturdy"
+    ]
+  },
+  "base_stats": {
+    "attack": 45.0,
+    "defense": 160.0,
+    "hp": 35.0,
+    "special_attack": 30.0,
+    "special_defense": 45.0,
+    "speed": 70.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "held_item": "Metal Coat",
+        "method": "trade",
+        "pokemon": "Steelix"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 8.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Onix",
+  "nationaldex": 95.0,
   "species": "Rock Snake Pokémon",
   "types": [
     "Rock",
     "Ground"
   ],
-  "height_m": 8.8,
-  "weight_kg": 210,
-  "base_stats": {
-    "hp": 35,
-    "attack": 45,
-    "defense": 160,
-    "special_attack": 30,
-    "special_defense": 45,
-    "speed": 70
-  },
-  "abilities": {
-    "normal": [
-      "Rock Head",
-      "Sturdy"
-    ],
-    "hidden": [
-      "Weak Armor"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Steelix",
-        "method": "trade",
-        "held_item": "Metal Coat"
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 210.0
 }

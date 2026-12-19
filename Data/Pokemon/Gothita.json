@@ -1,42 +1,48 @@
 {
-  "nationaldex": 574,
-  "name": "Gothita",
-  "generation": 5,
-  "growth_rate": "medium_slow",
-  "species": "Fixation Pokémon",
-  "types": [
-    "Psychic"
-  ],
-  "height_m": 0.4,
-  "weight_kg": 5.8,
-  "base_stats": {
-    "hp": 45,
-    "attack": 30,
-    "defense": 50,
-    "special_attack": 55,
-    "special_defense": 65,
-    "speed": 45
-  },
   "abilities": {
+    "hidden": [
+      "Shadow Tag"
+    ],
     "normal": [
       "Frisk",
       "Competitive"
-    ],
-    "hidden": [
-      "Shadow Tag"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 30.0,
+    "defense": 50.0,
+    "hp": 45.0,
+    "special_attack": 55.0,
+    "special_defense": 65.0,
+    "speed": 45.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Gothorita",
+        "level": 32.0,
         "method": "level_up",
-        "level": 32
+        "pokemon": "Gothorita"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_slow",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Gothita",
+  "nationaldex": 574.0,
+  "species": "Fixation Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "weight_kg": 5.8
 }

@@ -1,46 +1,52 @@
 {
-  "nationaldex": 922,
-  "name": "Pawmo",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Iron Fist"
+    ],
+    "normal": [
+      "Volt Absorb",
+      "Natural Cure"
+    ]
+  },
+  "base_stats": {
+    "attack": 75.0,
+    "defense": 40.0,
+    "hp": 60.0,
+    "special_attack": 50.0,
+    "special_defense": 40.0,
+    "speed": 85.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 18.0,
+      "method": "level_up",
+      "pokemon": "Pawmi"
+    },
+    "to": [
+      {
+        "method": "level_up",
+        "pokemon": "Pawmot"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Pawmo",
+  "nationaldex": 922.0,
   "species": "Mouse Pokémon",
   "types": [
     "Electric",
     "Fighting"
   ],
-  "height_m": 0.4,
-  "weight_kg": 6.5,
-  "base_stats": {
-    "hp": 60,
-    "attack": 75,
-    "defense": 40,
-    "special_attack": 50,
-    "special_defense": 40,
-    "speed": 85
-  },
-  "abilities": {
-    "normal": [
-      "Volt Absorb",
-      "Natural Cure"
-    ],
-    "hidden": [
-      "Iron Fist"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Pawmi",
-      "method": "level_up",
-      "level": 18
-    },
-    "to": [
-      {
-        "pokemon": "Pawmot",
-        "method": "level_up"
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 6.5
 }

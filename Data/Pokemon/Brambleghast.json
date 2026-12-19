@@ -1,39 +1,45 @@
 {
-  "nationaldex": 947,
-  "name": "Brambleghast",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Infiltrator"
+    ],
+    "normal": [
+      "Wind Rider"
+    ]
+  },
+  "base_stats": {
+    "attack": 115.0,
+    "defense": 70.0,
+    "hp": 55.0,
+    "special_attack": 80.0,
+    "special_defense": 70.0,
+    "speed": 90.0
+  },
+  "evolutions": {
+    "from": {
+      "method": "level_up",
+      "pokemon": "Bramblin"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Brambleghast",
+  "nationaldex": 947.0,
   "species": "Tumbleweed Pokémon",
   "types": [
     "Grass",
     "Ghost"
   ],
-  "height_m": 1.2,
-  "weight_kg": 6,
-  "base_stats": {
-    "hp": 55,
-    "attack": 115,
-    "defense": 70,
-    "special_attack": 80,
-    "special_defense": 70,
-    "speed": 90
-  },
-  "abilities": {
-    "normal": [
-      "Wind Rider"
-    ],
-    "hidden": [
-      "Infiltrator"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Bramblin",
-      "method": "level_up"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 6.0
 }

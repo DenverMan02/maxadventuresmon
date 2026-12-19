@@ -1,34 +1,40 @@
 {
-  "nationaldex": 776,
-  "name": "Turtonator",
-  "generation": 7,
+  "abilities": {
+    "hidden": [],
+    "normal": [
+      "Shell Armor"
+    ]
+  },
+  "base_stats": {
+    "attack": 78.0,
+    "defense": 135.0,
+    "hp": 60.0,
+    "special_attack": 91.0,
+    "special_defense": 85.0,
+    "speed": 36.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 2.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Turtonator",
+  "nationaldex": 776.0,
   "species": "Blast Turtle Pokémon",
   "types": [
     "Fire",
     "Dragon"
   ],
-  "height_m": 2,
-  "weight_kg": 212,
-  "base_stats": {
-    "hp": 60,
-    "attack": 78,
-    "defense": 135,
-    "special_attack": 91,
-    "special_defense": 85,
-    "speed": 36
-  },
-  "abilities": {
-    "normal": [
-      "Shell Armor"
-    ],
-    "hidden": []
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 212.0
 }

@@ -1,42 +1,48 @@
 {
-  "nationaldex": 708,
-  "name": "Phantump",
-  "generation": 6,
+  "abilities": {
+    "hidden": [
+      "Harvest"
+    ],
+    "normal": [
+      "Natural Cure",
+      "Frisk"
+    ]
+  },
+  "base_stats": {
+    "attack": 70.0,
+    "defense": 48.0,
+    "hp": 43.0,
+    "special_attack": 50.0,
+    "special_defense": 60.0,
+    "speed": 38.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "method": "trade",
+        "pokemon": "Trevenant"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 6.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Phantump",
+  "nationaldex": 708.0,
   "species": "Stump Pokémon",
   "types": [
     "Ghost",
     "Grass"
   ],
-  "height_m": 0.4,
-  "weight_kg": 7,
-  "base_stats": {
-    "hp": 43,
-    "attack": 70,
-    "defense": 48,
-    "special_attack": 50,
-    "special_defense": 60,
-    "speed": 38
-  },
-  "abilities": {
-    "normal": [
-      "Natural Cure",
-      "Frisk"
-    ],
-    "hidden": [
-      "Harvest"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Trevenant",
-        "method": "trade"
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 7.0
 }

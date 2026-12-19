@@ -1,40 +1,46 @@
 {
-  "nationaldex": 508,
-  "name": "Stoutland",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Scrappy"
+    ],
+    "normal": [
+      "Intimidate",
+      "Sand Rush"
+    ]
+  },
+  "base_stats": {
+    "attack": 110.0,
+    "defense": 90.0,
+    "hp": 85.0,
+    "special_attack": 45.0,
+    "special_defense": 90.0,
+    "speed": 80.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 32.0,
+      "method": "level_up",
+      "pokemon": "Herdier"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Stoutland",
+  "nationaldex": 508.0,
   "species": "Big-Hearted Pokémon",
   "types": [
     "Normal"
   ],
-  "height_m": 1.2,
-  "weight_kg": 61,
-  "base_stats": {
-    "hp": 85,
-    "attack": 110,
-    "defense": 90,
-    "special_attack": 45,
-    "special_defense": 90,
-    "speed": 80
-  },
-  "abilities": {
-    "normal": [
-      "Intimidate",
-      "Sand Rush"
-    ],
-    "hidden": [
-      "Scrappy"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Herdier",
-      "method": "level_up",
-      "level": 32
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 61.0
 }

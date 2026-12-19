@@ -1,41 +1,47 @@
 {
-  "nationaldex": 286,
-  "name": "Breloom",
-  "generation": 3,
+  "abilities": {
+    "hidden": [
+      "Technician"
+    ],
+    "normal": [
+      "Effect Spore",
+      "Poison Heal"
+    ]
+  },
+  "base_stats": {
+    "attack": 130.0,
+    "defense": 80.0,
+    "hp": 60.0,
+    "special_attack": 60.0,
+    "special_defense": 60.0,
+    "speed": 70.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 23.0,
+      "method": "level_up",
+      "pokemon": "Shroomish"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "erratic",
+  "height_m": 1.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Breloom",
+  "nationaldex": 286.0,
   "species": "Mushroom Pokémon",
   "types": [
     "Grass",
     "Fighting"
   ],
-  "height_m": 1.2,
-  "weight_kg": 39.2,
-  "base_stats": {
-    "hp": 60,
-    "attack": 130,
-    "defense": 80,
-    "special_attack": 60,
-    "special_defense": 60,
-    "speed": 70
-  },
-  "abilities": {
-    "normal": [
-      "Effect Spore",
-      "Poison Heal"
-    ],
-    "hidden": [
-      "Technician"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Shroomish",
-      "method": "level_up",
-      "level": 23
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 39.2
 }

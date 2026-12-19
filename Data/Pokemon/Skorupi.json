@@ -1,43 +1,49 @@
 {
-  "nationaldex": 451,
-  "name": "Skorupi",
-  "generation": 4,
+  "abilities": {
+    "hidden": [
+      "Keen Eye"
+    ],
+    "normal": [
+      "Battle Armor",
+      "Sniper"
+    ]
+  },
+  "base_stats": {
+    "attack": 50.0,
+    "defense": 90.0,
+    "hp": 40.0,
+    "special_attack": 30.0,
+    "special_defense": 55.0,
+    "speed": 65.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 40.0,
+        "method": "level_up",
+        "pokemon": "Drapion"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 0.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Skorupi",
+  "nationaldex": 451.0,
   "species": "Scorpion Pokémon",
   "types": [
     "Poison",
     "Bug"
   ],
-  "height_m": 0.8,
-  "weight_kg": 12,
-  "base_stats": {
-    "hp": 40,
-    "attack": 50,
-    "defense": 90,
-    "special_attack": 30,
-    "special_defense": 55,
-    "speed": 65
-  },
-  "abilities": {
-    "normal": [
-      "Battle Armor",
-      "Sniper"
-    ],
-    "hidden": [
-      "Keen Eye"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Drapion",
-        "method": "level_up",
-        "level": 40
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 12.0
 }

@@ -1,37 +1,43 @@
 {
-  "nationaldex": 213,
-  "name": "Shuckle",
-  "generation": 2,
+  "abilities": {
+    "hidden": [
+      "Contrary"
+    ],
+    "normal": [
+      "Sturdy",
+      "Gluttony"
+    ]
+  },
+  "base_stats": {
+    "attack": 10.0,
+    "defense": 230.0,
+    "hp": 20.0,
+    "special_attack": 10.0,
+    "special_defense": 230.0,
+    "speed": 5.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Shuckle",
+  "nationaldex": 213.0,
   "species": "Mold Pokémon",
   "types": [
     "Bug",
     "Rock"
   ],
-  "height_m": 0.6,
-  "weight_kg": 20.5,
-  "base_stats": {
-    "hp": 20,
-    "attack": 10,
-    "defense": 230,
-    "special_attack": 10,
-    "special_defense": 230,
-    "speed": 5
-  },
-  "abilities": {
-    "normal": [
-      "Sturdy",
-      "Gluttony"
-    ],
-    "hidden": [
-      "Contrary"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 20.5
 }

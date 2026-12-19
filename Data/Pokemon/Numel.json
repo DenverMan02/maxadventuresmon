@@ -1,43 +1,49 @@
 {
-  "nationaldex": 322,
-  "name": "Numel",
-  "generation": 3,
+  "abilities": {
+    "hidden": [
+      "Own Tempo"
+    ],
+    "normal": [
+      "Oblivious",
+      "Simple"
+    ]
+  },
+  "base_stats": {
+    "attack": 60.0,
+    "defense": 40.0,
+    "hp": 60.0,
+    "special_attack": 65.0,
+    "special_defense": 45.0,
+    "speed": 35.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 33.0,
+        "method": "level_up",
+        "pokemon": "Camerupt"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.7,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Numel",
+  "nationaldex": 322.0,
   "species": "Numb Pokémon",
   "types": [
     "Fire",
     "Ground"
   ],
-  "height_m": 0.7,
-  "weight_kg": 24,
-  "base_stats": {
-    "hp": 60,
-    "attack": 60,
-    "defense": 40,
-    "special_attack": 65,
-    "special_defense": 45,
-    "speed": 35
-  },
-  "abilities": {
-    "normal": [
-      "Oblivious",
-      "Simple"
-    ],
-    "hidden": [
-      "Own Tempo"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Camerupt",
-        "method": "level_up",
-        "level": 33
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 24.0
 }

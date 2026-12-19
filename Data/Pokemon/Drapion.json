@@ -1,41 +1,47 @@
 {
-  "nationaldex": 452,
-  "name": "Drapion",
-  "generation": 4,
+  "abilities": {
+    "hidden": [
+      "Keen Eye"
+    ],
+    "normal": [
+      "Battle Armor",
+      "Sniper"
+    ]
+  },
+  "base_stats": {
+    "attack": 90.0,
+    "defense": 110.0,
+    "hp": 70.0,
+    "special_attack": 60.0,
+    "special_defense": 75.0,
+    "speed": 95.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 40.0,
+      "method": "level_up",
+      "pokemon": "Skorupi"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 1.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Drapion",
+  "nationaldex": 452.0,
   "species": "Ogre Scorpion Pokémon",
   "types": [
     "Poison",
     "Dark"
   ],
-  "height_m": 1.3,
-  "weight_kg": 61.5,
-  "base_stats": {
-    "hp": 70,
-    "attack": 90,
-    "defense": 110,
-    "special_attack": 60,
-    "special_defense": 75,
-    "speed": 95
-  },
-  "abilities": {
-    "normal": [
-      "Battle Armor",
-      "Sniper"
-    ],
-    "hidden": [
-      "Keen Eye"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Skorupi",
-      "method": "level_up",
-      "level": 40
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 61.5
 }

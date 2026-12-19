@@ -1,35 +1,41 @@
 {
-  "nationaldex": 1009,
-  "name": "Walking Wake",
-  "generation": 9,
-  "growth_rate": "slow",
-  "species": "Paradox Pokémon",
-  "types": [
-    "Water",
-    "Dragon"
-  ],
-  "height_m": 3.5,
-  "weight_kg": 280,
-  "base_stats": {
-    "hp": 99,
-    "attack": 83,
-    "defense": 91,
-    "special_attack": 125,
-    "special_defense": 83,
-    "speed": 109
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Protosynthesis"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_exp_class": "paradox",
+  "base_stats": {
+    "attack": 83.0,
+    "defense": 91.0,
+    "hp": 99.0,
+    "special_attack": 125.0,
+    "special_defense": 83.0,
+    "speed": 109.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "paradox"
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 3.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Walking Wake",
+  "nationaldex": 1009.0,
+  "species": "Paradox Pokémon",
+  "types": [
+    "Water",
+    "Dragon"
+  ],
+  "weight_kg": 280.0
 }

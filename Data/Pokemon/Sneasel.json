@@ -1,50 +1,56 @@
 {
-  "nationaldex": 215,
-  "name": "Sneasel",
-  "generation": 2,
+  "abilities": {
+    "hidden": [
+      "Pickpocket"
+    ],
+    "normal": [
+      "Inner Focus",
+      "Keen Eye"
+    ]
+  },
+  "base_stats": {
+    "attack": 95.0,
+    "defense": 55.0,
+    "hp": 55.0,
+    "special_attack": 35.0,
+    "special_defense": 75.0,
+    "speed": 115.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "held_item": "Razor Claw",
+        "method": "level_up",
+        "pokemon": "Weavile",
+        "time_of_day": "night"
+      },
+      {
+        "held_item": "Razor Claw",
+        "method": "level_up",
+        "pokemon": "Sneasler",
+        "time_of_day": "day"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.9,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Sneasel",
+  "nationaldex": 215.0,
   "species": "Sharp Claw Pokémon",
   "types": [
     "Dark",
     "Ice"
   ],
-  "height_m": 0.9,
-  "weight_kg": 28,
-  "base_stats": {
-    "hp": 55,
-    "attack": 95,
-    "defense": 55,
-    "special_attack": 35,
-    "special_defense": 75,
-    "speed": 115
-  },
-  "abilities": {
-    "normal": [
-      "Inner Focus",
-      "Keen Eye"
-    ],
-    "hidden": [
-      "Pickpocket"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Weavile",
-        "method": "level_up",
-        "held_item": "Razor Claw",
-        "time_of_day": "night"
-      },
-      {
-        "pokemon": "Sneasler",
-        "method": "level_up",
-        "held_item": "Razor Claw",
-        "time_of_day": "day"
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 28.0
 }

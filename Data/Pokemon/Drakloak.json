@@ -1,47 +1,53 @@
 {
-  "nationaldex": 886,
-  "name": "Drakloak",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Cursed Body"
+    ],
+    "normal": [
+      "Clear Body",
+      "Infiltrator"
+    ]
+  },
+  "base_stats": {
+    "attack": 80.0,
+    "defense": 50.0,
+    "hp": 68.0,
+    "special_attack": 60.0,
+    "special_defense": 50.0,
+    "speed": 102.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 50.0,
+      "method": "level_up",
+      "pokemon": "Dreepy"
+    },
+    "to": [
+      {
+        "level": 60.0,
+        "method": "level_up",
+        "pokemon": "Dragapult"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 1.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Drakloak",
+  "nationaldex": 886.0,
   "species": "Caretaker Pokémon",
   "types": [
     "Dragon",
     "Ghost"
   ],
-  "height_m": 1.4,
-  "weight_kg": 11,
-  "base_stats": {
-    "hp": 68,
-    "attack": 80,
-    "defense": 50,
-    "special_attack": 60,
-    "special_defense": 50,
-    "speed": 102
-  },
-  "abilities": {
-    "normal": [
-      "Clear Body",
-      "Infiltrator"
-    ],
-    "hidden": [
-      "Cursed Body"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Dreepy",
-      "method": "level_up",
-      "level": 50
-    },
-    "to": [
-      {
-        "pokemon": "Dragapult",
-        "method": "level_up",
-        "level": 60
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 11.0
 }

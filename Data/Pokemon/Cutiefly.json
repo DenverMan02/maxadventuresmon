@@ -1,43 +1,49 @@
 {
-  "nationaldex": 742,
-  "name": "Cutiefly",
-  "generation": 7,
+  "abilities": {
+    "hidden": [
+      "Sweet Veil"
+    ],
+    "normal": [
+      "Honey Gather",
+      "Shield Dust"
+    ]
+  },
+  "base_stats": {
+    "attack": 45.0,
+    "defense": 40.0,
+    "hp": 40.0,
+    "special_attack": 55.0,
+    "special_defense": 40.0,
+    "speed": 84.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 25.0,
+        "method": "level_up",
+        "pokemon": "Ribombee"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.1,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Cutiefly",
+  "nationaldex": 742.0,
   "species": "Bee Fly Pokémon",
   "types": [
     "Bug",
     "Fairy"
   ],
-  "height_m": 0.1,
-  "weight_kg": 0.2,
-  "base_stats": {
-    "hp": 40,
-    "attack": 45,
-    "defense": 40,
-    "special_attack": 55,
-    "special_defense": 40,
-    "speed": 84
-  },
-  "abilities": {
-    "normal": [
-      "Honey Gather",
-      "Shield Dust"
-    ],
-    "hidden": [
-      "Sweet Veil"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Ribombee",
-        "method": "level_up",
-        "level": 25
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 0.2
 }

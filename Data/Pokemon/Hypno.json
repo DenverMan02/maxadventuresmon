@@ -1,40 +1,46 @@
 {
-  "nationaldex": 97,
-  "name": "Hypno",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Inner Focus"
+    ],
+    "normal": [
+      "Insomnia",
+      "Forewarn"
+    ]
+  },
+  "base_stats": {
+    "attack": 73.0,
+    "defense": 70.0,
+    "hp": 85.0,
+    "special_attack": 73.0,
+    "special_defense": 115.0,
+    "speed": 67.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 26.0,
+      "method": "level_up",
+      "pokemon": "Drowzee"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Hypno",
+  "nationaldex": 97.0,
   "species": "Hypnosis Pokémon",
   "types": [
     "Psychic"
   ],
-  "height_m": 1.6,
-  "weight_kg": 75.6,
-  "base_stats": {
-    "hp": 85,
-    "attack": 73,
-    "defense": 70,
-    "special_attack": 73,
-    "special_defense": 115,
-    "speed": 67
-  },
-  "abilities": {
-    "normal": [
-      "Insomnia",
-      "Forewarn"
-    ],
-    "hidden": [
-      "Inner Focus"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Drowzee",
-      "method": "level_up",
-      "level": 26
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 75.6
 }

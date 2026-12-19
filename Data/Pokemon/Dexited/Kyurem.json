@@ -1,35 +1,41 @@
 {
-  "nationaldex": 646,
-  "name": "Kyurem",
-  "generation": 5,
-  "growth_rate": "slow",
-  "species": "Boundary Pokémon",
-  "types": [
-    "Dragon",
-    "Ice"
-  ],
-  "height_m": 3,
-  "weight_kg": 325,
-  "base_stats": {
-    "hp": 125,
-    "attack": 130,
-    "defense": 90,
-    "special_attack": 130,
-    "special_defense": 90,
-    "speed": 95
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Pressure"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": true,
-  "is_mythical": false,
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 130.0,
+    "defense": 90.0,
+    "hp": 125.0,
+    "special_attack": 130.0,
+    "special_defense": 90.0,
+    "speed": 95.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "legendary"
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 3.0,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Kyurem",
+  "nationaldex": 646.0,
+  "species": "Boundary Pokémon",
+  "types": [
+    "Dragon",
+    "Ice"
+  ],
+  "weight_kg": 325.0
 }

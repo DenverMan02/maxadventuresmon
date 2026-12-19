@@ -1,39 +1,45 @@
 {
-  "nationaldex": 471,
-  "name": "Glaceon",
-  "generation": 4,
+  "abilities": {
+    "hidden": [
+      "Ice Body"
+    ],
+    "normal": [
+      "Snow Cloak"
+    ]
+  },
+  "base_stats": {
+    "attack": 60.0,
+    "defense": 110.0,
+    "hp": 65.0,
+    "special_attack": 130.0,
+    "special_defense": 95.0,
+    "speed": 65.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Ice Stone",
+      "method": "use_item",
+      "pokemon": "Eevee"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Glaceon",
+  "nationaldex": 471.0,
   "species": "Fresh Snow Pokémon",
   "types": [
     "Ice"
   ],
-  "height_m": 0.8,
-  "weight_kg": 25.9,
-  "base_stats": {
-    "hp": 65,
-    "attack": 60,
-    "defense": 110,
-    "special_attack": 130,
-    "special_defense": 95,
-    "speed": 65
-  },
-  "abilities": {
-    "normal": [
-      "Snow Cloak"
-    ],
-    "hidden": [
-      "Ice Body"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Eevee",
-      "method": "use_item",
-      "item": "Ice Stone"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 25.9
 }

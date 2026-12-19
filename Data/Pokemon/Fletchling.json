@@ -1,42 +1,48 @@
 {
-  "nationaldex": 661,
-  "name": "Fletchling",
-  "generation": 6,
+  "abilities": {
+    "hidden": [
+      "Gale Wings"
+    ],
+    "normal": [
+      "Big Pecks"
+    ]
+  },
+  "base_stats": {
+    "attack": 50.0,
+    "defense": 43.0,
+    "hp": 45.0,
+    "special_attack": 40.0,
+    "special_defense": 38.0,
+    "speed": 62.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 17.0,
+        "method": "level_up",
+        "pokemon": "Fletchinder"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 6.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Fletchling",
+  "nationaldex": 661.0,
   "species": "Tiny Robin Pokémon",
   "types": [
     "Normal",
     "Flying"
   ],
-  "height_m": 0.3,
-  "weight_kg": 1.7,
-  "base_stats": {
-    "hp": 45,
-    "attack": 50,
-    "defense": 43,
-    "special_attack": 40,
-    "special_defense": 38,
-    "speed": 62
-  },
-  "abilities": {
-    "normal": [
-      "Big Pecks"
-    ],
-    "hidden": [
-      "Gale Wings"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Fletchinder",
-        "method": "level_up",
-        "level": 17
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 1.7
 }

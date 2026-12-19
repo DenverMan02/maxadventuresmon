@@ -1,46 +1,52 @@
 {
-  "nationaldex": 935,
-  "name": "Charcadet",
-  "generation": 9,
-  "growth_rate": "slow",
-  "species": "Fire Child Pokémon",
-  "types": [
-    "Fire"
-  ],
-  "height_m": 0.6,
-  "weight_kg": 10.5,
-  "base_stats": {
-    "hp": 40,
-    "attack": 50,
-    "defense": 40,
-    "special_attack": 50,
-    "special_defense": 40,
-    "speed": 35
-  },
   "abilities": {
-    "normal": [
-      "Flash Fire"
-    ],
     "hidden": [
       "Flame Body"
+    ],
+    "normal": [
+      "Flash Fire"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 50.0,
+    "defense": 40.0,
+    "hp": 40.0,
+    "special_attack": 50.0,
+    "special_defense": 40.0,
+    "speed": 35.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Armarouge",
+        "item": "Auspicious Armor",
         "method": "use_item",
-        "item": "Auspicious Armor"
+        "pokemon": "Armarouge"
       },
       {
-        "pokemon": "Ceruledge",
+        "item": "Malicious Armor",
         "method": "use_item",
-        "item": "Malicious Armor"
+        "pokemon": "Ceruledge"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Charcadet",
+  "nationaldex": 935.0,
+  "species": "Fire Child Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "weight_kg": 10.5
 }

@@ -1,42 +1,48 @@
 {
-  "nationaldex": 506,
-  "name": "Lillipup",
-  "generation": 5,
-  "growth_rate": "medium_slow",
-  "species": "Puppy Pokémon",
-  "types": [
-    "Normal"
-  ],
-  "height_m": 0.4,
-  "weight_kg": 4.1,
-  "base_stats": {
-    "hp": 45,
-    "attack": 60,
-    "defense": 45,
-    "special_attack": 25,
-    "special_defense": 45,
-    "speed": 55
-  },
   "abilities": {
+    "hidden": [
+      "Run Away"
+    ],
     "normal": [
       "Vital Spirit",
       "Pickup"
-    ],
-    "hidden": [
-      "Run Away"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 60.0,
+    "defense": 45.0,
+    "hp": 45.0,
+    "special_attack": 25.0,
+    "special_defense": 45.0,
+    "speed": 55.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Herdier",
+        "level": 16.0,
         "method": "level_up",
-        "level": 16
+        "pokemon": "Herdier"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_slow",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Lillipup",
+  "nationaldex": 506.0,
+  "species": "Puppy Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "weight_kg": 4.1
 }

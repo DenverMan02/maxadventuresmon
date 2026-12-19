@@ -1,43 +1,49 @@
 {
-  "nationaldex": 607,
-  "name": "Litwick",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Infiltrator"
+    ],
+    "normal": [
+      "Flash Fire",
+      "Flame Body"
+    ]
+  },
+  "base_stats": {
+    "attack": 30.0,
+    "defense": 55.0,
+    "hp": 50.0,
+    "special_attack": 65.0,
+    "special_defense": 55.0,
+    "speed": 20.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 41.0,
+        "method": "level_up",
+        "pokemon": "Lampent"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Litwick",
+  "nationaldex": 607.0,
   "species": "Candle Pokémon",
   "types": [
     "Ghost",
     "Fire"
   ],
-  "height_m": 0.3,
-  "weight_kg": 3.1,
-  "base_stats": {
-    "hp": 50,
-    "attack": 30,
-    "defense": 55,
-    "special_attack": 65,
-    "special_defense": 55,
-    "speed": 20
-  },
-  "abilities": {
-    "normal": [
-      "Flash Fire",
-      "Flame Body"
-    ],
-    "hidden": [
-      "Infiltrator"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Lampent",
-        "method": "level_up",
-        "level": 41
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 3.1
 }

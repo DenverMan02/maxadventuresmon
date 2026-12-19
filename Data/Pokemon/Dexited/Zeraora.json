@@ -1,34 +1,40 @@
 {
-  "nationaldex": 807,
-  "name": "Zeraora",
-  "generation": 7,
-  "growth_rate": "slow",
-  "species": "Thunderclap Pokémon",
-  "types": [
-    "Electric"
-  ],
-  "height_m": 1.5,
-  "weight_kg": 44.5,
-  "base_stats": {
-    "hp": 88,
-    "attack": 112,
-    "defense": 75,
-    "special_attack": 102,
-    "special_defense": 80,
-    "speed": 143
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Volt Absorb"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": false,
-  "is_mythical": true,
+  "base_exp_class": "mythical",
+  "base_stats": {
+    "attack": 112.0,
+    "defense": 75.0,
+    "hp": 88.0,
+    "special_attack": 102.0,
+    "special_defense": 80.0,
+    "speed": 143.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "mythical"
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 1.5,
+  "is_legendary": false,
+  "is_mythical": true,
+  "name": "Zeraora",
+  "nationaldex": 807.0,
+  "species": "Thunderclap Pokémon",
+  "types": [
+    "Electric"
+  ],
+  "weight_kg": 44.5
 }

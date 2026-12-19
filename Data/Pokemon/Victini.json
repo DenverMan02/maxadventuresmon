@@ -1,35 +1,41 @@
 {
-  "nationaldex": 494,
-  "name": "Victini",
-  "generation": 5,
-  "growth_rate": "slow",
-  "species": "Victory Pokémon",
-  "types": [
-    "Psychic",
-    "Fire"
-  ],
-  "height_m": 0.4,
-  "weight_kg": 4,
-  "base_stats": {
-    "hp": 100,
-    "attack": 100,
-    "defense": 100,
-    "special_attack": 100,
-    "special_defense": 100,
-    "speed": 100
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Victory Star"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": false,
-  "is_mythical": true,
+  "base_exp_class": "mythical",
+  "base_stats": {
+    "attack": 100.0,
+    "defense": 100.0,
+    "hp": 100.0,
+    "special_attack": 100.0,
+    "special_defense": 100.0,
+    "speed": 100.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "mythical"
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": true,
+  "name": "Victini",
+  "nationaldex": 494.0,
+  "species": "Victory Pokémon",
+  "types": [
+    "Psychic",
+    "Fire"
+  ],
+  "weight_kg": 4.0
 }

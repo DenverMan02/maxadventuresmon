@@ -1,40 +1,46 @@
 {
-  "nationaldex": 620,
-  "name": "Mienshao",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Reckless"
+    ],
+    "normal": [
+      "Inner Focus",
+      "Regenerator"
+    ]
+  },
+  "base_stats": {
+    "attack": 125.0,
+    "defense": 60.0,
+    "hp": 65.0,
+    "special_attack": 95.0,
+    "special_defense": 60.0,
+    "speed": 105.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 50.0,
+      "method": "level_up",
+      "pokemon": "Mienfoo"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Mienshao",
+  "nationaldex": 620.0,
   "species": "Martial Arts Pokémon",
   "types": [
     "Fighting"
   ],
-  "height_m": 1.4,
-  "weight_kg": 35.5,
-  "base_stats": {
-    "hp": 65,
-    "attack": 125,
-    "defense": 60,
-    "special_attack": 95,
-    "special_defense": 60,
-    "speed": 105
-  },
-  "abilities": {
-    "normal": [
-      "Inner Focus",
-      "Regenerator"
-    ],
-    "hidden": [
-      "Reckless"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Mienfoo",
-      "method": "level_up",
-      "level": 50
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 35.5
 }

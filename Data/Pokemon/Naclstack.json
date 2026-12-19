@@ -1,46 +1,52 @@
 {
-  "nationaldex": 933,
-  "name": "Naclstack",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Clear Body"
+    ],
+    "normal": [
+      "Purifying Salt",
+      "Sturdy"
+    ]
+  },
+  "base_stats": {
+    "attack": 60.0,
+    "defense": 100.0,
+    "hp": 60.0,
+    "special_attack": 35.0,
+    "special_defense": 65.0,
+    "speed": 35.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 24.0,
+      "method": "level_up",
+      "pokemon": "Nacli"
+    },
+    "to": [
+      {
+        "level": 38.0,
+        "method": "level_up",
+        "pokemon": "Garganacl"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Naclstack",
+  "nationaldex": 933.0,
   "species": "Rock Salt Pokémon",
   "types": [
     "Rock"
   ],
-  "height_m": 0.6,
-  "weight_kg": 105,
-  "base_stats": {
-    "hp": 60,
-    "attack": 60,
-    "defense": 100,
-    "special_attack": 35,
-    "special_defense": 65,
-    "speed": 35
-  },
-  "abilities": {
-    "normal": [
-      "Purifying Salt",
-      "Sturdy"
-    ],
-    "hidden": [
-      "Clear Body"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Nacli",
-      "method": "level_up",
-      "level": 24
-    },
-    "to": [
-      {
-        "pokemon": "Garganacl",
-        "method": "level_up",
-        "level": 38
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 105.0
 }

@@ -1,40 +1,46 @@
 {
-  "nationaldex": 937,
-  "name": "Ceruledge",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Weak Armor"
+    ],
+    "normal": [
+      "Flash Fire"
+    ]
+  },
+  "base_stats": {
+    "attack": 125.0,
+    "defense": 80.0,
+    "hp": 75.0,
+    "special_attack": 60.0,
+    "special_defense": 100.0,
+    "speed": 85.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Malicious Armor",
+      "method": "use_item",
+      "pokemon": "Charcadet"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 1.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Ceruledge",
+  "nationaldex": 937.0,
   "species": "Fire Blades Pokémon",
   "types": [
     "Fire",
     "Ghost"
   ],
-  "height_m": 1.6,
-  "weight_kg": 62,
-  "base_stats": {
-    "hp": 75,
-    "attack": 125,
-    "defense": 80,
-    "special_attack": 60,
-    "special_defense": 100,
-    "speed": 85
-  },
-  "abilities": {
-    "normal": [
-      "Flash Fire"
-    ],
-    "hidden": [
-      "Weak Armor"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Charcadet",
-      "method": "use_item",
-      "item": "Malicious Armor"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 62.0
 }

@@ -1,42 +1,48 @@
 {
-  "nationaldex": 203,
-  "name": "Girafarig",
-  "generation": 2,
+  "abilities": {
+    "hidden": [
+      "Sap Sipper"
+    ],
+    "normal": [
+      "Inner Focus",
+      "Early Bird"
+    ]
+  },
+  "base_stats": {
+    "attack": 80.0,
+    "defense": 65.0,
+    "hp": 70.0,
+    "special_attack": 90.0,
+    "special_defense": 65.0,
+    "speed": 85.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "method": "level_up",
+        "pokemon": "Farigiraf"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Girafarig",
+  "nationaldex": 203.0,
   "species": "Long Neck Pokémon",
   "types": [
     "Normal",
     "Psychic"
   ],
-  "height_m": 1.5,
-  "weight_kg": 41.5,
-  "base_stats": {
-    "hp": 70,
-    "attack": 80,
-    "defense": 65,
-    "special_attack": 90,
-    "special_defense": 65,
-    "speed": 85
-  },
-  "abilities": {
-    "normal": [
-      "Inner Focus",
-      "Early Bird"
-    ],
-    "hidden": [
-      "Sap Sipper"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Farigiraf",
-        "method": "level_up"
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 41.5
 }

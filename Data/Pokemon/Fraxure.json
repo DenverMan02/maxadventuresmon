@@ -1,46 +1,52 @@
 {
-  "nationaldex": 611,
-  "name": "Fraxure",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Unnerve"
+    ],
+    "normal": [
+      "Rivalry",
+      "Mold Breaker"
+    ]
+  },
+  "base_stats": {
+    "attack": 117.0,
+    "defense": 70.0,
+    "hp": 66.0,
+    "special_attack": 40.0,
+    "special_defense": 50.0,
+    "speed": 67.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 38.0,
+      "method": "level_up",
+      "pokemon": "Axew"
+    },
+    "to": [
+      {
+        "level": 48.0,
+        "method": "level_up",
+        "pokemon": "Haxorus"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 1.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Fraxure",
+  "nationaldex": 611.0,
   "species": "Axe Jaw Pokémon",
   "types": [
     "Dragon"
   ],
-  "height_m": 1,
-  "weight_kg": 36,
-  "base_stats": {
-    "hp": 66,
-    "attack": 117,
-    "defense": 70,
-    "special_attack": 40,
-    "special_defense": 50,
-    "speed": 67
-  },
-  "abilities": {
-    "normal": [
-      "Rivalry",
-      "Mold Breaker"
-    ],
-    "hidden": [
-      "Unnerve"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Axew",
-      "method": "level_up",
-      "level": 38
-    },
-    "to": [
-      {
-        "pokemon": "Haxorus",
-        "method": "level_up",
-        "level": 48
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 36.0
 }

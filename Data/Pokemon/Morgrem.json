@@ -1,47 +1,53 @@
 {
-  "nationaldex": 860,
-  "name": "Morgrem",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Pickpocket"
+    ],
+    "normal": [
+      "Prankster",
+      "Frisk"
+    ]
+  },
+  "base_stats": {
+    "attack": 60.0,
+    "defense": 45.0,
+    "hp": 65.0,
+    "special_attack": 75.0,
+    "special_defense": 55.0,
+    "speed": 70.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 32.0,
+      "method": "level_up",
+      "pokemon": "Impidimp"
+    },
+    "to": [
+      {
+        "level": 42.0,
+        "method": "level_up",
+        "pokemon": "Grimmsnarl"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Morgrem",
+  "nationaldex": 860.0,
   "species": "Devious Pokémon",
   "types": [
     "Dark",
     "Fairy"
   ],
-  "height_m": 0.8,
-  "weight_kg": 12.5,
-  "base_stats": {
-    "hp": 65,
-    "attack": 60,
-    "defense": 45,
-    "special_attack": 75,
-    "special_defense": 55,
-    "speed": 70
-  },
-  "abilities": {
-    "normal": [
-      "Prankster",
-      "Frisk"
-    ],
-    "hidden": [
-      "Pickpocket"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Impidimp",
-      "method": "level_up",
-      "level": 32
-    },
-    "to": [
-      {
-        "pokemon": "Grimmsnarl",
-        "method": "level_up",
-        "level": 42
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 12.5
 }

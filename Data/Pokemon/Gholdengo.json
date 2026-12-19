@@ -1,37 +1,43 @@
 {
-  "nationaldex": 1000,
-  "name": "Gholdengo",
-  "generation": 9,
+  "abilities": {
+    "hidden": [],
+    "normal": [
+      "Good as Gold"
+    ]
+  },
+  "base_stats": {
+    "attack": 60.0,
+    "defense": 95.0,
+    "hp": 87.0,
+    "special_attack": 133.0,
+    "special_defense": 91.0,
+    "speed": 84.0
+  },
+  "evolutions": {
+    "from": {
+      "method": "gimmighoul_coins",
+      "pokemon": "Gimmighoul"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 1.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Gholdengo",
+  "nationaldex": 1000.0,
   "species": "Coin Entity Pokémon",
   "types": [
     "Steel",
     "Ghost"
   ],
-  "height_m": 1.2,
-  "weight_kg": 30,
-  "base_stats": {
-    "hp": 87,
-    "attack": 60,
-    "defense": 95,
-    "special_attack": 133,
-    "special_defense": 91,
-    "speed": 84
-  },
-  "abilities": {
-    "normal": [
-      "Good as Gold"
-    ],
-    "hidden": []
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Gimmighoul",
-      "method": "gimmighoul_coins"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 30.0
 }

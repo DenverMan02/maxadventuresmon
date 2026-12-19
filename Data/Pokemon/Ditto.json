@@ -1,35 +1,41 @@
 {
-  "nationaldex": 132,
-  "name": "Ditto",
-  "generation": 1,
-  "growth_rate": "medium_fast",
-  "species": "Transform Pokémon",
-  "types": [
-    "Normal"
-  ],
-  "height_m": 0.3,
-  "weight_kg": 4,
-  "base_stats": {
-    "hp": 48,
-    "attack": 48,
-    "defense": 48,
-    "special_attack": 48,
-    "special_defense": 48,
-    "speed": 48
-  },
   "abilities": {
-    "normal": [
-      "Limber"
-    ],
     "hidden": [
       "Imposter"
+    ],
+    "normal": [
+      "Limber"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 48.0,
+    "defense": 48.0,
+    "hp": 48.0,
+    "special_attack": 48.0,
+    "special_defense": 48.0,
+    "speed": 48.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
-  "forms": []
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Ditto",
+  "nationaldex": 132.0,
+  "species": "Transform Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "weight_kg": 4.0
 }

@@ -1,37 +1,43 @@
 {
-  "nationaldex": 357,
-  "name": "Tropius",
-  "generation": 3,
+  "abilities": {
+    "hidden": [
+      "Harvest"
+    ],
+    "normal": [
+      "Chlorophyll",
+      "Solar Power"
+    ]
+  },
+  "base_stats": {
+    "attack": 68.0,
+    "defense": 83.0,
+    "hp": 99.0,
+    "special_attack": 72.0,
+    "special_defense": 87.0,
+    "speed": 51.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 2.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Tropius",
+  "nationaldex": 357.0,
   "species": "Fruit Pokémon",
   "types": [
     "Grass",
     "Flying"
   ],
-  "height_m": 2,
-  "weight_kg": 100,
-  "base_stats": {
-    "hp": 99,
-    "attack": 68,
-    "defense": 83,
-    "special_attack": 72,
-    "special_defense": 87,
-    "speed": 51
-  },
-  "abilities": {
-    "normal": [
-      "Chlorophyll",
-      "Solar Power"
-    ],
-    "hidden": [
-      "Harvest"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 100.0
 }

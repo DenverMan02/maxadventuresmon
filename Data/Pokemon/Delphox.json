@@ -1,40 +1,46 @@
 {
-  "nationaldex": 655,
-  "name": "Delphox",
-  "generation": 6,
+  "abilities": {
+    "hidden": [
+      "Magician"
+    ],
+    "normal": [
+      "Blaze"
+    ]
+  },
+  "base_stats": {
+    "attack": 69.0,
+    "defense": 72.0,
+    "hp": 75.0,
+    "special_attack": 114.0,
+    "special_defense": 100.0,
+    "speed": 104.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 36.0,
+      "method": "level_up",
+      "pokemon": "Braixen"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 6.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Delphox",
+  "nationaldex": 655.0,
   "species": "Fox Pokémon",
   "types": [
     "Fire",
     "Psychic"
   ],
-  "height_m": 1.5,
-  "weight_kg": 39,
-  "base_stats": {
-    "hp": 75,
-    "attack": 69,
-    "defense": 72,
-    "special_attack": 114,
-    "special_defense": 100,
-    "speed": 104
-  },
-  "abilities": {
-    "normal": [
-      "Blaze"
-    ],
-    "hidden": [
-      "Magician"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Braixen",
-      "method": "level_up",
-      "level": 36
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 39.0
 }

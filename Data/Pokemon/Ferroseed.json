@@ -1,40 +1,46 @@
 {
-  "nationaldex": 597,
-  "name": "Ferroseed",
-  "generation": 5,
+  "abilities": {
+    "hidden": [],
+    "normal": [
+      "Iron Barbs"
+    ]
+  },
+  "base_stats": {
+    "attack": 50.0,
+    "defense": 91.0,
+    "hp": 44.0,
+    "special_attack": 24.0,
+    "special_defense": 86.0,
+    "speed": 10.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 40.0,
+        "method": "level_up",
+        "pokemon": "Ferrothorn"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Ferroseed",
+  "nationaldex": 597.0,
   "species": "Thorn Seed Pokémon",
   "types": [
     "Grass",
     "Steel"
   ],
-  "height_m": 0.6,
-  "weight_kg": 18.8,
-  "base_stats": {
-    "hp": 44,
-    "attack": 50,
-    "defense": 91,
-    "special_attack": 24,
-    "special_defense": 86,
-    "speed": 10
-  },
-  "abilities": {
-    "normal": [
-      "Iron Barbs"
-    ],
-    "hidden": []
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Ferrothorn",
-        "method": "level_up",
-        "level": 40
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 18.8
 }

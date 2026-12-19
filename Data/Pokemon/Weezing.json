@@ -1,40 +1,46 @@
 {
-  "nationaldex": 110,
-  "name": "Weezing",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Stench"
+    ],
+    "normal": [
+      "Levitate",
+      "Neutralizing Gas"
+    ]
+  },
+  "base_stats": {
+    "attack": 90.0,
+    "defense": 120.0,
+    "hp": 65.0,
+    "special_attack": 85.0,
+    "special_defense": 70.0,
+    "speed": 60.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 35.0,
+      "method": "level_up",
+      "pokemon": "Koffing"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Weezing",
+  "nationaldex": 110.0,
   "species": "Poison Gas Pokémon",
   "types": [
     "Poison"
   ],
-  "height_m": 1.2,
-  "weight_kg": 9.5,
-  "base_stats": {
-    "hp": 65,
-    "attack": 90,
-    "defense": 120,
-    "special_attack": 85,
-    "special_defense": 70,
-    "speed": 60
-  },
-  "abilities": {
-    "normal": [
-      "Levitate",
-      "Neutralizing Gas"
-    ],
-    "hidden": [
-      "Stench"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Koffing",
-      "method": "level_up",
-      "level": 35
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 9.5
 }

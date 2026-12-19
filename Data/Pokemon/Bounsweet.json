@@ -1,42 +1,48 @@
 {
-  "nationaldex": 761,
-  "name": "Bounsweet",
-  "generation": 7,
-  "growth_rate": "medium_slow",
-  "species": "Fruit Pokémon",
-  "types": [
-    "Grass"
-  ],
-  "height_m": 0.3,
-  "weight_kg": 3.2,
-  "base_stats": {
-    "hp": 42,
-    "attack": 30,
-    "defense": 38,
-    "special_attack": 30,
-    "special_defense": 38,
-    "speed": 32
-  },
   "abilities": {
+    "hidden": [
+      "Sweet Veil"
+    ],
     "normal": [
       "Leaf Guard",
       "Oblivious"
-    ],
-    "hidden": [
-      "Sweet Veil"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 30.0,
+    "defense": 38.0,
+    "hp": 42.0,
+    "special_attack": 30.0,
+    "special_defense": 38.0,
+    "speed": 32.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Steenee",
+        "level": 18.0,
         "method": "level_up",
-        "level": 18
+        "pokemon": "Steenee"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_slow",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Bounsweet",
+  "nationaldex": 761.0,
+  "species": "Fruit Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "weight_kg": 3.2
 }

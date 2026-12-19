@@ -1,42 +1,48 @@
 {
-  "nationaldex": 757,
-  "name": "Salandit",
-  "generation": 7,
+  "abilities": {
+    "hidden": [
+      "Oblivious"
+    ],
+    "normal": [
+      "Corrosion"
+    ]
+  },
+  "base_stats": {
+    "attack": 44.0,
+    "defense": 40.0,
+    "hp": 48.0,
+    "special_attack": 71.0,
+    "special_defense": 40.0,
+    "speed": 77.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 33.0,
+        "method": "level_up",
+        "pokemon": "Salazzle"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Salandit",
+  "nationaldex": 757.0,
   "species": "Toxic Lizard Pokémon",
   "types": [
     "Poison",
     "Fire"
   ],
-  "height_m": 0.6,
-  "weight_kg": 4.8,
-  "base_stats": {
-    "hp": 48,
-    "attack": 44,
-    "defense": 40,
-    "special_attack": 71,
-    "special_defense": 40,
-    "speed": 77
-  },
-  "abilities": {
-    "normal": [
-      "Corrosion"
-    ],
-    "hidden": [
-      "Oblivious"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Salazzle",
-        "method": "level_up",
-        "level": 33
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 4.8
 }

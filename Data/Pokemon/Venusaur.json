@@ -1,40 +1,46 @@
 {
-  "nationaldex": 3,
-  "name": "Venusaur",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Chlorophyll"
+    ],
+    "normal": [
+      "Overgrow"
+    ]
+  },
+  "base_stats": {
+    "attack": 82.0,
+    "defense": 83.0,
+    "hp": 80.0,
+    "special_attack": 100.0,
+    "special_defense": 100.0,
+    "speed": 80.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 32.0,
+      "method": "level_up",
+      "pokemon": "Ivysaur"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 2.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Venusaur",
+  "nationaldex": 3.0,
   "species": "Seed Pokémon",
   "types": [
     "Grass",
     "Poison"
   ],
-  "height_m": 2,
-  "weight_kg": 100,
-  "base_stats": {
-    "hp": 80,
-    "attack": 82,
-    "defense": 83,
-    "special_attack": 100,
-    "special_defense": 100,
-    "speed": 80
-  },
-  "abilities": {
-    "normal": [
-      "Overgrow"
-    ],
-    "hidden": [
-      "Chlorophyll"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Ivysaur",
-      "method": "level_up",
-      "level": 32
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 100.0
 }

@@ -1,40 +1,46 @@
 {
-  "nationaldex": 130,
-  "name": "Gyarados",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Moxie"
+    ],
+    "normal": [
+      "Intimidate"
+    ]
+  },
+  "base_stats": {
+    "attack": 125.0,
+    "defense": 79.0,
+    "hp": 95.0,
+    "special_attack": 60.0,
+    "special_defense": 100.0,
+    "speed": 81.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 20.0,
+      "method": "level_up",
+      "pokemon": "Magikarp"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 6.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Gyarados",
+  "nationaldex": 130.0,
   "species": "Atrocious Pokémon",
   "types": [
     "Water",
     "Flying"
   ],
-  "height_m": 6.5,
-  "weight_kg": 235,
-  "base_stats": {
-    "hp": 95,
-    "attack": 125,
-    "defense": 79,
-    "special_attack": 60,
-    "special_defense": 100,
-    "speed": 81
-  },
-  "abilities": {
-    "normal": [
-      "Intimidate"
-    ],
-    "hidden": [
-      "Moxie"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Magikarp",
-      "method": "level_up",
-      "level": 20
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 235.0
 }

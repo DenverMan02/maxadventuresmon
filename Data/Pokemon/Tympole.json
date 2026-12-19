@@ -1,42 +1,48 @@
 {
-  "nationaldex": 535,
-  "name": "Tympole",
-  "generation": 5,
-  "growth_rate": "medium_slow",
-  "species": "Tadpole Pokémon",
-  "types": [
-    "Water"
-  ],
-  "height_m": 0.5,
-  "weight_kg": 4.5,
-  "base_stats": {
-    "hp": 50,
-    "attack": 50,
-    "defense": 40,
-    "special_attack": 50,
-    "special_defense": 40,
-    "speed": 64
-  },
   "abilities": {
+    "hidden": [
+      "Water Absorb"
+    ],
     "normal": [
       "Swift Swim",
       "Hydration"
-    ],
-    "hidden": [
-      "Water Absorb"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 50.0,
+    "defense": 40.0,
+    "hp": 50.0,
+    "special_attack": 50.0,
+    "special_defense": 40.0,
+    "speed": 64.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Palpitoad",
+        "level": 25.0,
         "method": "level_up",
-        "level": 25
+        "pokemon": "Palpitoad"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_slow",
+  "height_m": 0.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Tympole",
+  "nationaldex": 535.0,
+  "species": "Tadpole Pokémon",
+  "types": [
+    "Water"
+  ],
+  "weight_kg": 4.5
 }

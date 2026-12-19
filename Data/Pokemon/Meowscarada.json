@@ -1,40 +1,46 @@
 {
-  "nationaldex": 908,
-  "name": "Meowscarada",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Protean"
+    ],
+    "normal": [
+      "Overgrow"
+    ]
+  },
+  "base_stats": {
+    "attack": 110.0,
+    "defense": 70.0,
+    "hp": 76.0,
+    "special_attack": 81.0,
+    "special_defense": 70.0,
+    "speed": 123.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 36.0,
+      "method": "level_up",
+      "pokemon": "Floragato"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Meowscarada",
+  "nationaldex": 908.0,
   "species": "Magician Pokémon",
   "types": [
     "Grass",
     "Dark"
   ],
-  "height_m": 1.5,
-  "weight_kg": 31.2,
-  "base_stats": {
-    "hp": 76,
-    "attack": 110,
-    "defense": 70,
-    "special_attack": 81,
-    "special_defense": 70,
-    "speed": 123
-  },
-  "abilities": {
-    "normal": [
-      "Overgrow"
-    ],
-    "hidden": [
-      "Protean"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Floragato",
-      "method": "level_up",
-      "level": 36
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 31.2
 }

@@ -1,46 +1,52 @@
 {
-  "nationaldex": 625,
-  "name": "Bisharp",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Pressure"
+    ],
+    "normal": [
+      "Defiant",
+      "Inner Focus"
+    ]
+  },
+  "base_stats": {
+    "attack": 125.0,
+    "defense": 100.0,
+    "hp": 65.0,
+    "special_attack": 60.0,
+    "special_defense": 70.0,
+    "speed": 70.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 52.0,
+      "method": "level_up",
+      "pokemon": "Pawniard"
+    },
+    "to": [
+      {
+        "method": "three_defeated_bisharp",
+        "pokemon": "Kingambit"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Bisharp",
+  "nationaldex": 625.0,
   "species": "Sword Blade Pokémon",
   "types": [
     "Dark",
     "Steel"
   ],
-  "height_m": 1.6,
-  "weight_kg": 70,
-  "base_stats": {
-    "hp": 65,
-    "attack": 125,
-    "defense": 100,
-    "special_attack": 60,
-    "special_defense": 70,
-    "speed": 70
-  },
-  "abilities": {
-    "normal": [
-      "Defiant",
-      "Inner Focus"
-    ],
-    "hidden": [
-      "Pressure"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Pawniard",
-      "method": "level_up",
-      "level": 52
-    },
-    "to": [
-      {
-        "pokemon": "Kingambit",
-        "method": "three_defeated_bisharp"
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 70.0
 }

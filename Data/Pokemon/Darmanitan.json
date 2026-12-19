@@ -1,39 +1,45 @@
 {
-  "nationaldex": 555,
-  "name": "Darmanitan",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Zen Mode"
+    ],
+    "normal": [
+      "Sheer Force"
+    ]
+  },
+  "base_stats": {
+    "attack": 140.0,
+    "defense": 55.0,
+    "hp": 105.0,
+    "special_attack": 30.0,
+    "special_defense": 55.0,
+    "speed": 95.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 35.0,
+      "method": "level_up",
+      "pokemon": "Darumaka"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Darmanitan",
+  "nationaldex": 555.0,
   "species": "Blazing Pokémon",
   "types": [
     "Fire"
   ],
-  "height_m": 1.3,
-  "weight_kg": 92.9,
-  "base_stats": {
-    "hp": 105,
-    "attack": 140,
-    "defense": 55,
-    "special_attack": 30,
-    "special_defense": 55,
-    "speed": 95
-  },
-  "abilities": {
-    "normal": [
-      "Sheer Force"
-    ],
-    "hidden": [
-      "Zen Mode"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Darumaka",
-      "method": "level_up",
-      "level": 35
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 92.9
 }

@@ -1,39 +1,45 @@
 {
-  "nationaldex": 818,
-  "name": "Inteleon",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Sniper"
+    ],
+    "normal": [
+      "Torrent"
+    ]
+  },
+  "base_stats": {
+    "attack": 85.0,
+    "defense": 65.0,
+    "hp": 70.0,
+    "special_attack": 125.0,
+    "special_defense": 65.0,
+    "speed": 120.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 35.0,
+      "method": "level_up",
+      "pokemon": "Drizzile"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.9,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Inteleon",
+  "nationaldex": 818.0,
   "species": "Secret Agent Pokémon",
   "types": [
     "Water"
   ],
-  "height_m": 1.9,
-  "weight_kg": 45.2,
-  "base_stats": {
-    "hp": 70,
-    "attack": 85,
-    "defense": 65,
-    "special_attack": 125,
-    "special_defense": 65,
-    "speed": 120
-  },
-  "abilities": {
-    "normal": [
-      "Torrent"
-    ],
-    "hidden": [
-      "Sniper"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Drizzile",
-      "method": "level_up",
-      "level": 35
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 45.2
 }

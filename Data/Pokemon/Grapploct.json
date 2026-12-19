@@ -1,38 +1,44 @@
 {
-  "nationaldex": 853,
-  "name": "Grapploct",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Technician"
+    ],
+    "normal": [
+      "Limber"
+    ]
+  },
+  "base_stats": {
+    "attack": 118.0,
+    "defense": 90.0,
+    "hp": 80.0,
+    "special_attack": 70.0,
+    "special_defense": 80.0,
+    "speed": 42.0
+  },
+  "evolutions": {
+    "from": {
+      "method": "level_up",
+      "pokemon": "Clobbopus"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Grapploct",
+  "nationaldex": 853.0,
   "species": "Jujitsu Pokémon",
   "types": [
     "Fighting"
   ],
-  "height_m": 1.6,
-  "weight_kg": 39,
-  "base_stats": {
-    "hp": 80,
-    "attack": 118,
-    "defense": 90,
-    "special_attack": 70,
-    "special_defense": 80,
-    "speed": 42
-  },
-  "abilities": {
-    "normal": [
-      "Limber"
-    ],
-    "hidden": [
-      "Technician"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Clobbopus",
-      "method": "level_up"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 39.0
 }

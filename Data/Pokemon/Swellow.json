@@ -1,40 +1,46 @@
 {
-  "nationaldex": 277,
-  "name": "Swellow",
-  "generation": 3,
+  "abilities": {
+    "hidden": [
+      "Scrappy"
+    ],
+    "normal": [
+      "Guts"
+    ]
+  },
+  "base_stats": {
+    "attack": 85.0,
+    "defense": 60.0,
+    "hp": 60.0,
+    "special_attack": 75.0,
+    "special_defense": 50.0,
+    "speed": 125.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 22.0,
+      "method": "level_up",
+      "pokemon": "Taillow"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.7,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Swellow",
+  "nationaldex": 277.0,
   "species": "Swallow Pokémon",
   "types": [
     "Normal",
     "Flying"
   ],
-  "height_m": 0.7,
-  "weight_kg": 19.8,
-  "base_stats": {
-    "hp": 60,
-    "attack": 85,
-    "defense": 60,
-    "special_attack": 75,
-    "special_defense": 50,
-    "speed": 125
-  },
-  "abilities": {
-    "normal": [
-      "Guts"
-    ],
-    "hidden": [
-      "Scrappy"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Taillow",
-      "method": "level_up",
-      "level": 22
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 19.8
 }

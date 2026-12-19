@@ -1,38 +1,44 @@
 {
-  "nationaldex": 865,
-  "name": "Sirfetch’d",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Scrappy"
+    ],
+    "normal": [
+      "Steadfast"
+    ]
+  },
+  "base_stats": {
+    "attack": 135.0,
+    "defense": 95.0,
+    "hp": 62.0,
+    "special_attack": 68.0,
+    "special_defense": 82.0,
+    "speed": 65.0
+  },
+  "evolutions": {
+    "from": {
+      "method": "three_critical_hits",
+      "pokemon": "Farfetchd"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Sirfetch’d",
+  "nationaldex": 865.0,
   "species": "Wild Duck Pokémon",
   "types": [
     "Fighting"
   ],
-  "height_m": 0.8,
-  "weight_kg": 117,
-  "base_stats": {
-    "hp": 62,
-    "attack": 135,
-    "defense": 95,
-    "special_attack": 68,
-    "special_defense": 82,
-    "speed": 65
-  },
-  "abilities": {
-    "normal": [
-      "Steadfast"
-    ],
-    "hidden": [
-      "Scrappy"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Farfetchd",
-      "method": "three_critical_hits"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 117.0
 }

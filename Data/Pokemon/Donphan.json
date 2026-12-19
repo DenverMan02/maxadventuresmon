@@ -1,39 +1,45 @@
 {
-  "nationaldex": 232,
-  "name": "Donphan",
-  "generation": 2,
+  "abilities": {
+    "hidden": [
+      "Sand Veil"
+    ],
+    "normal": [
+      "Sturdy"
+    ]
+  },
+  "base_stats": {
+    "attack": 120.0,
+    "defense": 120.0,
+    "hp": 90.0,
+    "special_attack": 60.0,
+    "special_defense": 60.0,
+    "speed": 50.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 25.0,
+      "method": "level_up",
+      "pokemon": "Phanpy"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.1,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Donphan",
+  "nationaldex": 232.0,
   "species": "Armor Pokémon",
   "types": [
     "Ground"
   ],
-  "height_m": 1.1,
-  "weight_kg": 120,
-  "base_stats": {
-    "hp": 90,
-    "attack": 120,
-    "defense": 120,
-    "special_attack": 60,
-    "special_defense": 60,
-    "speed": 50
-  },
-  "abilities": {
-    "normal": [
-      "Sturdy"
-    ],
-    "hidden": [
-      "Sand Veil"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Phanpy",
-      "method": "level_up",
-      "level": 25
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 120.0
 }

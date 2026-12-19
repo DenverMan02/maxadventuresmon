@@ -1,36 +1,42 @@
 {
-  "nationaldex": 244,
-  "name": "Entei",
-  "generation": 2,
-  "growth_rate": "slow",
-  "species": "Volcano Pokémon",
-  "types": [
-    "Fire"
-  ],
-  "height_m": 2.1,
-  "weight_kg": 198,
-  "base_stats": {
-    "hp": 115,
-    "attack": 115,
-    "defense": 85,
-    "special_attack": 90,
-    "special_defense": 75,
-    "speed": 100
-  },
   "abilities": {
-    "normal": [
-      "Pressure"
-    ],
     "hidden": [
       "Inner Focus"
+    ],
+    "normal": [
+      "Pressure"
     ]
   },
-  "is_legendary": true,
-  "is_mythical": false,
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 115.0,
+    "defense": 85.0,
+    "hp": 115.0,
+    "special_attack": 90.0,
+    "special_defense": 75.0,
+    "speed": 100.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "legendary"
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 2.1,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Entei",
+  "nationaldex": 244.0,
+  "species": "Volcano Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "weight_kg": 198.0
 }

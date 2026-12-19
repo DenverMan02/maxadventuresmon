@@ -1,46 +1,52 @@
 {
-  "nationaldex": 412,
-  "name": "Burmy",
-  "generation": 4,
-  "growth_rate": "medium_fast",
-  "species": "Bagworm Pokémon",
-  "types": [
-    "Bug"
-  ],
-  "height_m": 0.2,
-  "weight_kg": 3.4,
-  "base_stats": {
-    "hp": 40,
-    "attack": 29,
-    "defense": 45,
-    "special_attack": 29,
-    "special_defense": 45,
-    "speed": 36
-  },
   "abilities": {
-    "normal": [
-      "Shed Skin"
-    ],
     "hidden": [
       "Overcoat"
+    ],
+    "normal": [
+      "Shed Skin"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 29.0,
+    "defense": 45.0,
+    "hp": 40.0,
+    "special_attack": 29.0,
+    "special_defense": 45.0,
+    "speed": 36.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Wormadam",
+        "level": 20.0,
         "method": "level_up",
-        "level": 20
+        "pokemon": "Wormadam"
       },
       {
-        "pokemon": "Mothim",
+        "level": 20.0,
         "method": "level_up",
-        "level": 20
+        "pokemon": "Mothim"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 0.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Burmy",
+  "nationaldex": 412.0,
+  "species": "Bagworm Pokémon",
+  "types": [
+    "Bug"
+  ],
+  "weight_kg": 3.4
 }

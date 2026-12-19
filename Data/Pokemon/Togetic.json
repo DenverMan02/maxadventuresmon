@@ -1,47 +1,53 @@
 {
-  "nationaldex": 176,
-  "name": "Togetic",
-  "generation": 2,
+  "abilities": {
+    "hidden": [
+      "Super Luck"
+    ],
+    "normal": [
+      "Hustle",
+      "Serene Grace"
+    ]
+  },
+  "base_stats": {
+    "attack": 40.0,
+    "defense": 85.0,
+    "hp": 55.0,
+    "special_attack": 80.0,
+    "special_defense": 105.0,
+    "speed": 40.0
+  },
+  "evolutions": {
+    "from": {
+      "happiness": 160.0,
+      "method": "level_up",
+      "pokemon": "Togepi"
+    },
+    "to": [
+      {
+        "item": "Shiny Stone",
+        "method": "use_item",
+        "pokemon": "Togekiss"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fast",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Togetic",
+  "nationaldex": 176.0,
   "species": "Happiness Pokémon",
   "types": [
     "Fairy",
     "Flying"
   ],
-  "height_m": 0.6,
-  "weight_kg": 3.2,
-  "base_stats": {
-    "hp": 55,
-    "attack": 40,
-    "defense": 85,
-    "special_attack": 80,
-    "special_defense": 105,
-    "speed": 40
-  },
-  "abilities": {
-    "normal": [
-      "Hustle",
-      "Serene Grace"
-    ],
-    "hidden": [
-      "Super Luck"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Togepi",
-      "method": "level_up",
-      "happiness": 160
-    },
-    "to": [
-      {
-        "pokemon": "Togekiss",
-        "method": "use_item",
-        "item": "Shiny Stone"
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 3.2
 }

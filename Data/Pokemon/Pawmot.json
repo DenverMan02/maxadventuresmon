@@ -1,40 +1,46 @@
 {
-  "nationaldex": 923,
-  "name": "Pawmot",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Iron Fist"
+    ],
+    "normal": [
+      "Volt Absorb",
+      "Natural Cure"
+    ]
+  },
+  "base_stats": {
+    "attack": 115.0,
+    "defense": 70.0,
+    "hp": 70.0,
+    "special_attack": 70.0,
+    "special_defense": 60.0,
+    "speed": 105.0
+  },
+  "evolutions": {
+    "from": {
+      "method": "level_up",
+      "pokemon": "Pawmo"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.9,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Pawmot",
+  "nationaldex": 923.0,
   "species": "Hands-On Pokémon",
   "types": [
     "Electric",
     "Fighting"
   ],
-  "height_m": 0.9,
-  "weight_kg": 41,
-  "base_stats": {
-    "hp": 70,
-    "attack": 115,
-    "defense": 70,
-    "special_attack": 70,
-    "special_defense": 60,
-    "speed": 105
-  },
-  "abilities": {
-    "normal": [
-      "Volt Absorb",
-      "Natural Cure"
-    ],
-    "hidden": [
-      "Iron Fist"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Pawmo",
-      "method": "level_up"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 41.0
 }

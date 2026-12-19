@@ -1,35 +1,41 @@
 {
-  "nationaldex": 1025,
-  "name": "Pecharunt",
-  "generation": 9,
-  "growth_rate": "slow",
-  "species": "Subjugation Pokémon",
-  "types": [
-    "Poison",
-    "Ghost"
-  ],
-  "height_m": 0.3,
-  "weight_kg": 0.3,
-  "base_stats": {
-    "hp": 88,
-    "attack": 88,
-    "defense": 160,
-    "special_attack": 88,
-    "special_defense": 88,
-    "speed": 88
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Poison Puppeteer"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": false,
-  "is_mythical": true,
+  "base_exp_class": "mythical",
+  "base_stats": {
+    "attack": 88.0,
+    "defense": 160.0,
+    "hp": 88.0,
+    "special_attack": 88.0,
+    "special_defense": 88.0,
+    "speed": 88.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "mythical"
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": true,
+  "name": "Pecharunt",
+  "nationaldex": 1025.0,
+  "species": "Subjugation Pokémon",
+  "types": [
+    "Poison",
+    "Ghost"
+  ],
+  "weight_kg": 0.3
 }

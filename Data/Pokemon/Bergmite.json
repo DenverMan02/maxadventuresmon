@@ -1,42 +1,48 @@
 {
-  "nationaldex": 712,
-  "name": "Bergmite",
-  "generation": 6,
-  "growth_rate": "medium_fast",
-  "species": "Ice Chunk Pokémon",
-  "types": [
-    "Ice"
-  ],
-  "height_m": 1,
-  "weight_kg": 99.5,
-  "base_stats": {
-    "hp": 55,
-    "attack": 69,
-    "defense": 85,
-    "special_attack": 32,
-    "special_defense": 35,
-    "speed": 28
-  },
   "abilities": {
+    "hidden": [
+      "Sturdy"
+    ],
     "normal": [
       "Own Tempo",
       "Ice Body"
-    ],
-    "hidden": [
-      "Sturdy"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 69.0,
+    "defense": 85.0,
+    "hp": 55.0,
+    "special_attack": 32.0,
+    "special_defense": 35.0,
+    "speed": 28.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Avalugg",
+        "level": 37.0,
         "method": "level_up",
-        "level": 37
+        "pokemon": "Avalugg"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 6.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 1.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Bergmite",
+  "nationaldex": 712.0,
+  "species": "Ice Chunk Pokémon",
+  "types": [
+    "Ice"
+  ],
+  "weight_kg": 99.5
 }

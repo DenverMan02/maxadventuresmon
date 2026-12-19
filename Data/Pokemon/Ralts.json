@@ -1,43 +1,49 @@
 {
-  "nationaldex": 280,
-  "name": "Ralts",
-  "generation": 3,
+  "abilities": {
+    "hidden": [
+      "Telepathy"
+    ],
+    "normal": [
+      "Synchronize",
+      "Trace"
+    ]
+  },
+  "base_stats": {
+    "attack": 25.0,
+    "defense": 25.0,
+    "hp": 28.0,
+    "special_attack": 45.0,
+    "special_defense": 35.0,
+    "speed": 40.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 20.0,
+        "method": "level_up",
+        "pokemon": "Kirlia"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Ralts",
+  "nationaldex": 280.0,
   "species": "Feeling Pokémon",
   "types": [
     "Psychic",
     "Fairy"
   ],
-  "height_m": 0.4,
-  "weight_kg": 6.6,
-  "base_stats": {
-    "hp": 28,
-    "attack": 25,
-    "defense": 25,
-    "special_attack": 45,
-    "special_defense": 35,
-    "speed": 40
-  },
-  "abilities": {
-    "normal": [
-      "Synchronize",
-      "Trace"
-    ],
-    "hidden": [
-      "Telepathy"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Kirlia",
-        "method": "level_up",
-        "level": 20
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 6.6
 }

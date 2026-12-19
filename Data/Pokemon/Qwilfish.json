@@ -1,42 +1,48 @@
 {
-  "nationaldex": 211,
-  "name": "Qwilfish",
-  "generation": 2,
+  "abilities": {
+    "hidden": [
+      "Intimidate"
+    ],
+    "normal": [
+      "Poison Point",
+      "Swift Swim"
+    ]
+  },
+  "base_stats": {
+    "attack": 95.0,
+    "defense": 85.0,
+    "hp": 65.0,
+    "special_attack": 55.0,
+    "special_defense": 55.0,
+    "speed": 85.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "method": "level_up",
+        "pokemon": "Overqwil"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Qwilfish",
+  "nationaldex": 211.0,
   "species": "Balloon Pokémon",
   "types": [
     "Water",
     "Poison"
   ],
-  "height_m": 0.5,
-  "weight_kg": 3.9,
-  "base_stats": {
-    "hp": 65,
-    "attack": 95,
-    "defense": 85,
-    "special_attack": 55,
-    "special_defense": 55,
-    "speed": 85
-  },
-  "abilities": {
-    "normal": [
-      "Poison Point",
-      "Swift Swim"
-    ],
-    "hidden": [
-      "Intimidate"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Overqwil",
-        "method": "level_up"
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 3.9
 }

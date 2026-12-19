@@ -1,40 +1,46 @@
 {
-  "nationaldex": 226,
-  "name": "Mantine",
-  "generation": 2,
+  "abilities": {
+    "hidden": [
+      "Water Veil"
+    ],
+    "normal": [
+      "Swift Swim",
+      "Water Absorb"
+    ]
+  },
+  "base_stats": {
+    "attack": 40.0,
+    "defense": 70.0,
+    "hp": 85.0,
+    "special_attack": 80.0,
+    "special_defense": 140.0,
+    "speed": 70.0
+  },
+  "evolutions": {
+    "from": {
+      "method": "level_up",
+      "pokemon": "Mantyke"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 2.1,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Mantine",
+  "nationaldex": 226.0,
   "species": "Kite Pokémon",
   "types": [
     "Water",
     "Flying"
   ],
-  "height_m": 2.1,
-  "weight_kg": 220,
-  "base_stats": {
-    "hp": 85,
-    "attack": 40,
-    "defense": 70,
-    "special_attack": 80,
-    "special_defense": 140,
-    "speed": 70
-  },
-  "abilities": {
-    "normal": [
-      "Swift Swim",
-      "Water Absorb"
-    ],
-    "hidden": [
-      "Water Veil"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Mantyke",
-      "method": "level_up"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 220.0
 }

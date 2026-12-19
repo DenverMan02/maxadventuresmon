@@ -1,43 +1,49 @@
 {
-  "nationaldex": 755,
-  "name": "Morelull",
-  "generation": 7,
+  "abilities": {
+    "hidden": [
+      "Rain Dish"
+    ],
+    "normal": [
+      "Illuminate",
+      "Effect Spore"
+    ]
+  },
+  "base_stats": {
+    "attack": 35.0,
+    "defense": 55.0,
+    "hp": 40.0,
+    "special_attack": 65.0,
+    "special_defense": 75.0,
+    "speed": 15.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 24.0,
+        "method": "level_up",
+        "pokemon": "Shiinotic"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Morelull",
+  "nationaldex": 755.0,
   "species": "Illuminating Pokémon",
   "types": [
     "Grass",
     "Fairy"
   ],
-  "height_m": 0.2,
-  "weight_kg": 1.5,
-  "base_stats": {
-    "hp": 40,
-    "attack": 35,
-    "defense": 55,
-    "special_attack": 65,
-    "special_defense": 75,
-    "speed": 15
-  },
-  "abilities": {
-    "normal": [
-      "Illuminate",
-      "Effect Spore"
-    ],
-    "hidden": [
-      "Rain Dish"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Shiinotic",
-        "method": "level_up",
-        "level": 24
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 1.5
 }

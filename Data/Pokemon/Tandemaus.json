@@ -1,43 +1,49 @@
 {
-  "nationaldex": 924,
-  "name": "Tandemaus",
-  "generation": 9,
-  "growth_rate": "fast",
-  "species": "Couple Pokémon",
-  "types": [
-    "Normal"
-  ],
-  "height_m": 0.3,
-  "weight_kg": 1.8,
-  "base_stats": {
-    "hp": 50,
-    "attack": 50,
-    "defense": 45,
-    "special_attack": 40,
-    "special_defense": 45,
-    "speed": 75
-  },
   "abilities": {
+    "hidden": [
+      "Own Tempo"
+    ],
     "normal": [
       "Run Away",
       "Pickup"
-    ],
-    "hidden": [
-      "Own Tempo"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 50.0,
+    "defense": 45.0,
+    "hp": 50.0,
+    "special_attack": 40.0,
+    "special_defense": 45.0,
+    "speed": 75.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Maushold",
+        "chance": 99.0,
+        "level": 25.0,
         "method": "in_battle_level_up",
-        "level": 25,
-        "chance": 99
+        "pokemon": "Maushold"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "fast",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Tandemaus",
+  "nationaldex": 924.0,
+  "species": "Couple Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "weight_kg": 1.8
 }

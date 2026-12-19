@@ -1,40 +1,46 @@
 {
-  "nationaldex": 573,
-  "name": "Cinccino",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Skill Link"
+    ],
+    "normal": [
+      "Cute Charm",
+      "Technician"
+    ]
+  },
+  "base_stats": {
+    "attack": 95.0,
+    "defense": 60.0,
+    "hp": 75.0,
+    "special_attack": 65.0,
+    "special_defense": 60.0,
+    "speed": 115.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Shiny Stone",
+      "method": "use_item",
+      "pokemon": "Minccino"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fast",
+  "height_m": 0.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Cinccino",
+  "nationaldex": 573.0,
   "species": "Scarf Pokémon",
   "types": [
     "Normal"
   ],
-  "height_m": 0.5,
-  "weight_kg": 7.5,
-  "base_stats": {
-    "hp": 75,
-    "attack": 95,
-    "defense": 60,
-    "special_attack": 65,
-    "special_defense": 60,
-    "speed": 115
-  },
-  "abilities": {
-    "normal": [
-      "Cute Charm",
-      "Technician"
-    ],
-    "hidden": [
-      "Skill Link"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Minccino",
-      "method": "use_item",
-      "item": "Shiny Stone"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 7.5
 }

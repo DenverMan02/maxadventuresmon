@@ -1,41 +1,47 @@
 {
-  "nationaldex": 596,
-  "name": "Galvantula",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Swarm"
+    ],
+    "normal": [
+      "Compound Eyes",
+      "Unnerve"
+    ]
+  },
+  "base_stats": {
+    "attack": 77.0,
+    "defense": 60.0,
+    "hp": 70.0,
+    "special_attack": 97.0,
+    "special_defense": 60.0,
+    "speed": 108.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 36.0,
+      "method": "level_up",
+      "pokemon": "Joltik"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Galvantula",
+  "nationaldex": 596.0,
   "species": "EleSpider Pokémon",
   "types": [
     "Bug",
     "Electric"
   ],
-  "height_m": 0.8,
-  "weight_kg": 14.3,
-  "base_stats": {
-    "hp": 70,
-    "attack": 77,
-    "defense": 60,
-    "special_attack": 97,
-    "special_defense": 60,
-    "speed": 108
-  },
-  "abilities": {
-    "normal": [
-      "Compound Eyes",
-      "Unnerve"
-    ],
-    "hidden": [
-      "Swarm"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Joltik",
-      "method": "level_up",
-      "level": 36
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 14.3
 }

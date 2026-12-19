@@ -1,37 +1,43 @@
 {
-  "nationaldex": 146,
-  "name": "Moltres",
-  "generation": 1,
-  "growth_rate": "slow",
-  "species": "Flame Pokémon",
-  "types": [
-    "Fire",
-    "Flying"
-  ],
-  "height_m": 2,
-  "weight_kg": 60,
-  "base_stats": {
-    "hp": 90,
-    "attack": 100,
-    "defense": 90,
-    "special_attack": 125,
-    "special_defense": 85,
-    "speed": 90
-  },
   "abilities": {
-    "normal": [
-      "Pressure"
-    ],
     "hidden": [
       "Flame Body"
+    ],
+    "normal": [
+      "Pressure"
     ]
   },
-  "is_legendary": true,
-  "is_mythical": false,
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 100.0,
+    "defense": 90.0,
+    "hp": 90.0,
+    "special_attack": 125.0,
+    "special_defense": 85.0,
+    "speed": 90.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "legendary"
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 2.0,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Moltres",
+  "nationaldex": 146.0,
+  "species": "Flame Pokémon",
+  "types": [
+    "Fire",
+    "Flying"
+  ],
+  "weight_kg": 60.0
 }

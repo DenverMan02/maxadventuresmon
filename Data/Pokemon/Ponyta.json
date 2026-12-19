@@ -1,42 +1,48 @@
 {
-  "nationaldex": 77,
-  "name": "Ponyta",
-  "generation": 1,
-  "growth_rate": "medium_fast",
-  "species": "Fire Horse Pokémon",
-  "types": [
-    "Fire"
-  ],
-  "height_m": 1,
-  "weight_kg": 30,
-  "base_stats": {
-    "hp": 50,
-    "attack": 85,
-    "defense": 55,
-    "special_attack": 65,
-    "special_defense": 65,
-    "speed": 90
-  },
   "abilities": {
+    "hidden": [
+      "Flame Body"
+    ],
     "normal": [
       "Run Away",
       "Flash Fire"
-    ],
-    "hidden": [
-      "Flame Body"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 85.0,
+    "defense": 55.0,
+    "hp": 50.0,
+    "special_attack": 65.0,
+    "special_defense": 65.0,
+    "speed": 90.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Rapidash",
+        "level": 40.0,
         "method": "level_up",
-        "level": 40
+        "pokemon": "Rapidash"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 1.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Ponyta",
+  "nationaldex": 77.0,
+  "species": "Fire Horse Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "weight_kg": 30.0
 }

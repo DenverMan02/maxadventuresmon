@@ -1,46 +1,52 @@
 {
-  "nationaldex": 375,
-  "name": "Metang",
-  "generation": 3,
+  "abilities": {
+    "hidden": [
+      "Light Metal"
+    ],
+    "normal": [
+      "Clear Body"
+    ]
+  },
+  "base_stats": {
+    "attack": 75.0,
+    "defense": 100.0,
+    "hp": 60.0,
+    "special_attack": 55.0,
+    "special_defense": 80.0,
+    "speed": 50.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 20.0,
+      "method": "level_up",
+      "pokemon": "Beldum"
+    },
+    "to": [
+      {
+        "level": 45.0,
+        "method": "level_up",
+        "pokemon": "Metagross"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 1.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Metang",
+  "nationaldex": 375.0,
   "species": "Iron Claw Pokémon",
   "types": [
     "Steel",
     "Psychic"
   ],
-  "height_m": 1.2,
-  "weight_kg": 202.5,
-  "base_stats": {
-    "hp": 60,
-    "attack": 75,
-    "defense": 100,
-    "special_attack": 55,
-    "special_defense": 80,
-    "speed": 50
-  },
-  "abilities": {
-    "normal": [
-      "Clear Body"
-    ],
-    "hidden": [
-      "Light Metal"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Beldum",
-      "method": "level_up",
-      "level": 20
-    },
-    "to": [
-      {
-        "pokemon": "Metagross",
-        "method": "level_up",
-        "level": 45
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 202.5
 }

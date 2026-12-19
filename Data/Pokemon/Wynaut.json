@@ -1,41 +1,47 @@
 {
-  "nationaldex": 360,
-  "name": "Wynaut",
-  "generation": 3,
-  "growth_rate": "medium_fast",
-  "species": "Bright Pokémon",
-  "types": [
-    "Psychic"
-  ],
-  "height_m": 0.6,
-  "weight_kg": 14,
-  "base_stats": {
-    "hp": 95,
-    "attack": 23,
-    "defense": 48,
-    "special_attack": 23,
-    "special_defense": 48,
-    "speed": 23
-  },
   "abilities": {
-    "normal": [
-      "Shadow Tag"
-    ],
     "hidden": [
       "Telepathy"
+    ],
+    "normal": [
+      "Shadow Tag"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 23.0,
+    "defense": 48.0,
+    "hp": 95.0,
+    "special_attack": 23.0,
+    "special_defense": 48.0,
+    "speed": 23.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Wobbuffet",
+        "level": 15.0,
         "method": "level_up",
-        "level": 15
+        "pokemon": "Wobbuffet"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Wynaut",
+  "nationaldex": 360.0,
+  "species": "Bright Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "weight_kg": 14.0
 }

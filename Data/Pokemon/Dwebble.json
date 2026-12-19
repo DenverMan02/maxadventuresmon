@@ -1,43 +1,49 @@
 {
-  "nationaldex": 557,
-  "name": "Dwebble",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Weak Armor"
+    ],
+    "normal": [
+      "Sturdy",
+      "Shell Armor"
+    ]
+  },
+  "base_stats": {
+    "attack": 65.0,
+    "defense": 85.0,
+    "hp": 50.0,
+    "special_attack": 35.0,
+    "special_defense": 35.0,
+    "speed": 55.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 34.0,
+        "method": "level_up",
+        "pokemon": "Crustle"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Dwebble",
+  "nationaldex": 557.0,
   "species": "Rock Inn Pokémon",
   "types": [
     "Bug",
     "Rock"
   ],
-  "height_m": 0.3,
-  "weight_kg": 14.5,
-  "base_stats": {
-    "hp": 50,
-    "attack": 65,
-    "defense": 85,
-    "special_attack": 35,
-    "special_defense": 35,
-    "speed": 55
-  },
-  "abilities": {
-    "normal": [
-      "Sturdy",
-      "Shell Armor"
-    ],
-    "hidden": [
-      "Weak Armor"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Crustle",
-        "method": "level_up",
-        "level": 34
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 14.5
 }

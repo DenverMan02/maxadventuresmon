@@ -1,41 +1,47 @@
 {
-  "nationaldex": 728,
-  "name": "Popplio",
-  "generation": 7,
-  "growth_rate": "medium_slow",
-  "species": "Sea Lion Pokémon",
-  "types": [
-    "Water"
-  ],
-  "height_m": 0.4,
-  "weight_kg": 7.5,
-  "base_stats": {
-    "hp": 50,
-    "attack": 54,
-    "defense": 54,
-    "special_attack": 66,
-    "special_defense": 56,
-    "speed": 40
-  },
   "abilities": {
-    "normal": [
-      "Torrent"
-    ],
     "hidden": [
       "Liquid Voice"
+    ],
+    "normal": [
+      "Torrent"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 54.0,
+    "defense": 54.0,
+    "hp": 50.0,
+    "special_attack": 66.0,
+    "special_defense": 56.0,
+    "speed": 40.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Brionne",
+        "level": 17.0,
         "method": "level_up",
-        "level": 17
+        "pokemon": "Brionne"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_slow",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Popplio",
+  "nationaldex": 728.0,
+  "species": "Sea Lion Pokémon",
+  "types": [
+    "Water"
+  ],
+  "weight_kg": 7.5
 }

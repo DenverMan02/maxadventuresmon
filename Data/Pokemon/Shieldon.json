@@ -1,42 +1,48 @@
 {
-  "nationaldex": 410,
-  "name": "Shieldon",
-  "generation": 4,
+  "abilities": {
+    "hidden": [
+      "Soundproof"
+    ],
+    "normal": [
+      "Sturdy"
+    ]
+  },
+  "base_stats": {
+    "attack": 42.0,
+    "defense": 118.0,
+    "hp": 30.0,
+    "special_attack": 42.0,
+    "special_defense": 88.0,
+    "speed": 30.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 30.0,
+        "method": "level_up",
+        "pokemon": "Bastiodon"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fluctuating",
+  "height_m": 0.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Shieldon",
+  "nationaldex": 410.0,
   "species": "Shield Pokémon",
   "types": [
     "Rock",
     "Steel"
   ],
-  "height_m": 0.5,
-  "weight_kg": 57,
-  "base_stats": {
-    "hp": 30,
-    "attack": 42,
-    "defense": 118,
-    "special_attack": 42,
-    "special_defense": 88,
-    "speed": 30
-  },
-  "abilities": {
-    "normal": [
-      "Sturdy"
-    ],
-    "hidden": [
-      "Soundproof"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Bastiodon",
-        "method": "level_up",
-        "level": 30
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 57.0
 }

@@ -1,43 +1,49 @@
 {
-  "nationaldex": 165,
-  "name": "Ledyba",
-  "generation": 2,
+  "abilities": {
+    "hidden": [
+      "Rattled"
+    ],
+    "normal": [
+      "Swarm",
+      "Early Bird"
+    ]
+  },
+  "base_stats": {
+    "attack": 20.0,
+    "defense": 30.0,
+    "hp": 40.0,
+    "special_attack": 40.0,
+    "special_defense": 80.0,
+    "speed": 55.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 18.0,
+        "method": "level_up",
+        "pokemon": "Ledian"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fast",
+  "height_m": 1.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Ledyba",
+  "nationaldex": 165.0,
   "species": "Five Star Pokémon",
   "types": [
     "Bug",
     "Flying"
   ],
-  "height_m": 1,
-  "weight_kg": 10.8,
-  "base_stats": {
-    "hp": 40,
-    "attack": 20,
-    "defense": 30,
-    "special_attack": 40,
-    "special_defense": 80,
-    "speed": 55
-  },
-  "abilities": {
-    "normal": [
-      "Swarm",
-      "Early Bird"
-    ],
-    "hidden": [
-      "Rattled"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Ledian",
-        "method": "level_up",
-        "level": 18
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 10.8
 }

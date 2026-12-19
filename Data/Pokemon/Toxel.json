@@ -1,43 +1,49 @@
 {
-  "nationaldex": 848,
-  "name": "Toxel",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Klutz"
+    ],
+    "normal": [
+      "Rattled",
+      "Static"
+    ]
+  },
+  "base_stats": {
+    "attack": 38.0,
+    "defense": 35.0,
+    "hp": 40.0,
+    "special_attack": 54.0,
+    "special_defense": 35.0,
+    "speed": 40.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 30.0,
+        "method": "level_up",
+        "pokemon": "Toxtricity"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Toxel",
+  "nationaldex": 848.0,
   "species": "Baby Pokémon",
   "types": [
     "Electric",
     "Poison"
   ],
-  "height_m": 0.4,
-  "weight_kg": 11,
-  "base_stats": {
-    "hp": 40,
-    "attack": 38,
-    "defense": 35,
-    "special_attack": 54,
-    "special_defense": 35,
-    "speed": 40
-  },
-  "abilities": {
-    "normal": [
-      "Rattled",
-      "Static"
-    ],
-    "hidden": [
-      "Klutz"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Toxtricity",
-        "method": "level_up",
-        "level": 30
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 11.0
 }

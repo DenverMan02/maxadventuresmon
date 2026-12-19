@@ -1,34 +1,40 @@
 {
-  "nationaldex": 493,
-  "name": "Arceus",
-  "generation": 4,
-  "growth_rate": "slow",
-  "species": "Alpha Pokémon",
-  "types": [
-    "Normal"
-  ],
-  "height_m": 3.2,
-  "weight_kg": 320,
-  "base_stats": {
-    "hp": 120,
-    "attack": 120,
-    "defense": 120,
-    "special_attack": 120,
-    "special_defense": 120,
-    "speed": 120
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Multitype"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": false,
-  "is_mythical": true,
+  "base_exp_class": "mythical",
+  "base_stats": {
+    "attack": 120.0,
+    "defense": 120.0,
+    "hp": 120.0,
+    "special_attack": 120.0,
+    "special_defense": 120.0,
+    "speed": 120.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "mythical"
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 3.2,
+  "is_legendary": false,
+  "is_mythical": true,
+  "name": "Arceus",
+  "nationaldex": 493.0,
+  "species": "Alpha Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "weight_kg": 320.0
 }

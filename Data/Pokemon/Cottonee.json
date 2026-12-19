@@ -1,43 +1,49 @@
 {
-  "nationaldex": 546,
-  "name": "Cottonee",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Chlorophyll"
+    ],
+    "normal": [
+      "Prankster",
+      "Infiltrator"
+    ]
+  },
+  "base_stats": {
+    "attack": 27.0,
+    "defense": 60.0,
+    "hp": 40.0,
+    "special_attack": 37.0,
+    "special_defense": 50.0,
+    "speed": 66.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "item": "Sun Stone",
+        "method": "use_item",
+        "pokemon": "Whimsicott"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Cottonee",
+  "nationaldex": 546.0,
   "species": "Cotton Puff Pokémon",
   "types": [
     "Grass",
     "Fairy"
   ],
-  "height_m": 0.3,
-  "weight_kg": 0.6,
-  "base_stats": {
-    "hp": 40,
-    "attack": 27,
-    "defense": 60,
-    "special_attack": 37,
-    "special_defense": 50,
-    "speed": 66
-  },
-  "abilities": {
-    "normal": [
-      "Prankster",
-      "Infiltrator"
-    ],
-    "hidden": [
-      "Chlorophyll"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Whimsicott",
-        "method": "use_item",
-        "item": "Sun Stone"
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 0.6
 }

@@ -1,37 +1,43 @@
 {
-  "nationaldex": 484,
-  "name": "Palkia",
-  "generation": 4,
-  "growth_rate": "slow",
-  "species": "Spatial Pokémon",
-  "types": [
-    "Water",
-    "Dragon"
-  ],
-  "height_m": 4.2,
-  "weight_kg": 336,
-  "base_stats": {
-    "hp": 90,
-    "attack": 120,
-    "defense": 100,
-    "special_attack": 150,
-    "special_defense": 120,
-    "speed": 100
-  },
   "abilities": {
-    "normal": [
-      "Pressure"
-    ],
     "hidden": [
       "Telepathy"
+    ],
+    "normal": [
+      "Pressure"
     ]
   },
-  "is_legendary": true,
-  "is_mythical": false,
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 120.0,
+    "defense": 100.0,
+    "hp": 90.0,
+    "special_attack": 150.0,
+    "special_defense": 120.0,
+    "speed": 100.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "legendary"
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 4.2,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Palkia",
+  "nationaldex": 484.0,
+  "species": "Spatial Pokémon",
+  "types": [
+    "Water",
+    "Dragon"
+  ],
+  "weight_kg": 336.0
 }

@@ -1,42 +1,48 @@
 {
-  "nationaldex": 522,
-  "name": "Blitzle",
-  "generation": 5,
-  "growth_rate": "medium_fast",
-  "species": "Electrified Pokémon",
-  "types": [
-    "Electric"
-  ],
-  "height_m": 0.8,
-  "weight_kg": 29.8,
-  "base_stats": {
-    "hp": 45,
-    "attack": 60,
-    "defense": 32,
-    "special_attack": 50,
-    "special_defense": 32,
-    "speed": 76
-  },
   "abilities": {
+    "hidden": [
+      "Sap Sipper"
+    ],
     "normal": [
       "Lightning Rod",
       "Motor Drive"
-    ],
-    "hidden": [
-      "Sap Sipper"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 60.0,
+    "defense": 32.0,
+    "hp": 45.0,
+    "special_attack": 50.0,
+    "special_defense": 32.0,
+    "speed": 76.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Zebstrika",
+        "level": 27.0,
         "method": "level_up",
-        "level": 27
+        "pokemon": "Zebstrika"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 0.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Blitzle",
+  "nationaldex": 522.0,
+  "species": "Electrified Pokémon",
+  "types": [
+    "Electric"
+  ],
+  "weight_kg": 29.8
 }

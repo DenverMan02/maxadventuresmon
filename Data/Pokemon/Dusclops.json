@@ -1,45 +1,51 @@
 {
-  "nationaldex": 356,
-  "name": "Dusclops",
-  "generation": 3,
+  "abilities": {
+    "hidden": [
+      "Frisk"
+    ],
+    "normal": [
+      "Pressure"
+    ]
+  },
+  "base_stats": {
+    "attack": 70.0,
+    "defense": 130.0,
+    "hp": 40.0,
+    "special_attack": 60.0,
+    "special_defense": 130.0,
+    "speed": 25.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 37.0,
+      "method": "level_up",
+      "pokemon": "Duskull"
+    },
+    "to": [
+      {
+        "held_item": "Reaper Cloth",
+        "method": "trade",
+        "pokemon": "Dusknoir"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fast",
+  "height_m": 1.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Dusclops",
+  "nationaldex": 356.0,
   "species": "Beckon Pokémon",
   "types": [
     "Ghost"
   ],
-  "height_m": 1.6,
-  "weight_kg": 30.6,
-  "base_stats": {
-    "hp": 40,
-    "attack": 70,
-    "defense": 130,
-    "special_attack": 60,
-    "special_defense": 130,
-    "speed": 25
-  },
-  "abilities": {
-    "normal": [
-      "Pressure"
-    ],
-    "hidden": [
-      "Frisk"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Duskull",
-      "method": "level_up",
-      "level": 37
-    },
-    "to": [
-      {
-        "pokemon": "Dusknoir",
-        "method": "trade",
-        "held_item": "Reaper Cloth"
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 30.6
 }

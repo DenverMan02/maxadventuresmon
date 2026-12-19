@@ -1,40 +1,46 @@
 {
-  "nationaldex": 943,
-  "name": "Mabosstiff",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Stakeout"
+    ],
+    "normal": [
+      "Intimidate",
+      "Guard Dog"
+    ]
+  },
+  "base_stats": {
+    "attack": 120.0,
+    "defense": 90.0,
+    "hp": 80.0,
+    "special_attack": 60.0,
+    "special_defense": 70.0,
+    "speed": 85.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 30.0,
+      "method": "level_up",
+      "pokemon": "Maschiff"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.1,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Mabosstiff",
+  "nationaldex": 943.0,
   "species": "Boss Pokémon",
   "types": [
     "Dark"
   ],
-  "height_m": 1.1,
-  "weight_kg": 61,
-  "base_stats": {
-    "hp": 80,
-    "attack": 120,
-    "defense": 90,
-    "special_attack": 60,
-    "special_defense": 70,
-    "speed": 85
-  },
-  "abilities": {
-    "normal": [
-      "Intimidate",
-      "Guard Dog"
-    ],
-    "hidden": [
-      "Stakeout"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Maschiff",
-      "method": "level_up",
-      "level": 30
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 61.0
 }

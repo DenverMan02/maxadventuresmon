@@ -1,39 +1,45 @@
 {
-  "nationaldex": 683,
-  "name": "Aromatisse",
-  "generation": 6,
+  "abilities": {
+    "hidden": [
+      "Aroma Veil"
+    ],
+    "normal": [
+      "Healer"
+    ]
+  },
+  "base_stats": {
+    "attack": 72.0,
+    "defense": 72.0,
+    "hp": 101.0,
+    "special_attack": 99.0,
+    "special_defense": 89.0,
+    "speed": 29.0
+  },
+  "evolutions": {
+    "from": {
+      "held_item": "Sachet",
+      "method": "trade",
+      "pokemon": "Spritzee"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 6.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.8,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Aromatisse",
+  "nationaldex": 683.0,
   "species": "Fragrance Pokémon",
   "types": [
     "Fairy"
   ],
-  "height_m": 0.8,
-  "weight_kg": 15.5,
-  "base_stats": {
-    "hp": 101,
-    "attack": 72,
-    "defense": 72,
-    "special_attack": 99,
-    "special_defense": 89,
-    "speed": 29
-  },
-  "abilities": {
-    "normal": [
-      "Healer"
-    ],
-    "hidden": [
-      "Aroma Veil"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Spritzee",
-      "method": "trade",
-      "held_item": "Sachet"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 15.5
 }

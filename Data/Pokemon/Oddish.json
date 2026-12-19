@@ -1,42 +1,48 @@
 {
-  "nationaldex": 43,
-  "name": "Oddish",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Run Away"
+    ],
+    "normal": [
+      "Chlorophyll"
+    ]
+  },
+  "base_stats": {
+    "attack": 50.0,
+    "defense": 55.0,
+    "hp": 45.0,
+    "special_attack": 75.0,
+    "special_defense": 65.0,
+    "speed": 30.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 21.0,
+        "method": "level_up",
+        "pokemon": "Gloom"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Oddish",
+  "nationaldex": 43.0,
   "species": "Weed Pokémon",
   "types": [
     "Grass",
     "Poison"
   ],
-  "height_m": 0.5,
-  "weight_kg": 5.4,
-  "base_stats": {
-    "hp": 45,
-    "attack": 50,
-    "defense": 55,
-    "special_attack": 75,
-    "special_defense": 65,
-    "speed": 30
-  },
-  "abilities": {
-    "normal": [
-      "Chlorophyll"
-    ],
-    "hidden": [
-      "Run Away"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Gloom",
-        "method": "level_up",
-        "level": 21
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 5.4
 }

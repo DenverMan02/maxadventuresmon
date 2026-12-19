@@ -1,47 +1,53 @@
 {
-  "nationaldex": 520,
-  "name": "Tranquill",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Rivalry"
+    ],
+    "normal": [
+      "Big Pecks",
+      "Super Luck"
+    ]
+  },
+  "base_stats": {
+    "attack": 77.0,
+    "defense": 62.0,
+    "hp": 62.0,
+    "special_attack": 50.0,
+    "special_defense": 42.0,
+    "speed": 65.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 21.0,
+      "method": "level_up",
+      "pokemon": "Pidove"
+    },
+    "to": [
+      {
+        "level": 32.0,
+        "method": "level_up",
+        "pokemon": "Unfezant"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Tranquill",
+  "nationaldex": 520.0,
   "species": "Wild Pigeon Pokémon",
   "types": [
     "Normal",
     "Flying"
   ],
-  "height_m": 0.6,
-  "weight_kg": 15,
-  "base_stats": {
-    "hp": 62,
-    "attack": 77,
-    "defense": 62,
-    "special_attack": 50,
-    "special_defense": 42,
-    "speed": 65
-  },
-  "abilities": {
-    "normal": [
-      "Big Pecks",
-      "Super Luck"
-    ],
-    "hidden": [
-      "Rivalry"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Pidove",
-      "method": "level_up",
-      "level": 21
-    },
-    "to": [
-      {
-        "pokemon": "Unfezant",
-        "method": "level_up",
-        "level": 32
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 15.0
 }

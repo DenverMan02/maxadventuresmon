@@ -1,40 +1,46 @@
 {
-  "nationaldex": 869,
-  "name": "Alcremie",
-  "generation": 8,
-  "growth_rate": "medium_fast",
-  "species": "Cream Pokémon",
-  "types": [
-    "Fairy"
-  ],
-  "height_m": 0.3,
-  "weight_kg": 0.5,
-  "base_stats": {
-    "hp": 65,
-    "attack": 60,
-    "defense": 75,
-    "special_attack": 110,
-    "special_defense": 121,
-    "speed": 64
-  },
   "abilities": {
-    "normal": [
-      "Sweet Veil"
-    ],
     "hidden": [
       "Aroma Veil"
+    ],
+    "normal": [
+      "Sweet Veil"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 60.0,
+    "defense": 75.0,
+    "hp": 65.0,
+    "special_attack": 110.0,
+    "special_defense": 121.0,
+    "speed": 64.0
+  },
   "evolutions": {
     "from": {
-      "pokemon": "Milcery",
-      "method": "spin",
       "held_item": "Strawberry Sweet",
+      "method": "spin",
+      "pokemon": "Milcery",
       "time_of_day": "day"
     },
     "to": []
   },
-  "forms": []
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Alcremie",
+  "nationaldex": 869.0,
+  "species": "Cream Pokémon",
+  "types": [
+    "Fairy"
+  ],
+  "weight_kg": 0.5
 }

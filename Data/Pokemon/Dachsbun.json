@@ -1,39 +1,45 @@
 {
-  "nationaldex": 927,
-  "name": "Dachsbun",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Aroma Veil"
+    ],
+    "normal": [
+      "Well-Baked Body"
+    ]
+  },
+  "base_stats": {
+    "attack": 80.0,
+    "defense": 115.0,
+    "hp": 57.0,
+    "special_attack": 50.0,
+    "special_defense": 80.0,
+    "speed": 95.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 26.0,
+      "method": "level_up",
+      "pokemon": "Fidough"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 0.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Dachsbun",
+  "nationaldex": 927.0,
   "species": "Dog Pokémon",
   "types": [
     "Fairy"
   ],
-  "height_m": 0.5,
-  "weight_kg": 14.9,
-  "base_stats": {
-    "hp": 57,
-    "attack": 80,
-    "defense": 115,
-    "special_attack": 50,
-    "special_defense": 80,
-    "speed": 95
-  },
-  "abilities": {
-    "normal": [
-      "Well-Baked Body"
-    ],
-    "hidden": [
-      "Aroma Veil"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Fidough",
-      "method": "level_up",
-      "level": 26
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 14.9
 }

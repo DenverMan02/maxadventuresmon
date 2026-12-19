@@ -1,40 +1,46 @@
 {
-  "nationaldex": 956,
-  "name": "Espathra",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Speed Boost"
+    ],
+    "normal": [
+      "Opportunist",
+      "Frisk"
+    ]
+  },
+  "base_stats": {
+    "attack": 60.0,
+    "defense": 60.0,
+    "hp": 95.0,
+    "special_attack": 101.0,
+    "special_defense": 60.0,
+    "speed": 105.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 35.0,
+      "method": "level_up",
+      "pokemon": "Flittle"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.9,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Espathra",
+  "nationaldex": 956.0,
   "species": "Ostrich Pokémon",
   "types": [
     "Psychic"
   ],
-  "height_m": 1.9,
-  "weight_kg": 90,
-  "base_stats": {
-    "hp": 95,
-    "attack": 60,
-    "defense": 60,
-    "special_attack": 101,
-    "special_defense": 60,
-    "speed": 105
-  },
-  "abilities": {
-    "normal": [
-      "Opportunist",
-      "Frisk"
-    ],
-    "hidden": [
-      "Speed Boost"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Flittle",
-      "method": "level_up",
-      "level": 35
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 90.0
 }

@@ -1,33 +1,39 @@
 {
-  "nationaldex": 615,
-  "name": "Cryogonal",
-  "generation": 5,
-  "growth_rate": "medium_fast",
-  "species": "Crystallizing Pokémon",
-  "types": [
-    "Ice"
-  ],
-  "height_m": 1.1,
-  "weight_kg": 148,
-  "base_stats": {
-    "hp": 80,
-    "attack": 50,
-    "defense": 50,
-    "special_attack": 95,
-    "special_defense": 135,
-    "speed": 105
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Levitate"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 50.0,
+    "defense": 50.0,
+    "hp": 80.0,
+    "special_attack": 95.0,
+    "special_defense": 135.0,
+    "speed": 105.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
-  "forms": []
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 1.1,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Cryogonal",
+  "nationaldex": 615.0,
+  "species": "Crystallizing Pokémon",
+  "types": [
+    "Ice"
+  ],
+  "weight_kg": 148.0
 }

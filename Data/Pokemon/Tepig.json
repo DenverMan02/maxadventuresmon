@@ -1,41 +1,47 @@
 {
-  "nationaldex": 498,
-  "name": "Tepig",
-  "generation": 5,
-  "growth_rate": "medium_slow",
-  "species": "Fire Pig Pokémon",
-  "types": [
-    "Fire"
-  ],
-  "height_m": 0.5,
-  "weight_kg": 9.9,
-  "base_stats": {
-    "hp": 65,
-    "attack": 63,
-    "defense": 45,
-    "special_attack": 45,
-    "special_defense": 45,
-    "speed": 45
-  },
   "abilities": {
-    "normal": [
-      "Blaze"
-    ],
     "hidden": [
       "Thick Fat"
+    ],
+    "normal": [
+      "Blaze"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 63.0,
+    "defense": 45.0,
+    "hp": 65.0,
+    "special_attack": 45.0,
+    "special_defense": 45.0,
+    "speed": 45.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Pignite",
+        "level": 17.0,
         "method": "level_up",
-        "level": 17
+        "pokemon": "Pignite"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_slow",
+  "height_m": 0.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Tepig",
+  "nationaldex": 498.0,
+  "species": "Fire Pig Pokémon",
+  "types": [
+    "Fire"
+  ],
+  "weight_kg": 9.9
 }

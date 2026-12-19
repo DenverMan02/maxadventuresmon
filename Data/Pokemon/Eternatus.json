@@ -1,35 +1,41 @@
 {
-  "nationaldex": 890,
-  "name": "Eternatus",
-  "generation": 8,
-  "growth_rate": "slow",
-  "species": "Gigantic Pokémon",
-  "types": [
-    "Poison",
-    "Dragon"
-  ],
-  "height_m": 20,
-  "weight_kg": 950,
-  "base_stats": {
-    "hp": 140,
-    "attack": 85,
-    "defense": 95,
-    "special_attack": 145,
-    "special_defense": 95,
-    "speed": 130
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Pressure"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": true,
-  "is_mythical": false,
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 85.0,
+    "defense": 95.0,
+    "hp": 140.0,
+    "special_attack": 145.0,
+    "special_defense": 95.0,
+    "speed": 130.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "legendary"
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 20.0,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Eternatus",
+  "nationaldex": 890.0,
+  "species": "Gigantic Pokémon",
+  "types": [
+    "Poison",
+    "Dragon"
+  ],
+  "weight_kg": 950.0
 }

@@ -1,41 +1,47 @@
 {
-  "nationaldex": 854,
-  "name": "Sinistea",
-  "generation": 8,
-  "growth_rate": "medium_fast",
-  "species": "Black Tea Pokémon",
-  "types": [
-    "Ghost"
-  ],
-  "height_m": 0.1,
-  "weight_kg": 0.2,
-  "base_stats": {
-    "hp": 40,
-    "attack": 45,
-    "defense": 45,
-    "special_attack": 74,
-    "special_defense": 54,
-    "speed": 50
-  },
   "abilities": {
-    "normal": [
-      "Weak Armor"
-    ],
     "hidden": [
       "Cursed Body"
+    ],
+    "normal": [
+      "Weak Armor"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 45.0,
+    "defense": 45.0,
+    "hp": 40.0,
+    "special_attack": 74.0,
+    "special_defense": 54.0,
+    "speed": 50.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Polteageist",
+        "item": "Cracked Pot",
         "method": "use_item",
-        "item": "Cracked Pot"
+        "pokemon": "Polteageist"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 0.1,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Sinistea",
+  "nationaldex": 854.0,
+  "species": "Black Tea Pokémon",
+  "types": [
+    "Ghost"
+  ],
+  "weight_kg": 0.2
 }

@@ -1,46 +1,52 @@
 {
-  "nationaldex": 75,
-  "name": "Graveler",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Sand Veil"
+    ],
+    "normal": [
+      "Rock Head",
+      "Sturdy"
+    ]
+  },
+  "base_stats": {
+    "attack": 95.0,
+    "defense": 115.0,
+    "hp": 55.0,
+    "special_attack": 45.0,
+    "special_defense": 45.0,
+    "speed": 35.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 25.0,
+      "method": "level_up",
+      "pokemon": "Geodude"
+    },
+    "to": [
+      {
+        "method": "trade",
+        "pokemon": "Golem"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Graveler",
+  "nationaldex": 75.0,
   "species": "Rock Pokémon",
   "types": [
     "Rock",
     "Ground"
   ],
-  "height_m": 1,
-  "weight_kg": 105,
-  "base_stats": {
-    "hp": 55,
-    "attack": 95,
-    "defense": 115,
-    "special_attack": 45,
-    "special_defense": 45,
-    "speed": 35
-  },
-  "abilities": {
-    "normal": [
-      "Rock Head",
-      "Sturdy"
-    ],
-    "hidden": [
-      "Sand Veil"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Geodude",
-      "method": "level_up",
-      "level": 25
-    },
-    "to": [
-      {
-        "pokemon": "Golem",
-        "method": "trade"
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 105.0
 }

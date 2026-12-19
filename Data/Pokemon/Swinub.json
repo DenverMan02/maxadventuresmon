@@ -1,43 +1,49 @@
 {
-  "nationaldex": 220,
-  "name": "Swinub",
-  "generation": 2,
+  "abilities": {
+    "hidden": [
+      "Thick Fat"
+    ],
+    "normal": [
+      "Oblivious",
+      "Snow Cloak"
+    ]
+  },
+  "base_stats": {
+    "attack": 50.0,
+    "defense": 40.0,
+    "hp": 50.0,
+    "special_attack": 30.0,
+    "special_defense": 30.0,
+    "speed": 50.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 33.0,
+        "method": "level_up",
+        "pokemon": "Piloswine"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 2.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "slow",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Swinub",
+  "nationaldex": 220.0,
   "species": "Pig Pokémon",
   "types": [
     "Ice",
     "Ground"
   ],
-  "height_m": 0.4,
-  "weight_kg": 6.5,
-  "base_stats": {
-    "hp": 50,
-    "attack": 50,
-    "defense": 40,
-    "special_attack": 30,
-    "special_defense": 30,
-    "speed": 50
-  },
-  "abilities": {
-    "normal": [
-      "Oblivious",
-      "Snow Cloak"
-    ],
-    "hidden": [
-      "Thick Fat"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Piloswine",
-        "method": "level_up",
-        "level": 33
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 6.5
 }

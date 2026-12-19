@@ -1,41 +1,47 @@
 {
-  "nationaldex": 10,
-  "name": "Caterpie",
-  "generation": 1,
-  "growth_rate": "medium_fast",
-  "species": "Worm Pokémon",
-  "types": [
-    "Bug"
-  ],
-  "height_m": 0.3,
-  "weight_kg": 2.9,
-  "base_stats": {
-    "hp": 45,
-    "attack": 30,
-    "defense": 35,
-    "special_attack": 20,
-    "special_defense": 20,
-    "speed": 45
-  },
   "abilities": {
-    "normal": [
-      "Shield Dust"
-    ],
     "hidden": [
       "Run Away"
+    ],
+    "normal": [
+      "Shield Dust"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 30.0,
+    "defense": 35.0,
+    "hp": 45.0,
+    "special_attack": 20.0,
+    "special_defense": 20.0,
+    "speed": 45.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Metapod",
+        "level": 7.0,
         "method": "level_up",
-        "level": 7
+        "pokemon": "Metapod"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Caterpie",
+  "nationaldex": 10.0,
+  "species": "Worm Pokémon",
+  "types": [
+    "Bug"
+  ],
+  "weight_kg": 2.9
 }

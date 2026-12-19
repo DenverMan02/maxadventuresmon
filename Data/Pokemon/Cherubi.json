@@ -1,39 +1,45 @@
 {
-  "nationaldex": 420,
-  "name": "Cherubi",
-  "generation": 4,
-  "growth_rate": "medium_fast",
-  "species": "Cherry Pokémon",
-  "types": [
-    "Grass"
-  ],
-  "height_m": 0.4,
-  "weight_kg": 3.3,
-  "base_stats": {
-    "hp": 45,
-    "attack": 35,
-    "defense": 45,
-    "special_attack": 62,
-    "special_defense": 53,
-    "speed": 35
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Chlorophyll"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 35.0,
+    "defense": 45.0,
+    "hp": 45.0,
+    "special_attack": 62.0,
+    "special_defense": 53.0,
+    "speed": 35.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Cherrim",
+        "level": 25.0,
         "method": "level_up",
-        "level": 25
+        "pokemon": "Cherrim"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Cherubi",
+  "nationaldex": 420.0,
+  "species": "Cherry Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "weight_kg": 3.3
 }

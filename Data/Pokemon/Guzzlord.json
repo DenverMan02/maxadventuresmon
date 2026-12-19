@@ -1,35 +1,41 @@
 {
-  "nationaldex": 799,
-  "name": "Guzzlord",
-  "generation": 7,
-  "growth_rate": "slow",
-  "species": "Junkivore Pokémon",
-  "types": [
-    "Dark",
-    "Dragon"
-  ],
-  "height_m": 5.5,
-  "weight_kg": 888,
-  "base_stats": {
-    "hp": 223,
-    "attack": 101,
-    "defense": 53,
-    "special_attack": 97,
-    "special_defense": 53,
-    "speed": 43
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Beast Boost"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_exp_class": "ultra_beast",
+  "base_stats": {
+    "attack": 101.0,
+    "defense": 53.0,
+    "hp": 223.0,
+    "special_attack": 97.0,
+    "special_defense": 53.0,
+    "speed": 43.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "ultra_beast"
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 5.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Guzzlord",
+  "nationaldex": 799.0,
+  "species": "Junkivore Pokémon",
+  "types": [
+    "Dark",
+    "Dragon"
+  ],
+  "weight_kg": 888.0
 }

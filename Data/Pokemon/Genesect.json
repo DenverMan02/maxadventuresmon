@@ -1,35 +1,41 @@
 {
-  "nationaldex": 649,
-  "name": "Genesect",
-  "generation": 5,
-  "growth_rate": "slow",
-  "species": "Paleozoic Pokémon",
-  "types": [
-    "Bug",
-    "Steel"
-  ],
-  "height_m": 1.5,
-  "weight_kg": 82.5,
-  "base_stats": {
-    "hp": 71,
-    "attack": 120,
-    "defense": 95,
-    "special_attack": 120,
-    "special_defense": 95,
-    "speed": 99
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Download"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": false,
-  "is_mythical": true,
+  "base_exp_class": "mythical",
+  "base_stats": {
+    "attack": 120.0,
+    "defense": 95.0,
+    "hp": 71.0,
+    "special_attack": 120.0,
+    "special_defense": 95.0,
+    "speed": 99.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "mythical"
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 1.5,
+  "is_legendary": false,
+  "is_mythical": true,
+  "name": "Genesect",
+  "nationaldex": 649.0,
+  "species": "Paleozoic Pokémon",
+  "types": [
+    "Bug",
+    "Steel"
+  ],
+  "weight_kg": 82.5
 }

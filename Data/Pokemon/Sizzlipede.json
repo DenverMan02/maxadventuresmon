@@ -1,43 +1,49 @@
 {
-  "nationaldex": 850,
-  "name": "Sizzlipede",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Flame Body"
+    ],
+    "normal": [
+      "Flash Fire",
+      "White Smoke"
+    ]
+  },
+  "base_stats": {
+    "attack": 65.0,
+    "defense": 45.0,
+    "hp": 50.0,
+    "special_attack": 50.0,
+    "special_defense": 50.0,
+    "speed": 45.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": [
+      {
+        "level": 28.0,
+        "method": "level_up",
+        "pokemon": "Centiskorch"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.7,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Sizzlipede",
+  "nationaldex": 850.0,
   "species": "Radiator Pokémon",
   "types": [
     "Fire",
     "Bug"
   ],
-  "height_m": 0.7,
-  "weight_kg": 1,
-  "base_stats": {
-    "hp": 50,
-    "attack": 65,
-    "defense": 45,
-    "special_attack": 50,
-    "special_defense": 50,
-    "speed": 45
-  },
-  "abilities": {
-    "normal": [
-      "Flash Fire",
-      "White Smoke"
-    ],
-    "hidden": [
-      "Flame Body"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": [
-      {
-        "pokemon": "Centiskorch",
-        "method": "level_up",
-        "level": 28
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 1.0
 }

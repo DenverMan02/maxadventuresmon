@@ -1,40 +1,46 @@
 {
-  "nationaldex": 334,
-  "name": "Altaria",
-  "generation": 3,
+  "abilities": {
+    "hidden": [
+      "Cloud Nine"
+    ],
+    "normal": [
+      "Natural Cure"
+    ]
+  },
+  "base_stats": {
+    "attack": 70.0,
+    "defense": 90.0,
+    "hp": 75.0,
+    "special_attack": 70.0,
+    "special_defense": 105.0,
+    "speed": 80.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 35.0,
+      "method": "level_up",
+      "pokemon": "Swablu"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fluctuating",
+  "height_m": 1.1,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Altaria",
+  "nationaldex": 334.0,
   "species": "Humming Pokémon",
   "types": [
     "Dragon",
     "Flying"
   ],
-  "height_m": 1.1,
-  "weight_kg": 20.6,
-  "base_stats": {
-    "hp": 75,
-    "attack": 70,
-    "defense": 90,
-    "special_attack": 70,
-    "special_defense": 105,
-    "speed": 80
-  },
-  "abilities": {
-    "normal": [
-      "Natural Cure"
-    ],
-    "hidden": [
-      "Cloud Nine"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Swablu",
-      "method": "level_up",
-      "level": 35
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 20.6
 }

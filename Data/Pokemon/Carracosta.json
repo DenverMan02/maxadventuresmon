@@ -1,41 +1,47 @@
 {
-  "nationaldex": 565,
-  "name": "Carracosta",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Swift Swim"
+    ],
+    "normal": [
+      "Solid Rock",
+      "Sturdy"
+    ]
+  },
+  "base_stats": {
+    "attack": 108.0,
+    "defense": 133.0,
+    "hp": 74.0,
+    "special_attack": 83.0,
+    "special_defense": 65.0,
+    "speed": 32.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 37.0,
+      "method": "level_up",
+      "pokemon": "Tirtouga"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Carracosta",
+  "nationaldex": 565.0,
   "species": "Prototurtle Pokémon",
   "types": [
     "Water",
     "Rock"
   ],
-  "height_m": 1.2,
-  "weight_kg": 81,
-  "base_stats": {
-    "hp": 74,
-    "attack": 108,
-    "defense": 133,
-    "special_attack": 83,
-    "special_defense": 65,
-    "speed": 32
-  },
-  "abilities": {
-    "normal": [
-      "Solid Rock",
-      "Sturdy"
-    ],
-    "hidden": [
-      "Swift Swim"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Tirtouga",
-      "method": "level_up",
-      "level": 37
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 81.0
 }

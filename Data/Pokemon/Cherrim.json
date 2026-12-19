@@ -1,37 +1,43 @@
 {
-  "nationaldex": 421,
-  "name": "Cherrim",
-  "generation": 4,
+  "abilities": {
+    "hidden": [],
+    "normal": [
+      "Flower Gift"
+    ]
+  },
+  "base_stats": {
+    "attack": 60.0,
+    "defense": 70.0,
+    "hp": 70.0,
+    "special_attack": 87.0,
+    "special_defense": 78.0,
+    "speed": 85.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 25.0,
+      "method": "level_up",
+      "pokemon": "Cherubi"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Cherrim",
+  "nationaldex": 421.0,
   "species": "Blossom Pokémon",
   "types": [
     "Grass"
   ],
-  "height_m": 0.5,
-  "weight_kg": 9.3,
-  "base_stats": {
-    "hp": 70,
-    "attack": 60,
-    "defense": 70,
-    "special_attack": 87,
-    "special_defense": 78,
-    "speed": 85
-  },
-  "abilities": {
-    "normal": [
-      "Flower Gift"
-    ],
-    "hidden": []
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Cherubi",
-      "method": "level_up",
-      "level": 25
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 9.3
 }

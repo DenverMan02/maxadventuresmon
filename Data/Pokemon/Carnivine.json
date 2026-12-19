@@ -1,33 +1,39 @@
 {
-  "nationaldex": 455,
-  "name": "Carnivine",
-  "generation": 4,
-  "growth_rate": "slow",
-  "species": "Bug Catcher Pokémon",
-  "types": [
-    "Grass"
-  ],
-  "height_m": 1.4,
-  "weight_kg": 27,
-  "base_stats": {
-    "hp": 74,
-    "attack": 100,
-    "defense": 72,
-    "special_attack": 90,
-    "special_defense": 72,
-    "speed": 46
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Levitate"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 100.0,
+    "defense": 72.0,
+    "hp": 74.0,
+    "special_attack": 90.0,
+    "special_defense": 72.0,
+    "speed": 46.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
-  "forms": []
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 1.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Carnivine",
+  "nationaldex": 455.0,
+  "species": "Bug Catcher Pokémon",
+  "types": [
+    "Grass"
+  ],
+  "weight_kg": 27.0
 }

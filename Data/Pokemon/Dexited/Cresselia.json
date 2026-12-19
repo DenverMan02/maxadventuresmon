@@ -1,34 +1,40 @@
 {
-  "nationaldex": 488,
-  "name": "Cresselia",
-  "generation": 4,
-  "growth_rate": "slow",
-  "species": "Lunar Pokémon",
-  "types": [
-    "Psychic"
-  ],
-  "height_m": 1.5,
-  "weight_kg": 85.6,
-  "base_stats": {
-    "hp": 120,
-    "attack": 70,
-    "defense": 110,
-    "special_attack": 75,
-    "special_defense": 120,
-    "speed": 85
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Levitate"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": true,
-  "is_mythical": false,
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 70.0,
+    "defense": 110.0,
+    "hp": 120.0,
+    "special_attack": 75.0,
+    "special_defense": 120.0,
+    "speed": 85.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "legendary"
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 1.5,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Cresselia",
+  "nationaldex": 488.0,
+  "species": "Lunar Pokémon",
+  "types": [
+    "Psychic"
+  ],
+  "weight_kg": 85.6
 }

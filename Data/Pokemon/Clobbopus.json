@@ -1,40 +1,46 @@
 {
-  "nationaldex": 852,
-  "name": "Clobbopus",
-  "generation": 8,
-  "growth_rate": "medium_slow",
-  "species": "Tantrum Pokémon",
-  "types": [
-    "Fighting"
-  ],
-  "height_m": 0.6,
-  "weight_kg": 4,
-  "base_stats": {
-    "hp": 50,
-    "attack": 68,
-    "defense": 60,
-    "special_attack": 50,
-    "special_defense": 50,
-    "speed": 32
-  },
   "abilities": {
-    "normal": [
-      "Limber"
-    ],
     "hidden": [
       "Technician"
+    ],
+    "normal": [
+      "Limber"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 68.0,
+    "defense": 60.0,
+    "hp": 50.0,
+    "special_attack": 50.0,
+    "special_defense": 50.0,
+    "speed": 32.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Grapploct",
-        "method": "level_up"
+        "method": "level_up",
+        "pokemon": "Grapploct"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_slow",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Clobbopus",
+  "nationaldex": 852.0,
+  "species": "Tantrum Pokémon",
+  "types": [
+    "Fighting"
+  ],
+  "weight_kg": 4.0
 }

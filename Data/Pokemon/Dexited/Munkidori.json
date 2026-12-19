@@ -1,37 +1,43 @@
 {
-  "nationaldex": 1015,
-  "name": "Munkidori",
-  "generation": 9,
-  "growth_rate": "slow",
-  "species": "Retainer Pokémon",
-  "types": [
-    "Poison",
-    "Psychic"
-  ],
-  "height_m": 1,
-  "weight_kg": 12.2,
-  "base_stats": {
-    "hp": 88,
-    "attack": 75,
-    "defense": 66,
-    "special_attack": 130,
-    "special_defense": 90,
-    "speed": 106
-  },
   "abilities": {
-    "normal": [
-      "Toxic Chain"
-    ],
     "hidden": [
       "Frisk"
+    ],
+    "normal": [
+      "Toxic Chain"
     ]
   },
-  "is_legendary": true,
-  "is_mythical": false,
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 75.0,
+    "defense": 66.0,
+    "hp": 88.0,
+    "special_attack": 130.0,
+    "special_defense": 90.0,
+    "speed": 106.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "legendary"
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 1.0,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Munkidori",
+  "nationaldex": 1015.0,
+  "species": "Retainer Pokémon",
+  "types": [
+    "Poison",
+    "Psychic"
+  ],
+  "weight_kg": 12.2
 }

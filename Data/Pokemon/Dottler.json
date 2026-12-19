@@ -1,47 +1,53 @@
 {
-  "nationaldex": 825,
-  "name": "Dottler",
-  "generation": 8,
+  "abilities": {
+    "hidden": [
+      "Telepathy"
+    ],
+    "normal": [
+      "Swarm",
+      "Compound Eyes"
+    ]
+  },
+  "base_stats": {
+    "attack": 35.0,
+    "defense": 80.0,
+    "hp": 50.0,
+    "special_attack": 50.0,
+    "special_defense": 90.0,
+    "speed": 30.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 10.0,
+      "method": "level_up",
+      "pokemon": "Blipbug"
+    },
+    "to": [
+      {
+        "level": 30.0,
+        "method": "level_up",
+        "pokemon": "Orbeetle"
+      }
+    ]
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.4,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Dottler",
+  "nationaldex": 825.0,
   "species": "Radome Pokémon",
   "types": [
     "Bug",
     "Psychic"
   ],
-  "height_m": 0.4,
-  "weight_kg": 19.5,
-  "base_stats": {
-    "hp": 50,
-    "attack": 35,
-    "defense": 80,
-    "special_attack": 50,
-    "special_defense": 90,
-    "speed": 30
-  },
-  "abilities": {
-    "normal": [
-      "Swarm",
-      "Compound Eyes"
-    ],
-    "hidden": [
-      "Telepathy"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Blipbug",
-      "method": "level_up",
-      "level": 10
-    },
-    "to": [
-      {
-        "pokemon": "Orbeetle",
-        "method": "level_up",
-        "level": 30
-      }
-    ]
-  },
-  "forms": []
+  "weight_kg": 19.5
 }

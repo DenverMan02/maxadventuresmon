@@ -1,41 +1,47 @@
 {
-  "nationaldex": 437,
-  "name": "Bronzong",
-  "generation": 4,
+  "abilities": {
+    "hidden": [
+      "Heavy Metal"
+    ],
+    "normal": [
+      "Levitate",
+      "Heatproof"
+    ]
+  },
+  "base_stats": {
+    "attack": 89.0,
+    "defense": 116.0,
+    "hp": 67.0,
+    "special_attack": 79.0,
+    "special_defense": 116.0,
+    "speed": 33.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 33.0,
+      "method": "level_up",
+      "pokemon": "Bronzor"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 1.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Bronzong",
+  "nationaldex": 437.0,
   "species": "Bronze Bell Pokémon",
   "types": [
     "Steel",
     "Psychic"
   ],
-  "height_m": 1.3,
-  "weight_kg": 187,
-  "base_stats": {
-    "hp": 67,
-    "attack": 89,
-    "defense": 116,
-    "special_attack": 79,
-    "special_defense": 116,
-    "speed": 33
-  },
-  "abilities": {
-    "normal": [
-      "Levitate",
-      "Heatproof"
-    ],
-    "hidden": [
-      "Heavy Metal"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Bronzor",
-      "method": "level_up",
-      "level": 33
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 187.0
 }

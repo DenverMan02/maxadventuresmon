@@ -1,35 +1,41 @@
 {
-  "nationaldex": 1023,
-  "name": "Iron Crown",
-  "generation": 9,
-  "growth_rate": "slow",
-  "species": "Paradox Pokémon",
-  "types": [
-    "Steel",
-    "Psychic"
-  ],
-  "height_m": 1.6,
-  "weight_kg": 156,
-  "base_stats": {
-    "hp": 90,
-    "attack": 72,
-    "defense": 100,
-    "special_attack": 122,
-    "special_defense": 108,
-    "speed": 98
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Quark Drive"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_exp_class": "paradox",
+  "base_stats": {
+    "attack": 72.0,
+    "defense": 100.0,
+    "hp": 90.0,
+    "special_attack": 122.0,
+    "special_defense": 108.0,
+    "speed": 98.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "paradox"
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 1.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Iron Crown",
+  "nationaldex": 1023.0,
+  "species": "Paradox Pokémon",
+  "types": [
+    "Steel",
+    "Psychic"
+  ],
+  "weight_kg": 156.0
 }

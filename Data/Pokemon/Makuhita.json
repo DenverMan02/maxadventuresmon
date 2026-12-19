@@ -1,42 +1,48 @@
 {
-  "nationaldex": 296,
-  "name": "Makuhita",
-  "generation": 3,
-  "growth_rate": "erratic",
-  "species": "Guts Pokémon",
-  "types": [
-    "Fighting"
-  ],
-  "height_m": 1,
-  "weight_kg": 86.4,
-  "base_stats": {
-    "hp": 72,
-    "attack": 60,
-    "defense": 30,
-    "special_attack": 20,
-    "special_defense": 30,
-    "speed": 25
-  },
   "abilities": {
+    "hidden": [
+      "Sheer Force"
+    ],
     "normal": [
       "Thick Fat",
       "Guts"
-    ],
-    "hidden": [
-      "Sheer Force"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 60.0,
+    "defense": 30.0,
+    "hp": 72.0,
+    "special_attack": 20.0,
+    "special_defense": 30.0,
+    "speed": 25.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Hariyama",
+        "level": 24.0,
         "method": "level_up",
-        "level": 24
+        "pokemon": "Hariyama"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "erratic",
+  "height_m": 1.0,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Makuhita",
+  "nationaldex": 296.0,
+  "species": "Guts Pokémon",
+  "types": [
+    "Fighting"
+  ],
+  "weight_kg": 86.4
 }

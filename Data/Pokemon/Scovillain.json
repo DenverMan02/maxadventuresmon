@@ -1,41 +1,47 @@
 {
-  "nationaldex": 952,
-  "name": "Scovillain",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Moody"
+    ],
+    "normal": [
+      "Chlorophyll",
+      "Insomnia"
+    ]
+  },
+  "base_stats": {
+    "attack": 108.0,
+    "defense": 65.0,
+    "hp": 65.0,
+    "special_attack": 108.0,
+    "special_defense": 65.0,
+    "speed": 75.0
+  },
+  "evolutions": {
+    "from": {
+      "item": "Fire Stone",
+      "method": "use_item",
+      "pokemon": "Capsakid"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.9,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Scovillain",
+  "nationaldex": 952.0,
   "species": "Spicy Pepper Pokémon",
   "types": [
     "Grass",
     "Fire"
   ],
-  "height_m": 0.9,
-  "weight_kg": 15,
-  "base_stats": {
-    "hp": 65,
-    "attack": 108,
-    "defense": 65,
-    "special_attack": 108,
-    "special_defense": 65,
-    "speed": 75
-  },
-  "abilities": {
-    "normal": [
-      "Chlorophyll",
-      "Insomnia"
-    ],
-    "hidden": [
-      "Moody"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Capsakid",
-      "method": "use_item",
-      "item": "Fire Stone"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 15.0
 }

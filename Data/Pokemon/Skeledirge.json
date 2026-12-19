@@ -1,40 +1,46 @@
 {
-  "nationaldex": 911,
-  "name": "Skeledirge",
-  "generation": 9,
+  "abilities": {
+    "hidden": [
+      "Unaware"
+    ],
+    "normal": [
+      "Blaze"
+    ]
+  },
+  "base_stats": {
+    "attack": 75.0,
+    "defense": 100.0,
+    "hp": 104.0,
+    "special_attack": 110.0,
+    "special_defense": 75.0,
+    "speed": 66.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 36.0,
+      "method": "level_up",
+      "pokemon": "Crocalor"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 9.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Skeledirge",
+  "nationaldex": 911.0,
   "species": "Singer Pokémon",
   "types": [
     "Fire",
     "Ghost"
   ],
-  "height_m": 1.6,
-  "weight_kg": 326.5,
-  "base_stats": {
-    "hp": 104,
-    "attack": 75,
-    "defense": 100,
-    "special_attack": 110,
-    "special_defense": 75,
-    "speed": 66
-  },
-  "abilities": {
-    "normal": [
-      "Blaze"
-    ],
-    "hidden": [
-      "Unaware"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Crocalor",
-      "method": "level_up",
-      "level": 36
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 326.5
 }

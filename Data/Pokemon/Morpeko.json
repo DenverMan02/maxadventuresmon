@@ -1,34 +1,40 @@
 {
-  "nationaldex": 877,
-  "name": "Morpeko",
-  "generation": 8,
+  "abilities": {
+    "hidden": [],
+    "normal": [
+      "Hunger Switch"
+    ]
+  },
+  "base_stats": {
+    "attack": 95.0,
+    "defense": 58.0,
+    "hp": 58.0,
+    "special_attack": 70.0,
+    "special_defense": 58.0,
+    "speed": 97.0
+  },
+  "evolutions": {
+    "from": null,
+    "to": []
+  },
+  "forms": [],
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.3,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Morpeko",
+  "nationaldex": 877.0,
   "species": "Two-Sided Pokémon",
   "types": [
     "Electric",
     "Dark"
   ],
-  "height_m": 0.3,
-  "weight_kg": 3,
-  "base_stats": {
-    "hp": 58,
-    "attack": 95,
-    "defense": 58,
-    "special_attack": 70,
-    "special_defense": 58,
-    "speed": 97
-  },
-  "abilities": {
-    "normal": [
-      "Hunger Switch"
-    ],
-    "hidden": []
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": null,
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 3.0
 }

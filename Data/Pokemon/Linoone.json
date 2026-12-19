@@ -1,47 +1,53 @@
 {
-  "nationaldex": 264,
-  "name": "Linoone",
-  "generation": 3,
-  "growth_rate": "medium_fast",
-  "species": "Rushing Pokémon",
-  "types": [
-    "Normal"
-  ],
-  "height_m": 0.5,
-  "weight_kg": 32.5,
-  "base_stats": {
-    "hp": 78,
-    "attack": 70,
-    "defense": 61,
-    "special_attack": 50,
-    "special_defense": 61,
-    "speed": 100
-  },
   "abilities": {
+    "hidden": [
+      "Quick Feet"
+    ],
     "normal": [
       "Pickup",
       "Gluttony"
-    ],
-    "hidden": [
-      "Quick Feet"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 70.0,
+    "defense": 61.0,
+    "hp": 78.0,
+    "special_attack": 50.0,
+    "special_defense": 61.0,
+    "speed": 100.0
+  },
   "evolutions": {
     "from": {
-      "pokemon": "Zigzagoon",
+      "level": 20.0,
       "method": "level_up",
-      "level": 20
+      "pokemon": "Zigzagoon"
     },
     "to": [
       {
-        "pokemon": "Obstagoon",
+        "level": 35.0,
         "method": "level_up",
-        "level": 35,
+        "pokemon": "Obstagoon",
         "time_of_day": "night"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 3.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "medium_fast",
+  "height_m": 0.5,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Linoone",
+  "nationaldex": 264.0,
+  "species": "Rushing Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "weight_kg": 32.5
 }

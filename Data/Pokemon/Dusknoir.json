@@ -1,39 +1,45 @@
 {
-  "nationaldex": 477,
-  "name": "Dusknoir",
-  "generation": 4,
+  "abilities": {
+    "hidden": [
+      "Frisk"
+    ],
+    "normal": [
+      "Pressure"
+    ]
+  },
+  "base_stats": {
+    "attack": 100.0,
+    "defense": 135.0,
+    "hp": 45.0,
+    "special_attack": 65.0,
+    "special_defense": 135.0,
+    "speed": 45.0
+  },
+  "evolutions": {
+    "from": {
+      "held_item": "Reaper Cloth",
+      "method": "trade",
+      "pokemon": "Dusclops"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "fast",
+  "height_m": 2.2,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Dusknoir",
+  "nationaldex": 477.0,
   "species": "Gripper Pokémon",
   "types": [
     "Ghost"
   ],
-  "height_m": 2.2,
-  "weight_kg": 106.6,
-  "base_stats": {
-    "hp": 45,
-    "attack": 100,
-    "defense": 135,
-    "special_attack": 65,
-    "special_defense": 135,
-    "speed": 45
-  },
-  "abilities": {
-    "normal": [
-      "Pressure"
-    ],
-    "hidden": [
-      "Frisk"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Dusclops",
-      "method": "trade",
-      "held_item": "Reaper Cloth"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 106.6
 }

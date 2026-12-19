@@ -1,43 +1,49 @@
 {
-  "nationaldex": 440,
-  "name": "Happiny",
-  "generation": 4,
-  "growth_rate": "fast",
-  "species": "Playhouse Pokémon",
-  "types": [
-    "Normal"
-  ],
-  "height_m": 0.6,
-  "weight_kg": 24.4,
-  "base_stats": {
-    "hp": 100,
-    "attack": 5,
-    "defense": 5,
-    "special_attack": 15,
-    "special_defense": 65,
-    "speed": 30
-  },
   "abilities": {
+    "hidden": [
+      "Friend Guard"
+    ],
     "normal": [
       "Natural Cure",
       "Serene Grace"
-    ],
-    "hidden": [
-      "Friend Guard"
     ]
   },
-  "is_legendary": false,
-  "is_mythical": false,
+  "base_stats": {
+    "attack": 5.0,
+    "defense": 5.0,
+    "hp": 100.0,
+    "special_attack": 15.0,
+    "special_defense": 65.0,
+    "speed": 30.0
+  },
   "evolutions": {
     "from": null,
     "to": [
       {
-        "pokemon": "Chansey",
-        "method": "level_up",
         "held_item": "Oval Stone",
+        "method": "level_up",
+        "pokemon": "Chansey",
         "time_of_day": "day"
       }
     ]
   },
-  "forms": []
+  "forms": [],
+  "generation": 4.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "fast",
+  "height_m": 0.6,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Happiny",
+  "nationaldex": 440.0,
+  "species": "Playhouse Pokémon",
+  "types": [
+    "Normal"
+  ],
+  "weight_kg": 24.4
 }

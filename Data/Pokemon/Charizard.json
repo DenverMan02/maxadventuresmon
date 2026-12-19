@@ -1,40 +1,46 @@
 {
-  "nationaldex": 6,
-  "name": "Charizard",
-  "generation": 1,
+  "abilities": {
+    "hidden": [
+      "Solar Power"
+    ],
+    "normal": [
+      "Blaze"
+    ]
+  },
+  "base_stats": {
+    "attack": 84.0,
+    "defense": 78.0,
+    "hp": 78.0,
+    "special_attack": 109.0,
+    "special_defense": 85.0,
+    "speed": 100.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 36.0,
+      "method": "level_up",
+      "pokemon": "Charmeleon"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 1.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.7,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Charizard",
+  "nationaldex": 6.0,
   "species": "Flame Pokémon",
   "types": [
     "Fire",
     "Flying"
   ],
-  "height_m": 1.7,
-  "weight_kg": 90.5,
-  "base_stats": {
-    "hp": 78,
-    "attack": 84,
-    "defense": 78,
-    "special_attack": 109,
-    "special_defense": 85,
-    "speed": 100
-  },
-  "abilities": {
-    "normal": [
-      "Blaze"
-    ],
-    "hidden": [
-      "Solar Power"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Charmeleon",
-      "method": "level_up",
-      "level": 36
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 90.5
 }

@@ -1,39 +1,45 @@
 {
-  "nationaldex": 526,
-  "name": "Gigalith",
-  "generation": 5,
+  "abilities": {
+    "hidden": [
+      "Sand Force"
+    ],
+    "normal": [
+      "Sturdy",
+      "Sand Stream"
+    ]
+  },
+  "base_stats": {
+    "attack": 135.0,
+    "defense": 130.0,
+    "hp": 85.0,
+    "special_attack": 60.0,
+    "special_defense": 80.0,
+    "speed": 25.0
+  },
+  "evolutions": {
+    "from": {
+      "method": "trade",
+      "pokemon": "Boldore"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 5.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_slow",
+  "height_m": 1.7,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Gigalith",
+  "nationaldex": 526.0,
   "species": "Compressed Pokémon",
   "types": [
     "Rock"
   ],
-  "height_m": 1.7,
-  "weight_kg": 260,
-  "base_stats": {
-    "hp": 85,
-    "attack": 135,
-    "defense": 130,
-    "special_attack": 60,
-    "special_defense": 80,
-    "speed": 25
-  },
-  "abilities": {
-    "normal": [
-      "Sturdy",
-      "Sand Stream"
-    ],
-    "hidden": [
-      "Sand Force"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Boldore",
-      "method": "trade"
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 260.0
 }

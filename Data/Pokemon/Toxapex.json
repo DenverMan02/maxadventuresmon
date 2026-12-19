@@ -1,41 +1,47 @@
 {
-  "nationaldex": 748,
-  "name": "Toxapex",
-  "generation": 7,
+  "abilities": {
+    "hidden": [
+      "Regenerator"
+    ],
+    "normal": [
+      "Merciless",
+      "Limber"
+    ]
+  },
+  "base_stats": {
+    "attack": 63.0,
+    "defense": 152.0,
+    "hp": 50.0,
+    "special_attack": 53.0,
+    "special_defense": 142.0,
+    "speed": 35.0
+  },
+  "evolutions": {
+    "from": {
+      "level": 38.0,
+      "method": "level_up",
+      "pokemon": "Mareanie"
+    },
+    "to": []
+  },
+  "forms": [],
+  "generation": 7.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
   "growth_rate": "medium_fast",
+  "height_m": 0.7,
+  "is_legendary": false,
+  "is_mythical": false,
+  "name": "Toxapex",
+  "nationaldex": 748.0,
   "species": "Brutal Star Pokémon",
   "types": [
     "Poison",
     "Water"
   ],
-  "height_m": 0.7,
-  "weight_kg": 14.5,
-  "base_stats": {
-    "hp": 50,
-    "attack": 63,
-    "defense": 152,
-    "special_attack": 53,
-    "special_defense": 142,
-    "speed": 35
-  },
-  "abilities": {
-    "normal": [
-      "Merciless",
-      "Limber"
-    ],
-    "hidden": [
-      "Regenerator"
-    ]
-  },
-  "is_legendary": false,
-  "is_mythical": false,
-  "evolutions": {
-    "from": {
-      "pokemon": "Mareanie",
-      "method": "level_up",
-      "level": 38
-    },
-    "to": []
-  },
-  "forms": []
+  "weight_kg": 14.5
 }

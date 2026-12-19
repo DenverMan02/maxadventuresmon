@@ -1,34 +1,40 @@
 {
-  "nationaldex": 894,
-  "name": "Regieleki",
-  "generation": 8,
-  "growth_rate": "slow",
-  "species": "Electron Pokémon",
-  "types": [
-    "Electric"
-  ],
-  "height_m": 1.2,
-  "weight_kg": 145,
-  "base_stats": {
-    "hp": 80,
-    "attack": 100,
-    "defense": 50,
-    "special_attack": 100,
-    "special_defense": 50,
-    "speed": 200
-  },
   "abilities": {
+    "hidden": [],
     "normal": [
       "Transistor"
-    ],
-    "hidden": []
+    ]
   },
-  "is_legendary": true,
-  "is_mythical": false,
+  "base_exp_class": "legendary",
+  "base_stats": {
+    "attack": 100.0,
+    "defense": 50.0,
+    "hp": 80.0,
+    "special_attack": 100.0,
+    "special_defense": 50.0,
+    "speed": 200.0
+  },
   "evolutions": {
     "from": null,
     "to": []
   },
   "forms": [],
-  "base_exp_class": "legendary"
+  "generation": 8.0,
+  "graphics": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "scale": 4,
+    "shadow": 3
+  },
+  "growth_rate": "slow",
+  "height_m": 1.2,
+  "is_legendary": true,
+  "is_mythical": false,
+  "name": "Regieleki",
+  "nationaldex": 894.0,
+  "species": "Electron Pokémon",
+  "types": [
+    "Electric"
+  ],
+  "weight_kg": 145.0
 }
