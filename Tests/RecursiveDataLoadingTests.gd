@@ -176,7 +176,7 @@ func _run_tests() -> void:
 		if str(pool_move.get("id", "")).to_lower() == "everybodymove":
 			debug_move_in_default_pool = true
 	assert(not debug_move_in_default_pool)
-	assert(MoveDatabase.get_all_moves(true).size() == 7)
+	assert(MoveDatabase.get_all_moves(true).size() == 10)
 
 	var revelation_user := {
 		"name": "Dancer", "level": 10, "types": ["Water", "Flying"],
