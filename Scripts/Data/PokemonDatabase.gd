@@ -23,27 +23,19 @@ func _ready() -> void:
 	reload_data()
 
 
-func reload_data() -> bool:
+func reload_data(data_directory: String = DATA_DIRECTORY) -> bool:
 	_pokemon_by_id.clear()
 	_pokemon_key_by_lowercase.clear()
 	_pokemon_id_by_dex.clear()
 	_load_errors.clear()
 
-	var directory := DirAccess.open(DATA_DIRECTORY)
-	if directory == null:
-		_record_error("Could not open Pokémon data directory: %s" % DATA_DIRECTORY)
-		return false
+	var json_files: Array[String] = []
+	_collect_json_files(data_directory, json_files)
+	json_files.sort()
 
-	var file_names := directory.get_files()
-	file_names.sort()
-
-	for file_name in file_names:
-		if not file_name.to_lower().ends_with(".json"):
-			continue
-
-		var pokemon_id := file_name.get_basename()
+	for file_path in json_files:
+		var pokemon_id := file_path.get_file().get_basename()
 		var lowercase_id := pokemon_id.to_lower()
-		var file_path := DATA_DIRECTORY.path_join(file_name)
 		var file := FileAccess.open(file_path, FileAccess.READ)
 
 		if file == null:
@@ -95,7 +87,6 @@ func reload_data() -> bool:
 	_validate_form_inheritance()
 	return _load_errors.is_empty()
 
-
 func get_pokemon(identifier: Variant) -> Dictionary:
 	var pokemon_id := ""
 
@@ -129,6 +120,24 @@ func get_loaded_count() -> int:
 
 func get_load_errors() -> Array[String]:
 	return _load_errors.duplicate()
+
+
+func _collect_json_files(directory_path: String, output: Array[String]) -> void:
+	var directory := DirAccess.open(directory_path)
+	if directory == null:
+		_record_error("Could not open Pokémon data directory: %s" % directory_path)
+		return
+
+	var file_names := directory.get_files()
+	file_names.sort()
+	for file_name in file_names:
+		if file_name.to_lower().ends_with(".json"):
+			output.append(directory_path.path_join(file_name))
+
+	var directory_names := directory.get_directories()
+	directory_names.sort()
+	for directory_name in directory_names:
+		_collect_json_files(directory_path.path_join(directory_name), output)
 
 
 func _validate_pokemon_record(pokemon_id: String, data: Dictionary) -> bool:
