@@ -54,6 +54,7 @@ func reload_data(data_directory: String = DATA_DIRECTORY) -> bool:
 
 	return _load_errors.is_empty()
 
+
 func _collect_json_files(
 	directory_path: String,
 	inside_unimplemented_folder: bool,
