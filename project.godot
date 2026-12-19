@@ -24,6 +24,7 @@ buses/default_bus_layout="uid://cb6d6wlvil1ko"
 
 [autoload]
 
+GameLogger="*res://Scripts/Data/GameLogger.gd"
 PokemonDatabase="*res://Scripts/Data/PokemonDatabase.gd"
 MoveDatabase="*res://Scripts/Data/MoveDatabase.gd"
 ExperienceManager="*res://Scripts/Data/ExperienceManager.gd"
