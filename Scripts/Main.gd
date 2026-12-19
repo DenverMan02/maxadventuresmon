@@ -2039,11 +2039,11 @@ func _build_party_experience(parent: VBoxContainer) -> void:
 	experience_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	experience_bar.add_theme_stylebox_override(
 		"background",
-		_make_flat_style(Color(0.025, 0.04, 0.055, 1.0), Color(0.18, 0.24, 0.27, 1.0), 1, 3)
+		_make_flat_style(Color8(147, 153, 198), Color8(147, 153, 198), 0, 3) # UNUSED2MINT
 	)
 	experience_bar.add_theme_stylebox_override(
 		"fill",
-		_make_flat_style(COLOR_ACCENT, COLOR_ACCENT, 0, 3)
+		_make_flat_style(Color8(230, 230, 230), Color8(230, 230, 230), 0, 3) # UNUSEDMINT
 	)
 	experience_column.add_child(experience_bar)
 
