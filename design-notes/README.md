@@ -85,7 +85,7 @@ This folder collects the game's design decisions and mechanics. Treat confirmed 
 
 ## Pokémon data and form inheritance
 
-* Field camp and both battle-side Pokémon sprites share `POKEMON_SPRITE_PIXEL_SCALE` (integer scale 7). Their displayed size is calculated from the source texture's native dimensions through `_get_pokemon_sprite_size()`; do not introduce separate field, player-battle, or enemy-battle Pokémon multipliers.
+* Field camp and both battle-side Pokémon sprites share `POKEMON_SPRITE_PIXEL_SCALE` (integer scale 4). Their displayed size is calculated from the source texture's native dimensions through `_get_pokemon_sprite_size()`; do not introduce separate field, player-battle, or enemy-battle Pokémon multipliers.
 
 * The base National Pokédex catalogue contains all 1,025 species, from Bulbasaur (#1) through Pecharunt (#1,025). This species-only pass does not add the separate alternate-form records.
 * Each species record contains its basic identity, generation, growth rate, Pokédex genus, types, height, weight, base stats, abilities, and evolution references. Pokémon records intentionally contain no move lists; learnsets belong to the separate move data.
