@@ -70,7 +70,10 @@ func reload_data(data_directory: String = DATA_DIRECTORY) -> bool:
 
 		var pokemon_data: Dictionary = parser.data
 		if pokemon_data.has("graphics"):
-			pokemon_data["graphics"] = _normalize_graphics_settings(pokemon_data["graphics"])
+			if pokemon_data.has("base_form"):
+				pokemon_data["graphics"] = _normalize_graphics_overrides(pokemon_data["graphics"])
+			else:
+				pokemon_data["graphics"] = _normalize_graphics_settings(pokemon_data["graphics"])
 		elif not pokemon_data.has("base_form"):
 			pokemon_data["graphics"] = DEFAULT_GRAPHICS_SETTINGS.duplicate(true)
 
@@ -200,6 +203,20 @@ func _normalize_graphics_settings(value: Variant) -> Dictionary:
 		"offset_x": clampi(int(source.get("offset_x", DEFAULT_GRAPHICS_SETTINGS["offset_x"])), -512, 512),
 		"offset_y": clampi(int(source.get("offset_y", DEFAULT_GRAPHICS_SETTINGS["offset_y"])), -512, 512)
 	}
+
+
+func _normalize_graphics_overrides(value: Variant) -> Dictionary:
+	var source: Dictionary = value if typeof(value) == TYPE_DICTIONARY else {}
+	var result: Dictionary = {}
+	if source.has("scale"):
+		result["scale"] = clampi(int(source["scale"]), 1, 16)
+	if source.has("shadow"):
+		result["shadow"] = clampi(int(source["shadow"]), 1, 3)
+	if source.has("offset_x"):
+		result["offset_x"] = clampi(int(source["offset_x"]), -512, 512)
+	if source.has("offset_y"):
+		result["offset_y"] = clampi(int(source["offset_y"]), -512, 512)
+	return result
 
 
 func get_loaded_count() -> int:
