@@ -1346,7 +1346,7 @@ func _show_training_battle() -> void:
 		_player_level,
 		opponent_moves
 	)
-	_battle_log_text = "%s challenged you!\nChoose a move." % str(_battle_enemy.get("name", "A Pokémon"))
+	_battle_log_text = "%s challenged you!\nWhat will you do?" % str(_battle_enemy.get("name", "A Pokémon"))
 	_battle_active = true
 	_render_training_battle()
 
@@ -1379,7 +1379,7 @@ func _show_alpha_battle() -> void:
 		alpha_moves
 	)
 	_battle_enemy["is_alpha"] = true
-	_battle_log_text = "An Alpha %s appeared! Choose a move." % str(
+	_battle_log_text = "An Alpha %s appeared! What will you do?" % str(
 		_battle_enemy.get("name", _current_starter)
 	)
 	_battle_active = true
@@ -1520,12 +1520,11 @@ func _render_training_battle() -> void:
 		result_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		result_label.add_theme_font_override("font", FONT_BOLD)
 		result_label.add_theme_font_size_override("font_size", 26)
-		var result_color := (
-			Color(0.20, 0.42, 0.55, 1.0)
-			if _battle_escaped
-			else Color(0.18, 0.48, 0.30, 1.0) if won
-			else Color(0.68, 0.23, 0.22, 1.0)
-		)
+		var result_color := Color(0.68, 0.23, 0.22, 1.0)
+		if _battle_escaped:
+			result_color = Color(0.20, 0.42, 0.55, 1.0)
+		elif won:
+			result_color = Color(0.18, 0.48, 0.30, 1.0)
 		result_label.add_theme_color_override("font_color", result_color)
 		command_column.add_child(result_label)
 
