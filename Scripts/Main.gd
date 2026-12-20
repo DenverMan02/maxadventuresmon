@@ -3335,7 +3335,7 @@ func _get_pokemon_shadow_texture(
 	if silhouette_image == null or silhouette_image.is_empty():
 		return null
 	silhouette_image.convert(Image.FORMAT_RGBA8)
-	var shadow_color := Color(0.12, 0.006, 0.012, 1.0) if is_alpha else Color.BLACK
+	var shadow_color := Color(0.006, 0.12, 0.114, 1.0) if is_alpha else Color.BLACK
 	for y in range(silhouette_image.get_height()):
 		for x in range(silhouette_image.get_width()):
 			var source_alpha := silhouette_image.get_pixel(x, y).a
@@ -3407,7 +3407,7 @@ func _get_alpha_outline_texture(pokemon_id: String, sprite_texture: Texture2D) -
 				outline_image.set_pixel(
 					source_x + 1,
 					source_y + 1,
-					Color(0.95, 0.025, 0.075, border_alpha)
+					Color(0.025, 0.95, 0.90, border_alpha)
 				)
 
 	var outline_texture := ImageTexture.create_from_image(outline_image)
@@ -3604,8 +3604,8 @@ func _build_alpha_eye_sprite_image(sprite_source: Image, eye_mask_source: Image)
 			Image.INTERPOLATE_NEAREST
 		)
 
-	var dark_eye_color := Color(0.52, 0.005, 0.035, 1.0)
-	var bright_eye_color := Color(1.0, 0.28, 0.40, 1.0)
+	var dark_eye_color := Color(0.005, 0.52, 0.49, 1.0)
+	var bright_eye_color := Color(0.28, 1.0, 0.88, 1.0)
 	for y in range(sprite_image.get_height()):
 		for x in range(sprite_image.get_width()):
 			var sprite_pixel := sprite_image.get_pixel(x, y)
@@ -3661,7 +3661,7 @@ func _build_alpha_eye_glow_image(sprite_source: Image, eye_mask_source: Image) -
 	var glow_image := Image.create(glow_width, glow_height, false, Image.FORMAT_RGBA8)
 	glow_image.fill(Color(0.0, 0.0, 0.0, 0.0))
 
-	var glow_color := Color(1.0, 0.035, 0.12, 1.0)
+	var glow_color := Color(0.035, 1.0, 0.915, 1.0)
 	var radius_squared := ALPHA_EYE_GLOW_RADIUS * ALPHA_EYE_GLOW_RADIUS
 	var gaussian_denominator := 2.0 * ALPHA_EYE_GLOW_SIGMA * ALPHA_EYE_GLOW_SIGMA
 	var glow_found := false
