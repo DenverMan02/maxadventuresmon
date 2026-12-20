@@ -28,10 +28,13 @@
   "forms": [],
   "generation": 8.0,
   "graphics": {
-    "offset_x": 0,
-    "offset_y": 0,
+    "offset_x": -12,
+    "offset_y": 11,
     "scale": 4,
-    "shadow": 3
+    "shadow": 1,
+    "shadow_offset_x": 0,
+    "shadow_offset_y_opponent": 0,
+    "shadow_offset_y_player": 8
   },
   "growth_rate": "medium_fast",
   "height_m": 0.3,
