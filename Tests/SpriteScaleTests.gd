@@ -95,7 +95,8 @@ func _run_tests() -> void:
 	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).b, 0.012))
 
 	var eye_test_sprite := Image.create(7, 5, false, Image.FORMAT_RGBA8)
-	eye_test_sprite.fill(Color(0.0, 0.0, 0.0, 0.0))
+	# Opaque face pixels make sure the halo is visible on top of the sprite.
+	eye_test_sprite.fill(Color(0.35, 0.25, 0.22, 1.0))
 	eye_test_sprite.set_pixel(2, 2, Color.WHITE)
 	eye_test_sprite.set_pixel(4, 2, Color.WHITE)
 	var eye_test_mask := Image.create(7, 5, false, Image.FORMAT_RGBA8)
@@ -109,8 +110,11 @@ func _run_tests() -> void:
 	assert(eye_glow_image != null)
 	assert(eye_glow_image.get_width() == 28)
 	assert(eye_glow_image.get_height() == 20)
-	# One source pixel from the eye has a strong glow; distant pixels stay transparent.
-	assert(eye_glow_image.get_pixel(5, 9).a > 0.4)
+	# Glow must exist over opaque face pixels adjacent to an eye.
+	assert(eye_glow_image.get_pixel(13, 10).a > 0.4)
+	# The original marked eye pixels themselves must remain untouched.
+	assert(eye_glow_image.get_pixel(10, 10).a == 0.0)
+	# Pixels well outside the eye's radius stay transparent.
 	assert(eye_glow_image.get_pixel(27, 0).a == 0.0)
 
 	# The real Skwovet sprite is returned unchanged, with a separate glow texture.
@@ -134,6 +138,22 @@ func _run_tests() -> void:
 				skwovet_glow_image.get_pixel(x, y).a
 			)
 	assert(maximum_skwovet_glow_alpha > 0.6)
+	# Every marked source eye pixel has a transparent 4x4 block in the glow overlay.
+	var skwovet_mask_width := skwovet_mask_texture.get_width()
+	var skwovet_mask_height := skwovet_mask_texture.get_height()
+	var skwovet_eye_core_pixels := 0
+	for eye_y in range(skwovet_mask_height):
+		for eye_x in range(skwovet_mask_width):
+			if skwovet_mask_image.get_pixel(eye_x, eye_y).a <= 0.01:
+				continue
+			skwovet_eye_core_pixels += 1
+			for sub_y in range(4):
+				for sub_x in range(4):
+					assert(
+						skwovet_glow_image.get_pixel(eye_x * 4 + sub_x, eye_y * 4 + sub_y).a
+						== 0.0
+					)
+	assert(skwovet_eye_core_pixels == 8)
 
 	var outline_texture := main_screen._get_alpha_outline_texture(
 		"OUTLINE_TESTMON",

@@ -1744,14 +1744,15 @@ func _add_battlefield_sprite(
 			)
 	_position_pokemon_sprite(sprite, platform_center, sprite_size, graphics)
 
-	# Draw the shadow, outline, eye glow, and original Pokémon sprite.
+	# Draw the shadow and outline first, then the original Pokémon sprite.
+	# The translucent eye halo sits above the face, but is transparent over eye pixels.
 	if pokemon_shadow != null:
 		parent.add_child(pokemon_shadow)
 	if alpha_outline != null:
 		parent.add_child(alpha_outline)
+	parent.add_child(sprite)
 	if alpha_eye_glow != null:
 		parent.add_child(alpha_eye_glow)
-	parent.add_child(sprite)
 
 func _add_battle_platform(
 	parent: Control,
@@ -3619,8 +3620,15 @@ func _build_alpha_eye_glow_image(sprite_source: Image, eye_mask_source: Image) -
 			var source_x := (float(x) + 0.5) / float(ALPHA_EYE_GLOW_TEXTURE_SCALE)
 			var minimum_source_x := maxi(0, floori(source_x - ALPHA_EYE_GLOW_RADIUS))
 			var maximum_source_x := mini(image_width - 1, ceili(source_x + ALPHA_EYE_GLOW_RADIUS))
-			var halo_strength := 0.0
 
+			# Keep the original marked eye pixels completely untouched. This layer is
+			# composited above the sprite, so only surrounding face pixels receive light.
+			var glow_pixel_x := clampi(floori(source_x), 0, image_width - 1)
+			var glow_pixel_y := clampi(floori(source_y), 0, image_height - 1)
+			if eye_mask_image.get_pixel(glow_pixel_x, glow_pixel_y).a > 0.01:
+				continue
+
+			var halo_strength := 0.0
 			for eye_y in range(minimum_source_y, maximum_source_y + 1):
 				for eye_x in range(minimum_source_x, maximum_source_x + 1):
 					var eye_alpha := eye_mask_image.get_pixel(eye_x, eye_y).a
