@@ -90,9 +90,31 @@ func _run_tests() -> void:
 		true
 	)
 	var alpha_shadow_image := alpha_shadow_texture.get_image()
-	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).r, 0.09))
-	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).g, 0.012))
-	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).b, 0.02))
+	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).r, 0.12))
+	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).g, 0.006))
+	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).b, 0.012))
+
+	var eye_test_sprite := Image.create(7, 5, false, Image.FORMAT_RGBA8)
+	eye_test_sprite.fill(Color(0.0, 0.0, 0.0, 0.0))
+	eye_test_sprite.set_pixel(2, 2, Color.WHITE)
+	eye_test_sprite.set_pixel(4, 2, Color.WHITE)
+	var eye_test_mask := Image.create(7, 5, false, Image.FORMAT_RGBA8)
+	eye_test_mask.fill(Color(0.0, 0.0, 0.0, 0.0))
+	eye_test_mask.set_pixel(2, 2, Color.WHITE)
+	eye_test_mask.set_pixel(4, 2, Color(0.0, 0.0, 0.0, 1.0))
+	var eye_test_result := main_screen._build_alpha_eye_images(
+		eye_test_sprite,
+		eye_test_mask
+	)
+	var recolored_eye_image := eye_test_result.get("sprite_image") as Image
+	var glow_eye_image := eye_test_result.get("glow_image") as Image
+	assert(is_equal_approx(recolored_eye_image.get_pixel(2, 2).r, 1.0))
+	assert(is_equal_approx(recolored_eye_image.get_pixel(2, 2).g, 0.28))
+	assert(is_equal_approx(recolored_eye_image.get_pixel(4, 2).r, 0.52))
+	assert(is_equal_approx(recolored_eye_image.get_pixel(4, 2).g, 0.005))
+	assert(glow_eye_image != null)
+	assert(is_equal_approx(glow_eye_image.get_pixel(1, 2).r, 1.0))
+	assert(glow_eye_image.get_pixel(1, 2).a > 0.5)
 
 	var outline_texture := main_screen._get_alpha_outline_texture(
 		"OUTLINE_TESTMON",

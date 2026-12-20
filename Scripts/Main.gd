@@ -51,7 +51,6 @@ const BATTLE_GRASS_BACKGROUND := "res://Assets/Backgrounds/Battles/grass_morning
 const BATTLE_GRASS_PLATFORM := "res://Assets/Backgrounds/Battles/grass_morning_base.png"
 
 const BattleEngineScript = preload("res://Scripts/Battle/BattleEngine.gd")
-const ALPHA_POKEMON_SHADER := preload("res://Shaders/AlphaPokemon.gdshader")
 const ExpeditionRulesScript = preload("res://Scripts/Data/ExpeditionRules.gd")
 const IndividualValueRules = preload("res://Scripts/Data/IndividualValueRules.gd")
 const NatureRules = preload("res://Scripts/Data/NatureRules.gd")
@@ -89,6 +88,7 @@ var _pokemon_editor_preview_missing_label: Label
 var _pokemon_editor_preview_species_id := ""
 var _pokemon_shadow_texture_cache: Dictionary = {}
 var _pokemon_alpha_outline_texture_cache: Dictionary = {}
+var _pokemon_alpha_appearance_texture_cache: Dictionary = {}
 var _pokemon_editor_controls_populating := false
 var _pokemon_editor_migration_message := ""
 var _pokemon_editor_migration_failed := false
@@ -1726,16 +1726,31 @@ func _add_battlefield_sprite(
 	var sprite := _create_pokemon_sprite(pokemon_id, sprite_size)
 	sprite.flip_h = faces_right
 	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var alpha_eye_glow: TextureRect = null
 	if is_alpha:
-		sprite.material = _create_alpha_sprite_material(pokemon_id, pokemon_texture)
+		var appearance := _get_alpha_appearance_textures(pokemon_id, pokemon_texture)
+		var altered_sprite := appearance.get("sprite") as Texture2D
+		if altered_sprite != null:
+			sprite.texture = altered_sprite
+		var eye_glow_texture := appearance.get("glow") as Texture2D
+		if eye_glow_texture != null:
+			alpha_eye_glow = _create_alpha_eye_glow(
+				eye_glow_texture,
+				sprite_size,
+				platform_center,
+				graphics,
+				faces_right
+			)
 	_position_pokemon_sprite(sprite, platform_center, sprite_size, graphics)
 
-	# Draw the shadow first, then the generated silhouette border, then the Pokémon.
+	# Draw the shadow, outline, Pokémon, and finally the eye glow.
 	if pokemon_shadow != null:
 		parent.add_child(pokemon_shadow)
 	if alpha_outline != null:
 		parent.add_child(alpha_outline)
 	parent.add_child(sprite)
+	if alpha_eye_glow != null:
+		parent.add_child(alpha_eye_glow)
 
 func _add_battle_platform(
 	parent: Control,
@@ -3315,7 +3330,7 @@ func _get_pokemon_shadow_texture(
 	if silhouette_image == null or silhouette_image.is_empty():
 		return null
 	silhouette_image.convert(Image.FORMAT_RGBA8)
-	var shadow_color := Color(0.09, 0.012, 0.02, 1.0) if is_alpha else Color.BLACK
+	var shadow_color := Color(0.12, 0.006, 0.012, 1.0) if is_alpha else Color.BLACK
 	for y in range(silhouette_image.get_height()):
 		for x in range(silhouette_image.get_width()):
 			var source_alpha := silhouette_image.get_pixel(x, y).a
@@ -3517,26 +3532,168 @@ func _position_pokemon_sprite(
 	sprite.offset_bottom = offset_y
 
 
-func _create_alpha_sprite_material(
+func _get_alpha_appearance_textures(
 	pokemon_id: String,
-	pokemon_texture: Texture2D
-) -> ShaderMaterial:
-	var material := ShaderMaterial.new()
-	material.shader = ALPHA_POKEMON_SHADER
+	sprite_texture: Texture2D
+) -> Dictionary:
+	if sprite_texture == null:
+		return {}
+	var cache_key := pokemon_id.to_upper()
+	if _pokemon_alpha_appearance_texture_cache.has(cache_key):
+		return _pokemon_alpha_appearance_texture_cache[cache_key]
 
-	var eye_mask_path := "res://Assets/Pokemon/Eyes/%s.png" % pokemon_id.to_upper()
-	var eye_mask := pokemon_texture
-	var has_eye_mask := false
-	if ResourceLoader.exists(eye_mask_path):
-		var loaded_mask := load(eye_mask_path) as Texture2D
-		if loaded_mask != null:
-			eye_mask = loaded_mask
-			has_eye_mask = true
+	var result := {"sprite": sprite_texture, "glow": null}
+	var eye_mask_path := "res://Assets/Pokemon/Eyes/%s.png" % cache_key
+	if not ResourceLoader.exists(eye_mask_path):
+		_pokemon_alpha_appearance_texture_cache[cache_key] = result
+		return result
 
-	material.set_shader_parameter("eye_mask", eye_mask)
-	material.set_shader_parameter("has_eye_mask", has_eye_mask)
-	material.set_shader_parameter("eye_glow_strength", 0.88)
-	return material
+	var eye_mask_texture := load(eye_mask_path) as Texture2D
+	if eye_mask_texture == null:
+		_pokemon_alpha_appearance_texture_cache[cache_key] = result
+		return result
+
+	var sprite_image := sprite_texture.get_image()
+	var eye_mask_image := eye_mask_texture.get_image()
+	if (
+		sprite_image == null
+		or sprite_image.is_empty()
+		eye_mask_image == null
+		or eye_mask_image.is_empty()
+	):
+		_pokemon_alpha_appearance_texture_cache[cache_key] = result
+		return result
+
+	var processed_images := _build_alpha_eye_images(sprite_image, eye_mask_image)
+	var processed_sprite_image := processed_images.get("sprite_image") as Image
+	var eye_glow_image := processed_images.get("glow_image") as Image
+	if processed_sprite_image != null:
+		result["sprite"] = ImageTexture.create_from_image(processed_sprite_image)
+	if eye_glow_image != null:
+		result["glow"] = ImageTexture.create_from_image(eye_glow_image)
+
+	_pokemon_alpha_appearance_texture_cache[cache_key] = result
+	return result
+
+
+func _build_alpha_eye_images(sprite_source: Image, eye_mask_source: Image) -> Dictionary:
+	if (
+		sprite_source == null
+		or sprite_source.is_empty()
+		eye_mask_source == null
+		or eye_mask_source.is_empty()
+	):
+		return {}
+
+	var sprite_image := sprite_source.duplicate() as Image
+	var eye_mask_image := eye_mask_source.duplicate() as Image
+	sprite_image.convert(Image.FORMAT_RGBA8)
+	eye_mask_image.convert(Image.FORMAT_RGBA8)
+	if (
+		eye_mask_image.get_width() != sprite_image.get_width()
+		or eye_mask_image.get_height() != sprite_image.get_height()
+	):
+		eye_mask_image.resize(
+			sprite_image.get_width(),
+			sprite_image.get_height(),
+			Image.INTERPOLATE_NEAREST
+		)
+
+	var recolored_image := sprite_image.duplicate() as Image
+	var glow_image := Image.create(
+		sprite_image.get_width(),
+		sprite_image.get_height(),
+		false,
+		Image.FORMAT_RGBA8
+	)
+	glow_image.fill(Color(0.0, 0.0, 0.0, 0.0))
+
+	var dark_eye_color := Color(0.52, 0.005, 0.035, 1.0)
+	var bright_eye_color := Color(1.0, 0.28, 0.40, 1.0)
+	var glow_color := Color(1.0, 0.28, 0.40, 1.0)
+	var glow_found := false
+	var image_width := sprite_image.get_width()
+	var image_height := sprite_image.get_height()
+
+	# Bake the eye recolouring into the Alpha sprite itself.
+	for y in range(image_height):
+		for x in range(image_width):
+			var source_pixel := sprite_image.get_pixel(x, y)
+			var mask_pixel := eye_mask_image.get_pixel(x, y)
+			if source_pixel.a > 0.01 and mask_pixel.a > 0.01:
+				var luminance := (
+					mask_pixel.r * 0.299
+					+ mask_pixel.g * 0.587
+					+ mask_pixel.b * 0.114
+				)
+				var eye_color := dark_eye_color.lerp(
+					bright_eye_color,
+					clampf(luminance, 0.0, 1.0)
+				)
+				recolored_image.set_pixel(
+					x,
+					y,
+					Color(eye_color.r, eye_color.g, eye_color.b, source_pixel.a)
+				)
+
+	# Recreate the subtle halo only in transparent sprite pixels around each eye.
+	# The overlay stays separate so it cannot wash out the Pokémon's face.
+	for y in range(image_height):
+		for x in range(image_width):
+			if sprite_image.get_pixel(x, y).a > 0.01:
+				continue
+			var halo_strength := 0.0
+			for offset_y in range(-3, 4):
+				for offset_x in range(-3, 4):
+					var distance_in_pixels := Vector2(
+						float(offset_x),
+						float(offset_y)
+					).length()
+					if distance_in_pixels < 0.5 or distance_in_pixels > 3.0:
+						continue
+					var sample_x := x + offset_x
+					var sample_y := y + offset_y
+					if (
+						sample_x < 0
+						or sample_x >= image_width
+						or sample_y < 0
+						or sample_y >= image_height
+					):
+						continue
+					var nearby_eye := eye_mask_image.get_pixel(sample_x, sample_y).a
+					var falloff := 1.0 - (distance_in_pixels / 3.2)
+					halo_strength = maxf(halo_strength, nearby_eye * falloff)
+			if halo_strength > 0.01:
+				glow_image.set_pixel(
+					x,
+					y,
+					Color(glow_color.r, glow_color.g, glow_color.b, halo_strength * 0.88)
+				)
+				glow_found = true
+
+	return {
+		"sprite_image": recolored_image,
+		"glow_image": glow_image if glow_found else null
+	}
+
+
+func _create_alpha_eye_glow(
+	glow_texture: Texture2D,
+	sprite_size: Vector2,
+	platform_center: Vector2,
+	graphics: Dictionary,
+	flip_h: bool
+) -> TextureRect:
+	var glow := TextureRect.new()
+	glow.texture = glow_texture
+	glow.custom_minimum_size = sprite_size
+	glow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	glow.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	glow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	glow.flip_h = flip_h
+	_position_pokemon_sprite(glow, platform_center, sprite_size, graphics)
+	return glow
 
 
 func _create_pokemon_sprite(pokemon_id: String, target_size: Vector2) -> TextureRect:
