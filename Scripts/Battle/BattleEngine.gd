@@ -123,8 +123,44 @@ static func create_battler(
 		"current_hp": int(calculated_stats.get("hp", 1)),
 		"max_hp": int(calculated_stats.get("hp", 1)),
 		"moves": move_slots,
-		"stages": stages
+		"stages": stages,
+		"action_locks": {}
 	}
+
+
+static func get_action_lock_reason(battler: Dictionary, action: String) -> String:
+	if action != "run" and action != "switch":
+		return ""
+	var locks_value: Variant = battler.get("action_locks", {})
+	if typeof(locks_value) != TYPE_DICTIONARY:
+		return ""
+	var locks: Dictionary = locks_value
+	return str(locks.get(action, ""))
+
+
+static func set_action_lock(battler: Dictionary, action: String, reason: String) -> void:
+	if action != "run" and action != "switch":
+		return
+	var locks_value: Variant = battler.get("action_locks", {})
+	var locks: Dictionary = (
+		locks_value.duplicate(true)
+		if typeof(locks_value) == TYPE_DICTIONARY
+		else {}
+	)
+	var normalized_reason := reason.strip_edges()
+	if normalized_reason.is_empty():
+		locks.erase(action)
+	else:
+		locks[action] = normalized_reason
+	battler["action_locks"] = locks
+
+
+static func can_run(battler: Dictionary) -> bool:
+	return get_action_lock_reason(battler, "run").is_empty()
+
+
+static func can_switch(battler: Dictionary) -> bool:
+	return get_action_lock_reason(battler, "switch").is_empty()
 
 
 static func resolve_move_type(move: Dictionary, user_types: Array) -> String:

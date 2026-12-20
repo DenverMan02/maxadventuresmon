@@ -116,6 +116,10 @@ var _battle_log_text := ""
 var _battle_experience_awarded := 0
 var _battle_active := false
 var _battle_awards_experience := true
+var _battle_menu_state := "commands"
+var _battle_escaped := false
+var _battle_party: Array[Dictionary] = []
+var _battle_active_party_index := 0
 var _game_selection_cursor: Control
 var _party_screen_active := false
 var _party_selected_section := "Summary"
@@ -1331,6 +1335,11 @@ func _show_training_battle() -> void:
 		NatureRules.get_nature_modifiers(_player_nature),
 		_player_nature
 	)
+	_battle_party.clear()
+	_battle_party.append(_battle_player)
+	_battle_active_party_index = 0
+	_battle_menu_state = "commands"
+	_battle_escaped = false
 	var opponent_moves := _get_moves_for_level(opponent_id, _player_level)
 	_battle_enemy = BattleEngineScript.create_battler(
 		opponent_id,
@@ -1357,6 +1366,11 @@ func _show_alpha_battle() -> void:
 		NatureRules.get_nature_modifiers(_player_nature),
 		_player_nature
 	)
+	_battle_party.clear()
+	_battle_party.append(_battle_player)
+	_battle_active_party_index = 0
+	_battle_menu_state = "commands"
+	_battle_escaped = false
 
 	var alpha_moves := _get_moves_for_level(_current_starter, _player_level)
 	_battle_enemy = BattleEngineScript.create_battler(
@@ -1392,14 +1406,8 @@ func _render_training_battle() -> void:
 	field.add_child(field_background)
 
 	# Opponent occupies the far side of the field; the player's partner is closer.
-	_add_battle_platform(
-		field,
-		Vector2(0.70, 0.61)
-	)
-	_add_battle_platform(
-		field,
-		Vector2(0.21, 0.82)
-	)
+	_add_battle_platform(field, Vector2(0.70, 0.61))
+	_add_battle_platform(field, Vector2(0.21, 0.82))
 
 	var player_graphics := PokemonDatabase.get_graphics_settings(
 		str(_battle_player.get("id", ""))
@@ -1470,16 +1478,6 @@ func _render_training_battle() -> void:
 	log_label.add_theme_color_override("font_color", COLOR_INK)
 	log_column.add_child(log_label)
 
-	if _battle_active:
-		var back_button := _make_button(
-			"Back to camp",
-			Callable(self, "_show_main_menu"),
-			46.0
-		)
-		back_button.custom_minimum_size.x = 210
-		back_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		log_column.add_child(back_button)
-
 	var command_column := VBoxContainer.new()
 	command_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	command_column.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -1488,36 +1486,30 @@ func _render_training_battle() -> void:
 	command_row.add_child(command_column)
 
 	var command_heading := Label.new()
-	command_heading.text = "Choose a move" if _battle_active else "Match result"
+	command_heading.text = _get_battle_menu_heading() if _battle_active else "Match result"
 	command_heading.add_theme_font_override("font", FONT_BOLD)
 	command_heading.add_theme_font_size_override("font_size", 23)
 	command_heading.add_theme_color_override("font_color", COLOR_INK)
 	command_column.add_child(command_heading)
 
 	if _battle_active:
-		var move_grid := GridContainer.new()
-		move_grid.columns = 2
-		move_grid.add_theme_constant_override("h_separation", 12)
-		move_grid.add_theme_constant_override("v_separation", 10)
-		move_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		move_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		command_column.add_child(move_grid)
-
-		for move_slot in _battle_player.get("moves", []):
-			var move_id := str(move_slot.get("id", ""))
-			var move: Dictionary = MoveDatabase.get_move(move_id)
-			if move.is_empty():
-				continue
-			move["type"] = BattleEngineScript.resolve_move_type(
-				move,
-				_battle_player.get("types", [])
-			)
-			move_grid.add_child(_create_move_button(move_slot, move))
+		match _battle_menu_state:
+			"fight":
+				_render_battle_moves_menu(command_column)
+			"bag":
+				_render_battle_bag_menu(command_column)
+			"pokemon":
+				_render_battle_party_menu(command_column)
+			_:
+				_battle_menu_state = "commands"
+				_render_battle_command_menu(command_column)
 	else:
 		var won := int(_battle_enemy.get("current_hp", 0)) <= 0
 		var result_label := Label.new()
 		var player_name := str(_battle_player.get("name", "Your Pokémon"))
-		if bool(_battle_enemy.get("is_alpha", false)):
+		if _battle_escaped:
+			result_label.text = "Got away safely!"
+		elif bool(_battle_enemy.get("is_alpha", false)):
 			result_label.text = (
 				"You defeated Alpha %s!" % str(_battle_enemy.get("name", "Pokémon"))
 				if won else "%s fainted." % player_name
@@ -1528,7 +1520,13 @@ func _render_training_battle() -> void:
 		result_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		result_label.add_theme_font_override("font", FONT_BOLD)
 		result_label.add_theme_font_size_override("font_size", 26)
-		result_label.add_theme_color_override("font_color", Color(0.18, 0.48, 0.30, 1.0) if won else Color(0.68, 0.23, 0.22, 1.0))
+		var result_color := (
+			Color(0.20, 0.42, 0.55, 1.0)
+			if _battle_escaped
+			else Color(0.18, 0.48, 0.30, 1.0) if won
+			else Color(0.68, 0.23, 0.22, 1.0)
+		)
+		result_label.add_theme_color_override("font_color", result_color)
 		command_column.add_child(result_label)
 
 		if won and _battle_awards_experience:
@@ -1544,19 +1542,16 @@ func _render_training_battle() -> void:
 			debug_result_label.add_theme_color_override("font_color", COLOR_MUTED)
 			command_column.add_child(debug_result_label)
 
-		var battle_again_callback := (
-			Callable(self, "_show_alpha_battle")
-			if bool(_battle_enemy.get("is_alpha", false))
-			else Callable(self, "_show_training_battle")
-		)
-		var battle_again := _make_button(
-			"Battle again",
-			battle_again_callback,
-			52.0
-		)
-		battle_again.custom_minimum_size.x = 260
-		battle_again.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		command_column.add_child(battle_again)
+		if not _battle_escaped:
+			var battle_again_callback := (
+				Callable(self, "_show_alpha_battle")
+				if bool(_battle_enemy.get("is_alpha", false))
+				else Callable(self, "_show_training_battle")
+			)
+			var battle_again := _make_button("Battle again", battle_again_callback, 52.0)
+			battle_again.custom_minimum_size.x = 260
+			battle_again.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			command_column.add_child(battle_again)
 
 		var return_button := _make_button(
 			"Back to camp",
@@ -1568,6 +1563,255 @@ func _render_training_battle() -> void:
 		command_column.add_child(return_button)
 
 	call_deferred("_setup_game_navigation")
+
+
+func _get_battle_menu_heading() -> String:
+	match _battle_menu_state:
+		"fight":
+			return "Choose a move"
+		"bag":
+			return "Bag"
+		"pokemon":
+			return "Choose a Pokémon"
+		_:
+			return "What will you do?"
+
+
+func _render_battle_command_menu(parent: VBoxContainer) -> void:
+	var command_grid := GridContainer.new()
+	command_grid.columns = 2
+	command_grid.add_theme_constant_override("h_separation", 12)
+	command_grid.add_theme_constant_override("v_separation", 10)
+	command_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	command_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	parent.add_child(command_grid)
+
+	var fight_button := _make_button(
+		"Fight",
+		Callable(self, "_on_battle_command_selected").bind("fight"),
+		88.0
+	)
+	fight_button.custom_minimum_size.x = 180
+	fight_button.add_to_group("game_navigation_primary")
+	command_grid.add_child(fight_button)
+
+	var bag_button := _make_button(
+		"Bag",
+		Callable(self, "_on_battle_command_selected").bind("bag"),
+		88.0
+	)
+	bag_button.custom_minimum_size.x = 180
+	command_grid.add_child(bag_button)
+
+	var pokemon_button := _make_button(
+		"Pokémon",
+		Callable(self, "_on_battle_command_selected").bind("pokemon"),
+		88.0
+	)
+	pokemon_button.custom_minimum_size.x = 180
+	pokemon_button.disabled = not BattleEngineScript.can_switch(_battle_player)
+	pokemon_button.tooltip_text = BattleEngineScript.get_action_lock_reason(_battle_player, "switch")
+	command_grid.add_child(pokemon_button)
+
+	var run_button := _make_button(
+		"Run",
+		Callable(self, "_on_battle_command_selected").bind("run"),
+		88.0
+	)
+	run_button.custom_minimum_size.x = 180
+	run_button.disabled = not BattleEngineScript.can_run(_battle_player)
+	run_button.tooltip_text = BattleEngineScript.get_action_lock_reason(_battle_player, "run")
+	command_grid.add_child(run_button)
+
+	var blocked_messages: Array[String] = []
+	var switch_reason := BattleEngineScript.get_action_lock_reason(_battle_player, "switch")
+	var run_reason := BattleEngineScript.get_action_lock_reason(_battle_player, "run")
+	if not switch_reason.is_empty():
+		blocked_messages.append(switch_reason)
+	if not run_reason.is_empty():
+		blocked_messages.append(run_reason)
+	if not blocked_messages.is_empty():
+		var blocked_label := Label.new()
+		blocked_label.text = "\n".join(blocked_messages)
+		blocked_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		blocked_label.add_theme_font_size_override("font_size", 15)
+		blocked_label.add_theme_color_override("font_color", COLOR_MUTED)
+		parent.add_child(blocked_label)
+
+
+func _render_battle_moves_menu(parent: VBoxContainer) -> void:
+	var move_grid := GridContainer.new()
+	move_grid.columns = 2
+	move_grid.add_theme_constant_override("h_separation", 12)
+	move_grid.add_theme_constant_override("v_separation", 10)
+	move_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	move_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	parent.add_child(move_grid)
+
+	for move_slot in _battle_player.get("moves", []):
+		var move_id := str(move_slot.get("id", ""))
+		var move: Dictionary = MoveDatabase.get_move(move_id)
+		if move.is_empty():
+			continue
+		move["type"] = BattleEngineScript.resolve_move_type(
+			move,
+			_battle_player.get("types", [])
+		)
+		move_grid.add_child(_create_move_button(move_slot, move))
+
+	_add_battle_menu_back_button(parent)
+
+
+func _render_battle_bag_menu(parent: VBoxContainer) -> void:
+	var placeholder := Label.new()
+	placeholder.text = "Your Bag is empty.\nItem use is not available yet."
+	placeholder.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	placeholder.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	placeholder.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	placeholder.add_theme_font_size_override("font_size", 22)
+	placeholder.add_theme_color_override("font_color", COLOR_INK)
+	parent.add_child(placeholder)
+	_add_battle_menu_back_button(parent)
+
+
+func _render_battle_party_menu(parent: VBoxContainer) -> void:
+	var can_switch := BattleEngineScript.can_switch(_battle_player)
+	var has_switch_candidate := false
+	for index in range(_battle_party.size()):
+		var pokemon: Dictionary = _battle_party[index]
+		var pokemon_name := str(pokemon.get("name", pokemon.get("id", "Pokémon")))
+		var pokemon_level := int(pokemon.get("level", 1))
+		var current_hp := int(pokemon.get("current_hp", 0))
+		var maximum_hp := int(pokemon.get("max_hp", 1))
+		var member_label := "%s  ·  Lv. %d  ·  HP %d/%d" % [
+			pokemon_name, pokemon_level, current_hp, maximum_hp
+		]
+		if index == _battle_active_party_index:
+			member_label += "  ·  In battle"
+		elif current_hp <= 0:
+			member_label += "  ·  Fainted"
+		else:
+			has_switch_candidate = true
+
+		var member_button := _make_button(
+			member_label,
+			Callable(self, "_on_battle_party_member_selected").bind(index),
+			64.0
+		)
+		member_button.disabled = (
+			index == _battle_active_party_index
+			or current_hp <= 0
+			or not can_switch
+		)
+		member_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		parent.add_child(member_button)
+
+	if not has_switch_candidate:
+		var empty_label := Label.new()
+		empty_label.text = "You don't have another Pokémon to switch in yet."
+		empty_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		empty_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		empty_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		empty_label.add_theme_font_size_override("font_size", 19)
+		empty_label.add_theme_color_override("font_color", COLOR_INK)
+		parent.add_child(empty_label)
+
+	var switch_reason := BattleEngineScript.get_action_lock_reason(_battle_player, "switch")
+	if not switch_reason.is_empty():
+		var blocked_label := Label.new()
+		blocked_label.text = switch_reason
+		blocked_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		blocked_label.add_theme_color_override("font_color", COLOR_MUTED)
+		parent.add_child(blocked_label)
+
+	_add_battle_menu_back_button(parent)
+
+
+func _add_battle_menu_back_button(parent: VBoxContainer) -> void:
+	var back_button := _make_button(
+		"Back",
+		Callable(self, "_return_to_battle_commands"),
+		48.0
+	)
+	back_button.custom_minimum_size.x = 180
+	back_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	parent.add_child(back_button)
+
+
+func _return_to_battle_commands() -> void:
+	if not _battle_active:
+		return
+	_battle_menu_state = "commands"
+	_render_training_battle()
+
+
+func _on_battle_command_selected(command: String) -> void:
+	if not _battle_active:
+		return
+
+	match command:
+		"fight", "bag":
+			_battle_menu_state = command
+		"pokemon":
+			if not BattleEngineScript.can_switch(_battle_player):
+				_battle_log_text = BattleEngineScript.get_action_lock_reason(_battle_player, "switch")
+				_render_training_battle()
+				return
+			_battle_menu_state = "pokemon"
+		"run":
+			if not BattleEngineScript.can_run(_battle_player):
+				_battle_log_text = BattleEngineScript.get_action_lock_reason(_battle_player, "run")
+				_render_training_battle()
+				return
+			_battle_escaped = true
+			_battle_active = false
+			_battle_menu_state = "commands"
+			_battle_log_text = "Got away safely!"
+			_render_training_battle()
+			return
+		_:
+			return
+
+	_render_training_battle()
+
+
+func _on_battle_party_member_selected(party_index: int) -> void:
+	if not _battle_active:
+		return
+	if not BattleEngineScript.can_switch(_battle_player):
+		_battle_log_text = BattleEngineScript.get_action_lock_reason(_battle_player, "switch")
+		_render_training_battle()
+		return
+	if party_index < 0 or party_index >= _battle_party.size():
+		return
+	if party_index == _battle_active_party_index:
+		return
+
+	var selected_pokemon: Dictionary = _battle_party[party_index]
+	if int(selected_pokemon.get("current_hp", 0)) <= 0:
+		_battle_log_text = "A fainted Pokémon can't be switched in."
+		_render_training_battle()
+		return
+
+	var previous_pokemon_name := str(_battle_player.get("name", "Pokémon"))
+	_battle_party[_battle_active_party_index] = _battle_player
+	_battle_player = selected_pokemon
+	_battle_active_party_index = party_index
+	var enemy_move_id := _choose_battle_move(_battle_enemy)
+	var enemy_message := _perform_battle_action(_battle_enemy, _battle_player, enemy_move_id)
+	_battle_log_text = "Come back, %s!\nGo, %s!\n%s" % [
+		previous_pokemon_name,
+		str(_battle_player.get("name", "Pokémon")),
+		enemy_message
+	]
+	_battle_party[_battle_active_party_index] = _battle_player
+	_battle_menu_state = "commands"
+
+	if int(_battle_player.get("current_hp", 0)) <= 0:
+		_battle_active = false
+		_battle_log_text += "\nYour Pokémon fainted. The battle is over."
+
+	_render_training_battle()
 
 
 func _on_battle_move_selected(move_id: String) -> void:
@@ -1604,6 +1848,9 @@ func _on_battle_move_selected(move_id: String) -> void:
 			messages.append(_perform_battle_action(_battle_player, _battle_enemy, move_id))
 
 	_battle_log_text = "\n".join(messages)
+	if _battle_active_party_index >= 0 and _battle_active_party_index < _battle_party.size():
+		_battle_party[_battle_active_party_index] = _battle_player
+	_battle_menu_state = "commands"
 	if int(_battle_enemy.get("current_hp", 0)) <= 0:
 		_battle_active = false
 		if _battle_awards_experience:

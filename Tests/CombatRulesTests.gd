@@ -15,6 +15,7 @@ func _run_tests() -> void:
 	_test_base_experience_yields()
 	_test_battle_exp_scaling_and_share()
 	_test_type_chart()
+	_test_battle_action_locks()
 	print("All battle rules tests passed.")
 	quit()
 
@@ -132,3 +133,32 @@ func _test_type_chart() -> void:
 	assert(BattleRules.get_type_effectiveness("Fire", ["Grass", "Poison"]) == 2.0)
 	assert(BattleRules.get_type_effectiveness("Normal", ["Ghost"]) == 0.0)
 	assert(BattleRules.get_type_effectiveness("Ground", ["Flying"]) == 0.0)
+
+
+func _test_battle_action_locks() -> void:
+	var battler := {"action_locks": {}}
+	assert(BattleRules.can_run(battler))
+	assert(BattleRules.can_switch(battler))
+
+	# A trapping effect can independently block escape and switching.
+	BattleRules.set_action_lock(battler, "run", "You can't escape!")
+	assert(not BattleRules.can_run(battler))
+	assert(BattleRules.can_switch(battler))
+	assert(BattleRules.get_action_lock_reason(battler, "run") == "You can't escape!")
+
+	BattleRules.set_action_lock(battler, "switch", "It can't be switched out!")
+	assert(not BattleRules.can_run(battler))
+	assert(not BattleRules.can_switch(battler))
+	assert(BattleRules.get_action_lock_reason(battler, "switch") == "It can't be switched out!")
+
+	# Clearing one restriction leaves the other one intact.
+	BattleRules.set_action_lock(battler, "run", "")
+	assert(BattleRules.can_run(battler))
+	assert(not BattleRules.can_switch(battler))
+	BattleRules.set_action_lock(battler, "switch", "")
+	assert(BattleRules.can_run(battler))
+	assert(BattleRules.can_switch(battler))
+
+	# Unsupported action names cannot create arbitrary restrictions.
+	BattleRules.set_action_lock(battler, "bag", "No items!")
+	assert(BattleRules.get_action_lock_reason(battler, "bag").is_empty())
