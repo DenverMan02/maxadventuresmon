@@ -16,6 +16,14 @@ class GameSelectionCursor extends Control:
 		])
 		draw_colored_polygon(fill, Color(1.0, 0.91, 0.63, 1.0))
 
+class SafeSpinBox extends SpinBox:
+	func _gui_input(event: InputEvent) -> void:
+		if (
+			event is InputEventMouseButton
+			and event.button_index == MOUSE_BUTTON_RIGHT
+		):
+			get_viewport().set_input_as_handled()
+
 const SAVE_PATH := "user://profile.cfg"
 const STARTER_IDS: Array[String] = ["Bulbasaur", "Charmander", "Squirtle"]
 
@@ -852,7 +860,7 @@ func _show_debug_starter_selection() -> void:
 	level_label.add_theme_color_override("font_color", COLOR_TEXT)
 	level_row.add_child(level_label)
 
-	_debug_level_selector = SpinBox.new()
+	_debug_level_selector = SafeSpinBox.new()
 	_debug_level_selector.min_value = 1
 	_debug_level_selector.max_value = 100
 	_debug_level_selector.step = 1
@@ -1388,19 +1396,25 @@ func _render_training_battle() -> void:
 		Vector2(0.21, 0.82)
 	)
 
+	var player_graphics := PokemonDatabase.get_graphics_settings(
+		str(_battle_player.get("id", ""))
+	)
+	var shared_shadow_setting := int(player_graphics.get("shadow", 3))
 	_add_battlefield_sprite(
 		field,
 		str(_battle_enemy.get("id", "")),
 		Vector2(0.70, 0.61),
 		false,
-		bool(_battle_enemy.get("is_alpha", false))
+		bool(_battle_enemy.get("is_alpha", false)),
+		shared_shadow_setting
 	)
 	_add_battlefield_sprite(
 		field,
 		str(_battle_player.get("id", "")),
 		Vector2(0.21, 0.82),
 		true,
-		false
+		false,
+		shared_shadow_setting
 	)
 
 	_add_battle_status_panel(
@@ -1672,8 +1686,9 @@ func _add_battlefield_sprite(
 	parent: Control,
 	pokemon_id: String,
 	platform_center: Vector2,
-	faces_right: bool = false,
-	is_alpha: bool = false
+	faces_right: bool,
+	is_alpha: bool,
+	shared_shadow_setting: int
 ) -> void:
 	var pokemon_path := "res://Assets/Pokemon/Normal/%s.png" % pokemon_id.to_upper()
 	var pokemon_texture := load(pokemon_path) as Texture2D
@@ -1685,19 +1700,25 @@ func _add_battlefield_sprite(
 	if is_alpha:
 		pokemon_scale = mini(pokemon_scale + 1, 16)
 	var sprite_size := _get_pokemon_sprite_size(pokemon_texture, pokemon_scale)
+	var shadow_graphics := graphics.duplicate(true)
+	shadow_graphics["shadow"] = shared_shadow_setting
 	var pokemon_shadow := _create_pokemon_shadow(
 		pokemon_id,
 		pokemon_texture,
 		sprite_size,
 		platform_center,
-		graphics,
+		shadow_graphics,
 		faces_right
 	)
 	var sprite := _create_pokemon_sprite(pokemon_id, sprite_size)
 	sprite.flip_h = faces_right
 	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if is_alpha:
-		sprite.material = _create_alpha_sprite_material(pokemon_id, pokemon_texture)
+		sprite.material = _create_alpha_sprite_material(
+			pokemon_id,
+			pokemon_texture,
+			pokemon_scale
+		)
 	_position_pokemon_sprite(sprite, platform_center, sprite_size, graphics)
 
 	# The plugin draws battler shadows at a lower z-order than every Pokémon sprite.
@@ -2725,7 +2746,7 @@ func _show_pokemon_editor() -> void:
 	_pokemon_editor_shadow_offset_y_opponent_input = _add_pokemon_editor_spinbox(controls, "Opponent shadow Y", -512, 512, 1, 0)
 
 	var help_text := Label.new()
-	help_text.text = "Pokémon offsets move the sprite. Shadow offsets move its silhouette independently; X is shared, while player and opponent Y offsets are separate."
+	help_text.text = "Pokémon offsets move the sprite. Both battle Pokémon use the player's shadow-size setting (the silhouette still scales with its sprite). Shadow offsets move it independently; X is shared, while player and opponent Y offsets are separate."
 	help_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	help_text.add_theme_font_size_override("font_size", 15)
 	help_text.add_theme_color_override("font_color", COLOR_MUTED)
@@ -2784,7 +2805,7 @@ func _add_pokemon_editor_spinbox(
 	label.add_theme_font_size_override("font_size", 18)
 	label.add_theme_color_override("font_color", COLOR_TEXT)
 	row.add_child(label)
-	var spin_box := SpinBox.new()
+	var spin_box := SafeSpinBox.new()
 	spin_box.min_value = minimum
 	spin_box.max_value = maximum
 	spin_box.step = step
@@ -3362,7 +3383,8 @@ func _position_pokemon_sprite(
 
 func _create_alpha_sprite_material(
 	pokemon_id: String,
-	pokemon_texture: Texture2D
+	pokemon_texture: Texture2D,
+	display_pixel_scale: int
 ) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.shader = ALPHA_POKEMON_SHADER
@@ -3376,10 +3398,16 @@ func _create_alpha_sprite_material(
 			eye_mask = loaded_mask
 			has_eye_mask = true
 
+	var texture_size := Vector2(pokemon_texture.get_size())
 	material.set_shader_parameter("eye_mask", eye_mask)
 	material.set_shader_parameter("has_eye_mask", has_eye_mask)
+	material.set_shader_parameter(
+		"uv_padding",
+		Vector2.ONE / texture_size
+	)
+	material.set_shader_parameter("outline_padding", float(display_pixel_scale))
 	material.set_shader_parameter("outline_width_px", 1.0)
-	material.set_shader_parameter("eye_glow_strength", 0.62)
+	material.set_shader_parameter("eye_glow_strength", 0.88)
 	return material
 
 
