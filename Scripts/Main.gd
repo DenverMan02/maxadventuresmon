@@ -16,6 +16,14 @@ class GameSelectionCursor extends Control:
 		])
 		draw_colored_polygon(fill, Color(1.0, 0.91, 0.63, 1.0))
 
+class SafeSpinBox extends SpinBox:
+	func _gui_input(event: InputEvent) -> void:
+		if (
+			event is InputEventMouseButton
+			and event.button_index == MOUSE_BUTTON_RIGHT
+		):
+			get_viewport().set_input_as_handled()
+
 const SAVE_PATH := "user://profile.cfg"
 const STARTER_IDS: Array[String] = ["Bulbasaur", "Charmander", "Squirtle"]
 
@@ -852,7 +860,7 @@ func _show_debug_starter_selection() -> void:
 	level_label.add_theme_color_override("font_color", COLOR_TEXT)
 	level_row.add_child(level_label)
 
-	_debug_level_selector = SpinBox.new()
+	_debug_level_selector = SafeSpinBox.new()
 	_debug_level_selector.min_value = 1
 	_debug_level_selector.max_value = 100
 	_debug_level_selector.step = 1
@@ -2788,7 +2796,7 @@ func _add_pokemon_editor_spinbox(
 	label.add_theme_font_size_override("font_size", 18)
 	label.add_theme_color_override("font_color", COLOR_TEXT)
 	row.add_child(label)
-	var spin_box := SpinBox.new()
+	var spin_box := SafeSpinBox.new()
 	spin_box.min_value = minimum
 	spin_box.max_value = maximum
 	spin_box.step = step
