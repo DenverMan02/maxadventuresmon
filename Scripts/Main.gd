@@ -3335,7 +3335,7 @@ func _get_pokemon_shadow_texture(
 	if silhouette_image == null or silhouette_image.is_empty():
 		return null
 	silhouette_image.convert(Image.FORMAT_RGBA8)
-	var shadow_color := Color(1.0, 0.0, 0.0, 1.0) if is_alpha else Color.BLACK
+	var shadow_color := Color(0.12, 0.006, 0.012, 1.0) if is_alpha else Color.BLACK
 	for y in range(silhouette_image.get_height()):
 		for x in range(silhouette_image.get_width()):
 			var source_alpha := silhouette_image.get_pixel(x, y).a
