@@ -84,6 +84,43 @@ func _run_tests() -> void:
 	assert(is_equal_approx(shadow_image.get_pixel(0, 0).a, 1.0))
 	assert(is_equal_approx(shadow_image.get_pixel(1, 0).a, 0.5))
 
+	var alpha_shadow_texture := main_screen._get_pokemon_shadow_texture(
+		"SHADOW_TESTMON",
+		silhouette_source,
+		true
+	)
+	var alpha_shadow_image := alpha_shadow_texture.get_image()
+	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).r, 0.09))
+	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).g, 0.012))
+	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).b, 0.02))
+
+	var outline_texture := main_screen._get_alpha_outline_texture(
+		"OUTLINE_TESTMON",
+		silhouette_source
+	)
+	var outline_image := outline_texture.get_image()
+	assert(outline_image.get_width() == 4)
+	assert(outline_image.get_height() == 3)
+	assert(is_equal_approx(outline_image.get_pixel(1, 1).a, 0.0))
+	assert(is_equal_approx(outline_image.get_pixel(0, 0).a, 1.0))
+	assert(is_equal_approx(outline_image.get_pixel(3, 1).a, 0.5))
+	assert(is_equal_approx(outline_image.get_pixel(0, 0).r, 0.95))
+	assert(is_equal_approx(outline_image.get_pixel(0, 0).g, 0.025))
+
+	var positioned_outline := TextureRect.new()
+	main_screen._position_alpha_outline(
+		positioned_outline,
+		Vector2(0.5, 0.78),
+		Vector2(100, 200),
+		{"offset_x": 12, "offset_y": -6},
+		4
+	)
+	assert(is_equal_approx(positioned_outline.offset_left, -42.0))
+	assert(is_equal_approx(positioned_outline.offset_right, 66.0))
+	assert(is_equal_approx(positioned_outline.offset_top, -210.0))
+	assert(is_equal_approx(positioned_outline.offset_bottom, -2.0))
+	positioned_outline.free()
+
 	var preview_shadow := main_screen._create_pokemon_shadow(
 		"SHADOW_TESTMON",
 		silhouette_source,
@@ -95,6 +132,18 @@ func _run_tests() -> void:
 	assert(preview_shadow.stretch_mode == TextureRect.STRETCH_SCALE)
 	assert(is_equal_approx(preview_shadow.modulate.a, MainScreen.POKEMON_SHADOW_OPACITY))
 	preview_shadow.free()
+	var alpha_preview_shadow := main_screen._create_pokemon_shadow(
+		"SHADOW_TESTMON",
+		silhouette_source,
+		Vector2(100, 200),
+		Vector2(0.5, 0.78),
+		{"shadow": 2, "offset_x": 0, "offset_y": 0},
+		false,
+		true
+	)
+	assert(alpha_preview_shadow != null)
+	assert(alpha_preview_shadow.texture == alpha_shadow_texture)
+	alpha_preview_shadow.free()
 	assert(main_screen._create_pokemon_shadow(
 		"SHADOW_TESTMON",
 		silhouette_source,

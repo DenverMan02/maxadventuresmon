@@ -88,6 +88,7 @@ var _pokemon_editor_preview_shadow: TextureRect
 var _pokemon_editor_preview_missing_label: Label
 var _pokemon_editor_preview_species_id := ""
 var _pokemon_shadow_texture_cache: Dictionary = {}
+var _pokemon_alpha_outline_texture_cache: Dictionary = {}
 var _pokemon_editor_controls_populating := false
 var _pokemon_editor_migration_message := ""
 var _pokemon_editor_migration_failed := false
@@ -1708,22 +1709,32 @@ func _add_battlefield_sprite(
 		sprite_size,
 		platform_center,
 		shadow_graphics,
-		faces_right
+		faces_right,
+		is_alpha
 	)
+	var alpha_outline: TextureRect = null
+	if is_alpha:
+		alpha_outline = _create_alpha_outline(
+			pokemon_id,
+			pokemon_texture,
+			sprite_size,
+			platform_center,
+			graphics,
+			pokemon_scale,
+			faces_right
+		)
 	var sprite := _create_pokemon_sprite(pokemon_id, sprite_size)
 	sprite.flip_h = faces_right
 	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if is_alpha:
-		sprite.material = _create_alpha_sprite_material(
-			pokemon_id,
-			pokemon_texture,
-			pokemon_scale
-		)
+		sprite.material = _create_alpha_sprite_material(pokemon_id, pokemon_texture)
 	_position_pokemon_sprite(sprite, platform_center, sprite_size, graphics)
 
-	# The plugin draws battler shadows at a lower z-order than every Pokémon sprite.
+	# Draw the shadow first, then the generated silhouette border, then the Pokémon.
 	if pokemon_shadow != null:
 		parent.add_child(pokemon_shadow)
+	if alpha_outline != null:
+		parent.add_child(alpha_outline)
 	parent.add_child(sprite)
 
 func _add_battle_platform(
@@ -3289,10 +3300,14 @@ func _get_pokemon_shadow_size(sprite_size: Vector2, shadow_setting: int) -> Vect
 	)
 
 
-func _get_pokemon_shadow_texture(pokemon_id: String, sprite_texture: Texture2D) -> Texture2D:
+func _get_pokemon_shadow_texture(
+	pokemon_id: String,
+	sprite_texture: Texture2D,
+	is_alpha: bool = false
+) -> Texture2D:
 	if sprite_texture == null:
 		return null
-	var cache_key := pokemon_id.to_upper()
+	var cache_key := "%s:%s" % [pokemon_id.to_upper(), "ALPHA" if is_alpha else "NORMAL"]
 	if _pokemon_shadow_texture_cache.has(cache_key):
 		return _pokemon_shadow_texture_cache[cache_key] as Texture2D
 
@@ -3300,14 +3315,134 @@ func _get_pokemon_shadow_texture(pokemon_id: String, sprite_texture: Texture2D) 
 	if silhouette_image == null or silhouette_image.is_empty():
 		return null
 	silhouette_image.convert(Image.FORMAT_RGBA8)
+	var shadow_color := Color(0.09, 0.012, 0.02, 1.0) if is_alpha else Color.BLACK
 	for y in range(silhouette_image.get_height()):
 		for x in range(silhouette_image.get_width()):
 			var source_alpha := silhouette_image.get_pixel(x, y).a
-			silhouette_image.set_pixel(x, y, Color(0.0, 0.0, 0.0, source_alpha))
+			silhouette_image.set_pixel(
+				x,
+				y,
+				Color(shadow_color.r, shadow_color.g, shadow_color.b, source_alpha)
+			)
 
 	var shadow_texture := ImageTexture.create_from_image(silhouette_image)
 	_pokemon_shadow_texture_cache[cache_key] = shadow_texture
 	return shadow_texture
+
+
+func _get_alpha_outline_texture(pokemon_id: String, sprite_texture: Texture2D) -> Texture2D:
+	if sprite_texture == null:
+		return null
+	var cache_key := pokemon_id.to_upper()
+	if _pokemon_alpha_outline_texture_cache.has(cache_key):
+		return _pokemon_alpha_outline_texture_cache[cache_key] as Texture2D
+
+	var source_image := sprite_texture.get_image()
+	if source_image == null or source_image.is_empty():
+		return null
+	source_image.convert(Image.FORMAT_RGBA8)
+
+	var source_width := source_image.get_width()
+	var source_height := source_image.get_height()
+	var outline_image := Image.create(
+		source_width + 2,
+		source_height + 2,
+		false,
+		Image.FORMAT_RGBA8
+	)
+	outline_image.fill(Color(0.0, 0.0, 0.0, 0.0))
+
+	# Build a one-source-pixel, eight-neighbour alpha dilation as a separate image.
+	# Original opaque pixels stay transparent here; the Pokémon sprite covers them.
+	for source_y in range(-1, source_height + 1):
+		for source_x in range(-1, source_width + 1):
+			var current_alpha := 0.0
+			if (
+				source_x >= 0
+				and source_x < source_width
+				and source_y >= 0
+				and source_y < source_height
+			):
+				current_alpha = source_image.get_pixel(source_x, source_y).a
+			if current_alpha > 0.01:
+				continue
+
+			var border_alpha := 0.0
+			for neighbor_y in range(-1, 2):
+				for neighbor_x in range(-1, 2):
+					var sample_x := source_x + neighbor_x
+					var sample_y := source_y + neighbor_y
+					if (
+						sample_x < 0
+						or sample_x >= source_width
+						or sample_y < 0
+						or sample_y >= source_height
+					):
+						continue
+					border_alpha = maxf(
+						border_alpha,
+						source_image.get_pixel(sample_x, sample_y).a
+					)
+			if border_alpha > 0.01:
+				outline_image.set_pixel(
+					source_x + 1,
+					source_y + 1,
+					Color(0.95, 0.025, 0.075, border_alpha)
+				)
+
+	var outline_texture := ImageTexture.create_from_image(outline_image)
+	_pokemon_alpha_outline_texture_cache[cache_key] = outline_texture
+	return outline_texture
+
+
+func _create_alpha_outline(
+	pokemon_id: String,
+	sprite_texture: Texture2D,
+	sprite_size: Vector2,
+	platform_center: Vector2,
+	graphics: Dictionary,
+	display_pixel_scale: int,
+	flip_h: bool
+) -> TextureRect:
+	var outline_texture := _get_alpha_outline_texture(pokemon_id, sprite_texture)
+	if outline_texture == null:
+		return null
+
+	var outline := TextureRect.new()
+	outline.texture = outline_texture
+	outline.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	outline.stretch_mode = TextureRect.STRETCH_SCALE
+	outline.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	outline.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	outline.flip_h = flip_h
+	_position_alpha_outline(
+		outline,
+		platform_center,
+		sprite_size,
+		graphics,
+		display_pixel_scale
+	)
+	return outline
+
+
+func _position_alpha_outline(
+	outline: TextureRect,
+	platform_center: Vector2,
+	sprite_size: Vector2,
+	graphics: Dictionary,
+	display_pixel_scale: int
+) -> void:
+	var padding := float(maxi(1, display_pixel_scale))
+	var outline_size := sprite_size + Vector2.ONE * padding * 2.0
+	_set_anchored_rect(outline, platform_center, outline_size)
+
+	var offset_x := int(graphics.get("offset_x", 0))
+	var offset_y := int(graphics.get("offset_y", 0))
+	outline.offset_left += offset_x
+	outline.offset_right += offset_x
+	# The new texture's transparent one-pixel border surrounds the original sprite.
+	outline.offset_top = -sprite_size.y + offset_y - padding
+	outline.offset_bottom = offset_y + padding
 
 
 func _create_pokemon_shadow(
@@ -3316,12 +3451,13 @@ func _create_pokemon_shadow(
 	sprite_size: Vector2,
 	platform_center: Vector2,
 	graphics: Dictionary,
-	flip_h: bool = false
+	flip_h: bool = false,
+	is_alpha: bool = false
 ) -> TextureRect:
 	var shadow_setting := int(graphics.get("shadow", 3))
 	if shadow_setting == 0:
 		return null
-	var shadow_texture := _get_pokemon_shadow_texture(pokemon_id, sprite_texture)
+	var shadow_texture := _get_pokemon_shadow_texture(pokemon_id, sprite_texture, is_alpha)
 	if shadow_texture == null:
 		return null
 
@@ -3383,8 +3519,7 @@ func _position_pokemon_sprite(
 
 func _create_alpha_sprite_material(
 	pokemon_id: String,
-	pokemon_texture: Texture2D,
-	display_pixel_scale: int
+	pokemon_texture: Texture2D
 ) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.shader = ALPHA_POKEMON_SHADER
@@ -3398,15 +3533,8 @@ func _create_alpha_sprite_material(
 			eye_mask = loaded_mask
 			has_eye_mask = true
 
-	var texture_size := Vector2(pokemon_texture.get_size())
 	material.set_shader_parameter("eye_mask", eye_mask)
 	material.set_shader_parameter("has_eye_mask", has_eye_mask)
-	material.set_shader_parameter(
-		"uv_padding",
-		Vector2.ONE / texture_size
-	)
-	material.set_shader_parameter("outline_padding", float(display_pixel_scale))
-	material.set_shader_parameter("outline_width_px", 1.0)
 	material.set_shader_parameter("eye_glow_strength", 0.88)
 	return material
 
