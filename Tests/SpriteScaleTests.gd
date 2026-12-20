@@ -103,6 +103,16 @@ func _run_tests() -> void:
 	eye_test_mask.fill(Color(0.0, 0.0, 0.0, 0.0))
 	eye_test_mask.set_pixel(2, 2, Color.WHITE)
 	eye_test_mask.set_pixel(4, 2, Color(0.0, 0.0, 0.0, 1.0))
+	var colored_eye_image := main_screen._build_alpha_eye_sprite_image(
+		eye_test_sprite,
+		eye_test_mask
+	)
+	assert(is_equal_approx(colored_eye_image.get_pixel(2, 2).r, 1.0))
+	assert(is_equal_approx(colored_eye_image.get_pixel(2, 2).g, 0.28))
+	assert(is_equal_approx(colored_eye_image.get_pixel(4, 2).r, 0.52))
+	assert(is_equal_approx(colored_eye_image.get_pixel(4, 2).g, 0.005))
+	assert(is_equal_approx(colored_eye_image.get_pixel(3, 2).r, eye_test_sprite.get_pixel(3, 2).r))
+
 	var eye_glow_image := main_screen._build_alpha_eye_glow_image(
 		eye_test_sprite,
 		eye_test_mask
@@ -121,11 +131,29 @@ func _run_tests() -> void:
 	var skwovet_mask_texture := load("res://Assets/Pokemon/Eyes/SKWOVET.png") as Texture2D
 	assert(skwovet_texture != null)
 	assert(skwovet_mask_texture != null)
+	var skwovet_source_image := skwovet_texture.get_image()
+	var skwovet_mask_image := skwovet_mask_texture.get_image()
+	assert(skwovet_source_image.get_size() == skwovet_mask_image.get_size())
 	var skwovet_appearance := main_screen._get_alpha_appearance_textures(
 		"SKWOVET",
 		skwovet_texture
 	)
-	assert(skwovet_appearance.get("sprite") == skwovet_texture)
+	var skwovet_colored_texture := skwovet_appearance.get("sprite") as Texture2D
+	assert(skwovet_colored_texture != null)
+	assert(skwovet_colored_texture != skwovet_texture)
+	var skwovet_colored_image := skwovet_colored_texture.get_image()
+	var skwovet_colored_eye_pixels := 0
+	for eye_y in range(skwovet_mask_image.get_height()):
+		for eye_x in range(skwovet_mask_image.get_width()):
+			if (
+				skwovet_mask_image.get_pixel(eye_x, eye_y).a > 0.01
+				and skwovet_source_image.get_pixel(eye_x, eye_y).a > 0.01
+			):
+				var original_eye_pixel := skwovet_source_image.get_pixel(eye_x, eye_y)
+				var colored_eye_pixel := skwovet_colored_image.get_pixel(eye_x, eye_y)
+				assert(not colored_eye_pixel.is_equal_approx(original_eye_pixel))
+				skwovet_colored_eye_pixels += 1
+	assert(skwovet_colored_eye_pixels == 8)
 	var skwovet_glow_texture := skwovet_appearance.get("glow") as Texture2D
 	assert(skwovet_glow_texture != null)
 	var skwovet_glow_image := skwovet_glow_texture.get_image()

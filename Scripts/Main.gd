@@ -1733,6 +1733,9 @@ func _add_battlefield_sprite(
 	var alpha_eye_glow: TextureRect = null
 	if is_alpha:
 		var appearance := _get_alpha_appearance_textures(pokemon_id, pokemon_texture)
+		var colored_sprite_texture := appearance.get("sprite") as Texture2D
+		if colored_sprite_texture != null:
+			sprite.texture = colored_sprite_texture
 		var eye_glow_texture := appearance.get("glow") as Texture2D
 		if eye_glow_texture != null:
 			alpha_eye_glow = _create_alpha_eye_glow(
@@ -3566,13 +3569,66 @@ func _get_alpha_appearance_textures(
 		_pokemon_alpha_appearance_texture_cache[cache_key] = result
 		return result
 
+	var colored_sprite_image := _build_alpha_eye_sprite_image(sprite_image, eye_mask_image)
+	if colored_sprite_image != null:
+		result["sprite"] = ImageTexture.create_from_image(colored_sprite_image)
+
 	var glow_image := _build_alpha_eye_glow_image(sprite_image, eye_mask_image)
 	if glow_image != null:
 		result["glow"] = ImageTexture.create_from_image(glow_image)
 
-	# The original Pokémon texture is returned unchanged. Only the separate glow is new.
 	_pokemon_alpha_appearance_texture_cache[cache_key] = result
 	return result
+
+
+func _build_alpha_eye_sprite_image(sprite_source: Image, eye_mask_source: Image) -> Image:
+	if (
+		sprite_source == null
+		or sprite_source.is_empty()
+		or eye_mask_source == null
+		or eye_mask_source.is_empty()
+	):
+		return null
+
+	var sprite_image := sprite_source.duplicate() as Image
+	var eye_mask_image := eye_mask_source.duplicate() as Image
+	sprite_image.convert(Image.FORMAT_RGBA8)
+	eye_mask_image.convert(Image.FORMAT_RGBA8)
+	if (
+		eye_mask_image.get_width() != sprite_image.get_width()
+		or eye_mask_image.get_height() != sprite_image.get_height()
+	):
+		eye_mask_image.resize(
+			sprite_image.get_width(),
+			sprite_image.get_height(),
+			Image.INTERPOLATE_NEAREST
+		)
+
+	var dark_eye_color := Color(0.52, 0.005, 0.035, 1.0)
+	var bright_eye_color := Color(1.0, 0.28, 0.40, 1.0)
+	for y in range(sprite_image.get_height()):
+		for x in range(sprite_image.get_width()):
+			var sprite_pixel := sprite_image.get_pixel(x, y)
+			var mask_pixel := eye_mask_image.get_pixel(x, y)
+			if sprite_pixel.a <= 0.01 or mask_pixel.a <= 0.01:
+				continue
+
+			var mask_luminance := (
+				mask_pixel.r * 0.299
+				+ mask_pixel.g * 0.587
+				+ mask_pixel.b * 0.114
+			)
+			var eye_color := dark_eye_color.lerp(
+				bright_eye_color,
+				clampf(mask_luminance, 0.0, 1.0)
+			)
+			sprite_image.set_pixel(
+				x,
+				y,
+				Color(eye_color.r, eye_color.g, eye_color.b, sprite_pixel.a)
+			)
+
+	return sprite_image
 
 
 func _build_alpha_eye_glow_image(sprite_source: Image, eye_mask_source: Image) -> Image:
