@@ -102,45 +102,38 @@ func _run_tests() -> void:
 	eye_test_mask.fill(Color(0.0, 0.0, 0.0, 0.0))
 	eye_test_mask.set_pixel(2, 2, Color.WHITE)
 	eye_test_mask.set_pixel(4, 2, Color(0.0, 0.0, 0.0, 1.0))
-	var eye_test_result := main_screen._build_alpha_eye_images(
+	var eye_glow_image := main_screen._build_alpha_eye_glow_image(
 		eye_test_sprite,
 		eye_test_mask
 	)
-	var recolored_eye_image := eye_test_result.get("sprite_image") as Image
-	var glow_eye_image := eye_test_result.get("glow_image") as Image
-	assert(is_equal_approx(recolored_eye_image.get_pixel(2, 2).r, 1.0))
-	assert(is_equal_approx(recolored_eye_image.get_pixel(2, 2).g, 0.28))
-	assert(is_equal_approx(recolored_eye_image.get_pixel(4, 2).r, 0.52))
-	assert(is_equal_approx(recolored_eye_image.get_pixel(4, 2).g, 0.005))
-	assert(glow_eye_image != null)
-	assert(is_equal_approx(glow_eye_image.get_pixel(1, 2).r, 1.0))
-	assert(glow_eye_image.get_pixel(1, 2).a > 0.5)
+	assert(eye_glow_image != null)
+	assert(eye_glow_image.get_width() == 28)
+	assert(eye_glow_image.get_height() == 20)
+	# One source pixel from the eye has a strong glow; distant pixels stay transparent.
+	assert(eye_glow_image.get_pixel(5, 9).a > 0.4)
+	assert(eye_glow_image.get_pixel(27, 0).a == 0.0)
 
-	# Check the real Skwovet eye mask, not only the synthetic pixels above.
+	# The real Skwovet sprite is returned unchanged, with a separate glow texture.
 	var skwovet_texture := load("res://Assets/Pokemon/Normal/SKWOVET.png") as Texture2D
 	var skwovet_mask_texture := load("res://Assets/Pokemon/Eyes/SKWOVET.png") as Texture2D
 	assert(skwovet_texture != null)
 	assert(skwovet_mask_texture != null)
-	var skwovet_source_image := skwovet_texture.get_image()
-	var skwovet_mask_image := skwovet_mask_texture.get_image()
-	assert(skwovet_source_image.get_size() == skwovet_mask_image.get_size())
-	var skwovet_eye_result := main_screen._build_alpha_eye_images(
-		skwovet_source_image,
-		skwovet_mask_image
+	var skwovet_appearance := main_screen._get_alpha_appearance_textures(
+		"SKWOVET",
+		skwovet_texture
 	)
-	var skwovet_recolored_image := skwovet_eye_result.get("sprite_image") as Image
-	var skwovet_changed_eye_pixels := 0
-	for y in range(skwovet_mask_image.get_height()):
-		for x in range(skwovet_mask_image.get_width()):
-			if (
-				skwovet_mask_image.get_pixel(x, y).a > 0.01
-				and skwovet_source_image.get_pixel(x, y).a > 0.01
-			):
-				var original_pixel := skwovet_source_image.get_pixel(x, y)
-				var alpha_pixel := skwovet_recolored_image.get_pixel(x, y)
-				assert(not alpha_pixel.is_equal_approx(original_pixel))
-				skwovet_changed_eye_pixels += 1
-	assert(skwovet_changed_eye_pixels == 8)
+	assert(skwovet_appearance.get("sprite") == skwovet_texture)
+	var skwovet_glow_texture := skwovet_appearance.get("glow") as Texture2D
+	assert(skwovet_glow_texture != null)
+	var skwovet_glow_image := skwovet_glow_texture.get_image()
+	var maximum_skwovet_glow_alpha := 0.0
+	for y in range(skwovet_glow_image.get_height()):
+		for x in range(skwovet_glow_image.get_width()):
+			maximum_skwovet_glow_alpha = maxf(
+				maximum_skwovet_glow_alpha,
+				skwovet_glow_image.get_pixel(x, y).a
+			)
+	assert(maximum_skwovet_glow_alpha > 0.6)
 
 	var outline_texture := main_screen._get_alpha_outline_texture(
 		"OUTLINE_TESTMON",
@@ -214,5 +207,5 @@ func _run_tests() -> void:
 	placed_sprite.free()
 
 	main_screen.free()
-	print("All Pokémon sprite, Alpha eye, battle-art, and silhouette-shadow tests passed.")
+	print("All Pokémon sprite, Alpha eye-glow, battle-art, and silhouette-shadow tests passed.")
 	quit()
