@@ -1151,6 +1151,13 @@ func _show_main_menu() -> void:
 	battle_button.add_theme_stylebox_override("focus", battle_select_style)
 	menu.add_child(battle_button)
 
+	var expeditions_button := _make_button(
+		"Expeditions",
+		Callable(self, "_show_expedition_screen"),
+		58.0
+	)
+	menu.add_child(expeditions_button)
+
 	var pokemon_button := _make_button(
 		"Pokémon",
 		Callable(self, "_show_party_screen"),
@@ -1828,13 +1835,119 @@ func _create_move_button(move_slot: Dictionary, move: Dictionary) -> Button:
 
 
 func _show_expedition_screen() -> void:
-	var page := _begin_screen("Expeditions")
-	_add_information_panel(
-		page,
-		"Expeditions are coming soon",
-		"This is where you'll choose an expedition, encounter wild Pokémon, and take on its boss. The expedition flow hasn't been implemented yet."
+	var page := _begin_screen(
+		"Route 1 Expedition",
+		"Regular encounters are low-level; the boss grows stronger with each default-region badge."
 	)
+
+	var tables := HBoxContainer.new()
+	tables.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tables.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	tables.add_theme_constant_override("separation", 18)
+	page.add_child(tables)
+
+	_add_expedition_encounter_table(
+		tables,
+		"Wild encounters",
+		"Levels 4–6",
+		ExpeditionRulesScript.get_regular_encounters()
+	)
+	_add_expedition_encounter_table(
+		tables,
+		"Boss encounter",
+		"Level 10 + 3 per default-region badge",
+		ExpeditionRulesScript.get_boss_encounters()
+	)
+
+	var evolution_note := Label.new()
+	evolution_note.text = "Boss Pokémon evolve when their level meets a normal level-up evolution requirement."
+	evolution_note.add_theme_font_size_override("font_size", 17)
+	evolution_note.add_theme_color_override("font_color", COLOR_MUTED)
+	page.add_child(evolution_note)
 	_add_back_button(page)
+
+
+func _add_expedition_encounter_table(
+	parent: HBoxContainer,
+	title_text: String,
+	detail_text: String,
+	encounters: Array
+) -> void:
+	var panel := PanelContainer.new()
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	panel.add_theme_stylebox_override(
+		"panel",
+		_make_panel_style(COLOR_PANEL, Color(0.20, 0.27, 0.37, 1.0), 1)
+	)
+	parent.add_child(panel)
+
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 10)
+	panel.add_child(column)
+
+	var heading := Label.new()
+	heading.text = title_text
+	heading.add_theme_font_override("font", FONT_BOLD)
+	heading.add_theme_font_size_override("font_size", 29)
+	heading.add_theme_color_override("font_color", COLOR_TEXT)
+	column.add_child(heading)
+
+	var detail := Label.new()
+	detail.text = detail_text
+	detail.add_theme_font_size_override("font_size", 18)
+	detail.add_theme_color_override("font_color", COLOR_MUTED)
+	column.add_child(detail)
+
+	for encounter_value in encounters:
+		if typeof(encounter_value) != TYPE_DICTIONARY:
+			continue
+		var encounter: Dictionary = encounter_value
+		var pokemon_id := str(encounter.get("pokemon", ""))
+		var pokemon: Dictionary = PokemonDatabase.get_pokemon(pokemon_id)
+		if pokemon.is_empty():
+			continue
+
+		var row := HBoxContainer.new()
+		row.custom_minimum_size.y = 112
+		row.add_theme_constant_override("separation", 12)
+		row.alignment = BoxContainer.ALIGNMENT_CENTER
+		column.add_child(row)
+
+		var sprite := _create_pokemon_sprite(pokemon_id, Vector2(104, 104))
+		row.add_child(sprite)
+
+		var details := VBoxContainer.new()
+		details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		details.alignment = BoxContainer.ALIGNMENT_CENTER
+		details.add_theme_constant_override("separation", 3)
+		row.add_child(details)
+
+		var name_label := Label.new()
+		name_label.text = str(pokemon.get("name", pokemon_id))
+		name_label.add_theme_font_override("font", FONT_BOLD)
+		name_label.add_theme_font_size_override("font_size", 24)
+		name_label.add_theme_color_override("font_color", COLOR_TEXT)
+		details.add_child(name_label)
+
+		var type_row := HBoxContainer.new()
+		_add_type_badges(type_row, pokemon.get("types", []), Vector2(88, 44))
+		details.add_child(type_row)
+
+		var chance_label := Label.new()
+		chance_label.text = "%d%%" % int(encounter.get("chance", 0))
+		chance_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		chance_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		chance_label.add_theme_font_override("font", FONT_BOLD)
+		chance_label.add_theme_font_size_override("font_size", 25)
+		chance_label.add_theme_color_override(
+			"font_color",
+			COLOR_MUTED if int(encounter.get("chance", 0)) == 0 else COLOR_TEXT
+		)
+		chance_label.custom_minimum_size.x = 86
+		row.add_child(chance_label)
+
+
 
 
 func _show_party_screen(section: String = "Summary") -> void:
