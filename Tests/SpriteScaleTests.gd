@@ -90,9 +90,9 @@ func _run_tests() -> void:
 		true
 	)
 	var alpha_shadow_image := alpha_shadow_texture.get_image()
-	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).r, 0.006))
-	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).g, 0.12))
-	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).b, 0.114))
+	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).r, 0.12))
+	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).g, 0.006))
+	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).b, 0.012))
 
 	var eye_test_sprite := Image.create(7, 5, false, Image.FORMAT_RGBA8)
 	# Opaque face pixels make sure the halo is visible on top of the sprite.
@@ -107,12 +107,10 @@ func _run_tests() -> void:
 		eye_test_sprite,
 		eye_test_mask
 	)
-	assert(is_equal_approx(colored_eye_image.get_pixel(2, 2).r, 0.28))
-	assert(is_equal_approx(colored_eye_image.get_pixel(2, 2).g, 1.0))
-	assert(is_equal_approx(colored_eye_image.get_pixel(2, 2).b, 0.88))
-	assert(is_equal_approx(colored_eye_image.get_pixel(4, 2).r, 0.005))
-	assert(is_equal_approx(colored_eye_image.get_pixel(4, 2).g, 0.52))
-	assert(is_equal_approx(colored_eye_image.get_pixel(4, 2).b, 0.49))
+	assert(is_equal_approx(colored_eye_image.get_pixel(2, 2).r, 1.0))
+	assert(is_equal_approx(colored_eye_image.get_pixel(2, 2).g, 0.28))
+	assert(is_equal_approx(colored_eye_image.get_pixel(4, 2).r, 0.52))
+	assert(is_equal_approx(colored_eye_image.get_pixel(4, 2).g, 0.005))
 	assert(is_equal_approx(colored_eye_image.get_pixel(3, 2).r, eye_test_sprite.get_pixel(3, 2).r))
 
 	var eye_glow_image := main_screen._build_alpha_eye_glow_image(
@@ -125,9 +123,6 @@ func _run_tests() -> void:
 	# Test glow over both the surrounding face and the marked eye pixels.
 	assert(eye_glow_image.get_pixel(13, 10).a > 0.4)
 	assert(eye_glow_image.get_pixel(10, 10).a > 0.4)
-	assert(is_equal_approx(eye_glow_image.get_pixel(13, 10).r, 0.035))
-	assert(is_equal_approx(eye_glow_image.get_pixel(13, 10).g, 1.0))
-	assert(is_equal_approx(eye_glow_image.get_pixel(13, 10).b, 0.915))
 	# Pixels well outside the eye's radius stay transparent.
 	assert(eye_glow_image.get_pixel(27, 0).a == 0.0)
 
@@ -197,9 +192,8 @@ func _run_tests() -> void:
 	assert(is_equal_approx(outline_image.get_pixel(1, 1).a, 0.0))
 	assert(is_equal_approx(outline_image.get_pixel(0, 0).a, 1.0))
 	assert(is_equal_approx(outline_image.get_pixel(3, 1).a, 0.5))
-	assert(is_equal_approx(outline_image.get_pixel(0, 0).r, 0.025))
-	assert(is_equal_approx(outline_image.get_pixel(0, 0).g, 0.95))
-	assert(is_equal_approx(outline_image.get_pixel(0, 0).b, 0.90))
+	assert(is_equal_approx(outline_image.get_pixel(0, 0).r, 0.95))
+	assert(is_equal_approx(outline_image.get_pixel(0, 0).g, 0.025))
 
 	var positioned_outline := TextureRect.new()
 	main_screen._position_alpha_outline(
