@@ -43,6 +43,7 @@ const BATTLE_GRASS_BACKGROUND := "res://Assets/Backgrounds/Battles/grass_morning
 const BATTLE_GRASS_PLATFORM := "res://Assets/Backgrounds/Battles/grass_morning_base.png"
 
 const BattleEngineScript = preload("res://Scripts/Battle/BattleEngine.gd")
+const ExpeditionRulesScript = preload("res://Scripts/Data/ExpeditionRules.gd")
 const IndividualValueRules = preload("res://Scripts/Data/IndividualValueRules.gd")
 const NatureRules = preload("res://Scripts/Data/NatureRules.gd")
 const STARTING_LEVEL := 7
