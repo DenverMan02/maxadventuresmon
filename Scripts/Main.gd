@@ -3621,13 +3621,7 @@ func _build_alpha_eye_glow_image(sprite_source: Image, eye_mask_source: Image) -
 			var minimum_source_x := maxi(0, floori(source_x - ALPHA_EYE_GLOW_RADIUS))
 			var maximum_source_x := mini(image_width - 1, ceili(source_x + ALPHA_EYE_GLOW_RADIUS))
 
-			# Keep the original marked eye pixels completely untouched. This layer is
-			# composited above the sprite, so only surrounding face pixels receive light.
-			var glow_pixel_x := clampi(floori(source_x), 0, image_width - 1)
-			var glow_pixel_y := clampi(floori(source_y), 0, image_height - 1)
-			if eye_mask_image.get_pixel(glow_pixel_x, glow_pixel_y).a > 0.01:
-				continue
-
+			# TEST: allow the glow to render over the marked eye pixels as well.
 			var halo_strength := 0.0
 			for eye_y in range(minimum_source_y, maximum_source_y + 1):
 				for eye_x in range(minimum_source_x, maximum_source_x + 1):

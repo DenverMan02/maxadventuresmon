@@ -110,10 +110,9 @@ func _run_tests() -> void:
 	assert(eye_glow_image != null)
 	assert(eye_glow_image.get_width() == 28)
 	assert(eye_glow_image.get_height() == 20)
-	# Glow must exist over opaque face pixels adjacent to an eye.
+	# Test glow over both the surrounding face and the marked eye pixels.
 	assert(eye_glow_image.get_pixel(13, 10).a > 0.4)
-	# The original marked eye pixels themselves must remain untouched.
-	assert(eye_glow_image.get_pixel(10, 10).a == 0.0)
+	assert(eye_glow_image.get_pixel(10, 10).a > 0.4)
 	# Pixels well outside the eye's radius stay transparent.
 	assert(eye_glow_image.get_pixel(27, 0).a == 0.0)
 
@@ -138,7 +137,7 @@ func _run_tests() -> void:
 				skwovet_glow_image.get_pixel(x, y).a
 			)
 	assert(maximum_skwovet_glow_alpha > 0.6)
-	# Every marked source eye pixel has a transparent 4x4 block in the glow overlay.
+	# Real Skwovet eye pixels now receive the glow too.
 	var skwovet_mask_width := skwovet_mask_texture.get_width()
 	var skwovet_mask_height := skwovet_mask_texture.get_height()
 	var skwovet_eye_core_pixels := 0
@@ -147,12 +146,12 @@ func _run_tests() -> void:
 			if skwovet_mask_image.get_pixel(eye_x, eye_y).a <= 0.01:
 				continue
 			skwovet_eye_core_pixels += 1
+			var eye_glow_found := false
 			for sub_y in range(4):
 				for sub_x in range(4):
-					assert(
-						skwovet_glow_image.get_pixel(eye_x * 4 + sub_x, eye_y * 4 + sub_y).a
-						== 0.0
-					)
+					if skwovet_glow_image.get_pixel(eye_x * 4 + sub_x, eye_y * 4 + sub_y).a > 0.4:
+						eye_glow_found = true
+			assert(eye_glow_found)
 	assert(skwovet_eye_core_pixels == 8)
 
 	var outline_texture := main_screen._get_alpha_outline_texture(
