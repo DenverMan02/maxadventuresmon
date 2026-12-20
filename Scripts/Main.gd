@@ -43,6 +43,7 @@ const BATTLE_GRASS_BACKGROUND := "res://Assets/Backgrounds/Battles/grass_morning
 const BATTLE_GRASS_PLATFORM := "res://Assets/Backgrounds/Battles/grass_morning_base.png"
 
 const BattleEngineScript = preload("res://Scripts/Battle/BattleEngine.gd")
+const ALPHA_POKEMON_SHADER := preload("res://Shaders/AlphaPokemon.gdshader")
 const ExpeditionRulesScript = preload("res://Scripts/Data/ExpeditionRules.gd")
 const IndividualValueRules = preload("res://Scripts/Data/IndividualValueRules.gd")
 const NatureRules = preload("res://Scripts/Data/NatureRules.gd")
@@ -101,6 +102,7 @@ var _battle_enemy: Dictionary = {}
 var _battle_log_text := ""
 var _battle_experience_awarded := 0
 var _battle_active := false
+var _battle_awards_experience := true
 var _game_selection_cursor: Control
 var _party_screen_active := false
 var _party_selected_section := "Summary"
@@ -1167,6 +1169,13 @@ func _show_main_menu() -> void:
 	menu.add_child(pokemon_button)
 
 	if debug_enabled:
+		var alpha_battle_button := _make_button(
+			"Alpha battle",
+			Callable(self, "_show_alpha_battle"),
+			58.0
+		)
+		menu.add_child(alpha_battle_button)
+
 		var editor_button := _make_button(
 			"Pokémon Editor",
 			Callable(self, "_show_pokemon_editor"),
@@ -1293,6 +1302,7 @@ func _build_trainer_profile(pokemon: Dictionary) -> Control:
 
 func _show_training_battle() -> void:
 	_battle_experience_awarded = 0
+	_battle_awards_experience = true
 	var opponent_by_starter := {
 		"Bulbasaur": "Squirtle",
 		"Charmander": "Bulbasaur",
@@ -1315,6 +1325,36 @@ func _show_training_battle() -> void:
 		opponent_moves
 	)
 	_battle_log_text = "%s challenged you!\nChoose a move." % str(_battle_enemy.get("name", "A Pokémon"))
+	_battle_active = true
+	_render_training_battle()
+
+
+func _show_alpha_battle() -> void:
+	if _current_starter.is_empty():
+		return
+
+	_battle_experience_awarded = 0
+	_battle_awards_experience = false
+	_battle_player = BattleEngineScript.create_battler(
+		_current_starter,
+		_player_level,
+		_player_moves,
+		_player_ivs,
+		{},
+		NatureRules.get_nature_modifiers(_player_nature),
+		_player_nature
+	)
+
+	var alpha_moves := _get_moves_for_level(_current_starter, _player_level)
+	_battle_enemy = BattleEngineScript.create_battler(
+		_current_starter,
+		_player_level,
+		alpha_moves
+	)
+	_battle_enemy["is_alpha"] = true
+	_battle_log_text = "An Alpha %s appeared! Choose a move." % str(
+		_battle_enemy.get("name", _current_starter)
+	)
 	_battle_active = true
 	_render_training_battle()
 
@@ -1352,13 +1392,15 @@ func _render_training_battle() -> void:
 		field,
 		str(_battle_enemy.get("id", "")),
 		Vector2(0.70, 0.61),
-		false
+		false,
+		bool(_battle_enemy.get("is_alpha", false))
 	)
 	_add_battlefield_sprite(
 		field,
 		str(_battle_player.get("id", "")),
 		Vector2(0.21, 0.82),
-		true
+		true,
+		false
 	)
 
 	_add_battle_status_panel(
@@ -1456,7 +1498,13 @@ func _render_training_battle() -> void:
 		var won := int(_battle_enemy.get("current_hp", 0)) <= 0
 		var result_label := Label.new()
 		var player_name := str(_battle_player.get("name", "Your Pokémon"))
-		result_label.text = "%s won the match!" % player_name if won else "%s fainted." % player_name
+		if bool(_battle_enemy.get("is_alpha", false)):
+			result_label.text = (
+				"You defeated Alpha %s!" % str(_battle_enemy.get("name", "Pokémon"))
+				if won else "%s fainted." % player_name
+			)
+		else:
+			result_label.text = "%s won the match!" % player_name if won else "%s fainted." % player_name
 		result_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		result_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		result_label.add_theme_font_override("font", FONT_BOLD)
@@ -1464,16 +1512,27 @@ func _render_training_battle() -> void:
 		result_label.add_theme_color_override("font_color", Color(0.18, 0.48, 0.30, 1.0) if won else Color(0.68, 0.23, 0.22, 1.0))
 		command_column.add_child(result_label)
 
-		if won:
+		if won and _battle_awards_experience:
 			var reward_label := Label.new()
 			reward_label.text = "Earned %d EXP · Level %d" % [_battle_experience_awarded, _player_level]
 			reward_label.add_theme_font_size_override("font_size", 17)
 			reward_label.add_theme_color_override("font_color", COLOR_INK)
 			command_column.add_child(reward_label)
+		elif won and bool(_battle_enemy.get("is_alpha", false)):
+			var debug_result_label := Label.new()
+			debug_result_label.text = "Debug battle · no progress awarded"
+			debug_result_label.add_theme_font_size_override("font_size", 17)
+			debug_result_label.add_theme_color_override("font_color", COLOR_MUTED)
+			command_column.add_child(debug_result_label)
 
+		var battle_again_callback := (
+			Callable(self, "_show_alpha_battle")
+			if bool(_battle_enemy.get("is_alpha", false))
+			else Callable(self, "_show_training_battle")
+		)
 		var battle_again := _make_button(
 			"Battle again",
-			Callable(self, "_show_training_battle"),
+			battle_again_callback,
 			52.0
 		)
 		battle_again.custom_minimum_size.x = 260
@@ -1528,7 +1587,10 @@ func _on_battle_move_selected(move_id: String) -> void:
 	_battle_log_text = "\n".join(messages)
 	if int(_battle_enemy.get("current_hp", 0)) <= 0:
 		_battle_active = false
-		_award_battle_experience()
+		if _battle_awards_experience:
+			_award_battle_experience()
+		elif bool(_battle_enemy.get("is_alpha", false)):
+			_battle_log_text += "\nDebug Alpha battle complete. No progress was saved."
 	elif int(_battle_player.get("current_hp", 0)) <= 0:
 		_battle_active = false
 		_battle_log_text += "\nYou lost the training battle. No experience was earned."
@@ -1610,7 +1672,8 @@ func _add_battlefield_sprite(
 	parent: Control,
 	pokemon_id: String,
 	platform_center: Vector2,
-	faces_right: bool = false
+	faces_right: bool = false,
+	is_alpha: bool = false
 ) -> void:
 	var pokemon_path := "res://Assets/Pokemon/Normal/%s.png" % pokemon_id.to_upper()
 	var pokemon_texture := load(pokemon_path) as Texture2D
@@ -1619,6 +1682,8 @@ func _add_battlefield_sprite(
 
 	var graphics := PokemonDatabase.get_graphics_settings(pokemon_id)
 	var pokemon_scale := int(graphics.get("scale", POKEMON_SPRITE_PIXEL_SCALE))
+	if is_alpha:
+		pokemon_scale = mini(pokemon_scale + 1, 16)
 	var sprite_size := _get_pokemon_sprite_size(pokemon_texture, pokemon_scale)
 	var pokemon_shadow := _create_pokemon_shadow(
 		pokemon_id,
@@ -1631,6 +1696,8 @@ func _add_battlefield_sprite(
 	var sprite := _create_pokemon_sprite(pokemon_id, sprite_size)
 	sprite.flip_h = faces_right
 	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if is_alpha:
+		sprite.material = _create_alpha_sprite_material(pokemon_id, pokemon_texture)
 	_position_pokemon_sprite(sprite, platform_center, sprite_size, graphics)
 
 	# The plugin draws battler shadows at a lower z-order than every Pokémon sprite.
@@ -3291,6 +3358,29 @@ func _position_pokemon_sprite(
 	sprite.offset_right += offset_x
 	sprite.offset_top = -sprite_size.y + offset_y
 	sprite.offset_bottom = offset_y
+
+
+func _create_alpha_sprite_material(
+	pokemon_id: String,
+	pokemon_texture: Texture2D
+) -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = ALPHA_POKEMON_SHADER
+
+	var eye_mask_path := "res://Assets/Pokemon/Eyes/%s.png" % pokemon_id.to_upper()
+	var eye_mask := pokemon_texture
+	var has_eye_mask := false
+	if ResourceLoader.exists(eye_mask_path):
+		var loaded_mask := load(eye_mask_path) as Texture2D
+		if loaded_mask != null:
+			eye_mask = loaded_mask
+			has_eye_mask = true
+
+	material.set_shader_parameter("eye_mask", eye_mask)
+	material.set_shader_parameter("has_eye_mask", has_eye_mask)
+	material.set_shader_parameter("outline_width_px", 1.0)
+	material.set_shader_parameter("eye_glow_strength", 0.62)
+	return material
 
 
 func _create_pokemon_sprite(pokemon_id: String, target_size: Vector2) -> TextureRect:
