@@ -1396,19 +1396,25 @@ func _render_training_battle() -> void:
 		Vector2(0.21, 0.82)
 	)
 
+	var player_graphics := PokemonDatabase.get_graphics_settings(
+		str(_battle_player.get("id", ""))
+	)
+	var shared_shadow_setting := int(player_graphics.get("shadow", 3))
 	_add_battlefield_sprite(
 		field,
 		str(_battle_enemy.get("id", "")),
 		Vector2(0.70, 0.61),
 		false,
-		bool(_battle_enemy.get("is_alpha", false))
+		bool(_battle_enemy.get("is_alpha", false)),
+		shared_shadow_setting
 	)
 	_add_battlefield_sprite(
 		field,
 		str(_battle_player.get("id", "")),
 		Vector2(0.21, 0.82),
 		true,
-		false
+		false,
+		shared_shadow_setting
 	)
 
 	_add_battle_status_panel(
@@ -1680,8 +1686,9 @@ func _add_battlefield_sprite(
 	parent: Control,
 	pokemon_id: String,
 	platform_center: Vector2,
-	faces_right: bool = false,
-	is_alpha: bool = false
+	faces_right: bool,
+	is_alpha: bool,
+	shared_shadow_setting: int
 ) -> void:
 	var pokemon_path := "res://Assets/Pokemon/Normal/%s.png" % pokemon_id.to_upper()
 	var pokemon_texture := load(pokemon_path) as Texture2D
@@ -1693,12 +1700,14 @@ func _add_battlefield_sprite(
 	if is_alpha:
 		pokemon_scale = mini(pokemon_scale + 1, 16)
 	var sprite_size := _get_pokemon_sprite_size(pokemon_texture, pokemon_scale)
+	var shadow_graphics := graphics.duplicate(true)
+	shadow_graphics["shadow"] = shared_shadow_setting
 	var pokemon_shadow := _create_pokemon_shadow(
 		pokemon_id,
 		pokemon_texture,
 		sprite_size,
 		platform_center,
-		graphics,
+		shadow_graphics,
 		faces_right
 	)
 	var sprite := _create_pokemon_sprite(pokemon_id, sprite_size)
@@ -2737,7 +2746,7 @@ func _show_pokemon_editor() -> void:
 	_pokemon_editor_shadow_offset_y_opponent_input = _add_pokemon_editor_spinbox(controls, "Opponent shadow Y", -512, 512, 1, 0)
 
 	var help_text := Label.new()
-	help_text.text = "Pokémon offsets move the sprite. Shadow offsets move its silhouette independently; X is shared, while player and opponent Y offsets are separate."
+	help_text.text = "Pokémon offsets move the sprite. Both battle Pokémon use the player's shadow-size setting (the silhouette still scales with its sprite). Shadow offsets move it independently; X is shared, while player and opponent Y offsets are separate."
 	help_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	help_text.add_theme_font_size_override("font_size", 15)
 	help_text.add_theme_color_override("font_color", COLOR_MUTED)
