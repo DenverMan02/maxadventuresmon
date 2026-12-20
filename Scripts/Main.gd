@@ -1697,7 +1697,11 @@ func _add_battlefield_sprite(
 	sprite.flip_h = faces_right
 	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if is_alpha:
-		sprite.material = _create_alpha_sprite_material(pokemon_id, pokemon_texture)
+		sprite.material = _create_alpha_sprite_material(
+			pokemon_id,
+			pokemon_texture,
+			pokemon_scale
+		)
 	_position_pokemon_sprite(sprite, platform_center, sprite_size, graphics)
 
 	# The plugin draws battler shadows at a lower z-order than every Pokémon sprite.
@@ -3362,7 +3366,8 @@ func _position_pokemon_sprite(
 
 func _create_alpha_sprite_material(
 	pokemon_id: String,
-	pokemon_texture: Texture2D
+	pokemon_texture: Texture2D,
+	display_pixel_scale: int
 ) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.shader = ALPHA_POKEMON_SHADER
@@ -3376,10 +3381,16 @@ func _create_alpha_sprite_material(
 			eye_mask = loaded_mask
 			has_eye_mask = true
 
+	var texture_size := Vector2(pokemon_texture.get_size())
 	material.set_shader_parameter("eye_mask", eye_mask)
 	material.set_shader_parameter("has_eye_mask", has_eye_mask)
+	material.set_shader_parameter(
+		"uv_padding",
+		Vector2.ONE / texture_size
+	)
+	material.set_shader_parameter("outline_padding", float(display_pixel_scale))
 	material.set_shader_parameter("outline_width_px", 1.0)
-	material.set_shader_parameter("eye_glow_strength", 0.62)
+	material.set_shader_parameter("eye_glow_strength", 0.88)
 	return material
 
 
