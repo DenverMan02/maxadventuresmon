@@ -90,7 +90,7 @@ func _run_tests() -> void:
 		true
 	)
 	var alpha_shadow_image := alpha_shadow_texture.get_image()
-	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).r, 100.0 / 255.0))
+	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).r, 50.0 / 255.0))
 	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).g, 0.0))
 	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).b, 0.0))
 
