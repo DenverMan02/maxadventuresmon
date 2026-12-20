@@ -3558,7 +3558,7 @@ func _get_alpha_appearance_textures(
 	if (
 		sprite_image == null
 		or sprite_image.is_empty()
-		eye_mask_image == null
+		or eye_mask_image == null
 		or eye_mask_image.is_empty()
 	):
 		_pokemon_alpha_appearance_texture_cache[cache_key] = result
@@ -3580,7 +3580,7 @@ func _build_alpha_eye_images(sprite_source: Image, eye_mask_source: Image) -> Di
 	if (
 		sprite_source == null
 		or sprite_source.is_empty()
-		eye_mask_source == null
+		or eye_mask_source == null
 		or eye_mask_source.is_empty()
 	):
 		return {}
