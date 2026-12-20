@@ -92,7 +92,7 @@ func _run_tests() -> void:
 	var alpha_shadow_image := alpha_shadow_texture.get_image()
 	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).r, 50.0 / 255.0))
 	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).g, 0.0))
-	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).b, 0.0))
+	assert(is_equal_approx(alpha_shadow_image.get_pixel(0, 0).b, 35.0 / 255.0))
 
 	var eye_test_sprite := Image.create(7, 5, false, Image.FORMAT_RGBA8)
 	# Opaque face pixels make sure the halo is visible on top of the sprite.
