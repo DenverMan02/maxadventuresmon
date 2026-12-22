@@ -73,7 +73,7 @@ func _run_tests() -> void:
 			if ["path", "water"].has(terrain_type):
 				assert(terrain_layer.get_cell_source_id(cell) != -1)
 
-	# Path, sand, and water are seeded with valid center tiles before auto-connect.
+	# Dirt path and water overlays are seeded with valid center tiles before auto-connect.
 	assert(overworld._grass_fill_coords != Vector2i(-1, -1))
 	assert(overworld._path_fill_coords != Vector2i(-1, -1))
 	assert(overworld._water_fill_coords != Vector2i(-1, -1))
