@@ -92,43 +92,151 @@ const GRASS_VARIANTS := [
 ]
 const PATH_VARIANTS := [
 	[
-		"pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp",
-		"pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp",
-		"pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp",
-		"pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp"
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp"
 	],
 	[
-		"pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp",
-		"pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp", "ppppPppppppppppp",
-		"pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp",
-		"pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp"
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"ppppPPpppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp"
+	],
+	[
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppddppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp"
+	],
+	[
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"ppdPpppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"ppppppppppppPppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp",
+		"pppppppppppppppp"
 	]
 ]
 # Upward grass blades with a dark, layered base; no paired clover loops.
 const TALL_GRASS_VARIANTS := [
 	[
-		"gggggggggggggggg", "gggggtgggggggggg", "ggggtTtggggggggg", "gggtTTtggggtgggg",
-		"ggtTTTtggggtTtgg", "ggtTTtggggtTTtgg", "gggtTtgggggtTtgg", "ggggtggggggtgggg",
-		"gggggggggggggggg", "gggggggggggggggg", "ggg,,,,,,,,,,ggg", "gg,,,,,,,,,,,,gg",
-		"gg,,,,,,,,,,,,gg", "gggg,,,,,,,,gggg", "gggggggggggggggg", "gggggggggggggggg"
+		"ggggtggggggggggg",
+		"ggggtggggggtgggg",
+		"gggtTtggggtTtggg",
+		"gggtTtgggtTTTtgg",
+		"ggtTTTtggtTTTtgg",
+		"ggtttttgggtttggg",
+		"ggtttttgggtttggg",
+		"gggtttgggggtgggg",
+		"gggggggggggggggg",
+		"gggg,,,,,,,,gggg",
+		"gg,,,,,,,,,,,,gg",
+		"g,,,,,,,,,,,,,,g",
+		"ggg,,,,,,,,,,ggg",
+		"gggggggggggggggg",
+		"gggggggggggggggg",
+		"gggggggggggggggg"
 	],
 	[
-		"gggggggggggggggg", "gggTgggggggggggg", "gggtTtgggggggtgg", "gggtTTtgggggtTtg",
-		"ggggtTtgggggtTtg", "gggggtggggggtTtg", "ggggggggggggtTtg", "gggggggggggggtgg",
-		"gggggggggggggggg", "gggggggggggggggg", "gggg,,,,,,,,gggg", "ggg,,,,,,,,,,ggg",
-		"gg,,,,,,,,,,,,gg", "gg,,,,,,,,,,,,gg", "gggggggggggggggg", "gggggggggggggggg"
+		"gggggggtgggggggg",
+		"ggggggtTtggggtgg",
+		"ggggggtTtggggtgg",
+		"gggggtTTTtggtTtg",
+		"gggggtTTTtggtTtg",
+		"ggggggtttggttttt",
+		"ggggggtttgggtttg",
+		"gggggggtgggggtgg",
+		"gggggggggggggggg",
+		"ggg,,,,,,,,,,ggg",
+		"gg,,,,,,,,,,,,gg",
+		"g,,,,,,,,,,,,,,g",
+		"gggg,,,,,,,,gggg",
+		"gggggggggggggggg",
+		"gggggggggggggggg",
+		"gggggggggggggggg"
 	],
 	[
-		"gggggggggggggggg", "ggggggtggggggggg", "gggggtTtgggggggg", "ggggtTTtgggggggg",
-		"gggtTTTtgggggggg", "ggggtTTtggggtggg", "gggggtTtggggtTtg", "ggggggtgggggtTTt",
-		"ggggggggggggtTtg", "gggggggggggggtgg", "gggggggggggggggg", "gggg,,,,,,,,gggg",
-		"ggg,,,,,,,,,,ggg", "gg,,,,,,,,,,,,gg", "gggggggggggggggg", "gggggggggggggggg"
+		"gggtgggggggggggg",
+		"gggtgggggtgggggg",
+		"ggtTtgggtTtgggtg",
+		"gtTTTtggtTtgggtg",
+		"gtTTTtgtTTTtgtTt",
+		"ggtttggtttttgttt",
+		"ggtttgggtttgggtg",
+		"gggtggggtttggggg",
+		"gggggggggggggggg",
+		"gggg,,,,,,,,gggg",
+		"gg,,,,,,,,,,,,gg",
+		"gg,,,,,,,,,,,,gg",
+		"gggg,,,,,,,,gggg",
+		"gggggggggggggggg",
+		"gggggggggggggggg",
+		"gggggggggggggggg"
 	],
 	[
-		"gggggggggggggggg", "ggggtggggggggggg", "ggggtTtggggggggg", "ggggtTTtgggggggg",
-		"gggggtTtgggggggg", "gggtTtTtgggggggg", "ggtTTtgtTtgggggg", "ggtTtggtTTtggggg",
-		"gggtgggggtTtgggg", "ggggggggggtTtggg", "gggggggggggtgggg", "gggg,,,,,,,,gggg",
-		"ggg,,,,,,,,,,ggg", "gg,,,,,,,,,,,,gg", "gggggggggggggggg", "gggggggggggggggg"
+		"gggggtgggggggggg",
+		"ggggtTtgggggtggg",
+		"ggggtTtggggtTtgg",
+		"gggtTTTtgggtTtgg",
+		"gggtTTTtggtTTTtg",
+		"gggtttttgggtttgg",
+		"ggggtttggggtttgg",
+		"gggggtggggggtggg",
+		"gggggggggggggggg",
+		"ggg,,,,,,,,,,ggg",
+		"g,,,,,,,,,,,,,,g",
+		"gg,,,,,,,,,,,,gg",
+		"ggggg,,,,,,ggggg",
+		"gggggggggggggggg",
+		"gggggggggggggggg",
+		"gggggggggggggggg"
 	]
 ]
 const SAND_ART := [
@@ -164,23 +272,39 @@ const WATER_RIPPLE_FRAMES := [
 	]
 ]
 const TREE_ART := [
-	"......tttt......", "....ttTTTTtt....", "..ttTTTTTTTTtt..", ".ttTTTTTTTTTTtt.",
-	"ttTTTTTTTTTTTTtt", "ttTTTTTTTTTTTTtt", ".ttTTTTTTTTTTtt.", "..ttTTTTTTTTtt..",
-	"...ttTTTTTTtt...", "....ttTTTTtt....", ".....ttTTtt.....", "......tttt......",
-	".......bb.......", ".......bb.......", ".......bb.......", "......bbbb......",
-	"......bbbb......", "......bbbb......", "......bbbb......", "......bbbb......"
+	"......otto......",
+	"....otTTTtto....",
+	"..otTTTTTTttto..",
+	".otTTTTTTTtttto.",
+	"otTTTTTTTTttttto",
+	"otTTTTTTTTttttto",
+	"otTTTTTTTTttttto",
+	".otttttttttttto.",
+	"..otttttttttto..",
+	"...otttttttto...",
+	"....otttttto....",
+	".....otttto.....",
+	".......bb.......",
+	".......bb.......",
+	".......bb.......",
+	"......bbbb......",
+	"......bbbb......",
+	"......bbbb......",
+	"......bbbb......",
+	"......bbbb......"
 ]
 const SHADOW_ART := [
 	".....xxxxxx.....", "...xxxxxxxxxx...", "..xxxxxxxxxxxx..", "...xxxxxxxxxx..."
 ]
 const PLAYER_SHADOW_ART := ["..xxxx..", ".xxxxxx.", "..xxxx.."]
 const CABIN_ART := [
+	"..........rrrrrrrrrrrr..........",
 	"........rrrrrrrrrrrrrrrr........",
 	"......rrrrrrrrrrrrrrrrrrrr......",
 	"....rrrrrrrrrrrrrrrrrrrrrrrr....",
-	"..rrrrrrrrrrrrrrrrrrrrrrrrrrrr..",
+	"rrrrdrrrrrdrrrrrdrrrrrdrrrrrdrrr",
 	"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
-	"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+	"rrdrrrrrdrrrrrdrrrrrdrrrrrdrrrdr",
 	"oooooooooooooooooooooooooooooooo",
 	"oBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBo",
 	"oBccccccccccccccccccccccccccccBo",
@@ -205,12 +329,46 @@ const SIGN_ART := [
 	".bccccb.", "..bbbb..", "...bb...", "...bb..."
 ]
 const TREE_POSITIONS := [
-	Vector2i(5, 5), Vector2i(12, 5), Vector2i(19, 5), Vector2i(26, 5),
-	Vector2i(38, 5), Vector2i(45, 5), Vector2i(52, 5), Vector2i(59, 5),
-	Vector2i(3, 10), Vector2i(3, 18), Vector2i(3, 26), Vector2i(3, 34),
-	Vector2i(60, 10), Vector2i(60, 18), Vector2i(60, 26), Vector2i(60, 34),
-	Vector2i(5, 40), Vector2i(12, 40), Vector2i(19, 40), Vector2i(26, 40),
-	Vector2i(38, 40), Vector2i(45, 40), Vector2i(52, 40), Vector2i(59, 40)
+	Vector2i(2, 5),
+	Vector2i(6, 5),
+	Vector2i(10, 5),
+	Vector2i(14, 5),
+	Vector2i(18, 5),
+	Vector2i(22, 5),
+	Vector2i(26, 5),
+	Vector2i(37, 5),
+	Vector2i(41, 5),
+	Vector2i(45, 5),
+	Vector2i(49, 5),
+	Vector2i(53, 5),
+	Vector2i(57, 5),
+	Vector2i(61, 5),
+	Vector2i(2, 11),
+	Vector2i(2, 15),
+	Vector2i(2, 19),
+	Vector2i(2, 23),
+	Vector2i(2, 27),
+	Vector2i(2, 31),
+	Vector2i(2, 35),
+	Vector2i(61, 11),
+	Vector2i(61, 15),
+	Vector2i(61, 19),
+	Vector2i(61, 23),
+	Vector2i(61, 27),
+	Vector2i(61, 31),
+	Vector2i(61, 35),
+	Vector2i(6, 39),
+	Vector2i(10, 39),
+	Vector2i(14, 39),
+	Vector2i(18, 39),
+	Vector2i(22, 39),
+	Vector2i(26, 39),
+	Vector2i(37, 39),
+	Vector2i(41, 39),
+	Vector2i(45, 39),
+	Vector2i(49, 39),
+	Vector2i(53, 39),
+	Vector2i(57, 39)
 ]
 
 const TALL_GRASS_PATCH_A := [
@@ -233,8 +391,8 @@ const PLAYER_FRONT_ART := [
 	"..eeee..",
 	".eeeeee.",
 	".hhhhhh.",
-	".hhoooh.",
-	"..hhhh..",
+	".hohhoh.",
+	".hohhoh.",
 	"..jjjj..",
 	".jJjjJj.",
 	".jjjjjj.",
@@ -473,7 +631,7 @@ func _build_terrain() -> void:
 	_paint_rect(Rect2i(30, 7, 3, 24), "path")
 	_paint_rect(Rect2i(10, 30, 45, 3), "path")
 	_paint_rect(Rect2i(13, 24, 2, 7), "path")
-	_paint_rect(Rect2i(34, 20, 9, 2), "path")
+	_paint_rect(Rect2i(30, 20, 15, 2), "path")
 	_build_terrain_texture()
 
 
@@ -488,8 +646,12 @@ func _get_tile_variant_index(tile_type: String, x: int, y: int) -> int:
 			if seed < 30:
 				return 3
 		"path":
-			if seed < 18:
+			if seed < 5:
 				return 1
+			if seed < 9:
+				return 2
+			if seed < 12:
+				return 3
 		"tall_grass":
 			return posmod(x * 3 + y * 5, TALL_GRASS_VARIANTS.size())
 	return 0
@@ -697,7 +859,7 @@ func _build_props() -> void:
 		tree.add_child(collision)
 		_world_root.add_child(tree)
 
-	# House origin is the bottom-centre of the doorway. Sprite size is 64x48px.
+	# House origin is the bottom-centre of the doorway. Sprite size is 64x50px.
 	# The two-tile path starts at the exact same y coordinate: no grass gap.
 	var cabin := StaticBody2D.new()
 	cabin.position = Vector2(14.0 * TILE_SIZE, 24.0 * TILE_SIZE)
@@ -714,7 +876,7 @@ func _build_props() -> void:
 	cabin_sprite.texture = _make_ascii_texture(CABIN_ART, 2)
 	cabin_sprite.centered = false
 	cabin_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	cabin_sprite.position = Vector2(-32, -48)
+	cabin_sprite.position = Vector2(-32, -50)
 	cabin.add_child(cabin_sprite)
 	# Block the walls but leave the framed 12x16 doorway open.
 	_add_body_collision(cabin, Vector2(0, -24), Vector2(64, 16))
@@ -840,12 +1002,14 @@ func _build_hud() -> void:
 
 	var info_panel := PanelContainer.new()
 	info_panel.position = Vector2(32, 32)
-	info_panel.size = Vector2(600, 112)
+	info_panel.size = Vector2(640, 144)
 	info_panel.custom_minimum_size = info_panel.size
-	info_panel.add_theme_stylebox_override(
-		"panel",
-		_make_hud_style(Color(0.055, 0.12, 0.085, 0.94), Color(0.57, 0.72, 0.47, 1.0))
+	var info_panel_style := _make_hud_style(
+		Color(0.055, 0.12, 0.085, 0.94),
+		Color(0.57, 0.72, 0.47, 1.0)
 	)
+	info_panel_style.set_content_margin_all(28.0)
+	info_panel.add_theme_stylebox_override("panel", info_panel_style)
 	hud_root.add_child(info_panel)
 
 	var info_column := VBoxContainer.new()

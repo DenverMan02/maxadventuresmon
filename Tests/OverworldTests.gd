@@ -16,6 +16,12 @@ func _run_tests() -> void:
 	assert(overworld.get_tile_type(Vector2i(25, 10)) == "tall_grass")
 	assert(overworld.get_tile_type(Vector2i(47, 17)) == "water")
 	assert(overworld.get_tile_type(Vector2i(44, 13)) == "sand")
+	# Beach branch is continuous with the vertical road and opens onto sand.
+	assert(overworld.get_tile_type(Vector2i(33, 20)) == "path")
+	assert(overworld.get_tile_type(Vector2i(30, 20)) == "path")
+	assert(overworld.get_tile_type(Vector2i(44, 20)) == "path")
+	assert(overworld.get_tile_type(Vector2i(45, 20)) == "sand")
+	assert(overworld.get_tile_type(Vector2i(45, 21)) == "sand")
 	assert(overworld.get_tile_type(Vector2i(-1, 10)) == "blocked")
 	assert(overworld.get_tile_type(Vector2i(64, 10)) == "blocked")
 
