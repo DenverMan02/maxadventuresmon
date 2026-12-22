@@ -227,6 +227,52 @@ const TALL_GRASS_PATCH_C := [
 ]
 
 
+# 8x12 logical player sprites, enlarged 2x to 16x24 pixels.
+# These use the same ASCII palette as the terrain and prop sprites.
+const PLAYER_FRONT_ART := [
+	"..eeee..",
+	".eeeeee.",
+	".hhhhhh.",
+	".hhoooh.",
+	"..hhhh..",
+	"..jjjj..",
+	".jJjjJj.",
+	".jjjjjj.",
+	"..uuuu..",
+	"..uuuu..",
+	".oo..oo.",
+	".oo..oo."
+]
+const PLAYER_BACK_ART := [
+	"..oooo..",
+	".oooooo.",
+	".oooooo.",
+	".oooooo.",
+	"..oooo..",
+	"..jjjj..",
+	".jJjjJj.",
+	".jjjjjj.",
+	"..uuuu..",
+	"..uuuu..",
+	".oo..oo.",
+	".oo..oo."
+]
+const PLAYER_SIDE_ART := [
+	"..eeee..",
+	".eeeeee.",
+	".hhhhh..",
+	".hhhooo.",
+	"..hhhh..",
+	"..jjjj..",
+	".jJjjJj.",
+	".jjjjjj.",
+	"..uuuu..",
+	"..uuuu..",
+	".oo..oo.",
+	".oo..oo."
+]
+
+
 class PlayerCharacter extends CharacterBody2D:
 	const MOVE_SPEED := 74.0
 
