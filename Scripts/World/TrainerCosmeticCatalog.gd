@@ -312,21 +312,35 @@ static func _draw_blue_jacket(image: Image, direction: String, animation: String
 		_r(image, 26, 37, 4, 1, "blue_light")
 		_r(image, 28, 43, 3, 3, "blue_mid")
 		_r(image, 23, 49, 10, 1, "blue_light")
+		return
+
+	# Sleeves are painted first; the torso overlaps them with clean seams.
+	_r(image, 8 + swing, 32, 10, 15, "blue_deep")
+	_r(image, 9 + swing, 33, 8, 12, "blue")
+	_r(image, 10 + swing, 34, 3, 8, "blue_light")
+	_r(image, 31 - swing, 32, 10, 15, "blue_deep")
+	_r(image, 32 - swing, 33, 8, 12, "blue")
+	_r(image, 34 - swing, 34, 3, 8, "blue_mid")
+	_r(image, 13, 29, 22, 21, "blue_deep")
+	_r(image, 15, 30, 18, 18, "blue")
+	_r(image, 16, 31, 7, 14, "blue_mid")
+	_r(image, 25, 31, 7, 15, "blue_dark")
+	_r(image, 17, 32, 4, 8, "blue_light")
+	_r(image, 27, 33, 3, 8, "blue_mid")
+	_r(image, 9 + swing, 43, 8, 2, "blue_light")
+	_r(image, 32 - swing, 43, 8, 2, "blue_light")
+	_r(image, 15, 47, 18, 2, "blue_dark")
+	_r(image, 17, 48, 14, 1, "blue_mid")
+	if direction == "back":
+		# Back panel: no front zipper or chest pockets.
+		_r(image, 16, 32, 16, 2, "blue_light")
+		_r(image, 18, 35, 12, 1, "blue_mid")
+		_r(image, 21, 40, 6, 5, "blue_dark")
+		_r(image, 22, 41, 4, 1, "blue_mid")
+		_r(image, 19, 31, 2, 5, "blue_light")
+		_r(image, 27, 31, 2, 5, "blue_light")
 	else:
-		# Sleeves are painted first; the torso overlaps them with clean seams.
-		_r(image, 8 + swing, 32, 10, 15, "blue_deep")
-		_r(image, 9 + swing, 33, 8, 12, "blue")
-		_r(image, 10 + swing, 34, 3, 8, "blue_light")
-		_r(image, 31 - swing, 32, 10, 15, "blue_deep")
-		_r(image, 32 - swing, 33, 8, 12, "blue")
-		_r(image, 34 - swing, 34, 3, 8, "blue_mid")
-		_r(image, 13, 29, 22, 21, "blue_deep")
-		_r(image, 15, 30, 18, 18, "blue")
-		_r(image, 16, 31, 7, 14, "blue_mid")
-		_r(image, 25, 31, 7, 15, "blue_dark")
-		_r(image, 17, 32, 4, 8, "blue_light")
-		_r(image, 27, 33, 3, 8, "blue_mid")
-		# Collar, zipper, pockets, cuff piping, and the small expedition badge.
+		# Front-only collar, zipper, welt pockets, and small expedition badge.
 		_r(image, 19, 29, 4, 4, "shirt")
 		_r(image, 25, 29, 4, 4, "shirt")
 		_r(image, 23, 31, 2, 17, "blue_deep")
@@ -335,21 +349,8 @@ static func _draw_blue_jacket(image: Image, direction: String, animation: String
 		_r(image, 18, 41, 3, 2, "blue_mid")
 		_r(image, 27, 40, 5, 5, "blue_dark")
 		_r(image, 28, 41, 3, 2, "blue_mid")
-		_r(image, 9 + swing, 43, 8, 2, "blue_light")
-		_r(image, 32 - swing, 43, 8, 2, "blue_light")
 		_r(image, 29, 34, 3, 3, "zip")
 		_px(image, 30, 35, "shirt")
-		_r(image, 15, 47, 18, 2, "blue_dark")
-		_r(image, 17, 48, 14, 1, "blue_mid")
-	# Back-facing panel has a yoke seam and a stitched utility pocket.
-	if direction == "back":
-		_r(image, 16, 32, 16, 2, "blue_light")
-		_r(image, 18, 35, 12, 1, "blue_mid")
-		_r(image, 21, 40, 6, 5, "blue_dark")
-		_r(image, 22, 41, 4, 1, "blue_mid")
-		_r(image, 19, 31, 2, 5, "blue_light")
-		_r(image, 27, 31, 2, 5, "blue_light")
-
 
 static func _draw_red_hoodie(image: Image, direction: String, animation: String) -> void:
 	var swing := -2 if animation == "step_left" else (2 if animation == "step_right" else 0)
@@ -393,23 +394,26 @@ static func _draw_red_hoodie(image: Image, direction: String, animation: String)
 static func _draw_trousers(image: Image, direction: String, animation: String) -> void:
 	var left_shift := -2 if animation == "step_left" else (2 if animation == "step_right" else 0)
 	var right_shift := -left_shift
-	var left_drop := 2 if animation == "step_left" else (0 if animation == "step_right" else 0)
-	var right_drop := 2 if animation == "step_right" else (0 if animation == "step_left" else 0)
+	var left_drop := 2 if animation == "step_left" else 0
+	var right_drop := 2 if animation == "step_right" else 0
 	if direction == "side":
-		_r(image, 21, 44, 15, 17, "pants_dark")
-		_r(image, 22, 45, 12, 13, "pants")
-		_r(image, 24, 46, 6, 9, "pants_light")
-		_r(image, 31, 47, 2, 8, "pants_dark")
-		_r(image, 22, 44, 13, 2, "pants_light")
-		_r(image, 26, 49, 2, 7, "pants_seam")
-		_r(image, 23, 58, 12, 2, "pants_dark")
+		var side_shift := -2 if animation == "step_left" else (2 if animation == "step_right" else 0)
+		var side_drop := 2 if animation == "step_left" else (0 if animation == "step_right" else 0)
+		_r(image, 21, 44, 15, 9, "pants_dark")
+		_r(image, 22, 45, 12, 7, "pants")
+		_r(image, 24, 46, 6, 5, "pants_light")
+		_r(image, 20 + side_shift, 51 + side_drop, 15, 11 - side_drop, "pants_dark")
+		_r(image, 22 + side_shift, 52 + side_drop, 11, 9 - side_drop, "pants")
+		_r(image, 24 + side_shift, 53 + side_drop, 4, 6 - side_drop, "pants_light")
+		_r(image, 31 + side_shift, 54 + side_drop, 2, 5 - side_drop, "pants_dark")
+		_r(image, 25 + side_shift, 56 + side_drop, 2, 1, "pants_seam")
 		return
 
 	_r(image, 14, 43, 20, 6, "pants_dark")
 	_r(image, 15, 44, 18, 4, "pants")
 	_r(image, 16, 44, 6, 2, "pants_light")
 	_r(image, 26, 44, 6, 2, "pants_light")
-	# Independent legs are deliberately asymmetric during each stride.
+	# Independent legs use distinct stride poses instead of shifting the garment texture.
 	_r(image, 14 + left_shift, 47 + left_drop, 11, 14 - left_drop, "pants_dark")
 	_r(image, 15 + left_shift, 48 + left_drop, 9, 12 - left_drop, "pants")
 	_r(image, 16 + left_shift, 49 + left_drop, 3, 8 - left_drop, "pants_light")
@@ -425,18 +429,19 @@ static func _draw_trousers(image: Image, direction: String, animation: String) -
 		_r(image, 18 + left_shift, 49 + left_drop, 2, 2, "pants_light")
 		_r(image, 28 + right_shift, 49 + right_drop, 2, 2, "pants_light")
 
-
 static func _draw_boots(image: Image, direction: String, animation: String) -> void:
 	var left_shift := -2 if animation == "step_left" else (2 if animation == "step_right" else 0)
 	var right_shift := -left_shift
 	var left_drop := 2 if animation == "step_left" else 0
 	var right_drop := 2 if animation == "step_right" else 0
 	if direction == "side":
-		_r(image, 21, 57, 15, 6, "boot_dark")
-		_r(image, 22, 57, 12, 4, "boot")
-		_r(image, 24, 58, 7, 2, "boot_light")
-		_r(image, 21, 62, 16, 2, "ink")
-		_r(image, 25, 57, 4, 1, "boot_high")
+		var side_shift := -2 if animation == "step_left" else (2 if animation == "step_right" else 0)
+		var side_drop := 2 if animation == "step_left" else 0
+		_r(image, 21 + side_shift, 57 + side_drop, 15, 6 - side_drop, "boot_dark")
+		_r(image, 22 + side_shift, 57 + side_drop, 12, 4 - side_drop, "boot")
+		_r(image, 24 + side_shift, 58 + side_drop, 7, 2, "boot_light")
+		_r(image, 21 + side_shift, 62, 16, 2, "ink")
+		_r(image, 25 + side_shift, 57 + side_drop, 4, 1, "boot_high")
 	else:
 		_r(image, 13 + left_shift, 57 + left_drop, 12, 6 - left_drop, "boot_dark")
 		_r(image, 14 + left_shift, 57 + left_drop, 10, 4 - left_drop, "boot")
@@ -448,7 +453,6 @@ static func _draw_boots(image: Image, direction: String, animation: String) -> v
 		_r(image, 25 + right_shift, 62, 12, 2, "ink")
 		_px(image, 17 + left_shift, 57 + left_drop, "boot_high")
 		_px(image, 29 + right_shift, 57 + right_drop, "boot_high")
-
 
 static func _draw_backpack(image: Image, direction: String) -> void:
 	if direction == "front":

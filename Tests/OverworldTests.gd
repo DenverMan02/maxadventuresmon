@@ -92,7 +92,7 @@ func _test_trainer_cosmetic_resources() -> void:
 	var base_image := Image.create(48, 64, false, Image.FORMAT_RGBA8)
 	base_image.fill(Color(1.0, 1.0, 1.0, 1.0))
 	var base_texture := ImageTexture.create_from_image(base_image)
-	var hat_image := Image.create(16, 24, false, Image.FORMAT_RGBA8)
+	var hat_image := Image.create(48, 64, false, Image.FORMAT_RGBA8)
 	hat_image.fill(Color(1.0, 0.0, 0.0, 1.0))
 	var hat_texture := ImageTexture.create_from_image(hat_image)
 
