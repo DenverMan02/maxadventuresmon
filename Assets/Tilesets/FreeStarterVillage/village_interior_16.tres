@@ -1,7 +1,7 @@
 [gd_resource type="TileSet" load_steps=5 format=3]
 
-[ext_resource type="Texture2D" path="res://village/16x16/tilesets/interior_farm_tileset.png" id="1"]
-[ext_resource type="Texture2D" path="res://village/16x16/tilesets/interior_walls_16x32.png" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/Tilesets/FreeStarterVillage/tilesets/interior_farm_tileset.png" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Tilesets/FreeStarterVillage/tilesets/interior_walls_16x32.png" id="2"]
 
 [sub_resource type="TileSetAtlasSource" id="1"]
 texture = ExtResource("1")
