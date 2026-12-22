@@ -19,6 +19,7 @@ const FONT_PIXEL_BOLD = preload("res://Fonts/power clear bold.ttf")
 const PALETTE := {
 	"transparent": Color(0.0, 0.0, 0.0, 0.0),
 	"outline": Color("#17452E"),
+	"eye": Color("#102019"),
 	"shadow": Color("#28633C"),
 	"grass": Color("#60C84C"),
 	"grass_dark": Color("#39A53F"),
@@ -44,6 +45,7 @@ const ASCII_COLOR_KEYS := {
 	" ": "transparent",
 	".": "transparent",
 	"o": "outline",
+	"E": "eye",
 	"x": "shadow",
 	"B": "wood",
 	"S": "sand",
@@ -335,13 +337,13 @@ const CABIN_ART := [
 	"oBccccccccccbddddddbccccccccccBo"
 ]
 const SIGN_ART := [
-	"..oooooooo..",
-	".oBBBBBBBBo.",
+	"oooooooooooo",
+	"oBBBBBBBBBBo",
+	"oBqPPPPPPqBo",
 	"oBqqqqqqqqBo",
-	"oBqqqqqqqqBo",
-	"oBqqqqqqqqBo",
-	".oBBBBBBBBo.",
-	"..oooooooo..",
+	"oBqPPPPPPqBo",
+	"oBBBBBBBBBBo",
+	"oooooooooooo",
 	".....bb.....",
 	".....bb.....",
 	"....bbbb...."
@@ -412,28 +414,31 @@ const LEDGE_ART := [
 
 # Decorative clusters are spread across the quieter lawns as well as the lower route.
 const FLOWER_PATCH_POSITIONS := [
-	Vector2i(7, 35),
-	Vector2i(46, 34),
+	Vector2i(7, 33),
+	Vector2i(46, 33),
 	Vector2i(5, 16),
 	Vector2i(57, 27),
-	Vector2i(28, 36),
-	Vector2i(56, 35),
+	Vector2i(28, 33),
+	Vector2i(56, 33),
 	Vector2i(9, 14),
 	Vector2i(54, 29),
 	Vector2i(25, 27)
 ]
 
+# Paired lower fences now sit above the southern canopy line.
 const FENCE_POSITIONS := [
-	Vector2i(18, 35), Vector2i(20, 35), Vector2i(22, 35),
-	Vector2i(40, 35), Vector2i(42, 35), Vector2i(44, 35)
+	Vector2i(18, 33), Vector2i(20, 33), Vector2i(22, 33),
+	Vector2i(40, 33), Vector2i(42, 33), Vector2i(44, 33)
 ]
+# A short fence gives the open east side of the house a defined yard edge.
+const YARD_FENCE_POSITIONS := [Vector2i(20, 26), Vector2i(22, 26)]
+const BOULDER_POSITIONS := [Vector2i(14, 33), Vector2i(52, 33)]
 const PEBBLE_POSITIONS := [
-	Vector2i(24, 16), Vector2i(39, 24), Vector2i(9, 34),
-	Vector2i(55, 15), Vector2i(33, 37)
+	Vector2i(27, 20), Vector2i(39, 24), Vector2i(16, 33),
+	Vector2i(49, 26), Vector2i(26, 33)
 ]
-const LEDGE_POSITIONS := [Vector2i(7, 27), Vector2i(56, 27)]
-const BENCH_POSITIONS := [Vector2i(32, 35)]
-
+const LEDGE_POSITIONS := [Vector2i(7, 19), Vector2i(56, 27)]
+const BENCH_POSITIONS := [Vector2i(34, 33)]
 const TREE_POSITIONS := [
 	Vector2i(2, 5),
 	Vector2i(4, 5),
@@ -591,8 +596,8 @@ const PLAYER_SIDE_ART := [
 	"...eeee.",
 	"..eeeeee",
 	".ohhhhho",
-	".ohhhhoh",
-	".ohhhhoh",
+	".ohhhhEh",
+	".ohhhhEh",
 	"..jjj...",
 	"..jJj...",
 	"...jj...",
@@ -600,7 +605,6 @@ const PLAYER_SIDE_ART := [
 	"...uu...",
 	".oo.oo.."
 ]
-
 
 class PlayerCharacter extends CharacterBody2D:
 	const MOVE_SPEED := 74.0
@@ -1154,7 +1158,8 @@ func _build_ambient_props() -> void:
 		_world_root.add_child(flowers)
 
 	var boulder_texture := _make_ascii_texture(BOULDER_ART, 2)
-	for tile in [Vector2i(14, 35), Vector2i(52, 35)]:
+	var rock_shadow_texture := _make_ascii_texture(BOULDER_SHADOW_ART, 2)
+	for tile in BOULDER_POSITIONS:
 		var boulder := StaticBody2D.new()
 		boulder.position = Vector2(
 			(float(tile.x) + 0.5) * TILE_SIZE,
@@ -1162,7 +1167,7 @@ func _build_ambient_props() -> void:
 		)
 		boulder.z_index = clampi(roundi(boulder.position.y), 0, 4095)
 		var boulder_shadow := Sprite2D.new()
-		boulder_shadow.texture = _make_ascii_texture(BOULDER_SHADOW_ART, 2)
+		boulder_shadow.texture = rock_shadow_texture
 		boulder_shadow.modulate = Color(0.0, 0.0, 0.0, 0.17)
 		boulder_shadow.position = Vector2(0, 5)
 		boulder_shadow.z_index = -1
@@ -1199,7 +1204,7 @@ func _build_ambient_props() -> void:
 		_world_root.add_child(bench)
 
 	var fence_texture := _make_ascii_texture(FENCE_ART, 2)
-	for tile in FENCE_POSITIONS:
+	for tile in FENCE_POSITIONS + YARD_FENCE_POSITIONS:
 		var fence := StaticBody2D.new()
 		fence.position = Vector2(
 			(float(tile.x) + 1.0) * TILE_SIZE,
@@ -1220,9 +1225,9 @@ func _build_ambient_props() -> void:
 		pebble.position = Vector2((float(tile.x) + 0.5) * TILE_SIZE, (float(tile.y) + 0.5) * TILE_SIZE)
 		pebble.z_index = clampi(roundi(pebble.position.y), 0, 4095)
 		var pebble_shadow := Sprite2D.new()
-		pebble_shadow.texture = _make_ascii_texture(PLAYER_SHADOW_ART, 2)
-		pebble_shadow.modulate = Color(0.0, 0.0, 0.0, 0.25)
-		pebble_shadow.position = Vector2(0, 2)
+		pebble_shadow.texture = rock_shadow_texture
+		pebble_shadow.modulate = Color(0.0, 0.0, 0.0, 0.17)
+		pebble_shadow.position = Vector2(0, 4)
 		pebble_shadow.z_index = -1
 		pebble.add_child(pebble_shadow)
 		var pebble_sprite := Sprite2D.new()
