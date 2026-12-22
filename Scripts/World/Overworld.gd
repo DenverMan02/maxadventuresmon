@@ -2,13 +2,13 @@ extends Control
 
 signal exit_requested
 
-# The overworld uses 24px world tiles while retaining the original 64px on-screen tile scale.
-# Native 16px source art is transformed 1.5x in-world and 8/3x by the camera (4x overall).
+# The overworld uses the original 16px tile grid with the same 64px on-screen framing.
+# Native pixel art remains unresampled and is displayed at a clean integer 4x scale.
 const VIEWPORT_SIZE := Vector2i(1920, 1080)
 const SOURCE_TILE_SIZE := 16
-const TILE_SIZE := 24
+const TILE_SIZE := 16
 const WORLD_PIXEL_SCALE := float(TILE_SIZE) / float(SOURCE_TILE_SIZE)
-const CAMERA_ZOOM := 64.0 / float(TILE_SIZE)
+const CAMERA_ZOOM := 4.0
 const FINAL_ART_SCALE := WORLD_PIXEL_SCALE * CAMERA_ZOOM
 const PLAYER_APPEARANCE_SCALE := float(TILE_SIZE) / 32.0
 const HUD_BORDER_WIDTH := 2
