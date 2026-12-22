@@ -195,6 +195,7 @@ func _test_concept_default_loadout() -> void:
 	assert(appearance.get_layer("bottom").frame_textures.size() == 9)
 	assert(appearance.get_layer("shoes").frame_textures.size() == 9)
 
+	assert(appearance.get_layer("backpack").draw_order > appearance.get_layer("top").draw_order)
 	assert(appearance.get_layer("hat").cosmetic_id == &"cap_red")
 	var blue_beanie := TrainerCosmeticCatalog.create_layer(&"beanie_blue", texture_factory)
 	assert(blue_beanie != null)

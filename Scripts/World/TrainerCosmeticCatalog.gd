@@ -66,7 +66,7 @@ const COSMETICS := {
 	"hoodie_red": {"slot": "top", "name": "Red expedition hoodie", "draw_order": 30, "animated": true},
 	"pants_navy": {"slot": "bottom", "name": "Navy utility trousers", "draw_order": 20, "animated": true},
 	"boots_brown": {"slot": "shoes", "name": "Brown trail boots", "draw_order": 40, "animated": true},
-	"backpack_small": {"slot": "backpack", "name": "Small field backpack", "draw_order": 5, "animated": false}
+	"backpack_small": {"slot": "backpack", "name": "Small field backpack", "draw_order": 35, "animated": false}
 }
 
 
@@ -365,31 +365,47 @@ static func _draw_red_hoodie(image: Image, direction: String, animation: String)
 		_r(image, 23, 34, 2, 12, "hood_dark")
 		_r(image, 24, 35, 1, 9, "zip")
 		_r(image, 29, 44, 3, 3, "hood_light")
+		return
+
+	_r(image, 8 + swing, 32, 10, 15, "hood_dark")
+	_r(image, 9 + swing, 33, 8, 12, "hood")
+	_r(image, 11 + swing, 34, 3, 8, "hood_light")
+	_r(image, 31 - swing, 32, 10, 15, "hood_dark")
+	_r(image, 32 - swing, 33, 8, 12, "hood")
+	_r(image, 34 - swing, 34, 3, 8, "hood_light")
+	_r(image, 13, 29, 22, 21, "hood_dark")
+	_r(image, 15, 30, 18, 18, "hood")
+	_r(image, 17, 31, 6, 14, "hood_light")
+	_r(image, 25, 31, 7, 15, "hood_dark")
+	_r(image, 9 + swing, 43, 8, 2, "hood_light")
+	_r(image, 32 - swing, 43, 8, 2, "hood_light")
+	_r(image, 15, 47, 18, 2, "hood_dark")
+	if direction == "back":
+		# Rear hood seam, shoulder yoke, and stitched utility patch.
+		_r(image, 15, 30, 18, 4, "hood_dark")
+		_r(image, 17, 32, 14, 1, "hood_light")
+		_r(image, 23, 34, 2, 12, "hood_dark")
+		_r(image, 27, 40, 4, 5, "hood_dark")
+		_r(image, 28, 41, 2, 2, "hood_light")
 	else:
-		_r(image, 8 + swing, 32, 10, 15, "hood_dark")
-		_r(image, 9 + swing, 33, 8, 12, "hood")
-		_r(image, 11 + swing, 34, 3, 8, "hood_light")
-		_r(image, 31 - swing, 32, 10, 15, "hood_dark")
-		_r(image, 32 - swing, 33, 8, 12, "hood")
-		_r(image, 34 - swing, 34, 3, 8, "hood_light")
-		_r(image, 13, 29, 22, 21, "hood_dark")
-		_r(image, 15, 30, 18, 18, "hood")
-		_r(image, 17, 31, 6, 14, "hood_light")
-		_r(image, 25, 31, 7, 15, "hood_dark")
+		# Front-only drawstrings, zipper, and kangaroo pocket.
 		_r(image, 23, 31, 2, 17, "hood_dark")
 		_r(image, 24, 33, 1, 13, "zip")
-		_r(image, 17, 40, 5, 5, "hood_dark")
-		_r(image, 26, 40, 5, 5, "hood_dark")
-		_r(image, 19, 46, 2, 4, "zip")
-		_r(image, 27, 46, 2, 4, "zip")
-		_r(image, 9 + swing, 43, 8, 2, "hood_light")
-		_r(image, 32 - swing, 43, 8, 2, "hood_light")
-	# The hood frames the head without hiding the face or requiring a separate head redraw.
-	_r(image, 12, 14, 4, 9, "hood_dark")
-	_r(image, 14, 13, 3, 4, "hood")
-	_r(image, 32, 14, 4, 9, "hood_dark")
-	_r(image, 31, 13, 3, 4, "hood_light")
-
+		_r(image, 19, 33, 2, 9, "zip")
+		_r(image, 27, 33, 2, 9, "zip")
+		_r(image, 17, 40, 14, 6, "hood_dark")
+		_r(image, 18, 41, 12, 3, "hood")
+		_px(image, 19, 42, "hood_light")
+		_px(image, 29, 42, "hood_light")
+	# The hood frames the face from the front and remains visible at the rear edge.
+	if direction == "front":
+		_r(image, 12, 14, 4, 9, "hood_dark")
+		_r(image, 14, 13, 3, 4, "hood")
+		_r(image, 32, 14, 4, 9, "hood_dark")
+		_r(image, 31, 13, 3, 4, "hood_light")
+	elif direction == "back":
+		_r(image, 14, 13, 20, 5, "hood_dark")
+		_r(image, 17, 14, 14, 2, "hood_light")
 
 static func _draw_trousers(image: Image, direction: String, animation: String) -> void:
 	var left_shift := -2 if animation == "step_left" else (2 if animation == "step_right" else 0)
