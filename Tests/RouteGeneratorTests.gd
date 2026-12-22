@@ -1,0 +1,160 @@
+extends SceneTree
+
+const RouteGenerator = preload("res://Scripts/World/RouteGenerator.gd")
+const STARTER_TILE_SET = preload("res://Assets/Tilesets/FreeStarterVillage/village_ground_16.tres")
+
+
+func _initialize() -> void:
+	call_deferred("_run_tests")
+
+
+func _run_tests() -> void:
+	_test_verified_tileset_metadata()
+	_test_seeded_generation()
+	_test_additional_exits_and_sizes()
+	_test_terrain_layer_rendering()
+	print("All procedural route generator tests passed.")
+	quit()
+
+
+func _test_verified_tileset_metadata() -> void:
+	assert(STARTER_TILE_SET.tile_size == Vector2i(16, 16))
+	assert(STARTER_TILE_SET.has_source(RouteGenerator.GROUND_ATLAS_SOURCE_ID))
+	assert(STARTER_TILE_SET.has_source(RouteGenerator.WATER_ATLAS_SOURCE_ID))
+	assert(RouteGenerator.TILESET_TERRAIN_SET == 0)
+	assert(RouteGenerator.GRASS_TERRAIN_ID == 0)
+	assert(RouteGenerator.DIRT_TERRAIN_ID == 1)
+	assert(RouteGenerator.STONE_PATH_TERRAIN_ID == 2)
+	assert(RouteGenerator.WATER_TERRAIN_ID == 5)
+
+	# These are discovered from the imported TileData metadata, not guessed.
+	assert(
+		RouteGenerator.find_full_terrain_tile(
+			STARTER_TILE_SET, RouteGenerator.GROUND_ATLAS_SOURCE_ID,
+			RouteGenerator.GRASS_TERRAIN_ID
+		) == Vector2i(0, 0)
+	)
+	assert(
+		RouteGenerator.find_full_terrain_tile(
+			STARTER_TILE_SET, RouteGenerator.GROUND_ATLAS_SOURCE_ID,
+			RouteGenerator.DIRT_TERRAIN_ID
+		) == Vector2i(4, 0)
+	)
+	assert(
+		RouteGenerator.find_full_terrain_tile(
+			STARTER_TILE_SET, RouteGenerator.GROUND_ATLAS_SOURCE_ID,
+			RouteGenerator.STONE_PATH_TERRAIN_ID
+		) == Vector2i(8, 0)
+	)
+	assert(
+		RouteGenerator.find_full_terrain_tile(
+			STARTER_TILE_SET, RouteGenerator.WATER_ATLAS_SOURCE_ID,
+			RouteGenerator.WATER_TERRAIN_ID
+		) == Vector2i(0, 0)
+	)
+
+
+func _test_seeded_generation() -> void:
+	var config := {
+		"width": 64,
+		"height": 44,
+		"seed": 164208,
+		"forest_border_width": 3,
+		"exits": ["north", "south"],
+		"loop_count": 1,
+		"tall_grass_patch_count": 4,
+		"trainer_spawn_count": 2
+	}
+	var first := RouteGenerator.generate_layout(config)
+	var second := RouteGenerator.generate_layout(config)
+	assert(first["validation"]["valid"], str(first["validation"]["errors"]))
+	assert(second["validation"]["valid"], str(second["validation"]["errors"]))
+	assert(first["seed"] == 164208)
+	assert(first["cells"] == second["cells"])
+	assert(first["exits"] == second["exits"])
+	assert(first["house"] == second["house"])
+	assert(first["props"] == second["props"])
+	assert(first["tall_grass_patches"] == second["tall_grass_patches"])
+
+	var cells: Array = first["cells"]
+	assert(cells.size() == 44)
+	assert(cells[0].size() == 64)
+	var house_rect: Rect2i = first["house"]["rect"]
+	assert(house_rect.size == Vector2i(6, 5))
+	assert(first["house_door"] == first["house"]["door"])
+	assert(cells[first["house_door"].y][first["house_door"].x] == RouteGenerator.PATH)
+	assert(first["tall_grass_patches"].size() >= 3)
+	assert(not first["pond_cells"].is_empty())
+	assert(not first["forest_tree_positions"].is_empty())
+
+	var allowed_types := [
+		RouteGenerator.GRASS, RouteGenerator.PATH, RouteGenerator.WATER,
+		RouteGenerator.TALL_GRASS, RouteGenerator.FOREST, RouteGenerator.HOUSE,
+		RouteGenerator.PROP
+	]
+	for y in range(first["height"]):
+		for x in range(first["width"]):
+			assert(allowed_types.has(cells[y][x]))
+
+	for prop in first["props"]:
+		var position: Vector2i = prop["position"]
+		assert(cells[position.y][position.x] == RouteGenerator.PROP)
+		assert(maxi(abs(position.x - first["house_door"].x), abs(position.y - first["house_door"].y)) > 2)
+		for exit_spec in first["exits"]:
+			assert(maxi(abs(position.x - exit_spec["position"].x), abs(position.y - exit_spec["position"].y)) > 2)
+
+	for water_prop in first["water_props"]:
+		assert(["duck", "lily_pad"].has(water_prop["type"]))
+		assert(first["pond_cells"].has(water_prop["position"]))
+
+	var changed_seed_config := config.duplicate(true)
+	changed_seed_config["seed"] = 164209
+	var changed_seed := RouteGenerator.generate_layout(changed_seed_config)
+	assert(changed_seed["validation"]["valid"], str(changed_seed["validation"]["errors"]))
+	assert(first["cells"] != changed_seed["cells"])
+
+
+func _test_additional_exits_and_sizes() -> void:
+	var alternate := RouteGenerator.generate_layout({
+		"width": 48,
+		"height": 56,
+		"seed": 90210,
+		"forest_border_width": 2,
+		"exits": ["north", "south", "east"],
+		"loop_count": 0,
+		"tall_grass_patch_count": 3,
+		"trainer_spawn_count": 1
+	})
+	assert(alternate["validation"]["valid"], str(alternate["validation"]["errors"]))
+	assert(alternate["width"] == 48)
+	assert(alternate["height"] == 56)
+	assert(alternate["exits"].size() == 3)
+	assert(alternate["validation"]["metrics"]["exit_count"] == 3)
+
+
+func _test_terrain_layer_rendering() -> void:
+	var layout := RouteGenerator.generate_layout({
+		"width": 64,
+		"height": 44,
+		"seed": 55831,
+		"exits": ["north", "south"]
+	})
+	assert(layout["validation"]["valid"], str(layout["validation"]["errors"]))
+
+	var ground_layer := TileMapLayer.new()
+	var terrain_layer := TileMapLayer.new()
+	root.add_child(ground_layer)
+	root.add_child(terrain_layer)
+	assert(RouteGenerator.apply_terrain_layers(layout, ground_layer, terrain_layer))
+
+	# No grey void: every logical map cell receives an actual grass underlay.
+	assert(ground_layer.get_used_rect() == Rect2i(0, 0, 64, 44))
+	assert(ground_layer.get_used_cells().size() == 64 * 44)
+
+	var path_cell: Vector2i = layout["path_cells"][0]
+	var water_cell: Vector2i = layout["pond_cells"][0]
+	assert(terrain_layer.get_cell_source_id(path_cell) == RouteGenerator.GROUND_ATLAS_SOURCE_ID)
+	assert(terrain_layer.get_cell_source_id(water_cell) == RouteGenerator.WATER_ATLAS_SOURCE_ID)
+
+	ground_layer.queue_free()
+	terrain_layer.queue_free()
