@@ -806,7 +806,14 @@ class PlayerCharacter extends CharacterBody2D:
 var starter_name := ""
 var _tiles: Array = []
 var _world_texture_cache: Dictionary = {}
+var _ground_layer: TileMapLayer
 var _terrain_layer: TileMapLayer
+var _tall_grass_layer: Node2D
+var _y_sort_objects: Node2D
+var _grass_fill_coords := Vector2i(-1, -1)
+var _path_fill_coords := Vector2i(-1, -1)
+var _sand_fill_coords := Vector2i(-1, -1)
+var _water_fill_coords := Vector2i(-1, -1)
 var _sub_viewport: SubViewport
 var _world_root: Node2D
 var _player: PlayerCharacter
@@ -946,21 +953,88 @@ func _paint_ascii_terrain(origin: Vector2i, rows: Array, char_types: Dictionary)
 				_set_tile(origin.x + x, origin.y + y, tile_type)
 
 
+func _find_full_terrain_tile(
+	tile_set: TileSet,
+	source_id: int,
+	terrain_id: int
+) -> Vector2i:
+	if not tile_set.has_source(source_id):
+		return Vector2i(-1, -1)
+	var atlas_source := tile_set.get_source(source_id) as TileSetAtlasSource
+	if atlas_source == null:
+		return Vector2i(-1, -1)
+
+	# Read the real terrain metadata from the imported .tres. A center-fill tile
+	# is one whose center and all four terrain peering corners match the terrain.
+	var corner_bits := [
+		TileSet.CELL_NEIGHBOR_TOP_LEFT_CORNER,
+		TileSet.CELL_NEIGHBOR_TOP_RIGHT_CORNER,
+		TileSet.CELL_NEIGHBOR_BOTTOM_LEFT_CORNER,
+		TileSet.CELL_NEIGHBOR_BOTTOM_RIGHT_CORNER
+	]
+	for atlas_coords in atlas_source.get_tile_atlas_coords():
+		var tile_data := atlas_source.get_tile_data(atlas_coords, 0)
+		if tile_data == null:
+			continue
+		if tile_data.get_terrain_set() != 0 or tile_data.get_terrain() != terrain_id:
+			continue
+		var is_full_tile := true
+		for corner_bit in corner_bits:
+			if (
+				not tile_data.is_valid_terrain_peering_bit(corner_bit)
+				or tile_data.get_terrain_peering_bit(corner_bit) != terrain_id
+			):
+				is_full_tile = false
+				break
+		if is_full_tile:
+			return atlas_coords
+	return Vector2i(-1, -1)
+
+
 func _build_tileset_map() -> void:
-	# The supplied resource also includes winter art. Use the spring/summer
-	# ground atlas and animated-water atlas for this route.
+	# Keep the supplied warm-season ground and animated-water atlases. The winter
+	# atlas is retained in the imported resource but not used for this route.
 	var runtime_tileset := VILLAGE_GROUND_TILE_SET.duplicate() as TileSet
 	if runtime_tileset.has_source(1):
 		runtime_tileset.remove_source(1)
 
+	# Discover center-fill atlas tiles from TileData instead of guessing atlas
+	# coordinates. These are guaranteed full-terrain tiles for the base fills.
+	_grass_fill_coords = _find_full_terrain_tile(runtime_tileset, 0, 0)
+	_path_fill_coords = _find_full_terrain_tile(runtime_tileset, 0, 2)
+	_sand_fill_coords = _find_full_terrain_tile(runtime_tileset, 0, 3)
+	_water_fill_coords = _find_full_terrain_tile(runtime_tileset, 2, 5)
+	if (
+		_grass_fill_coords == Vector2i(-1, -1)
+		or _path_fill_coords == Vector2i(-1, -1)
+		or _sand_fill_coords == Vector2i(-1, -1)
+		or _water_fill_coords == Vector2i(-1, -1)
+	):
+		push_error("Starter Village TileSet is missing a full center tile for grass, path, sand, or water.")
+		return
+
+	# Ground is a guaranteed full-map underlay. Never run autoterrain over this
+	# layer: every one of the 64x44 cells receives a real grass tile first.
+	_ground_layer = TileMapLayer.new()
+	_ground_layer.name = "Ground"
+	_ground_layer.tile_set = runtime_tileset
+	_ground_layer.z_index = -20
+	_ground_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_world_root.add_child(_ground_layer)
+
+	for y in range(MAP_HEIGHT):
+		for x in range(MAP_WIDTH):
+			_ground_layer.set_cell(Vector2i(x, y), 0, _grass_fill_coords)
+
+	# Paths, beach, and pond sit on their own overlay. Each cell is seeded with a
+	# known full-terrain tile before Godot chooses its connected corner variant.
 	_terrain_layer = TileMapLayer.new()
-	_terrain_layer.name = "VillageGround"
+	_terrain_layer.name = "Terrain"
 	_terrain_layer.tile_set = runtime_tileset
-	_terrain_layer.z_index = -20
+	_terrain_layer.z_index = -19
 	_terrain_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_world_root.add_child(_terrain_layer)
 
-	var grass_cells: Array[Vector2i] = []
 	var path_cells: Array[Vector2i] = []
 	var sand_cells: Array[Vector2i] = []
 	var water_cells: Array[Vector2i] = []
@@ -968,21 +1042,31 @@ func _build_tileset_map() -> void:
 		for x in range(MAP_WIDTH):
 			var cell := Vector2i(x, y)
 			match get_tile_type(cell):
-				"grass", "tall_grass":
-					grass_cells.append(cell)
 				"path":
 					path_cells.append(cell)
+					_terrain_layer.set_cell(cell, 0, _path_fill_coords)
 				"sand":
 					sand_cells.append(cell)
+					_terrain_layer.set_cell(cell, 0, _sand_fill_coords)
 				"water":
 					water_cells.append(cell)
+					_terrain_layer.set_cell(cell, 2, _water_fill_coords)
 
-	# These atlas sources carry corner-aware terrain metadata, so Godot chooses
-	# connected grass/path/sand edges and the animated shoreline tiles itself.
-	_terrain_layer.set_cells_terrain_connect(grass_cells, 0, 0)
+	# The TileSet's terrain definitions supply edges and corners. Center fills
+	# remain in place anywhere a terrain combination has no matching variant.
 	_terrain_layer.set_cells_terrain_connect(path_cells, 0, 2)
 	_terrain_layer.set_cells_terrain_connect(sand_cells, 0, 3)
 	_terrain_layer.set_cells_terrain_connect(water_cells, 0, 5)
+
+	_tall_grass_layer = Node2D.new()
+	_tall_grass_layer.name = "TallGrass"
+	_tall_grass_layer.z_index = -18
+	_world_root.add_child(_tall_grass_layer)
+
+	_y_sort_objects = Node2D.new()
+	_y_sort_objects.name = "YSortObjects"
+	_y_sort_objects.y_sort_enabled = true
+	_world_root.add_child(_y_sort_objects)
 
 	_build_tall_grass_overlays()
 
@@ -1002,7 +1086,7 @@ func _build_tall_grass_overlays() -> void:
 			)
 			tuft.z_index = clampi(roundi(tuft.position.y), 0, 4095)
 			tuft.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			_world_root.add_child(tuft)
+			_tall_grass_layer.add_child(tuft)
 
 func _process(_delta: float) -> void:
 	if (
@@ -1067,7 +1151,7 @@ func _build_props() -> void:
 		collision.shape = shape
 		collision.position = Vector2(0, -3)
 		tree.add_child(collision)
-		_world_root.add_child(tree)
+		_y_sort_objects.add_child(tree)
 
 	# The house uses the same bottom-centred doorway anchor as the old cabin.
 	var cabin := StaticBody2D.new()
@@ -1082,7 +1166,7 @@ func _build_props() -> void:
 	_add_body_collision(cabin, Vector2(0, -24), Vector2(52, 12))
 	_add_body_collision(cabin, Vector2(-20, -8), Vector2(12, 16))
 	_add_body_collision(cabin, Vector2(20, -8), Vector2(12, 16))
-	_world_root.add_child(cabin)
+	_y_sort_objects.add_child(cabin)
 
 	var sign := StaticBody2D.new()
 	_sign_position = Vector2(36.5 * TILE_SIZE, 29.0 * TILE_SIZE)
@@ -1094,7 +1178,7 @@ func _build_props() -> void:
 	sign_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	sign.add_child(sign_sprite)
 	_add_body_collision(sign, Vector2(0, -3), Vector2(8, 6))
-	_world_root.add_child(sign)
+	_y_sort_objects.add_child(sign)
 
 	# Route 2 signpost marks the northern trail beyond the forest opening.
 	_route_two_sign_position = Vector2(33.0 * TILE_SIZE, 2.5 * TILE_SIZE)
@@ -1107,7 +1191,7 @@ func _build_props() -> void:
 	route_sign_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	route_sign.add_child(route_sign_sprite)
 	_add_body_collision(route_sign, Vector2(0, -3), Vector2(8, 6))
-	_world_root.add_child(route_sign)
+	_y_sort_objects.add_child(route_sign)
 
 	_build_ambient_props()
 	_build_water_collision()
@@ -1127,6 +1211,7 @@ func _build_props() -> void:
 	_build_north_exit()
 
 func _build_ambient_props() -> void:
+	# Flowers remain sparse object sprites; they are never used as the ground fill.
 	for tile in FLOWER_PATCH_POSITIONS:
 		var flowers := Node2D.new()
 		flowers.position = Vector2(
@@ -1140,7 +1225,7 @@ func _build_ambient_props() -> void:
 		flower_sprite.flip_h = posmod(tile.x + tile.y, 2) == 0
 		flower_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		flowers.add_child(flower_sprite)
-		_world_root.add_child(flowers)
+		_tall_grass_layer.add_child(flowers)
 
 	for tile in VILLAGE_BUSH_POSITIONS:
 		if not ["grass", "tall_grass"].has(get_tile_type(tile)):
@@ -1153,7 +1238,7 @@ func _build_ambient_props() -> void:
 		)
 		bush.z_index = clampi(roundi(bush.position.y), 0, 4095)
 		bush.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		_world_root.add_child(bush)
+		_tall_grass_layer.add_child(bush)
 
 	for tile in BOULDER_POSITIONS:
 		var boulder := StaticBody2D.new()
@@ -1168,7 +1253,7 @@ func _build_ambient_props() -> void:
 		boulder_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		boulder.add_child(boulder_sprite)
 		_add_body_collision(boulder, Vector2.ZERO, Vector2(10, 6))
-		_world_root.add_child(boulder)
+		_y_sort_objects.add_child(boulder)
 
 	for tile in BENCH_POSITIONS:
 		var bench := StaticBody2D.new()
@@ -1183,7 +1268,7 @@ func _build_ambient_props() -> void:
 		bench_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		bench.add_child(bench_sprite)
 		_add_body_collision(bench, Vector2(0, 2), Vector2(28, 5))
-		_world_root.add_child(bench)
+		_y_sort_objects.add_child(bench)
 
 	# Each fence segment is 16px wide; duplicate adjacent pieces to build the
 	# original short two-tile fence runs without stretching the pixel art.
@@ -1201,7 +1286,7 @@ func _build_ambient_props() -> void:
 			fence_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 			fence.add_child(fence_sprite)
 			_add_body_collision(fence, Vector2(0, 2), Vector2(14, 4))
-			_world_root.add_child(fence)
+			_y_sort_objects.add_child(fence)
 
 	for tile in PEBBLE_POSITIONS:
 		var pebble := Node2D.new()
@@ -1215,7 +1300,7 @@ func _build_ambient_props() -> void:
 		pebble_sprite.position.y = -2
 		pebble_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		pebble.add_child(pebble_sprite)
-		_world_root.add_child(pebble)
+		_y_sort_objects.add_child(pebble)
 
 	for tile in LEDGE_POSITIONS:
 		var ledge_position := Vector2(
@@ -1241,7 +1326,7 @@ func _build_ambient_props() -> void:
 		ledge_area.add_child(ledge_area_shape)
 		ledge_area.body_entered.connect(_on_jump_ledge_entered.bind(ledge_position))
 		ledge.add_child(ledge_area)
-		_world_root.add_child(ledge)
+		_y_sort_objects.add_child(ledge)
 
 func _on_jump_ledge_entered(body: Node2D, ledge_position: Vector2) -> void:
 	if body != _player or _player.facing != Vector2.DOWN:
@@ -1357,7 +1442,7 @@ func _build_player() -> void:
 	_player.position = Vector2(32.0 * TILE_SIZE, 31.5 * TILE_SIZE)
 	_player.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	_player.z_index = clampi(roundi(_player.position.y), 0, 4095)
-	_world_root.add_child(_player)
+	_y_sort_objects.add_child(_player)
 	_player.reset_physics_interpolation()
 	var camera := Camera2D.new()
 	camera.position_smoothing_enabled = false
