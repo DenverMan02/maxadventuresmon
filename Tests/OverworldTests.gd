@@ -69,14 +69,18 @@ func _run_tests() -> void:
 			assert(ground_layer.get_cell_source_id(cell) == 0)
 			assert(ground_layer.get_cell_atlas_coords(cell) == overworld._grass_fill_coords)
 			var terrain_type := overworld.get_tile_type(cell)
-			if ["path", "sand", "water"].has(terrain_type):
+			assert(terrain_type != "sand")
+			if ["path", "water"].has(terrain_type):
 				assert(terrain_layer.get_cell_source_id(cell) != -1)
 
 	# Path, sand, and water are seeded with valid center tiles before auto-connect.
 	assert(overworld._grass_fill_coords != Vector2i(-1, -1))
 	assert(overworld._path_fill_coords != Vector2i(-1, -1))
-	assert(overworld._sand_fill_coords != Vector2i(-1, -1))
 	assert(overworld._water_fill_coords != Vector2i(-1, -1))
+	var dirt_atlas := terrain_layer.tile_set.get_source(0) as TileSetAtlasSource
+	var dirt_tile_data := dirt_atlas.get_tile_data(overworld._path_fill_coords, 0)
+	assert(dirt_tile_data != null)
+	assert(dirt_tile_data.get_terrain() == OverworldScript.VILLAGE_DIRT_TERRAIN_ID)
 	assert(overworld.get_tile_type(Vector2i(31, 31)) == "path")
 	assert(terrain_layer.get_cell_source_id(Vector2i(31, 31)) == 0)
 	assert(overworld.get_tile_type(Vector2i(25, 10)) == "tall_grass")
@@ -84,13 +88,30 @@ func _run_tests() -> void:
 	assert(overworld._tall_grass_layer.get_child_count() > 0)
 	assert(overworld.get_tile_type(Vector2i(47, 17)) == "water")
 	assert(terrain_layer.get_cell_source_id(Vector2i(47, 17)) == 2)
-	assert(overworld.get_tile_type(Vector2i(44, 13)) == "sand")
-	assert(terrain_layer.get_cell_source_id(Vector2i(44, 13)) == 0)
+	# Former sand cells remain grass directly next to water.
+	assert(overworld.get_tile_type(Vector2i(48, 13)) == "grass")
+	assert(overworld.get_tile_type(Vector2i(49, 13)) == "water")
+	assert(terrain_layer.get_cell_source_id(Vector2i(48, 13)) == -1)
+	# The moved grass loop has a clear gap before the cottage.
+	assert(overworld.get_tile_type(Vector2i(9, 16)) == "tall_grass")
+	assert(overworld.get_tile_type(Vector2i(14, 22)) == "grass")
 	assert(overworld.get_tile_type(Vector2i(-1, 10)) == "blocked")
 	assert(overworld.get_tile_type(Vector2i(64, 10)) == "blocked")
 
-	# Flowers are deliberately sparse decorative sprites, never ground fill.
+	# Flowers remain sparse; shoreline detail and cottage fencing are intentional.
 	assert(OverworldScript.FLOWER_PATCH_POSITIONS.size() == 9)
+	assert(OverworldScript.POND_REED_POSITIONS.size() == 4)
+	assert(OverworldScript.POND_LILY_PAD_POSITIONS.size() == 3)
+	assert(OverworldScript.POND_FLOWER_LILY_POSITIONS.size() == 1)
+	assert(OverworldScript.YARD_FENCE_VERTICAL_POSITIONS.size() == 8)
+	assert(OverworldScript.YARD_FENCE_HORIZONTAL_POSITIONS.size() == 3)
+	assert(OverworldScript.YARD_FENCE_POST_POSITIONS.size() == 4)
+	assert(overworld._make_looping_sprite_frames(
+		OverworldScript.VILLAGE_CHICKEN_IDLE_SHEET, Vector2i(16, 16), 4, 4.0
+	).get_frame_count("idle") == 4)
+	assert(overworld._make_looping_sprite_frames(
+		OverworldScript.VILLAGE_DUCK_SWIM_SHEET, Vector2i(18, 16), 4, 4.0
+	).get_frame_count("idle") == 4)
 
 	assert(OverworldScript.should_dismiss_notice(Vector2(100, 0), Vector2.ZERO))
 	assert(not OverworldScript.should_dismiss_notice(Vector2(20, 0), Vector2.ZERO))
