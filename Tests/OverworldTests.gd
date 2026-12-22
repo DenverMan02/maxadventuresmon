@@ -37,7 +37,7 @@ func _run_tests() -> void:
 			if variant[row_index].contains("t") or variant[row_index].contains("T"):
 				first_blade_row = row_index
 				break
-		assert(first_blade_row <= 3)
+		assert(first_blade_row == 2)
 	assert(OverworldScript.TALL_GRASS_PATCH_A.size() >= 10)
 	assert(OverworldScript.TALL_GRASS_PATCH_A[0] != OverworldScript.TALL_GRASS_PATCH_A[-1])
 

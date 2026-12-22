@@ -181,25 +181,25 @@ const PATH_VARIANTS := [
 # Taller overlapping blades with irregular tips and mixed highlights.
 const TALL_GRASS_VARIANTS := [
 	[
-		"gggggggggggggggg", "gggggTgggggggggg", "ggggttTggggTgggg", "ggTTttttggttTggg",
+		"gggggggggggggggg", "gggggggggggggggg", "ggggttTggggTgggg", "ggTTttttggttTggg",
 		"gttttTTtTtTTtttg", "ttTTttttTTttTttT", "TttttTttttTTtttt", "ttTTtttTtttttTTt",
 		"TttttttTTttTTttt", "ttTTttttttttTttT", "TttttTTttTtttttt", "ttTTttttTTttTTtt",
 		"TttttTTttttttTtt", "ttTTttttTttTTttt", "TtttttTTttttttTT", "ttTTttttttTTtttt"
 	],
 	[
-		"gggggggggggggggg", "ggggggggTggggggg", "ggTggttttggggTgg", "ggttTTtttTggtttg",
+		"gggggggggggggggg", "gggggggggggggggg", "ggTggttttggggTgg", "ggttTTtttTggtttg",
 		"gTTttttTTttTTttt", "ttttTTtttTttttTT", "TtttTTttttttTTtt", "ttTTttttTtttttTt",
 		"ttttTTtTTttttTTt", "TtttttttTTtttttt", "ttTTtttttTttTTtt", "tTTttTtttttTtttt",
 		"tttttTTttTTttttT", "TttTTtttttTttttt", "tttttTttTTttttTt", "tttTTtttTttTTttt"
 	],
 	[
-		"gggggggggggggggg", "ggTggggggggggggg", "ggttTggggggTgggg", "gttTTtggggttTtgg",
+		"gggggggggggggggg", "gggggggggggggggg", "ggttTggggggTgggg", "gttTTtggggttTtgg",
 		"ttttTTttTttTTttt", "TttttttTTtttttTT", "ttTTttttTttTTttt", "tTTtttTTtttttttt",
 		"ttttTTtttTTttttT", "TttttttTttTTtttt", "ttTTttTttttttTTt", "ttttTTttTTtttttt",
 		"TTttttTttttTtttt", "ttTTtttttTttttTT", "tTTtttTttttttttt", "ttttTTttttTTtttt"
 	],
 	[
-		"gggggggggggggggg", "ggggggggggTggggg", "ggggTggggttTgggg", "gtttTggggtttTggg",
+		"gggggggggggggggg", "gggggggggggggggg", "ggggTggggttTgggg", "gtttTggggtttTggg",
 		"ttTTttTttTTttttt", "TtttttTTttttTTtt", "ttTTtttttTttTTtt", "tTTtttttTTtttttt",
 		"ttttTTttttttTttT", "TttttTTttTtttttt", "ttTTtttttttTtttt", "tTTtttTTtttttTTt",
 		"tttttTttTTtttttt", "TTtttttttTttttTT", "ttTTtttttttTtttt", "tTTtttTTtttttttT"
@@ -432,7 +432,7 @@ const PEBBLE_POSITIONS := [
 	Vector2i(55, 15), Vector2i(33, 37)
 ]
 const LEDGE_POSITIONS := [Vector2i(7, 27), Vector2i(56, 27)]
-const BENCH_POSITIONS := [Vector2i(35, 35)]
+const BENCH_POSITIONS := [Vector2i(32, 35)]
 
 const TREE_POSITIONS := [
 	Vector2i(2, 5),
