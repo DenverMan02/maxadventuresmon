@@ -1,6 +1,8 @@
 extends SceneTree
 
 const OverworldScript = preload("res://Scripts/World/Overworld.gd")
+const TrainerCosmeticLayer = preload("res://Scripts/World/TrainerCosmeticLayer.gd")
+const TrainerAppearance = preload("res://Scripts/World/TrainerAppearance.gd")
 
 
 func _initialize() -> void:
@@ -17,6 +19,7 @@ func _assert_character_matrix(rows: Array) -> void:
 
 
 func _run_tests() -> void:
+	_test_trainer_cosmetic_resources()
 	# Nine direction/animation matrices remain 16x24 and use known palette glyphs.
 	assert(OverworldScript.PLAYER_ANIMATION_ART.size() == 9)
 	for animation_key in OverworldScript.PLAYER_ANIMATION_ART:
@@ -81,3 +84,65 @@ func _run_tests() -> void:
 	overworld.free()
 	print("All overworld character and layout tests passed.")
 	quit()
+
+
+func _test_trainer_cosmetic_resources() -> void:
+	var base_image := Image.create(16, 24, false, Image.FORMAT_RGBA8)
+	base_image.fill(Color(1.0, 1.0, 1.0, 1.0))
+	var base_texture := ImageTexture.create_from_image(base_image)
+	var hat_image := Image.create(16, 24, false, Image.FORMAT_RGBA8)
+	hat_image.fill(Color(1.0, 0.0, 0.0, 1.0))
+	var hat_texture := ImageTexture.create_from_image(hat_image)
+
+	var base_layer := TrainerCosmeticLayer.new()
+	base_layer.cosmetic_id = &"trainer_base"
+	base_layer.slot = "base"
+	base_layer.draw_order = 0
+	base_layer.frame_textures = {
+		"front_idle": base_texture,
+		"front_step_left": base_texture,
+		"front_step_right": base_texture,
+		"back_idle": base_texture,
+		"side_idle": base_texture
+	}
+	assert(base_layer.validate_frame_sizes())
+	assert(base_layer.get_frame_texture("front", "step_left") == base_texture)
+	assert(base_layer.get_frame_texture("back", "step_right") == base_texture)
+
+	var hat_layer := TrainerCosmeticLayer.new()
+	hat_layer.cosmetic_id = &"red_cap"
+	hat_layer.slot = "hat"
+	hat_layer.draw_order = 40
+	hat_layer.frame_textures = {
+		"front_idle": hat_texture,
+		"back_idle": hat_texture,
+		"side_idle": hat_texture
+	}
+	assert(hat_layer.validate_frame_sizes())
+
+	var appearance := TrainerAppearance.new()
+	appearance.appearance_id = &"starter_trainer"
+	appearance.set_layer(hat_layer)
+	appearance.set_layer(base_layer)
+	assert(appearance.validate())
+	assert(appearance.get_layer("hat") == hat_layer)
+	assert(appearance.get_layer("base") == base_layer)
+	var ordered := appearance.get_layers_in_draw_order()
+	assert(ordered.size() == 2)
+	assert(ordered[0] == base_layer)
+	assert(ordered[1] == hat_layer)
+
+	var alternate_hat := TrainerCosmeticLayer.new()
+	alternate_hat.cosmetic_id = &"blue_beanie"
+	alternate_hat.slot = "hat"
+	alternate_hat.draw_order = 40
+	alternate_hat.frame_textures = {"front_idle": hat_texture}
+	appearance.set_layer(alternate_hat)
+	assert(appearance.get_layer("hat") == alternate_hat)
+	assert(appearance.layers.size() == 2)
+
+	appearance.remove_layer("hat")
+	assert(appearance.get_layer("hat") == null)
+	assert(not appearance.validate())
+
+

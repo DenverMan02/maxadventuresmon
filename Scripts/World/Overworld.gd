@@ -13,6 +13,8 @@ const MAP_HEIGHT := 44
 const MAP_PIXEL_SIZE := Vector2(MAP_WIDTH * TILE_SIZE, MAP_HEIGHT * TILE_SIZE)
 const FONT_PIXEL = preload("res://Fonts/power clear.ttf")
 const FONT_PIXEL_BOLD = preload("res://Fonts/power clear bold.ttf")
+const TrainerCosmeticLayer = preload("res://Scripts/World/TrainerCosmeticLayer.gd")
+const TrainerAppearance = preload("res://Scripts/World/TrainerAppearance.gd")
 
 # Shared 16-colour pixel-art palette. Sprite-specific colours reuse these
 # tones so terrain, characters, trees, and buildings belong to one art style.
@@ -840,11 +842,28 @@ class PlayerCharacter extends CharacterBody2D:
 	var _sprite: Sprite2D
 	var _shadow_sprite: Sprite2D
 	var _sprite_textures: Dictionary = {}
+	var _appearance: TrainerAppearance
+	var _appearance_root: Node2D
+	var _appearance_layer_nodes: Array[Dictionary] = []
 	var _walk_animation_time := 0.0
 	var _walk_animation_frame := 0
 
 	func set_sprite_textures(textures: Dictionary) -> void:
 		_sprite_textures = textures
+
+	func set_appearance(appearance: TrainerAppearance) -> void:
+		if _appearance != null and _appearance.changed.is_connected(_on_appearance_changed):
+			_appearance.changed.disconnect(_on_appearance_changed)
+		_appearance = appearance
+		if _appearance != null and not _appearance.changed.is_connected(_on_appearance_changed):
+			_appearance.changed.connect(_on_appearance_changed)
+		if is_inside_tree():
+			_rebuild_appearance_layers()
+			_update_sprite()
+
+	func _on_appearance_changed() -> void:
+		_rebuild_appearance_layers()
+		_update_sprite()
 
 	func _ready() -> void:
 		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
@@ -865,6 +884,12 @@ class PlayerCharacter extends CharacterBody2D:
 		_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		_sprite.position = Vector2(0, -12)
 		add_child(_sprite)
+
+		_appearance_root = Node2D.new()
+		_appearance_root.position = Vector2(0, -12)
+		_appearance_root.visible = false
+		add_child(_appearance_root)
+		_rebuild_appearance_layers()
 		_update_sprite()
 
 	func _physics_process(delta: float) -> void:
@@ -897,6 +922,36 @@ class PlayerCharacter extends CharacterBody2D:
 		z_index = clampi(roundi(global_position.y), 0, 4095)
 		_update_sprite()
 
+	func _rebuild_appearance_layers() -> void:
+		if _appearance_root == null:
+			return
+		for child in _appearance_root.get_children():
+			_appearance_root.remove_child(child)
+			child.queue_free()
+		_appearance_layer_nodes.clear()
+		if _appearance == null or _appearance.get_layer("base") == null:
+			_appearance_root.visible = false
+			if _sprite != null:
+				_sprite.visible = true
+			return
+
+		for layer in _appearance.get_layers_in_draw_order():
+			if layer == null:
+				continue
+			var layer_sprite := Sprite2D.new()
+			layer_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			layer_sprite.position = layer.offset
+			layer_sprite.z_index = layer.draw_order
+			layer_sprite.centered = true
+			_appearance_root.add_child(layer_sprite)
+			_appearance_layer_nodes.append({
+				"layer": layer,
+				"sprite": layer_sprite
+			})
+
+		_appearance_root.visible = not _appearance_layer_nodes.is_empty()
+		_sprite.visible = _appearance_layer_nodes.is_empty()
+
 	func _update_sprite() -> void:
 		if _sprite == null:
 			return
@@ -916,6 +971,18 @@ class PlayerCharacter extends CharacterBody2D:
 		if _sprite.texture != next_texture:
 			_sprite.texture = next_texture
 		_sprite.position.y = -13.0 if _walk_animation_frame == 1 else -12.0
+
+		var use_modular_appearance := not _appearance_layer_nodes.is_empty()
+		_appearance_root.visible = use_modular_appearance
+		_sprite.visible = not use_modular_appearance
+		if use_modular_appearance:
+			for layer_entry in _appearance_layer_nodes:
+				var layer := layer_entry["layer"] as TrainerCosmeticLayer
+				var layer_sprite := layer_entry["sprite"] as Sprite2D
+				var layer_texture := layer.get_frame_texture(direction_key, frame_key)
+				layer_sprite.texture = layer_texture
+				layer_sprite.visible = layer_texture != null
+				layer_sprite.flip_h = direction_key == "side" and facing.x < 0.0
 
 
 var starter_name := ""
@@ -1637,6 +1704,11 @@ func _build_player() -> void:
 	camera.zoom = Vector2.ONE
 	_player.add_child(camera)
 	camera.make_current()
+
+
+func set_trainer_appearance(appearance: TrainerAppearance) -> void:
+	if _player != null:
+		_player.set_appearance(appearance)
 
 
 func _build_hud() -> void:
