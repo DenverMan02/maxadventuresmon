@@ -3,11 +3,13 @@ extends Control
 signal exit_requested
 
 # The overworld uses 24px world tiles while retaining the original 64px on-screen tile scale.
-# Existing 16px-authored scenery is resized 1.5x with nearest-neighbour filtering.
+# Native 16px source art is transformed 1.5x in-world and 8/3x by the camera (4x overall).
 const VIEWPORT_SIZE := Vector2i(1920, 1080)
+const SOURCE_TILE_SIZE := 16
 const TILE_SIZE := 24
-const WORLD_PIXEL_SCALE := TILE_SIZE / 16.0
+const WORLD_PIXEL_SCALE := float(TILE_SIZE) / float(SOURCE_TILE_SIZE)
 const CAMERA_ZOOM := 64.0 / float(TILE_SIZE)
+const FINAL_ART_SCALE := WORLD_PIXEL_SCALE * CAMERA_ZOOM
 const PLAYER_APPEARANCE_SCALE := float(TILE_SIZE) / 32.0
 const HUD_BORDER_WIDTH := 2
 const NOTICE_DISMISS_DISTANCE := 20.0 * WORLD_PIXEL_SCALE
@@ -662,6 +664,7 @@ class PlayerCharacter extends CharacterBody2D:
 		_shadow_sprite.texture = _shadow_texture
 		_shadow_sprite.modulate = Color(0.0, 0.0, 0.0, 0.25)
 		_shadow_sprite.position = Vector2(0, 1) * WORLD_PIXEL_SCALE
+		_shadow_sprite.scale = Vector2.ONE * WORLD_PIXEL_SCALE
 		_shadow_sprite.z_index = -1
 		_shadow_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		add_child(_shadow_sprite)
@@ -840,9 +843,9 @@ func _make_ascii_texture(rows: Array, pixel_scale: int = 1) -> ImageTexture:
 	if rows.is_empty() or pixel_scale < 1:
 		return null
 
-	# Build at the source-art resolution, then resize once with nearest-neighbour
-	# filtering. A 16px tile becomes exactly 24px; 2x props become 48px-wide.
-	var cache_key := "%d:%d:" % [TILE_SIZE, pixel_scale]
+	# Keep these textures at native source resolution. Sprite2D applies the world
+	# transform separately so source pixels reach the screen at an exact integer scale.
+	var cache_key := str(pixel_scale) + ":"
 	for row_value in rows:
 		cache_key += str(row_value) + "\n"
 	if _world_texture_cache.has(cache_key):
@@ -852,7 +855,7 @@ func _make_ascii_texture(rows: Array, pixel_scale: int = 1) -> ImageTexture:
 	for row_value in rows:
 		width = maxi(width, str(row_value).length())
 	var height := rows.size()
-	var image := Image.create(width, height, false, Image.FORMAT_RGBA8)
+	var image := Image.create(width * pixel_scale, height * pixel_scale, false, Image.FORMAT_RGBA8)
 	image.fill(PALETTE["transparent"])
 	for y in range(height):
 		var row_text := str(rows[y])
@@ -861,11 +864,11 @@ func _make_ascii_texture(rows: Array, pixel_scale: int = 1) -> ImageTexture:
 			var palette_key := str(ASCII_COLOR_KEYS.get(glyph, "transparent"))
 			if palette_key == "transparent":
 				continue
-			image.set_pixel(x, y, PALETTE[palette_key])
+			image.fill_rect(
+				Rect2i(x * pixel_scale, y * pixel_scale, pixel_scale, pixel_scale),
+				PALETTE[palette_key]
+			)
 
-	var target_width := maxi(1, roundi(float(width) * WORLD_PIXEL_SCALE * float(pixel_scale)))
-	var target_height := maxi(1, roundi(float(height) * WORLD_PIXEL_SCALE * float(pixel_scale)))
-	image.resize(target_width, target_height, Image.INTERPOLATE_NEAREST)
 	var texture := ImageTexture.create_from_image(image)
 	_world_texture_cache[cache_key] = texture
 	return texture
@@ -953,8 +956,8 @@ func _paint_ascii_terrain(origin: Vector2i, rows: Array, char_types: Dictionary)
 
 func _build_terrain_texture() -> void:
 	var terrain_image := Image.create(
-		MAP_WIDTH * TILE_SIZE,
-		MAP_HEIGHT * TILE_SIZE,
+		MAP_WIDTH * SOURCE_TILE_SIZE,
+		MAP_HEIGHT * SOURCE_TILE_SIZE,
 		false,
 		Image.FORMAT_RGBA8
 	)
@@ -975,13 +978,14 @@ func _build_terrain_texture() -> void:
 			var tile_image := image_variants[variant_index] as Image
 			terrain_image.blit_rect(
 				tile_image,
-				Rect2i(0, 0, TILE_SIZE, TILE_SIZE),
-				Vector2i(x * TILE_SIZE, y * TILE_SIZE)
+				Rect2i(0, 0, SOURCE_TILE_SIZE, SOURCE_TILE_SIZE),
+				Vector2i(x * SOURCE_TILE_SIZE, y * SOURCE_TILE_SIZE)
 			)
 	_apply_terrain_edges(terrain_image)
 	var terrain_texture := ImageTexture.create_from_image(terrain_image)
 	var terrain_sprite := Sprite2D.new()
 	terrain_sprite.texture = terrain_texture
+	terrain_sprite.scale = Vector2.ONE * WORLD_PIXEL_SCALE
 	terrain_sprite.centered = false
 	terrain_sprite.z_index = -20
 	terrain_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -1000,9 +1004,7 @@ func _apply_terrain_edges(terrain_image: Image) -> void:
 				var edge_color := _get_terrain_edge_color(current, neighbor)
 				if edge_color.a <= 0.01:
 					continue
-				var edge_width := roundi(WORLD_PIXEL_SCALE)
-				if current == "water":
-					edge_width = 1
+				var edge_width := 1
 				_paint_tile_edge(terrain_image, x, y, direction, edge_color, edge_width)
 
 
@@ -1046,8 +1048,8 @@ func _paint_tile_edge(
 
 
 func _build_water_overlay_frames() -> void:
-	# Keep only two tiny 24x24 ripple textures and instance them on selected
-	# water cells. Full-map animated overlay textures would waste substantial memory.
+	# Keep only two tiny 16x16 source ripple textures and instance them on selected
+	# water cells; their Sprite2D scale maps them to 24x24 world tiles.
 	_water_overlay_sprites.clear()
 	_water_ripple_textures = [
 		_make_ascii_texture(WATER_RIPPLE_FRAMES[0]),
@@ -1063,6 +1065,7 @@ func _build_water_overlay_frames() -> void:
 			var phase := posmod(seed + x + y, 2)
 			var ripple := Sprite2D.new()
 			ripple.texture = _water_ripple_textures[phase]
+			ripple.scale = Vector2.ONE * WORLD_PIXEL_SCALE
 			ripple.position = Vector2(
 				(float(x) + 0.5) * TILE_SIZE,
 				(float(y) + 0.5) * TILE_SIZE
@@ -1145,6 +1148,7 @@ func _build_props() -> void:
 		tree.z_index = clampi(roundi(tree.position.y), 0, 4095)
 		var shadow := Sprite2D.new()
 		shadow.texture = _tree_shadow_texture
+		shadow.scale = Vector2.ONE * WORLD_PIXEL_SCALE
 		shadow.modulate = Color(0.0, 0.0, 0.0, 0.25)
 		shadow.position = Vector2(0, 2) * WORLD_PIXEL_SCALE
 		shadow.z_index = -1
@@ -1152,6 +1156,7 @@ func _build_props() -> void:
 		tree.add_child(shadow)
 		var sprite := Sprite2D.new()
 		sprite.texture = tree_textures[posmod(tree_tile.x * 3 + tree_tile.y, tree_textures.size())]
+		sprite.scale = Vector2.ONE * WORLD_PIXEL_SCALE
 		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		sprite.position = Vector2(0, -20) * WORLD_PIXEL_SCALE
 		tree.add_child(sprite)
@@ -1170,7 +1175,7 @@ func _build_props() -> void:
 	cabin.z_index = clampi(roundi(cabin.position.y), 0, 4095)
 	var cabin_shadow := Sprite2D.new()
 	cabin_shadow.texture = _house_shadow_texture
-	cabin_shadow.scale = Vector2(1.9, 1.0)
+	cabin_shadow.scale = Vector2(1.9, 1.0) * WORLD_PIXEL_SCALE
 	cabin_shadow.modulate = Color(0.0, 0.0, 0.0, 0.25)
 	cabin_shadow.position = Vector2(0, 2) * WORLD_PIXEL_SCALE
 	cabin_shadow.z_index = -1
@@ -1178,6 +1183,7 @@ func _build_props() -> void:
 	cabin.add_child(cabin_shadow)
 	var cabin_sprite := Sprite2D.new()
 	cabin_sprite.texture = _make_ascii_texture(CABIN_ART, 2)
+	cabin_sprite.scale = Vector2.ONE * WORLD_PIXEL_SCALE
 	cabin_sprite.centered = false
 	cabin_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	cabin_sprite.position = Vector2(-32, -50) * WORLD_PIXEL_SCALE
@@ -1194,12 +1200,14 @@ func _build_props() -> void:
 	sign.z_index = clampi(roundi(sign.position.y), 0, 4095)
 	var sign_shadow := Sprite2D.new()
 	sign_shadow.texture = _make_ascii_texture(SHADOW_ART, 2)
+	sign_shadow.scale = Vector2.ONE * WORLD_PIXEL_SCALE
 	sign_shadow.modulate = Color(0.0, 0.0, 0.0, 0.25)
 	sign_shadow.position = Vector2(0, 1) * WORLD_PIXEL_SCALE
 	sign_shadow.z_index = -1
 	sign.add_child(sign_shadow)
 	var sign_sprite := Sprite2D.new()
 	sign_sprite.texture = _make_ascii_texture(SIGN_ART, 2)
+	sign_sprite.scale = Vector2.ONE * WORLD_PIXEL_SCALE
 	sign_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	sign_sprite.position = Vector2(0, -12) * WORLD_PIXEL_SCALE
 	sign.add_child(sign_sprite)
@@ -1218,12 +1226,14 @@ func _build_props() -> void:
 	route_sign.z_index = clampi(roundi(route_sign.position.y), 0, 4095)
 	var route_sign_shadow := Sprite2D.new()
 	route_sign_shadow.texture = _make_ascii_texture(SHADOW_ART, 2)
+	route_sign_shadow.scale = Vector2.ONE * WORLD_PIXEL_SCALE
 	route_sign_shadow.modulate = Color(0.0, 0.0, 0.0, 0.25)
 	route_sign_shadow.position = Vector2(0, 1) * WORLD_PIXEL_SCALE
 	route_sign_shadow.z_index = -1
 	route_sign.add_child(route_sign_shadow)
 	var route_sign_sprite := Sprite2D.new()
 	route_sign_sprite.texture = _make_ascii_texture(SIGN_ART, 2)
+	route_sign_sprite.scale = Vector2.ONE * WORLD_PIXEL_SCALE
 	route_sign_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	route_sign_sprite.position = Vector2(8, -12) * WORLD_PIXEL_SCALE
 	route_sign.add_child(route_sign_sprite)
@@ -1261,6 +1271,7 @@ func _build_ambient_props() -> void:
 		flowers.z_index = clampi(roundi(flowers.position.y), 0, 4095)
 		var flower_sprite := Sprite2D.new()
 		flower_sprite.texture = flower_texture
+		flower_sprite.scale = Vector2.ONE * WORLD_PIXEL_SCALE
 		flower_sprite.flip_h = posmod(tile.x + tile.y, 2) == 0
 		flower_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		flowers.add_child(flower_sprite)
@@ -1277,12 +1288,14 @@ func _build_ambient_props() -> void:
 		boulder.z_index = clampi(roundi(boulder.position.y), 0, 4095)
 		var boulder_shadow := Sprite2D.new()
 		boulder_shadow.texture = rock_shadow_texture
+		boulder_shadow.scale = Vector2.ONE * WORLD_PIXEL_SCALE
 		boulder_shadow.modulate = Color(0.0, 0.0, 0.0, 0.17)
 		boulder_shadow.position = Vector2(0, 5) * WORLD_PIXEL_SCALE
 		boulder_shadow.z_index = -1
 		boulder.add_child(boulder_shadow)
 		var boulder_sprite := Sprite2D.new()
 		boulder_sprite.texture = boulder_texture
+		boulder_sprite.scale = Vector2.ONE * WORLD_PIXEL_SCALE
 		boulder_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		boulder_sprite.position = Vector2(0, -4) * WORLD_PIXEL_SCALE
 		boulder.add_child(boulder_sprite)
@@ -1300,12 +1313,14 @@ func _build_ambient_props() -> void:
 		bench.z_index = clampi(roundi(bench.position.y), 0, 4095)
 		var bench_shadow := Sprite2D.new()
 		bench_shadow.texture = bench_shadow_texture
+		bench_shadow.scale = Vector2.ONE * WORLD_PIXEL_SCALE
 		bench_shadow.modulate = Color(0.0, 0.0, 0.0, 0.18)
 		bench_shadow.position = Vector2(0, 6) * WORLD_PIXEL_SCALE
 		bench_shadow.z_index = -1
 		bench.add_child(bench_shadow)
 		var bench_sprite := Sprite2D.new()
 		bench_sprite.texture = bench_texture
+		bench_sprite.scale = Vector2.ONE * WORLD_PIXEL_SCALE
 		bench_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		bench_sprite.position = Vector2(0, -3) * WORLD_PIXEL_SCALE
 		bench.add_child(bench_sprite)
@@ -1322,6 +1337,7 @@ func _build_ambient_props() -> void:
 		fence.z_index = clampi(roundi(fence.position.y), 0, 4095)
 		var fence_sprite := Sprite2D.new()
 		fence_sprite.texture = fence_texture
+		fence_sprite.scale = Vector2.ONE * WORLD_PIXEL_SCALE
 		fence_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		fence_sprite.position = Vector2(0, -4) * WORLD_PIXEL_SCALE
 		fence.add_child(fence_sprite)
@@ -1335,12 +1351,14 @@ func _build_ambient_props() -> void:
 		pebble.z_index = clampi(roundi(pebble.position.y), 0, 4095)
 		var pebble_shadow := Sprite2D.new()
 		pebble_shadow.texture = rock_shadow_texture
+		pebble_shadow.scale = Vector2.ONE * WORLD_PIXEL_SCALE
 		pebble_shadow.modulate = Color(0.0, 0.0, 0.0, 0.17)
 		pebble_shadow.position = Vector2(0, 4) * WORLD_PIXEL_SCALE
 		pebble_shadow.z_index = -1
 		pebble.add_child(pebble_shadow)
 		var pebble_sprite := Sprite2D.new()
 		pebble_sprite.texture = pebble_texture
+		pebble_sprite.scale = Vector2.ONE * WORLD_PIXEL_SCALE
 		pebble_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		pebble.add_child(pebble_sprite)
 		_world_root.add_child(pebble)
@@ -1353,12 +1371,14 @@ func _build_ambient_props() -> void:
 		ledge.z_index = clampi(roundi(ledge.position.y), 0, 4095)
 		var ledge_shadow := Sprite2D.new()
 		ledge_shadow.texture = _make_ascii_texture(SHADOW_ART, 2)
+		ledge_shadow.scale = Vector2.ONE * WORLD_PIXEL_SCALE
 		ledge_shadow.modulate = Color(0.0, 0.0, 0.0, 0.22)
 		ledge_shadow.position = Vector2(0, 3) * WORLD_PIXEL_SCALE
 		ledge_shadow.z_index = -1
 		ledge.add_child(ledge_shadow)
 		var ledge_sprite := Sprite2D.new()
 		ledge_sprite.texture = ledge_texture
+		ledge_sprite.scale = Vector2.ONE * WORLD_PIXEL_SCALE
 		ledge_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		ledge_sprite.position = Vector2(0, -4) * WORLD_PIXEL_SCALE
 		ledge.add_child(ledge_sprite)
