@@ -621,11 +621,15 @@ class PlayerCharacter extends CharacterBody2D:
 
 	var facing := Vector2.DOWN
 	var _shadow_sprite: Sprite2D
+	var _shadow_texture: Texture2D
 	var _appearance: TrainerAppearance
 	var _appearance_root: Node2D
 	var _appearance_layer_nodes: Array[Dictionary] = []
 	var _walk_animation_time := 0.0
 	var _walk_animation_frame := -1
+
+	func set_shadow_texture(texture: Texture2D) -> void:
+		_shadow_texture = texture
 
 	func set_appearance(appearance: TrainerAppearance) -> void:
 		if _appearance != null and _appearance.changed.is_connected(_on_appearance_changed):
@@ -651,7 +655,7 @@ class PlayerCharacter extends CharacterBody2D:
 		add_child(collision)
 
 		_shadow_sprite = Sprite2D.new()
-		_shadow_sprite.texture = _player_shadow_texture
+		_shadow_sprite.texture = _shadow_texture
 		_shadow_sprite.modulate = Color(0.0, 0.0, 0.0, 0.25)
 		_shadow_sprite.position = Vector2(0, 1)
 		_shadow_sprite.z_index = -1
@@ -1469,6 +1473,7 @@ func _add_boundary_wall(wall_position: Vector2, wall_size: Vector2) -> void:
 
 func _build_player() -> void:
 	_player = PlayerCharacter.new()
+	_player.set_shadow_texture(_player_shadow_texture)
 	var default_appearance := TrainerCosmeticCatalog.create_default_appearance(
 		Callable(self, "_make_pixel_texture")
 	)
