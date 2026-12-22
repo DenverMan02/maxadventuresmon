@@ -39,6 +39,15 @@ const VILLAGE_HOUSE_TEXTURE = preload("res://Assets/Tilesets/FreeStarterVillage/
 const VILLAGE_SIGN_TEXTURE = preload("res://Assets/Tilesets/FreeStarterVillage/props/signpost.png")
 const VILLAGE_BENCH_TEXTURE = preload("res://Assets/Tilesets/FreeStarterVillage/props/bench.png")
 const VILLAGE_FENCE_TEXTURE = preload("res://Assets/Tilesets/FreeStarterVillage/props/fence_h.png")
+const VILLAGE_FENCE_VERTICAL_TEXTURE = preload("res://Assets/Tilesets/FreeStarterVillage/props/fence_v.png")
+const VILLAGE_FENCE_GATE_TEXTURE = preload("res://Assets/Tilesets/FreeStarterVillage/props/fence_gate.png")
+const VILLAGE_FENCE_POST_TEXTURE = preload("res://Assets/Tilesets/FreeStarterVillage/props/fence_post.png")
+const VILLAGE_REEDS_TEXTURE = preload("res://Assets/Tilesets/FreeStarterVillage/nature/reeds.png")
+const VILLAGE_LILY_PAD_TEXTURE = preload("res://Assets/Tilesets/FreeStarterVillage/nature/lily_pad.png")
+const VILLAGE_LILY_PAD_FLOWER_TEXTURE = preload("res://Assets/Tilesets/FreeStarterVillage/nature/lily_pad_flower.png")
+const VILLAGE_CHICKEN_IDLE_SHEET = preload("res://Assets/Tilesets/FreeStarterVillage/animals/chicken_idle_left.png")
+const VILLAGE_DUCK_SWIM_SHEET = preload("res://Assets/Tilesets/FreeStarterVillage/animals/duck_swim_left.png")
+const VILLAGE_DIRT_TERRAIN_ID := 1
 const VILLAGE_ROCK_TEXTURE = preload("res://Assets/Tilesets/FreeStarterVillage/nature/rock_medium.png")
 const VILLAGE_SMALL_ROCK_TEXTURE = preload("res://Assets/Tilesets/FreeStarterVillage/nature/rock_small.png")
 const VILLAGE_LEDGE_TEXTURE = preload("res://Assets/Tilesets/FreeStarterVillage/nature/rock_large.png")
@@ -506,13 +515,26 @@ const FLOWER_PATCH_POSITIONS := [
 	Vector2i(25, 27)
 ]
 
-# Paired lower fences now sit above the southern canopy line.
-const FENCE_POSITIONS := [
-	Vector2i(18, 33), Vector2i(20, 33), Vector2i(22, 33),
-	Vector2i(40, 33), Vector2i(42, 33), Vector2i(44, 33)
+# A connected three-sided cottage yard leaves an open approach aligned to its path.
+const YARD_FENCE_VERTICAL_POSITIONS := [
+	Vector2i(11, 25), Vector2i(11, 26), Vector2i(11, 27), Vector2i(11, 28),
+	Vector2i(17, 25), Vector2i(17, 26), Vector2i(17, 27), Vector2i(17, 28)
 ]
-# A short fence gives the open east side of the house a defined yard edge.
-const YARD_FENCE_POSITIONS := [Vector2i(20, 26), Vector2i(22, 26)]
+const YARD_FENCE_HORIZONTAL_POSITIONS := [
+	Vector2i(12, 29), Vector2i(15, 29), Vector2i(16, 29)
+]
+const YARD_FENCE_POST_POSITIONS := [
+	Vector2i(11, 24), Vector2i(17, 24), Vector2i(11, 29), Vector2i(17, 29)
+]
+const YARD_FENCE_GATE_POSITION := Vector2i(13, 29)
+const POND_REED_POSITIONS := [
+	Vector2i(48, 13), Vector2i(56, 15), Vector2i(45, 18), Vector2i(54, 20)
+]
+const POND_LILY_PAD_POSITIONS := [
+	Vector2i(50, 15), Vector2i(53, 17), Vector2i(50, 19)
+]
+const POND_FLOWER_LILY_POSITIONS := [Vector2i(47, 17)]
+
 const BOULDER_POSITIONS := [Vector2i(14, 33), Vector2i(52, 33)]
 const PEBBLE_POSITIONS := [
 	Vector2i(27, 20), Vector2i(39, 24), Vector2i(16, 33),
@@ -812,7 +834,6 @@ var _tall_grass_layer: Node2D
 var _y_sort_objects: Node2D
 var _grass_fill_coords := Vector2i(-1, -1)
 var _path_fill_coords := Vector2i(-1, -1)
-var _sand_fill_coords := Vector2i(-1, -1)
 var _water_fill_coords := Vector2i(-1, -1)
 var _sub_viewport: SubViewport
 var _world_root: Node2D
@@ -932,8 +953,8 @@ func _build_terrain() -> void:
 	# the imported village TileSet rather than procedurally generated ASCII tiles.
 	_paint_ascii_terrain(Vector2i(18, 8), TALL_GRASS_PATCH_A, {"G": "tall_grass"})
 	_paint_ascii_terrain(Vector2i(36, 12), TALL_GRASS_PATCH_B, {"G": "tall_grass"})
-	_paint_ascii_terrain(Vector2i(5, 23), TALL_GRASS_PATCH_C, {"G": "tall_grass"})
-	_paint_ascii_terrain(Vector2i(43, 9), POND_ART, {"S": "sand", "W": "water"})
+	_paint_ascii_terrain(Vector2i(3, 11), TALL_GRASS_PATCH_C, {"G": "tall_grass"})
+	_paint_ascii_terrain(Vector2i(43, 9), POND_ART, {"W": "water"})
 
 	# Main east-west lane, central route, and two-tile doorway lead.
 	_paint_rect(Rect2i(30, 0, 3, 31), "path")
@@ -1004,16 +1025,14 @@ func _build_tileset_map() -> void:
 	# Discover center-fill atlas tiles from TileData instead of guessing atlas
 	# coordinates. These are guaranteed full-terrain tiles for the base fills.
 	_grass_fill_coords = _find_full_terrain_tile(runtime_tileset, 0, 0)
-	_path_fill_coords = _find_full_terrain_tile(runtime_tileset, 0, 2)
-	_sand_fill_coords = _find_full_terrain_tile(runtime_tileset, 0, 3)
+	_path_fill_coords = _find_full_terrain_tile(runtime_tileset, 0, VILLAGE_DIRT_TERRAIN_ID)
 	_water_fill_coords = _find_full_terrain_tile(runtime_tileset, 2, 5)
 	if (
 		_grass_fill_coords == Vector2i(-1, -1)
 		or _path_fill_coords == Vector2i(-1, -1)
-		or _sand_fill_coords == Vector2i(-1, -1)
 		or _water_fill_coords == Vector2i(-1, -1)
 	):
-		push_error("Starter Village TileSet is missing a full center tile for grass, path, sand, or water.")
+		push_error("Starter Village TileSet is missing a full center tile for grass, dirt, or water.")
 		return
 
 	# Ground is a guaranteed full-map underlay. Never run autoterrain over this
@@ -1039,7 +1058,6 @@ func _build_tileset_map() -> void:
 	_world_root.add_child(_terrain_layer)
 
 	var path_cells: Array[Vector2i] = []
-	var sand_cells: Array[Vector2i] = []
 	var water_cells: Array[Vector2i] = []
 	for y in range(MAP_HEIGHT):
 		for x in range(MAP_WIDTH):
@@ -1048,17 +1066,13 @@ func _build_tileset_map() -> void:
 				"path":
 					path_cells.append(cell)
 					_terrain_layer.set_cell(cell, 0, _path_fill_coords)
-				"sand":
-					sand_cells.append(cell)
-					_terrain_layer.set_cell(cell, 0, _sand_fill_coords)
 				"water":
 					water_cells.append(cell)
 					_terrain_layer.set_cell(cell, 2, _water_fill_coords)
 
-	# The TileSet's terrain definitions supply edges and corners. Center fills
-	# remain in place anywhere a terrain combination has no matching variant.
-	_terrain_layer.set_cells_terrain_connect(path_cells, 0, 2)
-	_terrain_layer.set_cells_terrain_connect(sand_cells, 0, 3)
+	# Terrain ID 1 is "Dirt" in the imported .tres; ID 2 is the grey stone path.
+	# Keep center fills where an edge/corner combination has no exact variant.
+	_terrain_layer.set_cells_terrain_connect(path_cells, 0, VILLAGE_DIRT_TERRAIN_ID)
 	_terrain_layer.set_cells_terrain_connect(water_cells, 0, 5)
 
 	_tall_grass_layer = Node2D.new()
@@ -1075,6 +1089,12 @@ func _build_tileset_map() -> void:
 
 
 func _build_tall_grass_overlays() -> void:
+	# Shift only the near-black inner blade shadows toward forest green.
+	var grass_shader := Shader.new()
+	grass_shader.code = "shader_type canvas_item;\nvoid fragment() {\nvec4 texel = texture(TEXTURE, UV);\nfloat luminance = dot(texel.rgb, vec3(0.2126, 0.7152, 0.0722));\nfloat shadow_mask = (1.0 - smoothstep(0.035, 0.24, luminance)) * texel.a;\nvec3 forest_green = vec3(0.055, 0.19, 0.075);\ntexel.rgb = mix(texel.rgb, forest_green, shadow_mask * 0.9);\nCOLOR = texel * COLOR;\n}\n"
+	var grass_material := ShaderMaterial.new()
+	grass_material.shader = grass_shader
+
 	for y in range(MAP_HEIGHT):
 		for x in range(MAP_WIDTH):
 			if get_tile_type(Vector2i(x, y)) != "tall_grass":
@@ -1089,6 +1109,7 @@ func _build_tall_grass_overlays() -> void:
 			)
 			tuft.z_index = clampi(roundi(tuft.position.y), 0, 4095)
 			tuft.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			tuft.material = grass_material
 			_tall_grass_layer.add_child(tuft)
 
 func _process(_delta: float) -> void:
@@ -1126,7 +1147,7 @@ func get_tile_type(tile: Vector2i) -> String:
 
 
 func is_ground_walkable(tile: Vector2i) -> bool:
-	return ["grass", "path", "tall_grass", "sand"].has(get_tile_type(tile))
+	return ["grass", "path", "tall_grass"].has(get_tile_type(tile))
 
 
 func _build_props() -> void:
@@ -1273,23 +1294,34 @@ func _build_ambient_props() -> void:
 		_add_body_collision(bench, Vector2(0, 2), Vector2(28, 5))
 		_y_sort_objects.add_child(bench)
 
-	# Each fence segment is 16px wide; duplicate adjacent pieces to build the
-	# original short two-tile fence runs without stretching the pixel art.
-	for tile in FENCE_POSITIONS + YARD_FENCE_POSITIONS:
-		for segment in range(2):
-			var fence := StaticBody2D.new()
-			fence.position = Vector2(
-				(float(tile.x + segment) + 0.5) * TILE_SIZE,
-				(float(tile.y) + 0.5) * TILE_SIZE
-			)
-			fence.z_index = clampi(roundi(fence.position.y), 0, 4095)
-			var fence_sprite := Sprite2D.new()
-			fence_sprite.texture = VILLAGE_FENCE_TEXTURE
-			fence_sprite.position.y = -1
-			fence_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			fence.add_child(fence_sprite)
-			_add_body_collision(fence, Vector2(0, 2), Vector2(14, 4))
-			_y_sort_objects.add_child(fence)
+	# Connected three-sided cottage yard, with an open gate facing the path.
+	for tile in YARD_FENCE_VERTICAL_POSITIONS:
+		_add_yard_fence_segment(tile, VILLAGE_FENCE_VERTICAL_TEXTURE, Vector2(4, 14))
+	for tile in YARD_FENCE_HORIZONTAL_POSITIONS:
+		_add_yard_fence_segment(tile, VILLAGE_FENCE_TEXTURE, Vector2(14, 4))
+	for tile in YARD_FENCE_POST_POSITIONS:
+		var post := StaticBody2D.new()
+		post.position = Vector2(
+			(float(tile.x) + 0.5) * TILE_SIZE,
+			(float(tile.y) + 0.5) * TILE_SIZE
+		)
+		post.z_index = clampi(roundi(post.position.y), 0, 4095)
+		var post_sprite := Sprite2D.new()
+		post_sprite.texture = VILLAGE_FENCE_POST_TEXTURE
+		post_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		post.add_child(post_sprite)
+		_add_body_collision(post, Vector2.ZERO, Vector2(6, 6))
+		_y_sort_objects.add_child(post)
+
+	var yard_gate := Sprite2D.new()
+	yard_gate.texture = VILLAGE_FENCE_GATE_TEXTURE
+	yard_gate.position = Vector2(
+		(float(YARD_FENCE_GATE_POSITION.x) + 0.5) * TILE_SIZE,
+		(float(YARD_FENCE_GATE_POSITION.y) + 0.5) * TILE_SIZE - 1
+	)
+	yard_gate.z_index = clampi(roundi(yard_gate.position.y), 0, 4095)
+	yard_gate.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_y_sort_objects.add_child(yard_gate)
 
 	for tile in PEBBLE_POSITIONS:
 		var pebble := Node2D.new()
@@ -1304,6 +1336,60 @@ func _build_ambient_props() -> void:
 		pebble_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		pebble.add_child(pebble_sprite)
 		_y_sort_objects.add_child(pebble)
+
+	for tile in POND_REED_POSITIONS:
+		var reeds := Sprite2D.new()
+		reeds.texture = VILLAGE_REEDS_TEXTURE
+		reeds.position = Vector2(
+			(float(tile.x) + 0.5) * TILE_SIZE,
+			(float(tile.y) + 0.5) * TILE_SIZE - 7
+		)
+		reeds.z_index = clampi(roundi(reeds.position.y), 0, 4095)
+		reeds.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_y_sort_objects.add_child(reeds)
+
+	for tile in POND_LILY_PAD_POSITIONS:
+		var lily := Sprite2D.new()
+		lily.texture = VILLAGE_LILY_PAD_TEXTURE
+		lily.position = Vector2(
+			(float(tile.x) + 0.5) * TILE_SIZE,
+			(float(tile.y) + 0.5) * TILE_SIZE
+		)
+		lily.z_index = clampi(roundi(lily.position.y), 0, 4095)
+		lily.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_y_sort_objects.add_child(lily)
+
+	for tile in POND_FLOWER_LILY_POSITIONS:
+		var lily_flower := Sprite2D.new()
+		lily_flower.texture = VILLAGE_LILY_PAD_FLOWER_TEXTURE
+		lily_flower.position = Vector2(
+			(float(tile.x) + 0.5) * TILE_SIZE,
+			(float(tile.y) + 0.5) * TILE_SIZE
+		)
+		lily_flower.z_index = clampi(roundi(lily_flower.position.y), 0, 4095)
+		lily_flower.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_y_sort_objects.add_child(lily_flower)
+
+	# Genuine four-frame village animals: a chicken by the cottage and a duck in the pond.
+	var chicken := AnimatedSprite2D.new()
+	chicken.sprite_frames = _make_looping_sprite_frames(
+		VILLAGE_CHICKEN_IDLE_SHEET, Vector2i(16, 16), 4, 4.0
+	)
+	chicken.position = Vector2(16.5 * TILE_SIZE, 27.0 * TILE_SIZE)
+	chicken.z_index = clampi(roundi(chicken.position.y), 0, 4095)
+	chicken.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_y_sort_objects.add_child(chicken)
+	chicken.play("idle")
+
+	var duck := AnimatedSprite2D.new()
+	duck.sprite_frames = _make_looping_sprite_frames(
+		VILLAGE_DUCK_SWIM_SHEET, Vector2i(18, 16), 4, 4.0
+	)
+	duck.position = Vector2(52.0 * TILE_SIZE, 17.5 * TILE_SIZE)
+	duck.z_index = clampi(roundi(duck.position.y), 0, 4095)
+	duck.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_y_sort_objects.add_child(duck)
+	duck.play("idle")
 
 	for tile in LEDGE_POSITIONS:
 		var ledge_position := Vector2(
@@ -1330,6 +1416,50 @@ func _build_ambient_props() -> void:
 		ledge_area.body_entered.connect(_on_jump_ledge_entered.bind(ledge_position))
 		ledge.add_child(ledge_area)
 		_y_sort_objects.add_child(ledge)
+
+func _add_yard_fence_segment(
+	tile: Vector2i,
+	texture: Texture2D,
+	collision_size: Vector2
+) -> void:
+	var fence := StaticBody2D.new()
+	fence.position = Vector2(
+		(float(tile.x) + 0.5) * TILE_SIZE,
+		(float(tile.y) + 0.5) * TILE_SIZE
+	)
+	fence.z_index = clampi(roundi(fence.position.y), 0, 4095)
+	var sprite := Sprite2D.new()
+	sprite.texture = texture
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	fence.add_child(sprite)
+	_add_body_collision(fence, Vector2(0, 2), collision_size)
+	_y_sort_objects.add_child(fence)
+
+
+func _make_looping_sprite_frames(
+	sheet: Texture2D,
+	frame_size: Vector2i,
+	frame_count: int,
+	frames_per_second: float
+) -> SpriteFrames:
+	var sprite_frames := SpriteFrames.new()
+	if sprite_frames.has_animation("default"):
+		sprite_frames.remove_animation("default")
+	sprite_frames.add_animation("idle")
+	sprite_frames.set_animation_speed("idle", frames_per_second)
+	sprite_frames.set_animation_loop("idle", true)
+	for frame_index in range(frame_count):
+		var atlas_frame := AtlasTexture.new()
+		atlas_frame.atlas = sheet
+		atlas_frame.region = Rect2(
+			float(frame_index * frame_size.x),
+			0.0,
+			float(frame_size.x),
+			float(frame_size.y)
+		)
+		sprite_frames.add_frame("idle", atlas_frame)
+	return sprite_frames
+
 
 func _on_jump_ledge_entered(body: Node2D, ledge_position: Vector2) -> void:
 	if body != _player or _player.facing != Vector2.DOWN:
