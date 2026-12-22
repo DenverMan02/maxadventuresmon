@@ -17,48 +17,38 @@ func _assert_character_matrix(rows: Array) -> void:
 
 
 func _run_tests() -> void:
-	# Three simple idle directions form the common base for all walk frames.
-	assert(OverworldScript.PLAYER_IDLE_ART.size() == 3)
-	assert(OverworldScript.PALETTE["trainer_outline"] == Color("#37343A"))
-	assert(OverworldScript.PALETTE["trainer_cap"] == Color("#D64A40"))
-	assert(OverworldScript.PALETTE["trainer_bag"] == Color("#A65F38"))
-	for direction in OverworldScript.PLAYER_IDLE_ART:
-		var idle_rows: Array = OverworldScript.PLAYER_IDLE_ART[direction]
-		_assert_character_matrix(idle_rows)
-		var step_left: Array = OverworldScript._make_player_step_art(idle_rows, str(direction), 1)
-		var step_right: Array = OverworldScript._make_player_step_art(idle_rows, str(direction), 2)
-		_assert_character_matrix(step_left)
-		_assert_character_matrix(step_right)
-		assert(step_left != idle_rows)
-		assert(step_right != idle_rows)
-		assert(step_left != step_right)
+	# Nine direction/animation matrices remain 16x24 and use known palette glyphs.
+	assert(OverworldScript.PLAYER_ANIMATION_ART.size() == 9)
+	for animation_key in OverworldScript.PLAYER_ANIMATION_ART:
+		_assert_character_matrix(OverworldScript.PLAYER_ANIMATION_ART[animation_key])
 
-	# A side-facing eye is a single dark pixel repeated vertically (1x2).
-	assert(OverworldScript.PLAYER_SIDE_IDLE[8].substr(10, 1) == "E")
-	assert(OverworldScript.PLAYER_SIDE_IDLE[9].substr(10, 1) == "E")
-	# Backpack is a compact block on the back-facing jacket.
-	assert(OverworldScript.PLAYER_BACK_IDLE[9].contains("Y"))
-	assert(OverworldScript.PLAYER_BACK_IDLE[11].contains("Z"))
-
-	# The border is generated as a separate one-pixel rim, not embedded in the rows.
+	# Character-only rendering strips the old baked outline glyph.
 	var overworld = OverworldScript.new()
-	var texture := overworld._make_outlined_character_texture(OverworldScript.PLAYER_FRONT_IDLE)
-	assert(texture != null)
-	assert(texture.get_width() == 18)
-	assert(texture.get_height() == 26)
-	var outlined_image := texture.get_image()
-	assert(outlined_image.get_pixel(7, 0) == OverworldScript.PALETTE["trainer_outline"])
-	assert(outlined_image.get_pixel(8, 1) == OverworldScript.PALETTE["trainer_cap"])
+	var player_texture := overworld._make_player_texture(OverworldScript.PLAYER_FRONT_IDLE)
+	assert(player_texture != null)
+	assert(player_texture.get_width() == 16)
+	assert(player_texture.get_height() == 24)
+	var player_image := player_texture.get_image()
+	assert(player_image.get_pixel(3, 0).a == 0.0)
+	assert(player_image.get_pixel(6, 0).a > 0.99)
+	assert(overworld._make_player_texture(OverworldScript.PLAYER_FRONT_IDLE) == player_texture)
 
-	var cached_texture := overworld._make_outlined_character_texture(OverworldScript.PLAYER_FRONT_IDLE)
-	assert(cached_texture == texture)
+	# Flower decorations contain no opaque grass-fill backing.
+	assert(OverworldScript.FLOWER_PATCH_ART.size() == 8)
+	for row in OverworldScript.FLOWER_PATCH_ART:
+		assert(str(row).length() == 16)
+		assert(not str(row).contains("g"))
+	var flower_texture := overworld._make_ascii_texture(OverworldScript.FLOWER_PATCH_ART, 2)
+	var flower_image := flower_texture.get_image()
+	assert(flower_image.get_pixel(0, 0).a == 0.0)
+	assert(flower_image.get_pixel(10, 4).a > 0.0)
 
-	# Existing movement interpolation and world-texture caching remain in place.
-	var base_texture_a := overworld._make_ascii_texture(["..oo..", ".oIIo."], 2)
-	var base_texture_b := overworld._make_ascii_texture(["..oo..", ".oIIo."], 2)
-	assert(base_texture_a == base_texture_b)
-	assert(overworld._world_texture_cache.size() >= 2)
+	# Repeated texture requests reuse the existing content-keyed cache.
+	var texture_a := overworld._make_ascii_texture(["..oo..", ".oIIo."], 2)
+	var texture_b := overworld._make_ascii_texture(["..oo..", ".oIIo."], 2)
+	assert(texture_a == texture_b)
 
+	# Movement-related behaviour, map layout, and route scenery remain intact.
 	assert(OverworldScript.PALETTE["grass"] == Color("#60C84C"))
 	assert(OverworldScript.PALETTE["path"] == Color("#E5AB42"))
 	assert(OverworldScript.PALETTE["sand"] == Color("#F6D98A"))

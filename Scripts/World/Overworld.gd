@@ -371,14 +371,14 @@ const SIGN_ART := [
 	"....bbbb...."
 ]
 const FLOWER_PATCH_ART := [
-	"gggggggggggggggg",
-	"gggggTgggggggggg",
-	"ggggtFfgggTggggg",
-	"ggggffggggtFfggg",
-	"ggg,ggggg,ffgggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg"
+	"................",
+	".....T..........",
+	"....tFf...T.....",
+	"....ff....tFf...",
+	"...,.....,ff....",
+	"................",
+	"................",
+	"................"
 ]
 const BOULDER_ART := [
 	"..oooo..",
@@ -1012,6 +1012,13 @@ func _make_ascii_texture(rows: Array, pixel_scale: int = 1) -> ImageTexture:
 	return texture
 
 
+func _make_player_texture(rows: Array) -> ImageTexture:
+	var transparent_rows: Array = []
+	for row_value in rows:
+		transparent_rows.append(str(row_value).replace("o", "."))
+	return _make_ascii_texture(transparent_rows)
+
+
 func _make_ascii_texture_variants(variants: Array) -> Array:
 	var textures: Array = []
 	for rows in variants:
@@ -1612,7 +1619,7 @@ func _build_player() -> void:
 	_player = PlayerCharacter.new()
 	var animation_textures: Dictionary = {}
 	for animation_key in PLAYER_ANIMATION_ART:
-		animation_textures[str(animation_key)] = _make_ascii_texture(PLAYER_ANIMATION_ART[animation_key])
+		animation_textures[str(animation_key)] = _make_player_texture(PLAYER_ANIMATION_ART[animation_key])
 	animation_textures["shadow"] = _player_shadow_texture
 	_player.set_sprite_textures(animation_textures)
 	_player.position = Vector2(32.0 * TILE_SIZE, 31.5 * TILE_SIZE)
