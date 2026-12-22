@@ -642,7 +642,7 @@ const TALL_GRASS_PATCH_C := [
 ]
 
 
-# Paper-doll frames share a 96x96 canvas; scale them with the 24px world grid.
+# Paper-doll frames share a 96x96 canvas; scale them to the original 16px world grid.
 class PlayerCharacter extends CharacterBody2D:
 	const WORLD_PIXEL_SCALE := 1.0
 	const MOVE_SPEED := 74.0
