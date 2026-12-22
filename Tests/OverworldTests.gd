@@ -22,13 +22,21 @@ func _run_tests() -> void:
 		assert(not str(row).contains("g"))
 	var flower_texture := overworld._make_ascii_texture(OverworldScript.FLOWER_PATCH_ART, 2)
 	var flower_image := flower_texture.get_image()
+	assert(flower_texture.get_width() == 128)
+	assert(flower_texture.get_height() == 64)
 	assert(flower_image.get_pixel(0, 0).a == 0.0)
-	assert(flower_image.get_pixel(10, 4).a > 0.0)
+	assert(flower_image.get_pixel(32, 16).a > 0.0)
 
 	# Repeated texture requests reuse the existing content-keyed cache.
 	var texture_a := overworld._make_ascii_texture(["..oo..", ".oIIo."], 2)
 	var texture_b := overworld._make_ascii_texture(["..oo..", ".oIIo."], 2)
 	assert(texture_a == texture_b)
+	assert(texture_a.get_width() == 48)
+	assert(texture_a.get_height() == 16)
+	var grass_tile := overworld._make_ascii_texture(OverworldScript.GRASS_VARIANTS[0])
+	assert(grass_tile.get_width() == 64 and grass_tile.get_height() == 64)
+	assert(OverworldScript.TILE_SIZE == 64)
+	assert(OverworldScript.VIEWPORT_SIZE == Vector2i(1920, 1080))
 
 	# Movement-related behaviour, map layout, and route scenery remain intact.
 	assert(OverworldScript.PALETTE["grass"] == Color("#60C84C"))
@@ -42,8 +50,8 @@ func _run_tests() -> void:
 	assert(OverworldScript.BENCH_POSITIONS.size() == 1)
 	assert(OverworldScript.LEDGE_POSITIONS.size() == 2)
 	assert(OverworldScript.FLOWER_PATCH_POSITIONS.size() >= 8)
-	assert(OverworldScript.should_dismiss_notice(Vector2(25, 0), Vector2.ZERO))
-	assert(not OverworldScript.should_dismiss_notice(Vector2(10, 0), Vector2.ZERO))
+	assert(OverworldScript.should_dismiss_notice(Vector2(100, 0), Vector2.ZERO))
+	assert(not OverworldScript.should_dismiss_notice(Vector2(40, 0), Vector2.ZERO))
 	assert(OverworldScript.should_dismiss_notice(Vector2.ZERO, Vector2.ZERO, true))
 
 	overworld._build_viewport()
