@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://duo5y7rbxijyg"
-path="res://.godot/imported/frame_004.png-22434bfcc7900ad4ad868eed0eba5cea.ctex"
+uid="uid://j2so8k6dvgl7"
+path="res://.godot/imported/frame_004.png-6ab15dcda21ffa841cd40a6d1da68d42.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Character/Idle/animations/Walking/west/frame_004.png"
-dest_files=["res://.godot/imported/frame_004.png-22434bfcc7900ad4ad868eed0eba5cea.ctex"]
+source_file="res://Assets/Character/Idle/animations/Walking/east/frame_004.png"
+dest_files=["res://.godot/imported/frame_004.png-6ab15dcda21ffa841cd40a6d1da68d42.ctex"]
 
 [params]
 
