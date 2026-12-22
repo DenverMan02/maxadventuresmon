@@ -653,7 +653,7 @@ class PlayerCharacter extends CharacterBody2D:
 		var shape := RectangleShape2D.new()
 		shape.size = Vector2(10, 6) * WORLD_PIXEL_SCALE
 		collision.shape = shape
-		collision.position = Vector2(0, -3) * WORLD_PIXEL_SCALE * WORLD_PIXEL_SCALE
+		collision.position = Vector2(0, -3) * WORLD_PIXEL_SCALE
 		add_child(collision)
 
 		_shadow_sprite = Sprite2D.new()
@@ -998,7 +998,7 @@ func _apply_terrain_edges(terrain_image: Image) -> void:
 				var edge_color := _get_terrain_edge_color(current, neighbor)
 				if edge_color.a <= 0.01:
 					continue
-				var edge_width := 1
+				var edge_width := WORLD_PIXEL_SCALE
 				if current == "water":
 					edge_width = 1
 				_paint_tile_edge(terrain_image, x, y, direction, edge_color, edge_width)
@@ -1157,7 +1157,7 @@ func _build_props() -> void:
 		var shape := RectangleShape2D.new()
 		shape.size = Vector2(14, 7) * WORLD_PIXEL_SCALE
 		collision.shape = shape
-		collision.position = Vector2(0, -3)
+		collision.position = Vector2(0, -3) * WORLD_PIXEL_SCALE
 		tree.add_child(collision)
 		_world_root.add_child(tree)
 
