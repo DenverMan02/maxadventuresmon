@@ -197,7 +197,7 @@ func _build_terrain() -> void:
 			row.append("grass")
 		_tiles.append(row)
 
-	# A sandy edge frames the pond; water itself remains blocked by collision.
+	# A sandy edge frames the pond; a matching physics body blocks the water.
 	_paint_rect(Rect2i(41, 10, 15, 15), "sand")
 	_paint_rect(Rect2i(43, 12, 11, 11), "water")
 
@@ -333,6 +333,12 @@ func _build_props() -> void:
 	sign.z_index = clampi(roundi(sign.position.y), 0, 4095)
 	add_child(sign)
 
+	# The pond is a solid obstacle even though its sandy shore is walkable.
+	_add_boundary_wall(
+		Vector2(48.5 * TILE_SIZE, 17.5 * TILE_SIZE),
+		Vector2(11.0 * TILE_SIZE, 11.0 * TILE_SIZE)
+	)
+
 	# Invisible boundary colliders keep the player inside the authored map.
 	_add_boundary_wall(
 		Vector2(MAP_PIXEL_SIZE.x * 0.5, -12),
@@ -375,9 +381,9 @@ func _build_player() -> void:
 	camera.limit_top = 0
 	camera.limit_right = int(MAP_PIXEL_SIZE.x)
 	camera.limit_bottom = int(MAP_PIXEL_SIZE.y)
-	camera.make_current()
-	_player.add_child(camera)
 	add_child(_player)
+	_player.add_child(camera)
+	camera.make_current()
 
 
 func _build_hud() -> void:
@@ -436,6 +442,7 @@ func _build_hud() -> void:
 	)
 	exit_button.pressed.connect(_on_exit_pressed)
 	hud_root.add_child(exit_button)
+	exit_button.grab_focus()
 
 	_notice_panel = PanelContainer.new()
 	_notice_panel.anchor_left = 0.24

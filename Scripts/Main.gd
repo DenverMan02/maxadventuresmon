@@ -2232,7 +2232,6 @@ func _show_overworld() -> void:
 	)
 	overworld.exit_requested.connect(_show_main_menu)
 	add_child(overworld)
-	call_deferred("_setup_game_navigation")
 
 
 func _show_expedition_screen() -> void:
