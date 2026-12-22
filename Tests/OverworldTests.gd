@@ -71,6 +71,27 @@ func _run_tests() -> void:
 
 	overworld._build_viewport()
 	overworld._build_terrain()
+
+	# The terrain atlas stays on the native 16px source grid and is transformed
+	# to 24px world tiles by one exact scale factor.
+	var terrain_sprite: Sprite2D = null
+	for child in overworld._world_root.get_children():
+		if child is Sprite2D and (child as Sprite2D).z_index == -20:
+			terrain_sprite = child as Sprite2D
+			break
+	assert(terrain_sprite != null)
+	assert(terrain_sprite.texture.get_width() == OverworldScript.MAP_WIDTH * 16)
+	assert(terrain_sprite.texture.get_height() == OverworldScript.MAP_HEIGHT * 16)
+	assert(terrain_sprite.scale == Vector2.ONE * OverworldScript.WORLD_PIXEL_SCALE)
+
+	var edge_image := Image.create(32, 32, false, Image.FORMAT_RGBA8)
+	edge_image.fill(Color(0.0, 0.0, 0.0, 0.0))
+	var edge_color := Color(1.0, 0.0, 0.0, 1.0)
+	overworld._paint_tile_edge(edge_image, 1, 0, Vector2i.UP, edge_color, 1)
+	assert(edge_image.get_pixel(16, 0) == edge_color)
+	assert(edge_image.get_pixel(31, 0) == edge_color)
+	assert(edge_image.get_pixel(15, 0).a == 0.0)
+
 	assert(overworld.get_tile_type(Vector2i(31, 31)) == "path")
 	for y in range(0, 31):
 		assert(overworld.get_tile_type(Vector2i(30, y)) == "path")
