@@ -55,6 +55,7 @@ const BATTLE_GRASS_BACKGROUND := "res://Assets/Backgrounds/Battles/grass_morning
 const BATTLE_GRASS_PLATFORM := "res://Assets/Backgrounds/Battles/grass_morning_base.png"
 
 const BattleEngineScript = preload("res://Scripts/Battle/BattleEngine.gd")
+const OverworldScript = preload("res://Scripts/World/Overworld.gd")
 const ExpeditionRulesScript = preload("res://Scripts/Data/ExpeditionRules.gd")
 const IndividualValueRules = preload("res://Scripts/Data/IndividualValueRules.gd")
 const NatureRules = preload("res://Scripts/Data/NatureRules.gd")
@@ -120,6 +121,7 @@ var _battle_menu_state := "commands"
 var _battle_escaped := false
 var _battle_party: Array[Dictionary] = []
 var _battle_active_party_index := 0
+var _overworld_active := false
 var _game_selection_cursor: Control
 var _party_screen_active := false
 var _party_selected_section := "Summary"
@@ -140,6 +142,12 @@ func _input(event: InputEvent) -> void:
 		return
 	var key_event := event as InputEventKey
 	if not key_event.pressed or key_event.echo:
+		return
+
+	if _overworld_active:
+		if key_event.keycode == KEY_ESCAPE:
+			_show_main_menu()
+			get_viewport().set_input_as_handled()
 		return
 
 	if not debug_enabled and _advance_debug_sequence(key_event.keycode):
@@ -561,6 +569,7 @@ func _clear_screen() -> void:
 
 
 func _begin_screen(title_text: String, subtitle_text: String = "") -> VBoxContainer:
+	_overworld_active = false
 	_active_screen_title = title_text
 	_party_screen_active = false
 	_clear_screen()
@@ -1170,6 +1179,13 @@ func _show_main_menu() -> void:
 	battle_button.add_theme_stylebox_override("hover", battle_select_style)
 	battle_button.add_theme_stylebox_override("focus", battle_select_style)
 	menu.add_child(battle_button)
+
+	var overworld_button := _make_button(
+		"Explore Route 1",
+		Callable(self, "_show_overworld"),
+		58.0
+	)
+	menu.add_child(overworld_button)
 
 	var expeditions_button := _make_button(
 		"Expeditions",
@@ -2198,6 +2214,25 @@ func _create_move_button(move_slot: Dictionary, move: Dictionary) -> Button:
 
 	return move_button
 
+
+
+
+func _show_overworld() -> void:
+	if _current_starter.is_empty():
+		return
+
+	_overworld_active = true
+	_active_screen_title = "Route 1"
+	_party_screen_active = false
+	_clear_screen()
+
+	var overworld := OverworldScript.new()
+	overworld.starter_name = str(
+		PokemonDatabase.get_pokemon(_current_starter).get("name", _current_starter)
+	)
+	overworld.exit_requested.connect(_show_main_menu)
+	add_child(overworld)
+	call_deferred("_setup_game_navigation")
 
 
 func _show_expedition_screen() -> void:
