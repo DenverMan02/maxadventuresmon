@@ -115,7 +115,8 @@ static func generate_layout(config: Dictionary = {}) -> Dictionary:
 		var validation: Dictionary = candidate.get("validation", {})
 		if bool(validation.get("valid", false)):
 			return candidate
-		var error_count := validation.get("errors", []).size()
+		var validation_errors: Array = validation.get("errors", [])
+		var error_count: int = validation_errors.size()
 		if error_count < best_error_count:
 			best_error_count = error_count
 			best_candidate = candidate
@@ -613,12 +614,12 @@ static func _find_path(
 		for index in range(1, frontier.size()):
 			if float(priorities.get(frontier[index], INF)) < float(priorities.get(frontier[best_index], INF)):
 				best_index = index
-		var current := frontier.pop_at(best_index)
+		var current: Vector2i = frontier.pop_at(best_index)
 		if current == goal:
 			return _reconstruct_path(came_from, start, goal)
 		closed[current] = true
 		for direction in _shuffled_directions(rng):
-			var neighbor := current + direction
+			var neighbor: Vector2i = current + direction
 			if not _in_bounds(neighbor, width, height) or closed.has(neighbor):
 				continue
 			var type := _cell(cells, neighbor)
@@ -1015,7 +1016,7 @@ static func _place_water_props(
 			return a.x < b.x
 		return a.y < b.y
 	)
-	var center := sorted_cells[int(sorted_cells.size() / 2)]
+	var center: Vector2i = sorted_cells[int(sorted_cells.size() / 2)]
 	result.append({"type": "duck", "position": center})
 	if sorted_cells.size() >= 8:
 		var first_index := rng.randi_range(0, int(sorted_cells.size() / 3))
@@ -1104,7 +1105,7 @@ static func _flood_path(
 		queue_index += 1
 		reachable.append(current)
 		for direction in CARDINAL_DIRECTIONS:
-			var neighbor := current + direction
+			var neighbor: Vector2i = current + direction
 			if not _in_bounds(neighbor, width, height):
 				continue
 			if visited.has(neighbor) or _cell(cells, neighbor) != PATH:
