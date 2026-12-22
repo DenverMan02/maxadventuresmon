@@ -21,6 +21,31 @@ const FONT_PIXEL_BOLD = preload("res://Fonts/power clear bold.ttf")
 const TrainerCosmeticLayer = preload("res://Scripts/World/TrainerCosmeticLayer.gd")
 const TrainerAppearance = preload("res://Scripts/World/TrainerAppearance.gd")
 const TrainerCosmeticCatalog = preload("res://Scripts/World/TrainerCosmeticCatalog.gd")
+const VILLAGE_GROUND_TILE_SET = preload("res://Assets/Tilesets/FreeStarterVillage/village_ground_16.tres")
+const VILLAGE_INTERIOR_TILE_SET = preload("res://Assets/Tilesets/FreeStarterVillage/village_interior_16.tres")
+const VILLAGE_TREE_TEXTURES: Array[Texture2D] = [
+	preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_oak_small.png"),
+	preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_pine_small.png"),
+	preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_apple.png"),
+	preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_oak.png")
+]
+const VILLAGE_TALL_GRASS_TEXTURES: Array[Texture2D] = [
+	preload("res://Assets/Tilesets/FreeStarterVillage/nature/tall_grass_a.png"),
+	preload("res://Assets/Tilesets/FreeStarterVillage/nature/tall_grass_b.png")
+]
+const VILLAGE_FLOWERS_TEXTURE = preload("res://Assets/Tilesets/FreeStarterVillage/nature/flowers_mixed.png")
+const VILLAGE_BUSH_TEXTURE = preload("res://Assets/Tilesets/FreeStarterVillage/nature/bush_green.png")
+const VILLAGE_HOUSE_TEXTURE = preload("res://Assets/Tilesets/FreeStarterVillage/buildings/house_small_green.png")
+const VILLAGE_SIGN_TEXTURE = preload("res://Assets/Tilesets/FreeStarterVillage/props/signpost.png")
+const VILLAGE_BENCH_TEXTURE = preload("res://Assets/Tilesets/FreeStarterVillage/props/bench.png")
+const VILLAGE_FENCE_TEXTURE = preload("res://Assets/Tilesets/FreeStarterVillage/props/fence_h.png")
+const VILLAGE_ROCK_TEXTURE = preload("res://Assets/Tilesets/FreeStarterVillage/nature/rock_medium.png")
+const VILLAGE_SMALL_ROCK_TEXTURE = preload("res://Assets/Tilesets/FreeStarterVillage/nature/rock_small.png")
+const VILLAGE_LEDGE_TEXTURE = preload("res://Assets/Tilesets/FreeStarterVillage/nature/rock_large.png")
+const VILLAGE_BUSH_POSITIONS := [
+	Vector2i(8, 18), Vector2i(25, 21), Vector2i(40, 25),
+	Vector2i(54, 18), Vector2i(49, 35)
+]
 
 # Shared 16-colour pixel-art palette. Sprite-specific colours reuse these
 # tones so terrain, characters, trees, and buildings belong to one art style.
@@ -619,8 +644,8 @@ const TALL_GRASS_PATCH_C := [
 
 # Paper-doll frames share a 96x96 canvas; scale them with the 24px world grid.
 class PlayerCharacter extends CharacterBody2D:
-	const WORLD_PIXEL_SCALE := 1.5
-	const MOVE_SPEED := 74.0 * WORLD_PIXEL_SCALE
+	const WORLD_PIXEL_SCALE := 1.0
+	const MOVE_SPEED := 74.0
 	const WALK_FRAME_DURATION := 0.10
 	const WALK_FRAME_COUNT := 6
 
@@ -781,7 +806,7 @@ class PlayerCharacter extends CharacterBody2D:
 var starter_name := ""
 var _tiles: Array = []
 var _world_texture_cache: Dictionary = {}
-var _tile_textures: Dictionary = {}
+var _terrain_layer: TileMapLayer
 var _sub_viewport: SubViewport
 var _world_root: Node2D
 var _player: PlayerCharacter
@@ -791,12 +816,6 @@ var _notice_panel: PanelContainer
 var _notice_label: Label
 var _notice_anchor_position := Vector2.ZERO
 var _dismiss_notice_on_movement := false
-var _water_ripple_textures: Array[Texture2D] = []
-var _water_overlay_sprites: Array[Dictionary] = []
-var _water_animation_timer := 0.0
-var _water_animation_frame := 0
-var _tree_shadow_texture: ImageTexture
-var _house_shadow_texture: ImageTexture
 var _player_shadow_texture: ImageTexture
 
 
@@ -896,19 +915,14 @@ func _make_ascii_texture_variants(variants: Array) -> Array:
 
 func _build_terrain() -> void:
 	_tiles.clear()
-	_tile_textures.clear()
-	_tile_textures["grass"] = _make_ascii_texture_variants(GRASS_VARIANTS)
-	_tile_textures["path"] = _make_ascii_texture_variants(PATH_VARIANTS)
-	_tile_textures["tall_grass"] = _make_ascii_texture_variants(TALL_GRASS_VARIANTS)
-	_tile_textures["sand"] = [_make_ascii_texture(SAND_ART)]
-	_tile_textures["water"] = [_make_ascii_texture(WATER_ART)]
-
 	for y in range(MAP_HEIGHT):
 		var row: Array[String] = []
 		for x in range(MAP_WIDTH):
 			row.append("grass")
 		_tiles.append(row)
 
+	# Keep the existing Route 1 layout and gameplay cell data; render it through
+	# the imported village TileSet rather than procedurally generated ASCII tiles.
 	_paint_ascii_terrain(Vector2i(18, 8), TALL_GRASS_PATCH_A, {"G": "tall_grass"})
 	_paint_ascii_terrain(Vector2i(36, 12), TALL_GRASS_PATCH_B, {"G": "tall_grass"})
 	_paint_ascii_terrain(Vector2i(5, 23), TALL_GRASS_PATCH_C, {"G": "tall_grass"})
@@ -919,30 +933,8 @@ func _build_terrain() -> void:
 	_paint_rect(Rect2i(10, 30, 45, 3), "path")
 	_paint_rect(Rect2i(13, 24, 2, 7), "path")
 	_paint_rect(Rect2i(30, 20, 15, 2), "path")
-	_build_terrain_texture()
 
-
-func _get_tile_variant_index(tile_type: String, x: int, y: int) -> int:
-	var seed := posmod(x * 37 + y * 61 + x * y * 13, 100)
-	match tile_type:
-		"grass":
-			if seed < 4:
-				return 2
-			if seed < 22:
-				return 1
-			if seed < 30:
-				return 3
-		"path":
-			if seed < 5:
-				return 1
-			if seed < 9:
-				return 2
-			if seed < 12:
-				return 3
-		"tall_grass":
-			return posmod(x * 3 + y * 5, TALL_GRASS_VARIANTS.size())
-	return 0
-
+	_build_tileset_map()
 
 func _paint_ascii_terrain(origin: Vector2i, rows: Array, char_types: Dictionary) -> void:
 	for y in range(rows.size()):
@@ -954,134 +946,65 @@ func _paint_ascii_terrain(origin: Vector2i, rows: Array, char_types: Dictionary)
 				_set_tile(origin.x + x, origin.y + y, tile_type)
 
 
-func _build_terrain_texture() -> void:
-	var terrain_image := Image.create(
-		MAP_WIDTH * SOURCE_TILE_SIZE,
-		MAP_HEIGHT * SOURCE_TILE_SIZE,
-		false,
-		Image.FORMAT_RGBA8
-	)
-	terrain_image.fill(PALETTE["grass"])
-	# Convert each tile variant to an Image exactly once before copying the map.
-	var tile_image_cache: Dictionary = {}
-	for tile_name in _tile_textures:
-		var image_variants: Array = []
-		for texture_value in _tile_textures[tile_name]:
-			image_variants.append((texture_value as ImageTexture).get_image())
-		tile_image_cache[tile_name] = image_variants
-	for y in range(MAP_HEIGHT):
-		var row: Array = _tiles[y]
-		for x in range(MAP_WIDTH):
-			var tile_name := str(row[x])
-			var image_variants: Array = tile_image_cache[tile_name]
-			var variant_index := _get_tile_variant_index(tile_name, x, y)
-			var tile_image := image_variants[variant_index] as Image
-			terrain_image.blit_rect(
-				tile_image,
-				Rect2i(0, 0, SOURCE_TILE_SIZE, SOURCE_TILE_SIZE),
-				Vector2i(x * SOURCE_TILE_SIZE, y * SOURCE_TILE_SIZE)
-			)
-	_apply_terrain_edges(terrain_image)
-	var terrain_texture := ImageTexture.create_from_image(terrain_image)
-	var terrain_sprite := Sprite2D.new()
-	terrain_sprite.texture = terrain_texture
-	terrain_sprite.scale = Vector2.ONE * WORLD_PIXEL_SCALE
-	terrain_sprite.centered = false
-	terrain_sprite.z_index = -20
-	terrain_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_world_root.add_child(terrain_sprite)
-	_build_water_overlay_frames()
+func _build_tileset_map() -> void:
+	# The supplied resource also includes winter art. Use the spring/summer
+	# ground atlas and animated-water atlas for this route.
+	var runtime_tileset := VILLAGE_GROUND_TILE_SET.duplicate() as TileSet
+	if runtime_tileset.has_source(1):
+		runtime_tileset.remove_source(1)
 
+	_terrain_layer = TileMapLayer.new()
+	_terrain_layer.name = "VillageGround"
+	_terrain_layer.tile_set = runtime_tileset
+	_terrain_layer.z_index = -20
+	_terrain_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_world_root.add_child(_terrain_layer)
 
-func _apply_terrain_edges(terrain_image: Image) -> void:
+	var grass_cells: Array[Vector2i] = []
+	var path_cells: Array[Vector2i] = []
+	var sand_cells: Array[Vector2i] = []
+	var water_cells: Array[Vector2i] = []
 	for y in range(MAP_HEIGHT):
 		for x in range(MAP_WIDTH):
-			var current := get_tile_type(Vector2i(x, y))
-			for direction in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
-				var neighbor := get_tile_type(Vector2i(x, y) + direction)
-				if neighbor == current:
-					continue
-				var edge_color := _get_terrain_edge_color(current, neighbor)
-				if edge_color.a <= 0.01:
-					continue
-				var edge_width := 1
-				_paint_tile_edge(terrain_image, x, y, direction, edge_color, edge_width)
+			var cell := Vector2i(x, y)
+			match get_tile_type(cell):
+				"grass", "tall_grass":
+					grass_cells.append(cell)
+				"path":
+					path_cells.append(cell)
+				"sand":
+					sand_cells.append(cell)
+				"water":
+					water_cells.append(cell)
+
+	# These atlas sources carry corner-aware terrain metadata, so Godot chooses
+	# connected grass/path/sand edges and the animated shoreline tiles itself.
+	_terrain_layer.set_cells_terrain_connect(grass_cells, 0, 0)
+	_terrain_layer.set_cells_terrain_connect(path_cells, 0, 2)
+	_terrain_layer.set_cells_terrain_connect(sand_cells, 0, 3)
+	_terrain_layer.set_cells_terrain_connect(water_cells, 0, 5)
+
+	_build_tall_grass_overlays()
 
 
-func _get_terrain_edge_color(current: String, neighbor: String) -> Color:
-	if current == "water" and ["sand", "grass", "path"].has(neighbor):
-		return PALETTE["water_light"]
-	if current == "sand":
-		if neighbor == "water":
-			return PALETTE["path_light"]
-		if ["grass", "tall_grass"].has(neighbor):
-			return PALETTE["path_dark"]
-		if neighbor == "path":
-			return PALETTE["path_light"]
-	if current == "path" and ["grass", "tall_grass", "sand"].has(neighbor):
-		return PALETTE["path_dark"]
-	if current == "grass" and ["path", "sand"].has(neighbor):
-		return PALETTE["grass_dark"]
-	if current == "tall_grass" and ["path", "sand"].has(neighbor):
-		return PALETTE["grass_dark"]
-	return PALETTE["transparent"]
-
-
-func _paint_tile_edge(
-	image: Image,
-	tile_x: int,
-	tile_y: int,
-	direction: Vector2i,
-	edge_color: Color,
-	edge_width: int
-) -> void:
-	var origin := Vector2i(
-		tile_x * SOURCE_TILE_SIZE,
-		tile_y * SOURCE_TILE_SIZE
-	)
-	var edge_rect := Rect2i(origin, Vector2i(SOURCE_TILE_SIZE, edge_width))
-	if direction == Vector2i.DOWN:
-		edge_rect.position.y += SOURCE_TILE_SIZE - edge_width
-	elif direction == Vector2i.LEFT:
-		edge_rect.size = Vector2i(edge_width, SOURCE_TILE_SIZE)
-	elif direction == Vector2i.RIGHT:
-		edge_rect.position.x += SOURCE_TILE_SIZE - edge_width
-		edge_rect.size = Vector2i(edge_width, SOURCE_TILE_SIZE)
-	image.fill_rect(edge_rect, edge_color)
-
-
-func _build_water_overlay_frames() -> void:
-	# Keep only two tiny 16x16 source ripple textures and instance them on selected
-	# water cells; their Sprite2D scale maps them to 24x24 world tiles.
-	_water_overlay_sprites.clear()
-	_water_ripple_textures = [
-		_make_ascii_texture(WATER_RIPPLE_FRAMES[0]),
-		_make_ascii_texture(WATER_RIPPLE_FRAMES[1])
-	]
+func _build_tall_grass_overlays() -> void:
 	for y in range(MAP_HEIGHT):
 		for x in range(MAP_WIDTH):
-			if get_tile_type(Vector2i(x, y)) != "water":
+			if get_tile_type(Vector2i(x, y)) != "tall_grass":
 				continue
-			var seed := posmod(x * 17 + y * 29, 11)
-			if seed >= 4:
-				continue
-			var phase := posmod(seed + x + y, 2)
-			var ripple := Sprite2D.new()
-			ripple.texture = _water_ripple_textures[phase]
-			ripple.scale = Vector2.ONE * WORLD_PIXEL_SCALE
-			ripple.position = Vector2(
+			var tuft := Sprite2D.new()
+			tuft.texture = VILLAGE_TALL_GRASS_TEXTURES[
+				posmod(x * 7 + y * 11, VILLAGE_TALL_GRASS_TEXTURES.size())
+			]
+			tuft.position = Vector2(
 				(float(x) + 0.5) * TILE_SIZE,
 				(float(y) + 0.5) * TILE_SIZE
 			)
-			ripple.z_index = -19
-			ripple.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			_world_root.add_child(ripple)
-			_water_overlay_sprites.append({
-				"sprite": ripple,
-				"phase": phase
-			})
+			tuft.z_index = clampi(roundi(tuft.position.y), 0, 4095)
+			tuft.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			_world_root.add_child(tuft)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if (
 		_notice_panel != null
 		and _notice_panel.visible
@@ -1094,19 +1017,6 @@ func _process(delta: float) -> void:
 		)
 	):
 		_hide_notice()
-
-	if _water_overlay_sprites.is_empty() or _water_ripple_textures.size() < 2:
-		return
-	_water_animation_timer += delta
-	if _water_animation_timer < 0.42:
-		return
-	_water_animation_timer = 0.0
-	_water_animation_frame = 1 - _water_animation_frame
-	for ripple_entry in _water_overlay_sprites:
-		var ripple := ripple_entry["sprite"] as Sprite2D
-		var phase := int(ripple_entry["phase"])
-		ripple.texture = _water_ripple_textures[posmod(phase + _water_animation_frame, 2)]
-
 
 func _paint_rect(area: Rect2i, tile_type: String) -> void:
 	for y in range(area.position.y, area.position.y + area.size.y):
@@ -1133,14 +1043,8 @@ func is_ground_walkable(tile: Vector2i) -> bool:
 
 
 func _build_props() -> void:
-	_tree_shadow_texture = _make_ascii_texture(SHADOW_ART, 2)
-	_house_shadow_texture = _make_ascii_texture(SHADOW_ART, 2)
+	# Keep the small player shadow, but use the supplied pack for all environment art.
 	_player_shadow_texture = _make_ascii_texture(PLAYER_SHADOW_ART, 2)
-	var tree_textures: Array[ImageTexture] = [
-		_make_ascii_texture(TREE_ART, 2),
-		_make_ascii_texture(TREE_ART_VARIANT_B, 2),
-		_make_ascii_texture(TREE_ART_VARIANT_C, 2)
-	]
 
 	for tree_tile in TREE_POSITIONS + TREE_SECONDARY_POSITIONS:
 		var tree := StaticBody2D.new()
@@ -1149,77 +1053,47 @@ func _build_props() -> void:
 			(float(tree_tile.y) + 0.5) * TILE_SIZE
 		)
 		tree.z_index = clampi(roundi(tree.position.y), 0, 4095)
-		var shadow := Sprite2D.new()
-		shadow.texture = _tree_shadow_texture
-		shadow.scale = Vector2.ONE * WORLD_PIXEL_SCALE
-		shadow.modulate = Color(0.0, 0.0, 0.0, 0.25)
-		shadow.position = Vector2(0, 2) * WORLD_PIXEL_SCALE
-		shadow.z_index = -1
-		shadow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		tree.add_child(shadow)
-		var sprite := Sprite2D.new()
-		sprite.texture = tree_textures[posmod(tree_tile.x * 3 + tree_tile.y, tree_textures.size())]
-		sprite.scale = Vector2.ONE * WORLD_PIXEL_SCALE
-		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		sprite.position = Vector2(0, -20) * WORLD_PIXEL_SCALE
-		tree.add_child(sprite)
+		var tree_texture := VILLAGE_TREE_TEXTURES[
+			posmod(tree_tile.x * 3 + tree_tile.y, VILLAGE_TREE_TEXTURES.size())
+		]
+		var tree_sprite := Sprite2D.new()
+		tree_sprite.texture = tree_texture
+		tree_sprite.position.y = -float(tree_texture.get_height()) * 0.5
+		tree_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		tree.add_child(tree_sprite)
 		var collision := CollisionShape2D.new()
 		var shape := RectangleShape2D.new()
-		shape.size = Vector2(14, 7) * WORLD_PIXEL_SCALE
+		shape.size = Vector2(14, 7)
 		collision.shape = shape
-		collision.position = Vector2(0, -3) * WORLD_PIXEL_SCALE
+		collision.position = Vector2(0, -3)
 		tree.add_child(collision)
 		_world_root.add_child(tree)
 
-	# House origin is the bottom-centre of the doorway. It renders at 256x200px on screen.
-	# The two-tile path starts at the exact same y coordinate: no grass gap.
+	# The house uses the same bottom-centred doorway anchor as the old cabin.
 	var cabin := StaticBody2D.new()
 	cabin.position = Vector2(14.0 * TILE_SIZE, 24.0 * TILE_SIZE)
 	cabin.z_index = clampi(roundi(cabin.position.y), 0, 4095)
-	var cabin_shadow := Sprite2D.new()
-	cabin_shadow.texture = _house_shadow_texture
-	cabin_shadow.scale = Vector2(1.9, 1.0) * WORLD_PIXEL_SCALE
-	cabin_shadow.modulate = Color(0.0, 0.0, 0.0, 0.25)
-	cabin_shadow.position = Vector2(0, 2) * WORLD_PIXEL_SCALE
-	cabin_shadow.z_index = -1
-	cabin_shadow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	cabin.add_child(cabin_shadow)
 	var cabin_sprite := Sprite2D.new()
-	cabin_sprite.texture = _make_ascii_texture(CABIN_ART, 2)
-	cabin_sprite.scale = Vector2.ONE * WORLD_PIXEL_SCALE
+	cabin_sprite.texture = VILLAGE_HOUSE_TEXTURE
 	cabin_sprite.centered = false
+	cabin_sprite.position = Vector2(-26, -62)
 	cabin_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	cabin_sprite.position = Vector2(-32, -50) * WORLD_PIXEL_SCALE
 	cabin.add_child(cabin_sprite)
-	# Block the walls but leave the framed 12x16 doorway open.
-	_add_body_collision(cabin, Vector2(0, -24) * WORLD_PIXEL_SCALE, Vector2(64, 16) * WORLD_PIXEL_SCALE)
-	_add_body_collision(cabin, Vector2(-20, -8) * WORLD_PIXEL_SCALE, Vector2(24, 16) * WORLD_PIXEL_SCALE)
-	_add_body_collision(cabin, Vector2(20, -8) * WORLD_PIXEL_SCALE, Vector2(24, 16) * WORLD_PIXEL_SCALE)
+	_add_body_collision(cabin, Vector2(0, -24), Vector2(52, 12))
+	_add_body_collision(cabin, Vector2(-20, -8), Vector2(12, 16))
+	_add_body_collision(cabin, Vector2(20, -8), Vector2(12, 16))
 	_world_root.add_child(cabin)
 
 	var sign := StaticBody2D.new()
 	_sign_position = Vector2(36.5 * TILE_SIZE, 29.0 * TILE_SIZE)
 	sign.position = _sign_position
 	sign.z_index = clampi(roundi(sign.position.y), 0, 4095)
-	var sign_shadow := Sprite2D.new()
-	sign_shadow.texture = _make_ascii_texture(SHADOW_ART, 2)
-	sign_shadow.scale = Vector2.ONE * WORLD_PIXEL_SCALE
-	sign_shadow.modulate = Color(0.0, 0.0, 0.0, 0.25)
-	sign_shadow.position = Vector2(0, 1) * WORLD_PIXEL_SCALE
-	sign_shadow.z_index = -1
-	sign.add_child(sign_shadow)
 	var sign_sprite := Sprite2D.new()
-	sign_sprite.texture = _make_ascii_texture(SIGN_ART, 2)
-	sign_sprite.scale = Vector2.ONE * WORLD_PIXEL_SCALE
+	sign_sprite.texture = VILLAGE_SIGN_TEXTURE
+	sign_sprite.position = Vector2(0, -11)
 	sign_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sign_sprite.position = Vector2(0, -12) * WORLD_PIXEL_SCALE
 	sign.add_child(sign_sprite)
-	var sign_collision := CollisionShape2D.new()
-	var sign_shape := RectangleShape2D.new()
-	sign_shape.size = Vector2(8, 6) * WORLD_PIXEL_SCALE
-	sign_collision.shape = sign_shape
-	sign_collision.position = Vector2(0, -3) * WORLD_PIXEL_SCALE
-	sign.add_child(sign_collision)
+	_add_body_collision(sign, Vector2(0, -3), Vector2(8, 6))
 	_world_root.add_child(sign)
 
 	# Route 2 signpost marks the northern trail beyond the forest opening.
@@ -1227,44 +1101,32 @@ func _build_props() -> void:
 	var route_sign := StaticBody2D.new()
 	route_sign.position = _route_two_sign_position
 	route_sign.z_index = clampi(roundi(route_sign.position.y), 0, 4095)
-	var route_sign_shadow := Sprite2D.new()
-	route_sign_shadow.texture = _make_ascii_texture(SHADOW_ART, 2)
-	route_sign_shadow.scale = Vector2.ONE * WORLD_PIXEL_SCALE
-	route_sign_shadow.modulate = Color(0.0, 0.0, 0.0, 0.25)
-	route_sign_shadow.position = Vector2(0, 1) * WORLD_PIXEL_SCALE
-	route_sign_shadow.z_index = -1
-	route_sign.add_child(route_sign_shadow)
 	var route_sign_sprite := Sprite2D.new()
-	route_sign_sprite.texture = _make_ascii_texture(SIGN_ART, 2)
-	route_sign_sprite.scale = Vector2.ONE * WORLD_PIXEL_SCALE
+	route_sign_sprite.texture = VILLAGE_SIGN_TEXTURE
+	route_sign_sprite.position = Vector2(0, -11)
 	route_sign_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	route_sign_sprite.position = Vector2(8, -12) * WORLD_PIXEL_SCALE
 	route_sign.add_child(route_sign_sprite)
-	_add_body_collision(route_sign, Vector2(8, -3) * WORLD_PIXEL_SCALE, Vector2(8, 6) * WORLD_PIXEL_SCALE)
+	_add_body_collision(route_sign, Vector2(0, -3), Vector2(8, 6))
 	_world_root.add_child(route_sign)
 
 	_build_ambient_props()
-
-	# Collision follows only actual water cells, keeping the beach walkable.
 	_build_water_collision()
-	# Leave a 3-tile opening at the end of the north road.
-	_add_boundary_wall(Vector2(15.0 * TILE_SIZE, -6 * WORLD_PIXEL_SCALE), Vector2(30.0 * TILE_SIZE, 12 * WORLD_PIXEL_SCALE))
-	_add_boundary_wall(Vector2(48.5 * TILE_SIZE, -6 * WORLD_PIXEL_SCALE), Vector2(31.0 * TILE_SIZE, 12 * WORLD_PIXEL_SCALE))
+
+	# Leave the three-tile opening at the end of the north road.
+	_add_boundary_wall(Vector2(15.0 * TILE_SIZE, -6), Vector2(30.0 * TILE_SIZE, 12))
+	_add_boundary_wall(Vector2(48.5 * TILE_SIZE, -6), Vector2(31.0 * TILE_SIZE, 12))
 	_add_boundary_wall(
-		Vector2(MAP_PIXEL_SIZE.x * 0.5, MAP_PIXEL_SIZE.y + 6 * WORLD_PIXEL_SCALE),
-		Vector2(MAP_PIXEL_SIZE.x, 12 * WORLD_PIXEL_SCALE)
+		Vector2(MAP_PIXEL_SIZE.x * 0.5, MAP_PIXEL_SIZE.y + 6),
+		Vector2(MAP_PIXEL_SIZE.x, 12)
 	)
-	_add_boundary_wall(Vector2(-6 * WORLD_PIXEL_SCALE, MAP_PIXEL_SIZE.y * 0.5), Vector2(12 * WORLD_PIXEL_SCALE, MAP_PIXEL_SIZE.y))
+	_add_boundary_wall(Vector2(-6, MAP_PIXEL_SIZE.y * 0.5), Vector2(12, MAP_PIXEL_SIZE.y))
 	_add_boundary_wall(
-		Vector2(MAP_PIXEL_SIZE.x + 6 * WORLD_PIXEL_SCALE, MAP_PIXEL_SIZE.y * 0.5),
-		Vector2(12 * WORLD_PIXEL_SCALE, MAP_PIXEL_SIZE.y)
+		Vector2(MAP_PIXEL_SIZE.x + 6, MAP_PIXEL_SIZE.y * 0.5),
+		Vector2(12, MAP_PIXEL_SIZE.y)
 	)
 	_build_north_exit()
 
-
-
 func _build_ambient_props() -> void:
-	var flower_texture := _make_ascii_texture(FLOWER_PATCH_ART, 2)
 	for tile in FLOWER_PATCH_POSITIONS:
 		var flowers := Node2D.new()
 		flowers.position = Vector2(
@@ -1273,15 +1135,26 @@ func _build_ambient_props() -> void:
 		)
 		flowers.z_index = clampi(roundi(flowers.position.y), 0, 4095)
 		var flower_sprite := Sprite2D.new()
-		flower_sprite.texture = flower_texture
-		flower_sprite.scale = Vector2.ONE * WORLD_PIXEL_SCALE
+		flower_sprite.texture = VILLAGE_FLOWERS_TEXTURE
+		flower_sprite.position.y = -7
 		flower_sprite.flip_h = posmod(tile.x + tile.y, 2) == 0
 		flower_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		flowers.add_child(flower_sprite)
 		_world_root.add_child(flowers)
 
-	var boulder_texture := _make_ascii_texture(BOULDER_ART, 2)
-	var rock_shadow_texture := _make_ascii_texture(BOULDER_SHADOW_ART, 2)
+	for tile in VILLAGE_BUSH_POSITIONS:
+		if not ["grass", "tall_grass"].has(get_tile_type(tile)):
+			continue
+		var bush := Sprite2D.new()
+		bush.texture = VILLAGE_BUSH_TEXTURE
+		bush.position = Vector2(
+			(float(tile.x) + 0.5) * TILE_SIZE,
+			(float(tile.y) + 0.5) * TILE_SIZE - 8
+		)
+		bush.z_index = clampi(roundi(bush.position.y), 0, 4095)
+		bush.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_world_root.add_child(bush)
+
 	for tile in BOULDER_POSITIONS:
 		var boulder := StaticBody2D.new()
 		boulder.position = Vector2(
@@ -1289,24 +1162,14 @@ func _build_ambient_props() -> void:
 			(float(tile.y) + 0.5) * TILE_SIZE
 		)
 		boulder.z_index = clampi(roundi(boulder.position.y), 0, 4095)
-		var boulder_shadow := Sprite2D.new()
-		boulder_shadow.texture = rock_shadow_texture
-		boulder_shadow.scale = Vector2.ONE * WORLD_PIXEL_SCALE
-		boulder_shadow.modulate = Color(0.0, 0.0, 0.0, 0.17)
-		boulder_shadow.position = Vector2(0, 5) * WORLD_PIXEL_SCALE
-		boulder_shadow.z_index = -1
-		boulder.add_child(boulder_shadow)
 		var boulder_sprite := Sprite2D.new()
-		boulder_sprite.texture = boulder_texture
-		boulder_sprite.scale = Vector2.ONE * WORLD_PIXEL_SCALE
+		boulder_sprite.texture = VILLAGE_ROCK_TEXTURE
+		boulder_sprite.position.y = -6
 		boulder_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		boulder_sprite.position = Vector2(0, -4) * WORLD_PIXEL_SCALE
 		boulder.add_child(boulder_sprite)
-		_add_body_collision(boulder, Vector2(0, 0), Vector2(12, 7) * WORLD_PIXEL_SCALE)
+		_add_body_collision(boulder, Vector2.ZERO, Vector2(10, 6))
 		_world_root.add_child(boulder)
 
-	var bench_texture := _make_ascii_texture(BENCH_ART, 2)
-	var bench_shadow_texture := _make_ascii_texture(BENCH_SHADOW_ART, 2)
 	for tile in BENCH_POSITIONS:
 		var bench := StaticBody2D.new()
 		bench.position = Vector2(
@@ -1314,90 +1177,71 @@ func _build_ambient_props() -> void:
 			(float(tile.y) + 0.5) * TILE_SIZE
 		)
 		bench.z_index = clampi(roundi(bench.position.y), 0, 4095)
-		var bench_shadow := Sprite2D.new()
-		bench_shadow.texture = bench_shadow_texture
-		bench_shadow.scale = Vector2.ONE * WORLD_PIXEL_SCALE
-		bench_shadow.modulate = Color(0.0, 0.0, 0.0, 0.18)
-		bench_shadow.position = Vector2(0, 6) * WORLD_PIXEL_SCALE
-		bench_shadow.z_index = -1
-		bench.add_child(bench_shadow)
 		var bench_sprite := Sprite2D.new()
-		bench_sprite.texture = bench_texture
-		bench_sprite.scale = Vector2.ONE * WORLD_PIXEL_SCALE
+		bench_sprite.texture = VILLAGE_BENCH_TEXTURE
+		bench_sprite.position.y = -8
 		bench_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		bench_sprite.position = Vector2(0, -3) * WORLD_PIXEL_SCALE
 		bench.add_child(bench_sprite)
-		_add_body_collision(bench, Vector2(0, 2) * WORLD_PIXEL_SCALE, Vector2(28, 5) * WORLD_PIXEL_SCALE)
+		_add_body_collision(bench, Vector2(0, 2), Vector2(28, 5))
 		_world_root.add_child(bench)
 
-	var fence_texture := _make_ascii_texture(FENCE_ART, 2)
+	# Each fence segment is 16px wide; duplicate adjacent pieces to build the
+	# original short two-tile fence runs without stretching the pixel art.
 	for tile in FENCE_POSITIONS + YARD_FENCE_POSITIONS:
-		var fence := StaticBody2D.new()
-		fence.position = Vector2(
-			(float(tile.x) + 1.0) * TILE_SIZE,
-			(float(tile.y) + 0.5) * TILE_SIZE
-		)
-		fence.z_index = clampi(roundi(fence.position.y), 0, 4095)
-		var fence_sprite := Sprite2D.new()
-		fence_sprite.texture = fence_texture
-		fence_sprite.scale = Vector2.ONE * WORLD_PIXEL_SCALE
-		fence_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		fence_sprite.position = Vector2(0, -4) * WORLD_PIXEL_SCALE
-		fence.add_child(fence_sprite)
-		_add_body_collision(fence, Vector2(0, 2) * WORLD_PIXEL_SCALE, Vector2(32, 5) * WORLD_PIXEL_SCALE)
-		_world_root.add_child(fence)
+		for segment in range(2):
+			var fence := StaticBody2D.new()
+			fence.position = Vector2(
+				(float(tile.x + segment) + 0.5) * TILE_SIZE,
+				(float(tile.y) + 0.5) * TILE_SIZE
+			)
+			fence.z_index = clampi(roundi(fence.position.y), 0, 4095)
+			var fence_sprite := Sprite2D.new()
+			fence_sprite.texture = VILLAGE_FENCE_TEXTURE
+			fence_sprite.position.y = -1
+			fence_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			fence.add_child(fence_sprite)
+			_add_body_collision(fence, Vector2(0, 2), Vector2(14, 4))
+			_world_root.add_child(fence)
 
-	var pebble_texture := _make_ascii_texture(PEBBLE_ART, 2)
 	for tile in PEBBLE_POSITIONS:
 		var pebble := Node2D.new()
-		pebble.position = Vector2((float(tile.x) + 0.5) * TILE_SIZE, (float(tile.y) + 0.5) * TILE_SIZE)
+		pebble.position = Vector2(
+			(float(tile.x) + 0.5) * TILE_SIZE,
+			(float(tile.y) + 0.5) * TILE_SIZE
+		)
 		pebble.z_index = clampi(roundi(pebble.position.y), 0, 4095)
-		var pebble_shadow := Sprite2D.new()
-		pebble_shadow.texture = rock_shadow_texture
-		pebble_shadow.scale = Vector2.ONE * WORLD_PIXEL_SCALE
-		pebble_shadow.modulate = Color(0.0, 0.0, 0.0, 0.17)
-		pebble_shadow.position = Vector2(0, 4) * WORLD_PIXEL_SCALE
-		pebble_shadow.z_index = -1
-		pebble.add_child(pebble_shadow)
 		var pebble_sprite := Sprite2D.new()
-		pebble_sprite.texture = pebble_texture
-		pebble_sprite.scale = Vector2.ONE * WORLD_PIXEL_SCALE
+		pebble_sprite.texture = VILLAGE_SMALL_ROCK_TEXTURE
+		pebble_sprite.position.y = -2
 		pebble_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		pebble.add_child(pebble_sprite)
 		_world_root.add_child(pebble)
 
-	var ledge_texture := _make_ascii_texture(LEDGE_ART, 2)
 	for tile in LEDGE_POSITIONS:
-		var ledge_position := Vector2((float(tile.x) + 0.5) * TILE_SIZE, (float(tile.y) + 0.5) * TILE_SIZE)
+		var ledge_position := Vector2(
+			(float(tile.x) + 0.5) * TILE_SIZE,
+			(float(tile.y) + 0.5) * TILE_SIZE
+		)
 		var ledge := StaticBody2D.new()
 		ledge.position = ledge_position
 		ledge.z_index = clampi(roundi(ledge.position.y), 0, 4095)
-		var ledge_shadow := Sprite2D.new()
-		ledge_shadow.texture = _make_ascii_texture(SHADOW_ART, 2)
-		ledge_shadow.scale = Vector2.ONE * WORLD_PIXEL_SCALE
-		ledge_shadow.modulate = Color(0.0, 0.0, 0.0, 0.22)
-		ledge_shadow.position = Vector2(0, 3) * WORLD_PIXEL_SCALE
-		ledge_shadow.z_index = -1
-		ledge.add_child(ledge_shadow)
 		var ledge_sprite := Sprite2D.new()
-		ledge_sprite.texture = ledge_texture
-		ledge_sprite.scale = Vector2.ONE * WORLD_PIXEL_SCALE
+		ledge_sprite.texture = VILLAGE_LEDGE_TEXTURE
+		ledge_sprite.position.y = -10
 		ledge_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		ledge_sprite.position = Vector2(0, -4) * WORLD_PIXEL_SCALE
 		ledge.add_child(ledge_sprite)
-		_add_body_collision(ledge, Vector2.ZERO, Vector2(30, 5) * WORLD_PIXEL_SCALE)
+		_add_body_collision(ledge, Vector2.ZERO, Vector2(24, 5))
 		var ledge_area := Area2D.new()
 		ledge_area.collision_layer = 0
 		ledge_area.collision_mask = 1
 		var ledge_area_shape := CollisionShape2D.new()
 		var ledge_trigger := RectangleShape2D.new()
-		ledge_trigger.size = Vector2(34, 12) * WORLD_PIXEL_SCALE
+		ledge_trigger.size = Vector2(34, 12)
 		ledge_area_shape.shape = ledge_trigger
 		ledge_area.add_child(ledge_area_shape)
 		ledge_area.body_entered.connect(_on_jump_ledge_entered.bind(ledge_position))
 		ledge.add_child(ledge_area)
 		_world_root.add_child(ledge)
-
 
 func _on_jump_ledge_entered(body: Node2D, ledge_position: Vector2) -> void:
 	if body != _player or _player.facing != Vector2.DOWN:
