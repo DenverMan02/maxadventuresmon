@@ -178,78 +178,31 @@ const PATH_VARIANTS := [
 	]
 ]
 # Dense, irregular grass blades with scattered root shadows instead of horizontal bars.
+# Taller overlapping blades with irregular tips and mixed highlights.
 const TALL_GRASS_VARIANTS := [
 	[
-		"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggTgggggggggg",
-	"ggggtttggggTgggg",
-	"ggTtTTTtggtttggg",
-	"gtttttttTtTTTtTg",
-	"tTTtTTTttttttttt",
-	"tttttttTTtTTtTTT",
-	"tTTtTTtttttttttt",
-	"tttttttTTtTTtTTT"
+		"gggggggggggggggg", "gggggTgggggggggg", "ggggttTggggTgggg", "ggTTttttggttTggg",
+		"gttttTTtTtTTtttg", "ttTTttttTTttTttT", "TttttTttttTTtttt", "ttTTtttTtttttTTt",
+		"TttttttTTttTTttt", "ttTTttttttttTttT", "TttttTTttTtttttt", "ttTTttttTTttTTtt",
+		"TttttTTttttttTtt", "ttTTttttTttTTttt", "TtttttTTttttttTT", "ttTTttttttTTtttt"
 	],
 	[
-		"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"ggggggggggTggggg",
-	"ggggTggggtttgggg",
-	"gggtttgTtTTTtggg",
-	"gTtTTTtttttttTgg",
-	"ttttttTTtTTTtttg",
-	"TTtTTtttttttTTTt",
-	"ttttttTTtTTttttt",
-	"TTtTTtttttttTTTt"
+		"gggggggggggggggg", "ggggggggTggggggg", "ggTggttttggggTgg", "ggttTTtttTggtttg",
+		"gTTttttTTttTTttt", "ttttTTtttTttttTT", "TtttTTttttttTTtt", "ttTTttttTtttttTt",
+		"ttttTTtTTttttTTt", "TtttttttTTtttttt", "ttTTtttttTttTTtt", "tTTttTtttttTtttt",
+		"tttttTTttTTttttT", "TttTTtttttTttttt", "tttttTttTTttttTt", "tttTTtttTttTTttt"
 	],
 	[
-		"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"ggggggTggggggggg",
-	"TggggtttggggTggg",
-	"ttggtTTTtggtttgg",
-	"TTtTtttttTtTTTtg",
-	"tttttTTTtttttttT",
-	"TtTTttttTTtTTTtt",
-	"tttttTTtttttttTT",
-	"TtTTttttTTtTTttt"
+		"gggggggggggggggg", "ggTggggggggggggg", "ggttTggggggTgggg", "gttTTtggggttTtgg",
+		"ttttTTttTttTTttt", "TttttttTTtttttTT", "ttTTttttTttTTttt", "tTTtttTTtttttttt",
+		"ttttTTtttTTttttT", "TttttttTttTTtttt", "ttTTttTttttttTTt", "ttttTTttTTtttttt",
+		"TTttttTttttTtttt", "ttTTtttttTttttTT", "tTTtttTttttttttt", "ttttTTttttTTtttt"
 	],
 	[
-		"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggggggg",
-	"gggggggggggTgggg",
-	"gggggTggggtttggg",
-	"ggggtttgTtTTTtTg",
-	"ggTtTTTttttttttt",
-	"gttttttTTtTTtTTT",
-	"tTTtTTtttttttttt",
-	"tttttttTTtTTtTTT",
-	"tTTtTTtttttttttt"
+		"gggggggggggggggg", "ggggggggggTggggg", "ggggTggggttTgggg", "gtttTggggtttTggg",
+		"ttTTttTttTTttttt", "TtttttTTttttTTtt", "ttTTtttttTttTTtt", "tTTtttttTTtttttt",
+		"ttttTTttttttTttT", "TttttTTttTtttttt", "ttTTtttttttTtttt", "tTTtttTTtttttTTt",
+		"tttttTttTTtttttt", "TTtttttttTttttTT", "ttTTtttttttTtttt", "tTTtttTTtttttttT"
 	]
 ]
 const SAND_ART := [
@@ -411,8 +364,9 @@ const BOULDER_ART := [
 	"oImmmIio",
 	".oiIIio.",
 	"..oooo..",
-	"...xx..."
+	"...mm..."
 ]
+const BOULDER_SHADOW_ART := ["..xxxx.."]
 const FENCE_ART := [
 	"....oooooooo....",
 	"..ooBBBBBBBBoo..",
@@ -423,6 +377,20 @@ const FENCE_ART := [
 	"...ob......bo...",
 	"..oooo......oooo"
 ]
+const BENCH_ART := [
+	"..oooooooooooo..",
+	".oBBBBBBBBBBBBo.",
+	".oBqqqqqqqqqqBo.",
+	".oBBBBBBBBBBBBo.",
+	"..bb........bb..",
+	"..ob........bo..",
+	"...oo......oo...",
+	"................"
+]
+const BENCH_SHADOW_ART := [
+	"..xxxxxxxxxxxx.."
+]
+
 const PEBBLE_ART := [
 	"...oo...",
 	"..oIIo..",
@@ -464,6 +432,7 @@ const PEBBLE_POSITIONS := [
 	Vector2i(55, 15), Vector2i(33, 37)
 ]
 const LEDGE_POSITIONS := [Vector2i(7, 27), Vector2i(56, 27)]
+const BENCH_POSITIONS := [Vector2i(35, 35)]
 
 const TREE_POSITIONS := [
 	Vector2i(2, 5),
@@ -573,8 +542,9 @@ const TREE_SECONDARY_POSITIONS := [
 ]
 
 const TALL_GRASS_PATCH_A := [
-	"....GGGG....", "..GGGGGGGG..", ".GGGGGGGGGG.", "GGGGGGGGGGGG",
-	"GGGGGGGGGGGG", ".GGGGGGGGGG.", "..GGGGGGGG..", "....GGGG...."
+	"...GGGGGG...", "..GGGGGGGG..", ".GGGGGGGGGG.", "GGGGGGGGGGGG",
+	"GGGGGGGGGGGG", ".GGGGGGGGGGG", "..GGGGGGGGGG", "....GGGGGGGG",
+	"...GGGGG....", "......GGGG.."
 ]
 const TALL_GRASS_PATCH_B := [
 	"...GGGGGG...", ".GGGGGGGGGG.", "GGGGGGGGGGGG", "GGGGGGGGGGGG",
@@ -617,17 +587,17 @@ const PLAYER_BACK_ART := [
 	".oo.oo.."
 ]
 const PLAYER_SIDE_ART := [
-	"...ee...",
-	"..eeee..",
-	".eeeeeee",
-	".ohhhho.",
-	".ohhhhh.",
-	".ohhhhh.",
+	"....ee..",
+	"...eeee.",
+	"..eeeeee",
+	".ohhhhho",
+	".ohhhhoh",
+	".ohhhhoh",
 	"..jjj...",
 	"..jJj...",
-	"..jjj...",
-	"..uuu...",
-	"..uuu...",
+	"...jj...",
+	"...uu...",
+	"...uu...",
 	".oo.oo.."
 ]
 
@@ -1001,7 +971,11 @@ func _process(delta: float) -> void:
 		and _notice_panel.visible
 		and _dismiss_notice_on_movement
 		and _player != null
-		and should_dismiss_notice(_player.global_position, _notice_anchor_position)
+		and should_dismiss_notice(
+			_player.global_position,
+			_notice_anchor_position,
+			_player.velocity.length_squared() > 0.01
+		)
 	):
 		_hide_notice()
 
@@ -1188,9 +1162,9 @@ func _build_ambient_props() -> void:
 		)
 		boulder.z_index = clampi(roundi(boulder.position.y), 0, 4095)
 		var boulder_shadow := Sprite2D.new()
-		boulder_shadow.texture = _make_ascii_texture(PLAYER_SHADOW_ART, 2)
-		boulder_shadow.modulate = Color(0.0, 0.0, 0.0, 0.25)
-		boulder_shadow.position = Vector2(0, 2)
+		boulder_shadow.texture = _make_ascii_texture(BOULDER_SHADOW_ART, 2)
+		boulder_shadow.modulate = Color(0.0, 0.0, 0.0, 0.17)
+		boulder_shadow.position = Vector2(0, 5)
 		boulder_shadow.z_index = -1
 		boulder.add_child(boulder_shadow)
 		var boulder_sprite := Sprite2D.new()
@@ -1200,6 +1174,29 @@ func _build_ambient_props() -> void:
 		boulder.add_child(boulder_sprite)
 		_add_body_collision(boulder, Vector2(0, 0), Vector2(12, 7))
 		_world_root.add_child(boulder)
+
+	var bench_texture := _make_ascii_texture(BENCH_ART, 2)
+	var bench_shadow_texture := _make_ascii_texture(BENCH_SHADOW_ART, 2)
+	for tile in BENCH_POSITIONS:
+		var bench := StaticBody2D.new()
+		bench.position = Vector2(
+			(float(tile.x) + 0.5) * TILE_SIZE,
+			(float(tile.y) + 0.5) * TILE_SIZE
+		)
+		bench.z_index = clampi(roundi(bench.position.y), 0, 4095)
+		var bench_shadow := Sprite2D.new()
+		bench_shadow.texture = bench_shadow_texture
+		bench_shadow.modulate = Color(0.0, 0.0, 0.0, 0.18)
+		bench_shadow.position = Vector2(0, 6)
+		bench_shadow.z_index = -1
+		bench.add_child(bench_shadow)
+		var bench_sprite := Sprite2D.new()
+		bench_sprite.texture = bench_texture
+		bench_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		bench_sprite.position = Vector2(0, -3)
+		bench.add_child(bench_sprite)
+		_add_body_collision(bench, Vector2(0, 2), Vector2(28, 5))
+		_world_root.add_child(bench)
 
 	var fence_texture := _make_ascii_texture(FENCE_ART, 2)
 	for tile in FENCE_POSITIONS:
@@ -1297,8 +1294,12 @@ func _on_route_two_entered(body: Node2D) -> void:
 	_show_notice("ROUTE 2\nThe northern trail is not open yet.")
 
 
-static func should_dismiss_notice(player_position: Vector2, anchor_position: Vector2) -> bool:
-	return player_position.distance_to(anchor_position) >= NOTICE_DISMISS_DISTANCE
+static func should_dismiss_notice(
+	player_position: Vector2,
+	anchor_position: Vector2,
+	is_moving: bool = false
+) -> bool:
+	return is_moving or player_position.distance_to(anchor_position) >= NOTICE_DISMISS_DISTANCE
 
 
 func _show_notice(message: String) -> void:
