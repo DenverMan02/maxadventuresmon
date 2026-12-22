@@ -41,20 +41,44 @@ func _run_tests() -> void:
 	overworld._build_viewport()
 	overworld._build_terrain()
 
+	var ground_layer: TileMapLayer = overworld._ground_layer
 	var terrain_layer: TileMapLayer = overworld._terrain_layer
+	assert(ground_layer != null)
 	assert(terrain_layer != null)
+	assert(ground_layer.name == "Ground")
+	assert(terrain_layer.name == "Terrain")
+	assert(overworld._tall_grass_layer.name == "TallGrass")
+	assert(overworld._y_sort_objects.name == "YSortObjects")
+	assert(overworld._y_sort_objects.y_sort_enabled)
+	assert(ground_layer.tile_set.tile_size == Vector2i(16, 16))
 	assert(terrain_layer.tile_set.tile_size == Vector2i(16, 16))
+	assert(not ground_layer.tile_set.has_source(1))
 	assert(not terrain_layer.tile_set.has_source(1))
-	assert(terrain_layer.tile_set.has_source(0))
-	assert(terrain_layer.tile_set.has_source(2))
-	assert(terrain_layer.get_used_rect() == Rect2i(0, 0, 64, 44))
-	assert(terrain_layer.get_used_cells().size() == 64 * 44)
+	assert(ground_layer.tile_set.has_source(0))
+	assert(ground_layer.tile_set.has_source(2))
 
-	# Logical gameplay terrain now renders through the imported atlas sources.
+	# Every map cell has an actual plain-grass base tile, including roads and pond.
+	assert(ground_layer.get_used_rect() == Rect2i(0, 0, 64, 44))
+	assert(ground_layer.get_used_cells().size() == 64 * 44)
+	for y in range(OverworldScript.MAP_HEIGHT):
+		for x in range(OverworldScript.MAP_WIDTH):
+			var cell := Vector2i(x, y)
+			assert(ground_layer.get_cell_source_id(cell) == 0)
+			assert(ground_layer.get_cell_atlas_coords(cell) == overworld._grass_fill_coords)
+			var terrain_type := overworld.get_tile_type(cell)
+			if ["path", "sand", "water"].has(terrain_type):
+				assert(terrain_layer.get_cell_source_id(cell) != -1)
+
+	# Path, sand, and water are seeded with valid center tiles before auto-connect.
+	assert(overworld._grass_fill_coords != Vector2i(-1, -1))
+	assert(overworld._path_fill_coords != Vector2i(-1, -1))
+	assert(overworld._sand_fill_coords != Vector2i(-1, -1))
+	assert(overworld._water_fill_coords != Vector2i(-1, -1))
 	assert(overworld.get_tile_type(Vector2i(31, 31)) == "path")
 	assert(terrain_layer.get_cell_source_id(Vector2i(31, 31)) == 0)
 	assert(overworld.get_tile_type(Vector2i(25, 10)) == "tall_grass")
-	assert(terrain_layer.get_cell_source_id(Vector2i(25, 10)) == 0)
+	assert(ground_layer.get_cell_source_id(Vector2i(25, 10)) == 0)
+	assert(overworld._tall_grass_layer.get_child_count() > 0)
 	assert(overworld.get_tile_type(Vector2i(47, 17)) == "water")
 	assert(terrain_layer.get_cell_source_id(Vector2i(47, 17)) == 2)
 	assert(overworld.get_tile_type(Vector2i(44, 13)) == "sand")
@@ -62,12 +86,15 @@ func _run_tests() -> void:
 	assert(overworld.get_tile_type(Vector2i(-1, 10)) == "blocked")
 	assert(overworld.get_tile_type(Vector2i(64, 10)) == "blocked")
 
+	# Flowers are deliberately sparse decorative sprites, never ground fill.
+	assert(OverworldScript.FLOWER_PATCH_POSITIONS.size() == 9)
+
 	assert(OverworldScript.should_dismiss_notice(Vector2(100, 0), Vector2.ZERO))
 	assert(not OverworldScript.should_dismiss_notice(Vector2(20, 0), Vector2.ZERO))
 	assert(OverworldScript.should_dismiss_notice(Vector2.ZERO, Vector2.ZERO, true))
 
 	overworld.free()
-	print("All overworld TileSet, character, and layout tests passed.")
+	print("All overworld full-ground, terrain-overlay, character, and layout tests passed.")
 	quit()
 
 
