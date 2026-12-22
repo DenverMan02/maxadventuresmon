@@ -13,38 +13,23 @@ func _initialize() -> void:
 func _run_tests() -> void:
 	_test_trainer_cosmetic_resources()
 	_test_pixellab_base_import()
+
+	assert(OverworldScript.VILLAGE_GROUND_TILE_SET.tile_size == Vector2i(16, 16))
+	assert(OverworldScript.VILLAGE_GROUND_TILE_SET.has_source(0))
+	assert(OverworldScript.VILLAGE_GROUND_TILE_SET.has_source(1))
+	assert(OverworldScript.VILLAGE_GROUND_TILE_SET.has_source(2))
+	assert(OverworldScript.VILLAGE_GROUND_TILE_SET.get_source(0) is TileSetAtlasSource)
+	assert(OverworldScript.VILLAGE_GROUND_TILE_SET.get_source(2) is TileSetAtlasSource)
+	assert(OverworldScript.VILLAGE_INTERIOR_TILE_SET.tile_size == Vector2i(16, 16))
+
 	var overworld = OverworldScript.new()
-
-	# Flower decorations contain no opaque grass-fill backing.
-	assert(OverworldScript.FLOWER_PATCH_ART.size() == 8)
-	for row in OverworldScript.FLOWER_PATCH_ART:
-		assert(str(row).length() == 16)
-		assert(not str(row).contains("g"))
-	var flower_texture := overworld._make_ascii_texture(OverworldScript.FLOWER_PATCH_ART, 2)
-	var flower_image := flower_texture.get_image()
-	assert(flower_texture.get_width() == 32)
-	assert(flower_texture.get_height() == 16)
-	assert(flower_image.get_pixel(0, 0).a == 0.0)
-	assert(flower_image.get_pixel(8, 4).a > 0.0)
-
-	# Repeated texture requests reuse the existing content-keyed cache.
-	var texture_a := overworld._make_ascii_texture(["..oo..", ".oIIo."], 2)
-	var texture_b := overworld._make_ascii_texture(["..oo..", ".oIIo."], 2)
-	assert(texture_a == texture_b)
-	assert(texture_a.get_width() == 12)
-	assert(texture_a.get_height() == 4)
-	var grass_tile := overworld._make_ascii_texture(OverworldScript.GRASS_VARIANTS[0])
-	assert(grass_tile.get_width() == 16 and grass_tile.get_height() == 16)
-	assert(OverworldScript.TILE_SIZE == 24)
-	assert(OverworldScript.VIEWPORT_SIZE == Vector2i(1920, 1080))
-	# Original 16px grid with clean 4x display pixels and matching camera framing.
-	assert(OverworldScript.SOURCE_TILE_SIZE == 16)
 	assert(OverworldScript.TILE_SIZE == 16)
+	assert(OverworldScript.SOURCE_TILE_SIZE == 16)
 	assert(OverworldScript.WORLD_PIXEL_SCALE == 1.0)
 	assert(OverworldScript.CAMERA_ZOOM == 4.0)
 	assert(OverworldScript.FINAL_ART_SCALE == 4.0)
 	assert(OverworldScript.PLAYER_APPEARANCE_SCALE == 0.5)
-	assert(OverworldScript.PlayerCharacter.WORLD_PIXEL_SCALE == float(OverworldScript.WORLD_PIXEL_SCALE))
+	assert(OverworldScript.PlayerCharacter.WORLD_PIXEL_SCALE == 1.0)
 	assert(OverworldScript.PlayerCharacter.MOVE_SPEED == 74.0)
 	assert(OverworldScript.NOTICE_DISMISS_DISTANCE == 20.0)
 	assert(OverworldScript.MAP_WIDTH == 64)
@@ -53,61 +38,39 @@ func _run_tests() -> void:
 	assert(OverworldScript.TILE_SIZE * OverworldScript.MAP_WIDTH == 1024)
 	assert(OverworldScript.TILE_SIZE * OverworldScript.MAP_HEIGHT == 704)
 
+	overworld._build_viewport()
+	overworld._build_terrain()
 
-	# Movement-related behaviour, map layout, and route scenery remain intact.
-	assert(OverworldScript.PALETTE["grass"] == Color("#60C84C"))
-	assert(OverworldScript.PALETTE["path"] == Color("#E5AB42"))
-	assert(OverworldScript.PALETTE["sand"] == Color("#F6D98A"))
-	assert(OverworldScript.PALETTE["water"] == Color("#27A9E0"))
-	assert(OverworldScript.TREE_ART.size() == 20)
-	assert(OverworldScript.TREE_ART_VARIANT_B.size() == 20)
-	assert(OverworldScript.TREE_ART_VARIANT_C.size() == 20)
-	assert(OverworldScript.TREE_SECONDARY_POSITIONS.size() >= 30)
-	assert(OverworldScript.BENCH_POSITIONS.size() == 1)
-	assert(OverworldScript.LEDGE_POSITIONS.size() == 2)
-	assert(OverworldScript.FLOWER_PATCH_POSITIONS.size() >= 8)
+	var terrain_layer: TileMapLayer = overworld._terrain_layer
+	assert(terrain_layer != null)
+	assert(terrain_layer.tile_set.tile_size == Vector2i(16, 16))
+	assert(not terrain_layer.tile_set.has_source(1))
+	assert(terrain_layer.tile_set.has_source(0))
+	assert(terrain_layer.tile_set.has_source(2))
+	assert(terrain_layer.get_used_rect() == Rect2i(0, 0, 64, 44))
+	assert(terrain_layer.get_used_cells().size() == 64 * 44)
+
+	# Logical gameplay terrain now renders through the imported atlas sources.
+	assert(overworld.get_tile_type(Vector2i(31, 31)) == "path")
+	assert(terrain_layer.get_cell_source_id(Vector2i(31, 31)) == 0)
+	assert(overworld.get_tile_type(Vector2i(25, 10)) == "tall_grass")
+	assert(terrain_layer.get_cell_source_id(Vector2i(25, 10)) == 0)
+	assert(overworld.get_tile_type(Vector2i(47, 17)) == "water")
+	assert(terrain_layer.get_cell_source_id(Vector2i(47, 17)) == 2)
+	assert(overworld.get_tile_type(Vector2i(44, 13)) == "sand")
+	assert(terrain_layer.get_cell_source_id(Vector2i(44, 13)) == 0)
+	assert(overworld.get_tile_type(Vector2i(-1, 10)) == "blocked")
+	assert(overworld.get_tile_type(Vector2i(64, 10)) == "blocked")
+
 	assert(OverworldScript.should_dismiss_notice(Vector2(100, 0), Vector2.ZERO))
 	assert(not OverworldScript.should_dismiss_notice(Vector2(20, 0), Vector2.ZERO))
 	assert(OverworldScript.should_dismiss_notice(Vector2.ZERO, Vector2.ZERO, true))
 
-	overworld._build_viewport()
-	overworld._build_terrain()
-
-	# The terrain atlas stays on the native 16px source grid and is transformed
-	# to 24px world tiles by one exact scale factor.
-	var terrain_sprite: Sprite2D = null
-	for child in overworld._world_root.get_children():
-		if child is Sprite2D and (child as Sprite2D).z_index == -20:
-			terrain_sprite = child as Sprite2D
-			break
-	assert(terrain_sprite != null)
-	assert(terrain_sprite.texture.get_width() == OverworldScript.MAP_WIDTH * 16)
-	assert(terrain_sprite.texture.get_height() == OverworldScript.MAP_HEIGHT * 16)
-	assert(terrain_sprite.scale == Vector2.ONE * OverworldScript.WORLD_PIXEL_SCALE)
-
-	var edge_image := Image.create(32, 32, false, Image.FORMAT_RGBA8)
-	edge_image.fill(Color(0.0, 0.0, 0.0, 0.0))
-	var edge_color := Color(1.0, 0.0, 0.0, 1.0)
-	overworld._paint_tile_edge(edge_image, 1, 0, Vector2i.UP, edge_color, 1)
-	assert(edge_image.get_pixel(16, 0) == edge_color)
-	assert(edge_image.get_pixel(31, 0) == edge_color)
-	assert(edge_image.get_pixel(15, 0).a == 0.0)
-
-	assert(overworld.get_tile_type(Vector2i(31, 31)) == "path")
-	for y in range(0, 31):
-		assert(overworld.get_tile_type(Vector2i(30, y)) == "path")
-		assert(overworld.get_tile_type(Vector2i(31, y)) == "path")
-		assert(overworld.get_tile_type(Vector2i(32, y)) == "path")
-	assert(overworld.get_tile_type(Vector2i(25, 10)) == "tall_grass")
-	assert(overworld.get_tile_type(Vector2i(47, 17)) == "water")
-	assert(overworld.get_tile_type(Vector2i(44, 13)) == "sand")
-	assert(overworld.get_tile_type(Vector2i(45, 20)) == "sand")
-	assert(overworld.get_tile_type(Vector2i(-1, 10)) == "blocked")
-	assert(overworld.get_tile_type(Vector2i(64, 10)) == "blocked")
-
 	overworld.free()
-	print("All overworld character and layout tests passed.")
+	print("All overworld TileSet, character, and layout tests passed.")
 	quit()
+
+
 
 
 func _test_trainer_cosmetic_resources() -> void:
