@@ -1048,7 +1048,7 @@ func _build_tileset_map() -> void:
 		for x in range(MAP_WIDTH):
 			_ground_layer.set_cell(Vector2i(x, y), 0, _grass_fill_coords)
 
-	# Paths, beach, and pond sit on their own overlay. Each cell is seeded with a
+	# Dirt trails and pond water sit on their own overlay. Each cell is seeded with a
 	# known full-terrain tile before Godot chooses its connected corner variant.
 	_terrain_layer = TileMapLayer.new()
 	_terrain_layer.name = "Terrain"
