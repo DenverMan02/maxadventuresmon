@@ -11,7 +11,8 @@ func _assert_character_matrix(rows: Array) -> void:
 	assert(rows.size() == 24)
 	for row in rows:
 		assert(str(row).length() == 16)
-		for glyph in str(row):
+		for column in range(str(row).length()):
+			var glyph := str(row).substr(column, 1)
 			assert(glyph == "." or OverworldScript.ASCII_COLOR_KEYS.has(glyph))
 
 
@@ -33,8 +34,8 @@ func _run_tests() -> void:
 		assert(step_left != step_right)
 
 	# A side-facing eye is a single dark pixel repeated vertically (1x2).
-	assert(OverworldScript.PLAYER_SIDE_IDLE[8][10] == "E")
-	assert(OverworldScript.PLAYER_SIDE_IDLE[9][10] == "E")
+	assert(OverworldScript.PLAYER_SIDE_IDLE[8].substr(10, 1) == "E")
+	assert(OverworldScript.PLAYER_SIDE_IDLE[9].substr(10, 1) == "E")
 	# Backpack is a compact block on the back-facing jacket.
 	assert(OverworldScript.PLAYER_BACK_IDLE[9].contains("Y"))
 	assert(OverworldScript.PLAYER_BACK_IDLE[11].contains("Z"))
