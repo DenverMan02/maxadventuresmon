@@ -2,11 +2,13 @@ extends Control
 
 signal exit_requested
 
-# The overworld renders at native 1920x1080 resolution with true 32px tiles.
-# Existing 16px-authored scenery is expanded 2x with nearest-neighbour pixels.
+# The overworld uses 24px world tiles while retaining the original 64px on-screen tile scale.
+# Existing 16px-authored scenery is resized 1.5x with nearest-neighbour filtering.
 const VIEWPORT_SIZE := Vector2i(1920, 1080)
-const TILE_SIZE := 32
-const WORLD_PIXEL_SCALE := 2
+const TILE_SIZE := 24
+const WORLD_PIXEL_SCALE := TILE_SIZE / 16.0
+const CAMERA_ZOOM := 64.0 / float(TILE_SIZE)
+const PLAYER_APPEARANCE_SCALE := float(TILE_SIZE) / 32.0
 const HUD_BORDER_WIDTH := 2
 const NOTICE_DISMISS_DISTANCE := 20.0 * WORLD_PIXEL_SCALE
 const MAP_WIDTH := 64
@@ -613,10 +615,9 @@ const TALL_GRASS_PATCH_C := [
 ]
 
 
-# 16x24 GBA-style chibi trainer matrices. Each frame has a complete
-# one-pixel dark silhouette outline; side frames are mirrored when facing left.
+# Paper-doll frames share a 96x96 canvas; scale them with the 24px world grid.
 class PlayerCharacter extends CharacterBody2D:
-	const WORLD_PIXEL_SCALE := 2.0
+	const WORLD_PIXEL_SCALE := 1.5
 	const MOVE_SPEED := 74.0 * WORLD_PIXEL_SCALE
 	const WALK_FRAME_DURATION := 0.10
 	const WALK_FRAME_COUNT := 6
@@ -625,6 +626,7 @@ class PlayerCharacter extends CharacterBody2D:
 	var _shadow_sprite: Sprite2D
 	var _shadow_texture: Texture2D
 	var _appearance: TrainerAppearance
+	var appearance_scale := 1.0
 	var _appearance_root: Node2D
 	var _appearance_layer_nodes: Array[Dictionary] = []
 	var _walk_animation_time := 0.0
@@ -665,6 +667,7 @@ class PlayerCharacter extends CharacterBody2D:
 		add_child(_shadow_sprite)
 
 		_appearance_root = Node2D.new()
+		_appearance_root.scale = Vector2.ONE * appearance_scale
 		_appearance_root.visible = false
 		add_child(_appearance_root)
 		_rebuild_appearance_layers()
@@ -742,7 +745,9 @@ class PlayerCharacter extends CharacterBody2D:
 			var visible_rect := base_image.get_used_rect()
 			if visible_rect.size.y > 0:
 				var visible_bottom := visible_rect.position.y + visible_rect.size.y
-				_appearance_root.position.y = float(base_layer.canvas_size.y) * 0.5 - float(visible_bottom)
+				_appearance_root.position.y = (
+					float(base_layer.canvas_size.y) * 0.5 - float(visible_bottom)
+				) * appearance_scale
 
 		_appearance_root.visible = not _appearance_layer_nodes.is_empty()
 
@@ -835,8 +840,9 @@ func _make_ascii_texture(rows: Array, pixel_scale: int = 1) -> ImageTexture:
 	if rows.is_empty() or pixel_scale < 1:
 		return null
 
-	var effective_pixel_scale := pixel_scale * WORLD_PIXEL_SCALE
-	var cache_key := str(effective_pixel_scale) + ":"
+	# Build at the source-art resolution, then resize once with nearest-neighbour
+	# filtering. A 16px tile becomes exactly 24px; 2x props become 48px-wide.
+	var cache_key := "%d:%d:" % [TILE_SIZE, pixel_scale]
 	for row_value in rows:
 		cache_key += str(row_value) + "\n"
 	if _world_texture_cache.has(cache_key):
@@ -846,7 +852,7 @@ func _make_ascii_texture(rows: Array, pixel_scale: int = 1) -> ImageTexture:
 	for row_value in rows:
 		width = maxi(width, str(row_value).length())
 	var height := rows.size()
-	var image := Image.create(width * effective_pixel_scale, height * effective_pixel_scale, false, Image.FORMAT_RGBA8)
+	var image := Image.create(width, height, false, Image.FORMAT_RGBA8)
 	image.fill(PALETTE["transparent"])
 	for y in range(height):
 		var row_text := str(rows[y])
@@ -855,15 +861,11 @@ func _make_ascii_texture(rows: Array, pixel_scale: int = 1) -> ImageTexture:
 			var palette_key := str(ASCII_COLOR_KEYS.get(glyph, "transparent"))
 			if palette_key == "transparent":
 				continue
-			image.fill_rect(
-				Rect2i(
-					x * effective_pixel_scale,
-					y * effective_pixel_scale,
-					effective_pixel_scale,
-					effective_pixel_scale
-				),
-				PALETTE[palette_key]
-			)
+			image.set_pixel(x, y, PALETTE[palette_key])
+
+	var target_width := maxi(1, roundi(float(width) * WORLD_PIXEL_SCALE * float(pixel_scale)))
+	var target_height := maxi(1, roundi(float(height) * WORLD_PIXEL_SCALE * float(pixel_scale)))
+	image.resize(target_width, target_height, Image.INTERPOLATE_NEAREST)
 	var texture := ImageTexture.create_from_image(image)
 	_world_texture_cache[cache_key] = texture
 	return texture
@@ -998,7 +1000,7 @@ func _apply_terrain_edges(terrain_image: Image) -> void:
 				var edge_color := _get_terrain_edge_color(current, neighbor)
 				if edge_color.a <= 0.01:
 					continue
-				var edge_width := WORLD_PIXEL_SCALE
+				var edge_width := roundi(WORLD_PIXEL_SCALE)
 				if current == "water":
 					edge_width = 1
 				_paint_tile_edge(terrain_image, x, y, direction, edge_color, edge_width)
@@ -1044,7 +1046,7 @@ func _paint_tile_edge(
 
 
 func _build_water_overlay_frames() -> void:
-	# Keep only two tiny 32x32 ripple textures and instance them on selected
+	# Keep only two tiny 24x24 ripple textures and instance them on selected
 	# water cells. Full-map animated overlay textures would waste substantial memory.
 	_water_overlay_sprites.clear()
 	_water_ripple_textures = [
@@ -1161,7 +1163,7 @@ func _build_props() -> void:
 		tree.add_child(collision)
 		_world_root.add_child(tree)
 
-	# House origin is the bottom-centre of the doorway. Sprite size is 128x100px.
+	# House origin is the bottom-centre of the doorway. It renders at 256x200px on screen.
 	# The two-tile path starts at the exact same y coordinate: no grass gap.
 	var cabin := StaticBody2D.new()
 	cabin.position = Vector2(14.0 * TILE_SIZE, 24.0 * TILE_SIZE)
@@ -1477,6 +1479,7 @@ func _add_boundary_wall(wall_position: Vector2, wall_size: Vector2) -> void:
 
 func _build_player() -> void:
 	_player = PlayerCharacter.new()
+	_player.appearance_scale = PLAYER_APPEARANCE_SCALE
 	_player.set_shadow_texture(_player_shadow_texture)
 	var default_appearance := TrainerCosmeticCatalog.create_default_appearance(
 		Callable(self, "_make_pixel_texture")
@@ -1496,7 +1499,7 @@ func _build_player() -> void:
 	camera.limit_top = 0
 	camera.limit_right = int(MAP_PIXEL_SIZE.x)
 	camera.limit_bottom = int(MAP_PIXEL_SIZE.y)
-	camera.zoom = Vector2.ONE
+	camera.zoom = Vector2.ONE * CAMERA_ZOOM
 	_player.add_child(camera)
 	camera.make_current()
 
