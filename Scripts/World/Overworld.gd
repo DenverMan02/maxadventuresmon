@@ -918,7 +918,7 @@ class PlayerCharacter extends CharacterBody2D:
 		_sprite.position.y = -13.0 if _walk_animation_frame == 1 else -12.0
 
 
-var starter_name :=var starter_name := ""
+var starter_name := ""
 var _tiles: Array = []
 var _world_texture_cache: Dictionary = {}
 var _tile_textures: Dictionary = {}
@@ -1100,8 +1100,9 @@ func _build_terrain_texture() -> void:
 			var tile_name := str(row[x])
 			var image_variants: Array = tile_image_cache[tile_name]
 			var variant_index := _get_tile_variant_index(tile_name, x, y)
+			var tile_image := image_variants[variant_index] as Image
 			terrain_image.blit_rect(
-				image_variants[variant_index],
+				tile_image,
 				Rect2i(0, 0, TILE_SIZE, TILE_SIZE),
 				Vector2i(x * TILE_SIZE, y * TILE_SIZE)
 			)
