@@ -913,7 +913,7 @@ class PlayerCharacter extends CharacterBody2D:
 		add_child(_sprite)
 
 		_appearance_root = Node2D.new()
-		_appearance_root.position = Vector2(0, -12)
+		_appearance_root.position = Vector2(0, -32)
 		_appearance_root.visible = false
 		add_child(_appearance_root)
 		_rebuild_appearance_layers()
@@ -998,7 +998,7 @@ class PlayerCharacter extends CharacterBody2D:
 		if _sprite.texture != next_texture:
 			_sprite.texture = next_texture
 		_sprite.position.y = -13.0 if _walk_animation_frame == 1 else -12.0
-		_appearance_root.position.y = -13.0 if _walk_animation_frame == 1 else -12.0
+		_appearance_root.position.y = -33.0 if _walk_animation_frame == 1 else -32.0
 
 		var use_modular_appearance := not _appearance_layer_nodes.is_empty()
 		_appearance_root.visible = use_modular_appearance
@@ -1102,6 +1102,19 @@ func _make_ascii_texture(rows: Array, pixel_scale: int = 1) -> ImageTexture:
 				Rect2i(x * pixel_scale, y * pixel_scale, pixel_scale, pixel_scale),
 				PALETTE[palette_key]
 			)
+	var texture := ImageTexture.create_from_image(image)
+	_world_texture_cache[cache_key] = texture
+	return texture
+
+
+func _make_pixel_texture(image: Image) -> ImageTexture:
+	if image == null or image.is_empty():
+		return null
+	# The key includes the exact RGBA bytes, so duplicate cosmetics share textures.
+	var cache_key := "pixel:%dx%d:" % [image.get_width(), image.get_height()]
+	cache_key += image.get_data().hex_encode()
+	if _world_texture_cache.has(cache_key):
+		return _world_texture_cache[cache_key] as ImageTexture
 	var texture := ImageTexture.create_from_image(image)
 	_world_texture_cache[cache_key] = texture
 	return texture
@@ -1718,7 +1731,7 @@ func _build_player() -> void:
 	animation_textures["shadow"] = _player_shadow_texture
 	_player.set_sprite_textures(animation_textures)
 	var default_appearance := TrainerCosmeticCatalog.create_default_appearance(
-		Callable(self, "_make_ascii_texture")
+		Callable(self, "_make_pixel_texture")
 	)
 	_player.set_appearance(default_appearance)
 	_player.position = Vector2(32.0 * TILE_SIZE, 31.5 * TILE_SIZE)

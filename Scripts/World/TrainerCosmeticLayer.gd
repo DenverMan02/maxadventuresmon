@@ -2,7 +2,7 @@ extends Resource
 class_name TrainerCosmeticLayer
 
 ## One independently swappable paper-doll layer.
-## Every frame is a transparent 16x24 canvas aligned to the same ground anchor.
+## Every frame is a transparent 48x64 canvas aligned to the same ground anchor.
 
 @export var cosmetic_id: StringName = &""
 @export var display_name: String = ""
@@ -10,7 +10,7 @@ class_name TrainerCosmeticLayer
 var slot: String = "base"
 @export var draw_order: int = 0
 @export var offset: Vector2 = Vector2.ZERO
-@export var canvas_size: Vector2i = Vector2i(16, 24)
+@export var canvas_size: Vector2i = Vector2i(48, 64)
 @export var frame_textures: Dictionary = {}
 
 

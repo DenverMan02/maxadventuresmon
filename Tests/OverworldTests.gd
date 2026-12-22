@@ -89,7 +89,7 @@ func _run_tests() -> void:
 
 
 func _test_trainer_cosmetic_resources() -> void:
-	var base_image := Image.create(16, 24, false, Image.FORMAT_RGBA8)
+	var base_image := Image.create(48, 64, false, Image.FORMAT_RGBA8)
 	base_image.fill(Color(1.0, 1.0, 1.0, 1.0))
 	var base_texture := ImageTexture.create_from_image(base_image)
 	var hat_image := Image.create(16, 24, false, Image.FORMAT_RGBA8)
@@ -161,7 +161,7 @@ func _test_trainer_cosmetic_resources() -> void:
 
 func _test_concept_default_loadout() -> void:
 	var overworld := OverworldScript.new()
-	var texture_factory := Callable(overworld, "_make_ascii_texture")
+	var texture_factory := Callable(overworld, "_make_pixel_texture")
 	var appearance := TrainerCosmeticCatalog.create_default_appearance(texture_factory)
 	assert(appearance != null)
 	assert(appearance.validate())
@@ -176,8 +176,24 @@ func _test_concept_default_loadout() -> void:
 			for animation in ["idle", "step_left", "step_right"]:
 				var frame := layer.get_frame_texture(direction, animation)
 				assert(frame != null)
-				assert(frame.get_width() == 16)
-				assert(frame.get_height() == 24)
+				assert(frame.get_width() == 48)
+				assert(frame.get_height() == 64)
+
+	# The new 48x64 art is transparent on its shared canvas and contains
+	# substantially more authored pixel detail than the retired 16x24 matrices.
+	var front_body := appearance.get_layer("base").get_frame_texture("front", "idle")
+	assert(front_body.get_width() == 48 and front_body.get_height() == 64)
+	var body_image := front_body.get_image()
+	assert(body_image.get_pixel(0, 0).a == 0.0)
+	var opaque_pixels := 0
+	for y in range(64):
+		for x in range(48):
+			if body_image.get_pixel(x, y).a > 0.99:
+				opaque_pixels += 1
+	assert(opaque_pixels > 250)
+	assert(appearance.get_layer("top").frame_textures.size() == 9)
+	assert(appearance.get_layer("bottom").frame_textures.size() == 9)
+	assert(appearance.get_layer("shoes").frame_textures.size() == 9)
 
 	assert(appearance.get_layer("hat").cosmetic_id == &"cap_red")
 	var blue_beanie := TrainerCosmeticCatalog.create_layer(&"beanie_blue", texture_factory)

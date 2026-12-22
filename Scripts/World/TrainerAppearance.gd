@@ -49,10 +49,15 @@ func remove_layer(slot_name: String) -> void:
 
 func validate() -> bool:
 	var seen_slots: Dictionary = {}
+	var shared_canvas_size := Vector2i.ZERO
 	for layer in layers:
 		if layer == null or layer.cosmetic_id.is_empty():
 			return false
 		if seen_slots.has(layer.slot) or not layer.validate_frame_sizes():
+			return false
+		if shared_canvas_size == Vector2i.ZERO:
+			shared_canvas_size = layer.canvas_size
+		elif layer.canvas_size != shared_canvas_size:
 			return false
 		seen_slots[layer.slot] = true
 	var base_layer := get_layer("base")
