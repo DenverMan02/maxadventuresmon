@@ -40,6 +40,7 @@ func _run_tests() -> void:
 	# World scale is now 2x the authored 16px environment art.
 	assert(OverworldScript.WORLD_PIXEL_SCALE == 2)
 	assert(OverworldScript.PlayerCharacter.WORLD_PIXEL_SCALE == float(OverworldScript.WORLD_PIXEL_SCALE))
+	assert(OverworldScript.PlayerCharacter.MOVE_SPEED == 148.0)
 	assert(OverworldScript.NOTICE_DISMISS_DISTANCE == 40.0)
 	assert(OverworldScript.MAP_WIDTH == 64)
 	assert(OverworldScript.MAP_HEIGHT == 44)
@@ -61,7 +62,7 @@ func _run_tests() -> void:
 	assert(OverworldScript.LEDGE_POSITIONS.size() == 2)
 	assert(OverworldScript.FLOWER_PATCH_POSITIONS.size() >= 8)
 	assert(OverworldScript.should_dismiss_notice(Vector2(100, 0), Vector2.ZERO))
-	assert(not OverworldScript.should_dismiss_notice(Vector2(40, 0), Vector2.ZERO))
+	assert(not OverworldScript.should_dismiss_notice(Vector2(20, 0), Vector2.ZERO))
 	assert(OverworldScript.should_dismiss_notice(Vector2.ZERO, Vector2.ZERO, true))
 
 	overworld._build_viewport()
