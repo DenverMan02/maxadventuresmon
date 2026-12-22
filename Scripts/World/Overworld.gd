@@ -20,6 +20,17 @@ const PALETTE := {
 	"transparent": Color(0.0, 0.0, 0.0, 0.0),
 	"outline": Color("#17452E"),
 	"eye": Color("#102019"),
+	"cap_light": Color("#F27A59"),
+	"hair": Color("#49332C"),
+	"skin": Color("#F1B88B"),
+	"skin_shadow": Color("#C98463"),
+	"jacket": Color("#2D89AD"),
+	"jacket_light": Color("#67BDD0"),
+	"jacket_dark": Color("#1D5877"),
+	"pants": Color("#344A5D"),
+	"pants_light": Color("#60798A"),
+	"boots": Color("#593D32"),
+	"boots_light": Color("#916447"),
 	"shadow": Color("#28633C"),
 	"grass": Color("#60C84C"),
 	"grass_dark": Color("#39A53F"),
@@ -46,6 +57,17 @@ const ASCII_COLOR_KEYS := {
 	".": "transparent",
 	"o": "outline",
 	"E": "eye",
+	"a": "cap_light",
+	"H": "hair",
+	"N": "skin",
+	"n": "skin_shadow",
+	"C": "jacket",
+	"D": "jacket_light",
+	"K": "jacket_dark",
+	"V": "pants",
+	"M": "pants_light",
+	"L": "boots",
+	"Q": "boots_light",
 	"x": "shadow",
 	"B": "wood",
 	"S": "sand",
@@ -561,70 +583,277 @@ const TALL_GRASS_PATCH_C := [
 ]
 
 
-# 8x12 logical player sprites, enlarged 2x to 16x24 pixels.
-# These use the same ASCII palette as the terrain and prop sprites.
-const PLAYER_FRONT_ART := [
-	"..eeee..",
-	".eeeeee.",
-	".hhhhhh.",
-	".hohhoh.",
-	".hohhoh.",
-	"..jjjj..",
-	".jJjjJj.",
-	".jjjjjj.",
-	"..uuuu..",
-	"..uuuu..",
-	".oo.oo..",
-	".oo.oo.."
+# 16x24 GBA-style chibi trainer matrices. Each frame has a complete
+# one-pixel dark silhouette outline; side frames are mirrored when facing left.
+const PLAYER_FRONT_IDLE := [
+	"...oooeeeeooo...",
+	"..ooeaeeeeaeoo..",
+	".ooeaeeeeeeaeoo.",
+	".oeeeeeeeeeeeeo.",
+	".oeeaaaaaaaeeeo.",
+	".oooHHHHHHHHooo.",
+	"...oHNNNNNNHo...",
+	"...oHNENNENHo...",
+	"...oHNENNENHo...",
+	"...oHNNNNNNHo...",
+	"...oHNNNnNNHo...",
+	"...oNNNnnNNNo...",
+	".oooooNNNNooooo.",
+	".oKKKDDDDDDKKKo.",
+	".oKDDDDDDDDDDKo.",
+	".oKDDCCCCCCDDKo.",
+	".oKDDCCCCCCDDKo.",
+	".oNNKKKKKKKKNNo.",
+	".oNNCKKKKKKCNNo.",
+	".ooooVVVVVVoooo.",
+	"....oVVVVVVo....",
+	"...ooVVVVVVooo..",
+	"...oLLLLoLLLLo..",
+	"...oQQQQoQQQQo.."
 ]
-const PLAYER_BACK_ART := [
-	"..eeee..",
-	".eeeeee.",
-	".eeeeee.",
-	".eeeeee.",
-	"..oooo..",
-	"..jjjj..",
-	".jJjjJj.",
-	".jJJJJj.",
-	"..uuuu..",
-	"..uuuu..",
-	".oo.oo..",
-	".oo.oo.."
+const PLAYER_FRONT_STEP_LEFT := [
+	"...oooeeeeooo...",
+	"..ooeaeeeeaeoo..",
+	".ooeaeeeeeeaeoo.",
+	".oeeeeeeeeeeeeo.",
+	".oeeaaaaaaaeeeo.",
+	".oooHHHHHHHHooo.",
+	"...oHNNNNNNHo...",
+	"...oHNENNENHo...",
+	"...oHNENNENHo...",
+	"...oHNNNNNNHo...",
+	"...oHNNNnNNHo...",
+	"...oNNNnnNNNoooo",
+	"...oooNNNNoKKKKo",
+	"ooooCDDDDDDKDDKo",
+	"oKKKKDDDDDDKDDKo",
+	"oKDDKCCCCCCKDDKo",
+	"oKDDKCCCCCCKKNNo",
+	"oKDDKKKKKKKCoNNo",
+	"oNNKKKKKKKKCoooo",
+	"oNNoVVVooVVVo...",
+	"ooooVVVooVVVo...",
+	"..ooVVVooVVVoo..",
+	".ooLLLLooLLLLoo.",
+	".oQQQQQooQQQQQo."
 ]
-const PLAYER_SIDE_ART := [
-	"....ee..",
-	"...eeee.",
-	"..eeeeee",
-	".ohhhhho",
-	".ohhhhEh",
-	".ohhhhEh",
-	"..jjj...",
-	"..jJj...",
-	"...jj...",
-	"...uu...",
-	"...uu...",
-	".oo.oo.."
+const PLAYER_FRONT_STEP_RIGHT := [
+	"...oooeeeeooo...",
+	"..ooeaeeeeaeoo..",
+	".ooeaeeeeeeaeoo.",
+	".oeeeeeeeeeeeeo.",
+	".oeeaaaaaaaeeeo.",
+	".oooHHHHHHHHooo.",
+	"...oHNNNNNNHo...",
+	"...oHNENNENHo...",
+	"...oHNENNENHo...",
+	"...oHNNNNNNHo...",
+	"...oHNNNnNNHo...",
+	".oooNNNnnNNNo...",
+	".oKKKKNNNNooo...",
+	".oKDDDDDDDDCoooo",
+	".oKDDDDDDDDKKKKo",
+	".oKDDKCCCCCKDDKo",
+	".oNNKKCCCCCKDDKo",
+	".oNNCKKKKKKKDDKo",
+	".oooCKKKKKKKKNNo",
+	"...ooVVVooVVVNNo",
+	"....oVVVooVVVooo",
+	"...ooVVVooVVVoo.",
+	"..ooLLLLooLLLLoo",
+	"..oQQQQQooQQQQQo"
 ]
+const PLAYER_BACK_IDLE := [
+	"...oooeeeeooo...",
+	"..ooeaeeeeaeoo..",
+	".ooeaeeeeeeaeoo.",
+	".oeeeeeeeeeeeeo.",
+	".oeeaaaaaaaeeeo.",
+	".oooHHHHHHHHooo.",
+	"...oHHHHHHHHo...",
+	"...oHHHHHHHHo...",
+	"...oHHaHHaHHo...",
+	"...oHHHHHHHHo...",
+	"...oHHHHHHHHo...",
+	"...oHHHHHHHHo...",
+	".ooooKDKKDKoooo.",
+	".oKKKCDCCDCKKKo.",
+	".oKDDCDDDDCDDKo.",
+	".oKDDCDKKDCDDKo.",
+	".oKDDCDKKDCDDKo.",
+	".oNNKCDCCDCKNNo.",
+	".oNNCKKKKKKCNNo.",
+	".ooooVVVVVVoooo.",
+	"....oVVVVVVo....",
+	"...ooVVVVVVooo..",
+	"...oLLLLoLLLLo..",
+	"...oQQQQoQQQQo.."
+]
+const PLAYER_BACK_STEP_LEFT := [
+	"...oooeeeeooo...",
+	"..ooeaeeeeaeoo..",
+	".ooeaeeeeeeaeoo.",
+	".oeeeeeeeeeeeeo.",
+	".oeeaaaaaaaeeeo.",
+	".oooHHHHHHHHooo.",
+	"...oHHHHHHHHo...",
+	"...oHHHHHHHHo...",
+	"...oHHaHHaHHo...",
+	"...oHHHHHHHHo...",
+	"...oHHHHHHHHo...",
+	"...oHHHHHHHHoooo",
+	"...ooKDKKDKKKKKo",
+	"ooooCCDCCDCKDDKo",
+	"oKKKKCDDDDCKDDKo",
+	"oKDDKCDKKDCKDDKo",
+	"oKDDKCDKKDCKKNNo",
+	"oKDDKCDCCDCCoNNo",
+	"oNNKKKKKKKKCoooo",
+	"oNNoVVVooVVVo...",
+	"ooooVVVooVVVo...",
+	"..ooVVVooVVVoo..",
+	".ooLLLLooLLLLoo.",
+	".oQQQQQooQQQQQo."
+]
+const PLAYER_BACK_STEP_RIGHT := [
+	"...oooeeeeooo...",
+	"..ooeaeeeeaeoo..",
+	".ooeaeeeeeeaeoo.",
+	".oeeeeeeeeeeeeo.",
+	".oeeaaaaaaaeeeo.",
+	".oooHHHHHHHHooo.",
+	"...oHHHHHHHHo...",
+	"...oHHHHHHHHo...",
+	"...oHHaHHaHHo...",
+	"...oHHHHHHHHo...",
+	"...oHHHHHHHHo...",
+	".oooHHHHHHHHo...",
+	".oKKKKDKKDKoo...",
+	".oKDDCDCCDCCoooo",
+	".oKDDCDDDDCKKKKo",
+	".oKDDCDKKDCKDDKo",
+	".oNNKCDKKDCKDDKo",
+	".oNNCCDCCDCKDDKo",
+	".oooCKKKKKKKKNNo",
+	"...ooVVVooVVVNNo",
+	"....oVVVooVVVooo",
+	"...ooVVVooVVVoo.",
+	"..ooLLLLooLLLLoo",
+	"..oQQQQQooQQQQQo"
+]
+const PLAYER_SIDE_IDLE := [
+	"...oooeeeeooo...",
+	"..ooeaeeeeaeoo..",
+	"..oeaeeeeeeaeo..",
+	"..oeeeeeeeeeeooo",
+	"..ooeeeeeeeaaaeo",
+	"..oHHHHHHHHNoooo",
+	"..oHHHHHNNNNo...",
+	"..oHHHHHNNENo...",
+	"..oHHHHHNNENo...",
+	"..oHHHHHNNNNo...",
+	"..oHHHHHNnNNo...",
+	"..oNNNNNnNNNo...",
+	"..ooooNNNNooo...",
+	"..oKKKDDDKKKo...",
+	"..oKDDDDDDDKo...",
+	"..oKDDCKKDDKo...",
+	"..oKDDCKKDDKoo..",
+	"..oNNKCKKKKNNo..",
+	"..oNNCCCCCoNNo..",
+	"..oooVVVVVVooo..",
+	"....oVVVVVVo....",
+	"...ooVVVVVVooo..",
+	"...oLLLLoLLLLo..",
+	"...oQQQQoQQQQo.."
+]
+const PLAYER_SIDE_STEP_LEFT := [
+	"...oooeeeeooo...",
+	"..ooeaeeeeaeoo..",
+	"..oeaeeeeeeaeo..",
+	"..oeeeeeeeeeeooo",
+	"..ooeeeeeeeaaaeo",
+	"..oHHHHHHHHNoooo",
+	"..oHHHHHNNNNo...",
+	"..oHHHHHNNENo...",
+	"..oHHHHHNNENo...",
+	"..oHHHHHNNNNo...",
+	"..oHHHHHNnNNo...",
+	"..oNNNNNnNNNo...",
+	"..ooooNNNKKKo...",
+	"..oKKKDDDKDDo...",
+	"..oDDKDDDKDDo...",
+	"..oDDKCKKKDDoo..",
+	"..oDDKCKKKKNNo..",
+	"..oNNKCKKCoNNo..",
+	"..oNNCCCCCoooo..",
+	"..oooVVVVVVo....",
+	"....oVVVVVVo....",
+	"...ooVVVVVVooo..",
+	"..ooLLLLoLLLLoo.",
+	"..oQQQQQoQQQQQo."
+]
+const PLAYER_SIDE_STEP_RIGHT := [
+	"...oooeeeeooo...",
+	"..ooeaeeeeaeoo..",
+	"..oeaeeeeeeaeo..",
+	"..oeeeeeeeeeeooo",
+	"..ooeeeeeeeaaaeo",
+	"..oHHHHHHHHNoooo",
+	"..oHHHHHNNNNo...",
+	"..oHHHHHNNENo...",
+	"..oHHHHHNNENo...",
+	"..oHHHHHNNNNo...",
+	"..oHHHHHNnNNo...",
+	"..oNNNNNnNNNo...",
+	"..ooKKKNNNooo...",
+	"...oDDDDDCooo...",
+	"...oDDDDDKKKo...",
+	"...oDDKKKKDDo...",
+	"...oNNKKKKDDo...",
+	"...oNNCKKKDDoo..",
+	"...ooCCCCKKNNo..",
+	"...oVVVooVVVNo..",
+	"...oVVVooVVVoo..",
+	"..ooVVVooVVVooo.",
+	".ooLLLLoooLLLLoo",
+	".oQQQQQo.oQQQQQo"
+]
+const PLAYER_ANIMATION_ART := {
+	"front_idle": PLAYER_FRONT_IDLE,
+	"front_step_left": PLAYER_FRONT_STEP_LEFT,
+	"front_step_right": PLAYER_FRONT_STEP_RIGHT,
+	"back_idle": PLAYER_BACK_IDLE,
+	"back_step_left": PLAYER_BACK_STEP_LEFT,
+	"back_step_right": PLAYER_BACK_STEP_RIGHT,
+	"side_idle": PLAYER_SIDE_IDLE,
+	"side_step_left": PLAYER_SIDE_STEP_LEFT,
+	"side_step_right": PLAYER_SIDE_STEP_RIGHT
+}
+
 
 class PlayerCharacter extends CharacterBody2D:
 	const MOVE_SPEED := 74.0
+	const WALK_FRAME_DURATION := 0.14
 
 	var facing := Vector2.DOWN
 	var _sprite: Sprite2D
 	var _shadow_sprite: Sprite2D
 	var _sprite_textures: Dictionary = {}
+	var _walk_animation_time := 0.0
+	var _walk_animation_frame := 0
 
 	func set_sprite_textures(textures: Dictionary) -> void:
 		_sprite_textures = textures
 
 	func _ready() -> void:
+		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 		var collision := CollisionShape2D.new()
 		var shape := RectangleShape2D.new()
 		shape.size = Vector2(10, 6)
 		collision.shape = shape
 		collision.position = Vector2(0, -3)
 		add_child(collision)
-
 		_shadow_sprite = Sprite2D.new()
 		_shadow_sprite.texture = _sprite_textures.get("shadow") as Texture2D
 		_shadow_sprite.modulate = Color(0.0, 0.0, 0.0, 0.25)
@@ -632,20 +861,15 @@ class PlayerCharacter extends CharacterBody2D:
 		_shadow_sprite.z_index = -1
 		_shadow_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		add_child(_shadow_sprite)
-
 		_sprite = Sprite2D.new()
 		_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		_sprite.position = Vector2(0, -12)
 		add_child(_sprite)
 		_update_sprite()
 
-	func _physics_process(_delta: float) -> void:
-		var horizontal := (
-			Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
-		)
-		var vertical := (
-			Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
-		)
+	func _physics_process(delta: float) -> void:
+		var horizontal := Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
+		var vertical := Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
 		if Input.is_key_pressed(KEY_A):
 			horizontal = -1.0
 		elif Input.is_key_pressed(KEY_D):
@@ -654,21 +878,21 @@ class PlayerCharacter extends CharacterBody2D:
 			vertical = -1.0
 		elif Input.is_key_pressed(KEY_S):
 			vertical = 1.0
-
 		var direction := Vector2.ZERO
 		if absf(horizontal) > 0.1 or absf(vertical) > 0.1:
-			# Keep classic four-direction movement instead of diagonal walking.
 			if absf(horizontal) > absf(vertical):
 				direction = Vector2(signf(horizontal), 0.0)
 			else:
 				direction = Vector2(0.0, signf(vertical))
-
 		if direction != Vector2.ZERO:
 			facing = direction
 			velocity = direction * MOVE_SPEED
+			_walk_animation_time = fmod(_walk_animation_time + delta, WALK_FRAME_DURATION * 2.0)
+			_walk_animation_frame = 1 + int(floor(_walk_animation_time / WALK_FRAME_DURATION))
 		else:
 			velocity = Vector2.ZERO
-
+			_walk_animation_time = 0.0
+			_walk_animation_frame = 0
 		move_and_slide()
 		z_index = clampi(roundi(global_position.y), 0, 4095)
 		_update_sprite()
@@ -676,19 +900,27 @@ class PlayerCharacter extends CharacterBody2D:
 	func _update_sprite() -> void:
 		if _sprite == null:
 			return
-
-		var sprite_key := "front"
+		var direction_key := "front"
 		_sprite.flip_h = false
 		if facing == Vector2.UP:
-			sprite_key = "back"
+			direction_key = "back"
 		elif facing.x != 0.0:
-			sprite_key = "side"
+			direction_key = "side"
 			_sprite.flip_h = facing.x < 0.0
-		_sprite.texture = _sprite_textures.get(sprite_key) as Texture2D
+		var frame_key := "idle"
+		if _walk_animation_frame == 1:
+			frame_key = "step_left"
+		elif _walk_animation_frame == 2:
+			frame_key = "step_right"
+		var next_texture := _sprite_textures.get("%s_%s" % [direction_key, frame_key]) as Texture2D
+		if _sprite.texture != next_texture:
+			_sprite.texture = next_texture
+		_sprite.position.y = -13.0 if _walk_animation_frame == 1 else -12.0
 
 
-var starter_name := ""
+var starter_name :=var starter_name := ""
 var _tiles: Array = []
+var _world_texture_cache: Dictionary = {}
 var _tile_textures: Dictionary = {}
 var _sub_viewport: SubViewport
 var _world_root: Node2D
@@ -726,11 +958,13 @@ func _build_viewport() -> void:
 		Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
 	)
 	_sub_viewport.disable_3d = true
-	_sub_viewport.snap_2d_transforms_to_pixel = true
-	_sub_viewport.snap_2d_vertices_to_pixel = true
+	# Interpolation and nearest filtering avoid independent player/camera pixel quantization.
+	_sub_viewport.snap_2d_transforms_to_pixel = false
+	_sub_viewport.snap_2d_vertices_to_pixel = false
 	add_child(_sub_viewport)
 
 	_world_root = Node2D.new()
+	_world_root.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	_sub_viewport.add_child(_world_root)
 
 	# Display the fixed 480x270 render at the full game viewport size.
@@ -750,18 +984,18 @@ func _make_ascii_texture(rows: Array, pixel_scale: int = 1) -> ImageTexture:
 	if rows.is_empty() or pixel_scale < 1:
 		return null
 
+	var cache_key := str(pixel_scale) + ":"
+	for row_value in rows:
+		cache_key += str(row_value) + "\n"
+	if _world_texture_cache.has(cache_key):
+		return _world_texture_cache[cache_key] as ImageTexture
+
 	var width := 0
 	for row_value in rows:
 		width = maxi(width, str(row_value).length())
 	var height := rows.size()
-	var image := Image.create(
-		width * pixel_scale,
-		height * pixel_scale,
-		false,
-		Image.FORMAT_RGBA8
-	)
+	var image := Image.create(width * pixel_scale, height * pixel_scale, false, Image.FORMAT_RGBA8)
 	image.fill(PALETTE["transparent"])
-
 	for y in range(height):
 		var row_text := str(rows[y])
 		for x in range(row_text.length()):
@@ -769,13 +1003,13 @@ func _make_ascii_texture(rows: Array, pixel_scale: int = 1) -> ImageTexture:
 			var palette_key := str(ASCII_COLOR_KEYS.get(glyph, "transparent"))
 			if palette_key == "transparent":
 				continue
-			var color: Color = PALETTE[palette_key]
 			image.fill_rect(
 				Rect2i(x * pixel_scale, y * pixel_scale, pixel_scale, pixel_scale),
-				color
+				PALETTE[palette_key]
 			)
-
-	return ImageTexture.create_from_image(image)
+	var texture := ImageTexture.create_from_image(image)
+	_world_texture_cache[cache_key] = texture
+	return texture
 
 
 func _make_ascii_texture_variants(variants: Array) -> Array:
@@ -853,23 +1087,28 @@ func _build_terrain_texture() -> void:
 		Image.FORMAT_RGBA8
 	)
 	terrain_image.fill(PALETTE["grass"])
-
+	# Convert each tile variant to an Image exactly once before copying the map.
+	var tile_image_cache: Dictionary = {}
+	for tile_name in _tile_textures:
+		var image_variants: Array = []
+		for texture_value in _tile_textures[tile_name]:
+			image_variants.append((texture_value as ImageTexture).get_image())
+		tile_image_cache[tile_name] = image_variants
 	for y in range(MAP_HEIGHT):
 		var row: Array = _tiles[y]
 		for x in range(MAP_WIDTH):
 			var tile_name := str(row[x])
-			var variants: Array = _tile_textures[tile_name]
+			var image_variants: Array = tile_image_cache[tile_name]
 			var variant_index := _get_tile_variant_index(tile_name, x, y)
-			var tile_texture := variants[variant_index] as ImageTexture
 			terrain_image.blit_rect(
-				tile_texture.get_image(),
+				image_variants[variant_index],
 				Rect2i(0, 0, TILE_SIZE, TILE_SIZE),
 				Vector2i(x * TILE_SIZE, y * TILE_SIZE)
 			)
-
 	_apply_terrain_edges(terrain_image)
+	var terrain_texture := ImageTexture.create_from_image(terrain_image)
 	var terrain_sprite := Sprite2D.new()
-	terrain_sprite.texture = ImageTexture.create_from_image(terrain_image)
+	terrain_sprite.texture = terrain_texture
 	terrain_sprite.centered = false
 	terrain_sprite.z_index = -20
 	terrain_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -1274,6 +1513,7 @@ func _on_jump_ledge_entered(body: Node2D, ledge_position: Vector2) -> void:
 		return
 	_player.global_position = Vector2(_player.global_position.x, ledge_position.y + 12.0)
 	_player.velocity = Vector2.ZERO
+	_player.reset_physics_interpolation()
 
 
 func _build_north_exit() -> void:
@@ -1296,6 +1536,7 @@ func _on_route_two_entered(body: Node2D) -> void:
 	_player.global_position = Vector2(31.5 * TILE_SIZE, 3.5 * TILE_SIZE)
 	_player.velocity = Vector2.ZERO
 	_player.facing = Vector2.DOWN
+	_player.reset_physics_interpolation()
 	_show_notice("ROUTE 2\nThe northern trail is not open yet.")
 
 
@@ -1368,18 +1609,19 @@ func _add_boundary_wall(wall_position: Vector2, wall_size: Vector2) -> void:
 
 func _build_player() -> void:
 	_player = PlayerCharacter.new()
-	_player.set_sprite_textures({
-		"front": _make_ascii_texture(PLAYER_FRONT_ART, 2),
-		"back": _make_ascii_texture(PLAYER_BACK_ART, 2),
-		"side": _make_ascii_texture(PLAYER_SIDE_ART, 2),
-		"shadow": _player_shadow_texture
-	})
+	var animation_textures: Dictionary = {}
+	for animation_key in PLAYER_ANIMATION_ART:
+		animation_textures[str(animation_key)] = _make_ascii_texture(PLAYER_ANIMATION_ART[animation_key])
+	animation_textures["shadow"] = _player_shadow_texture
+	_player.set_sprite_textures(animation_textures)
 	_player.position = Vector2(32.0 * TILE_SIZE, 31.5 * TILE_SIZE)
+	_player.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	_player.z_index = clampi(roundi(_player.position.y), 0, 4095)
 	_world_root.add_child(_player)
+	_player.reset_physics_interpolation()
 	var camera := Camera2D.new()
-	camera.position_smoothing_enabled = true
-	camera.position_smoothing_speed = 8.0
+	camera.position_smoothing_enabled = false
+	camera.process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
 	camera.limit_left = 0
 	camera.limit_top = 0
 	camera.limit_right = int(MAP_PIXEL_SIZE.x)
