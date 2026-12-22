@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://duwulseyrg83d"
-path="res://.godot/imported/what.png-c59cfe46ac5e1066adedea00f1141cae.ctex"
+uid="uid://db2du2s1oey8g"
+path="res://.godot/imported/image(4).png-cfbe431f44c0220d295e8a77684956f8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ChatGPTCheckThisFolder/what.png"
-dest_files=["res://.godot/imported/what.png-c59cfe46ac5e1066adedea00f1141cae.ctex"]
+source_file="res://ChatGPTCheckThisFolder/image(4).png"
+dest_files=["res://.godot/imported/image(4).png-cfbe431f44c0220d295e8a77684956f8.ctex"]
 
 [params]
 
