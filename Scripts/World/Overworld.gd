@@ -972,7 +972,10 @@ func _find_full_terrain_tile(
 		TileSet.CELL_NEIGHBOR_BOTTOM_LEFT_CORNER,
 		TileSet.CELL_NEIGHBOR_BOTTOM_RIGHT_CORNER
 	]
-	for atlas_coords in atlas_source.get_tile_atlas_coords():
+	# TileSetAtlasSource inherits tile enumeration from TileSetSource.
+	# get_tile_id(index) returns the atlas coordinates for each defined tile.
+	for tile_index in range(atlas_source.get_tiles_count()):
+		var atlas_coords: Vector2i = atlas_source.get_tile_id(tile_index)
 		var tile_data := atlas_source.get_tile_data(atlas_coords, 0)
 		if tile_data == null:
 			continue
