@@ -20,6 +20,9 @@ func _run_tests() -> void:
 	assert(OverworldScript.VILLAGE_GROUND_TILE_SET.has_source(2))
 	assert(OverworldScript.VILLAGE_GROUND_TILE_SET.get_source(0) is TileSetAtlasSource)
 	assert(OverworldScript.VILLAGE_GROUND_TILE_SET.get_source(2) is TileSetAtlasSource)
+	var ground_atlas := OverworldScript.VILLAGE_GROUND_TILE_SET.get_source(0) as TileSetAtlasSource
+	assert(ground_atlas.get_tiles_count() > 0)
+	assert(ground_atlas.get_tile_id(0) is Vector2i)
 	assert(OverworldScript.VILLAGE_INTERIOR_TILE_SET.tile_size == Vector2i(16, 16))
 
 	var overworld = OverworldScript.new()
