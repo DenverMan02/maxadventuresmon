@@ -2,7 +2,7 @@ extends Resource
 class_name TrainerCosmeticLayer
 
 ## One independently swappable paper-doll layer.
-## Every frame is a transparent 48x64 canvas aligned to the same ground anchor.
+## Every frame is a transparent 96x96 canvas aligned to the same ground anchor.
 
 @export var cosmetic_id: StringName = &""
 @export var display_name: String = ""
@@ -10,7 +10,7 @@ class_name TrainerCosmeticLayer
 var slot: String = "base"
 @export var draw_order: int = 0
 @export var offset: Vector2 = Vector2.ZERO
-@export var canvas_size: Vector2i = Vector2i(48, 64)
+@export var canvas_size: Vector2i = Vector2i(96, 96)
 @export var frame_textures: Dictionary = {}
 
 
@@ -26,8 +26,8 @@ func get_frame_texture(direction: String, animation: String) -> Texture2D:
 	if texture_value is Texture2D:
 		return texture_value as Texture2D
 
-	# A single front idle frame is a safe fallback for simple generic overlays.
-	texture_value = frame_textures.get("front_idle")
+	# A south-facing idle frame is the common fallback for simple overlays.
+	texture_value = frame_textures.get("south_idle")
 	if texture_value is Texture2D:
 		return texture_value as Texture2D
 	return null

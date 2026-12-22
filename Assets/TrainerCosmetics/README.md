@@ -1,59 +1,45 @@
 # Trainer cosmetic assets
 
-The trainer is a modular paper-doll stack. A complete appearance is assembled
-from independent `TrainerCosmeticLayer` resources in a
-`TrainerAppearance` resource.
+The player uses a transparent paper-doll stack. The first imported layer is the
+PixelLab-generated animated base character; clothing, hair, hats, and gear will
+be added as separate transparent layers later.
 
-## Layer slots
+## Current PixelLab base
 
-Use one layer per slot:
+The source export is stored in `Assets/Character/Idle/` and described by
+`Assets/Character/metadata.json`.
 
-- `base`: face, skin, neck, and hands
+- Four independent directions: north, south, east, west.
+- Six walking frames per direction.
+- One static rotation image per direction for idle.
+- Walking PNGs are 96x96. Idle rotation PNGs are 92x92.
+- The loader pads the 92x92 idle images by two transparent pixels on each side
+  to align them to the 96x96 walking canvas. It does not rescale or blur them.
+
+The renderer reads the metadata manifest and loads imported PNGs. It uses
+nearest-neighbour filtering and the actual visible-pixel bounds of the south
+idle frame to place the feet on the player's ground anchor. Collision remains
+a compact ground-level shape and does not grow to match the art canvas.
+
+## Adding clothing and hair later
+
+Each future cosmetic should be a separate transparent 96x96 layer aligned to
+the same canvas and foot anchor. Use one layer per slot:
+
 - `backpack`: back-mounted packs and gear
 - `bottom`: trousers, shorts, skirts
 - `top`: shirts, jackets, uniforms, coats, hoodies
 - `shoes`: boots, sneakers, sandals
 - `hair`: hair visible around or under headwear
-- `hat`: caps, beanies, helmets, hoods
-- `accessory`: glasses, scarves, badges, other wearable details
+- `hat`: caps, beanies, helmets
+- `accessory`: glasses, scarves, badges, other details
 - `held_item`: items carried in the hand
 
-## Canvas and alignment
+Each layer should provide four directional idle textures and can optionally
+provide matching `walk_0` through `walk_5` frames. Missing walk frames fall
+back to the matching idle direction. The renderer only selects and stacks
+textures; it does not draw or generate pixels.
 
-Every cosmetic frame uses one transparent **48x64 pixel** canvas. Keep every
-layer on this shared canvas; do not crop layers to their visible pixels. The
-canvas is centered horizontally and its bottom edge is aligned to the player's
-ground anchor. The visible trainer occupies a narrower portion of the canvas,
-so the extra horizontal room is for hair, backpacks, sleeves, and future gear,
-not a wider collision body.
-
-Textures use nearest-neighbour filtering. Artwork owns its own edge pixels and
-shading: do not add a generated thick outline. The player collision shape stays
-at ground level and does not expand to match the visual canvas.
-
-## Frame keys
-
-Frame keys use the format `direction_animation`:
-
-- `front_idle`, `front_step_left`, `front_step_right`
-- `back_idle`, `back_step_left`, `back_step_right`
-- `side_idle`, `side_step_left`, `side_step_right`
-
-The left-facing view mirrors the side frame. Static cosmetics need only one idle
-frame per direction. Moving layers author separate step poses; do not simulate
-walking by shifting a row or the entire texture. The current catalog paints all
-frames during appearance creation and stores the resulting textures on each
-layer. Nothing creates a new texture inside the movement or render loop.
-
-## Adding a cosmetic
-
-Add a definition to `Scripts/World/TrainerCosmeticCatalog.gd`, implement its
-pixel-coordinate painter, and assign a slot and draw order. Use the shared
-48x64 canvas and ground anchor. Replace a single slot with
-`TrainerAppearance.set_layer()`; the player controller does not need to know
-which hat, hair style, or outfit is equipped.
-
-The built-in default loadout contains a brown-haired trainer wearing a red
-adventure cap, blue expedition jacket, navy utility trousers, brown trail boots,
-and a small field backpack. A blue knit beanie and red expedition hoodie are
-included as independent alternatives.
+Use `TrainerAppearance.set_layer()` to replace a slot. The initial player uses
+only the imported animated PixelLab base, without placeholder clothing or
+hand-authored pixel geometry.

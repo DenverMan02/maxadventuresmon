@@ -10,33 +10,10 @@ func _initialize() -> void:
 	call_deferred("_run_tests")
 
 
-func _assert_character_matrix(rows: Array) -> void:
-	assert(rows.size() == 24)
-	for row in rows:
-		assert(str(row).length() == 16)
-		for column in range(str(row).length()):
-			var glyph := str(row).substr(column, 1)
-			assert(glyph == "." or OverworldScript.ASCII_COLOR_KEYS.has(glyph))
-
-
 func _run_tests() -> void:
 	_test_trainer_cosmetic_resources()
-	_test_concept_default_loadout()
-	# Nine direction/animation matrices remain 16x24 and use known palette glyphs.
-	assert(OverworldScript.PLAYER_ANIMATION_ART.size() == 9)
-	for animation_key in OverworldScript.PLAYER_ANIMATION_ART:
-		_assert_character_matrix(OverworldScript.PLAYER_ANIMATION_ART[animation_key])
-
-	# Character-only rendering strips the old baked outline glyph.
+	_test_pixellab_base_import()
 	var overworld = OverworldScript.new()
-	var player_texture := overworld._make_player_texture(OverworldScript.PLAYER_FRONT_IDLE)
-	assert(player_texture != null)
-	assert(player_texture.get_width() == 16)
-	assert(player_texture.get_height() == 24)
-	var player_image := player_texture.get_image()
-	assert(player_image.get_pixel(3, 0).a == 0.0)
-	assert(player_image.get_pixel(6, 0).a > 0.99)
-	assert(overworld._make_player_texture(OverworldScript.PLAYER_FRONT_IDLE) == player_texture)
 
 	# Flower decorations contain no opaque grass-fill backing.
 	assert(OverworldScript.FLOWER_PATCH_ART.size() == 8)
@@ -89,10 +66,10 @@ func _run_tests() -> void:
 
 
 func _test_trainer_cosmetic_resources() -> void:
-	var base_image := Image.create(48, 64, false, Image.FORMAT_RGBA8)
+	var base_image := Image.create(96, 96, false, Image.FORMAT_RGBA8)
 	base_image.fill(Color(1.0, 1.0, 1.0, 1.0))
 	var base_texture := ImageTexture.create_from_image(base_image)
-	var hat_image := Image.create(48, 64, false, Image.FORMAT_RGBA8)
+	var hat_image := Image.create(96, 96, false, Image.FORMAT_RGBA8)
 	hat_image.fill(Color(1.0, 0.0, 0.0, 1.0))
 	var hat_texture := ImageTexture.create_from_image(hat_image)
 
@@ -159,54 +136,34 @@ func _test_trainer_cosmetic_resources() -> void:
 
 
 
-func _test_concept_default_loadout() -> void:
+func _test_pixellab_base_import() -> void:
 	var overworld := OverworldScript.new()
 	var texture_factory := Callable(overworld, "_make_pixel_texture")
 	var appearance := TrainerCosmeticCatalog.create_default_appearance(texture_factory)
 	assert(appearance != null)
 	assert(appearance.validate())
-	assert(appearance.layers.size() == 7)
+	assert(appearance.layers.size() == 1)
 
-	for slot_name in ["base", "backpack", "bottom", "shoes", "top", "hair", "hat"]:
-		assert(appearance.get_layer(slot_name) != null)
+	var base := appearance.get_layer("base")
+	assert(base != null)
+	assert(base.cosmetic_id == &"base_body")
+	assert(base.canvas_size == Vector2i(96, 96))
+	assert(base.frame_textures.size() == 28)
 
-	for layer in appearance.layers:
-		assert(layer.validate_frame_sizes())
-		for direction in ["front", "back", "side"]:
-			for animation in ["idle", "step_left", "step_right"]:
-				var frame := layer.get_frame_texture(direction, animation)
-				assert(frame != null)
-				assert(frame.get_width() == 48)
-				assert(frame.get_height() == 64)
+	for direction in ["north", "south", "east", "west"]:
+		var idle := base.get_frame_texture(direction, "idle")
+		assert(idle != null)
+		assert(idle.get_width() == 96)
+		assert(idle.get_height() == 96)
+		for frame_index in range(6):
+			var frame := base.get_frame_texture(direction, "walk_%d" % frame_index)
+			assert(frame != null)
+			assert(frame.get_width() == 96)
+			assert(frame.get_height() == 96)
 
-	# The new 48x64 art is transparent on its shared canvas and contains
-	# substantially more authored pixel detail than the retired 16x24 matrices.
-	var front_body := appearance.get_layer("base").get_frame_texture("front", "idle")
-	assert(front_body.get_width() == 48 and front_body.get_height() == 64)
-	var body_image := front_body.get_image()
-	assert(body_image.get_pixel(0, 0).a == 0.0)
-	var opaque_pixels := 0
-	for y in range(64):
-		for x in range(48):
-			if body_image.get_pixel(x, y).a > 0.99:
-				opaque_pixels += 1
-	assert(opaque_pixels > 250)
-	assert(appearance.get_layer("top").frame_textures.size() == 9)
-	assert(appearance.get_layer("bottom").frame_textures.size() == 9)
-	assert(appearance.get_layer("shoes").frame_textures.size() == 9)
-
-	assert(appearance.get_layer("backpack").draw_order > appearance.get_layer("top").draw_order)
-	assert(appearance.get_layer("hat").cosmetic_id == &"cap_red")
-	var blue_beanie := TrainerCosmeticCatalog.create_layer(&"beanie_blue", texture_factory)
-	assert(blue_beanie != null)
-	appearance.set_layer(blue_beanie)
-	assert(appearance.get_layer("hat").cosmetic_id == &"beanie_blue")
-	assert(appearance.layers.size() == 7)
-
-	var red_hoodie := TrainerCosmeticCatalog.create_layer(&"hoodie_red", texture_factory)
-	assert(red_hoodie != null)
-	assert(red_hoodie.slot == "top")
-	appearance.set_layer(red_hoodie)
-	assert(appearance.get_layer("top").cosmetic_id == &"hoodie_red")
-	assert(appearance.layers.size() == 7)
+	var south_idle := base.get_frame_texture("south", "idle")
+	var visible_rect := south_idle.get_image().get_used_rect()
+	assert(visible_rect.size.x > 0)
+	assert(visible_rect.size.y > 0)
+	assert(TrainerCosmeticCatalog.create_layer(&"not_a_real_cosmetic", texture_factory) == null)
 	overworld.free()
