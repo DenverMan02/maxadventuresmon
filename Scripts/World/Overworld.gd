@@ -328,47 +328,128 @@ const SIGN_ART := [
 	"..bbbb..", ".bbbbbb.", ".bccccb.", ".bc~~cb.",
 	".bccccb.", "..bbbb..", "...bb...", "...bb..."
 ]
+const FLOWER_PATCH_ART := [
+	"gggggggggggggggg",
+	"gggggTgggggggggg",
+	"ggggtPtgggTggggg",
+	"ggggPPggggtPtggg",
+	"ggg,ggggg,PPgggg",
+	"gggggggggggggggg",
+	"gggggggggggggggg",
+	"gggggggggggggggg"
+]
+const BOULDER_ART := [
+	"..oooo..",
+	".occcco.",
+	"occcccco",
+	"occcddco",
+	"occcddco",
+	".occcco.",
+	"..oxxx..",
+	"...xx..."
+]
+const FENCE_ART := [
+	"....bbbbbbbb....",
+	"....bPPPPPPb....",
+	"....bbbbbbbb....",
+	"bbbbbbbbbbbbbbbb",
+	"bBBBBBBBBBBBBBBb",
+	"bbbbbbbbbbbbbbbb",
+	"....bb....bb....",
+	"....bb....bb...."
+]
+
 const TREE_POSITIONS := [
 	Vector2i(2, 5),
+	Vector2i(4, 5),
 	Vector2i(6, 5),
+	Vector2i(8, 5),
 	Vector2i(10, 5),
+	Vector2i(12, 5),
 	Vector2i(14, 5),
+	Vector2i(16, 5),
 	Vector2i(18, 5),
+	Vector2i(20, 5),
 	Vector2i(22, 5),
+	Vector2i(24, 5),
 	Vector2i(26, 5),
-	Vector2i(37, 5),
-	Vector2i(41, 5),
-	Vector2i(45, 5),
-	Vector2i(49, 5),
-	Vector2i(53, 5),
-	Vector2i(57, 5),
-	Vector2i(61, 5),
-	Vector2i(2, 11),
-	Vector2i(2, 15),
-	Vector2i(2, 19),
-	Vector2i(2, 23),
-	Vector2i(2, 27),
-	Vector2i(2, 31),
-	Vector2i(2, 35),
-	Vector2i(61, 11),
-	Vector2i(61, 15),
-	Vector2i(61, 19),
-	Vector2i(61, 23),
-	Vector2i(61, 27),
-	Vector2i(61, 31),
-	Vector2i(61, 35),
+	Vector2i(28, 5),
+	Vector2i(34, 5),
+	Vector2i(36, 5),
+	Vector2i(38, 5),
+	Vector2i(40, 5),
+	Vector2i(42, 5),
+	Vector2i(44, 5),
+	Vector2i(46, 5),
+	Vector2i(48, 5),
+	Vector2i(50, 5),
+	Vector2i(52, 5),
+	Vector2i(54, 5),
+	Vector2i(56, 5),
+	Vector2i(58, 5),
+	Vector2i(60, 5),
+	Vector2i(62, 5),
+	Vector2i(1, 7),
+	Vector2i(1, 9),
+	Vector2i(1, 11),
+	Vector2i(1, 13),
+	Vector2i(1, 15),
+	Vector2i(1, 17),
+	Vector2i(1, 19),
+	Vector2i(1, 21),
+	Vector2i(1, 23),
+	Vector2i(1, 25),
+	Vector2i(1, 27),
+	Vector2i(1, 29),
+	Vector2i(1, 31),
+	Vector2i(1, 33),
+	Vector2i(1, 35),
+	Vector2i(1, 37),
+	Vector2i(62, 7),
+	Vector2i(62, 9),
+	Vector2i(62, 11),
+	Vector2i(62, 13),
+	Vector2i(62, 15),
+	Vector2i(62, 17),
+	Vector2i(62, 19),
+	Vector2i(62, 21),
+	Vector2i(62, 23),
+	Vector2i(62, 25),
+	Vector2i(62, 27),
+	Vector2i(62, 29),
+	Vector2i(62, 31),
+	Vector2i(62, 33),
+	Vector2i(62, 35),
+	Vector2i(62, 37),
+	Vector2i(2, 39),
+	Vector2i(4, 39),
 	Vector2i(6, 39),
+	Vector2i(8, 39),
 	Vector2i(10, 39),
+	Vector2i(12, 39),
 	Vector2i(14, 39),
+	Vector2i(16, 39),
 	Vector2i(18, 39),
+	Vector2i(20, 39),
 	Vector2i(22, 39),
+	Vector2i(24, 39),
 	Vector2i(26, 39),
-	Vector2i(37, 39),
-	Vector2i(41, 39),
-	Vector2i(45, 39),
-	Vector2i(49, 39),
-	Vector2i(53, 39),
-	Vector2i(57, 39)
+	Vector2i(28, 39),
+	Vector2i(34, 39),
+	Vector2i(36, 39),
+	Vector2i(38, 39),
+	Vector2i(40, 39),
+	Vector2i(42, 39),
+	Vector2i(44, 39),
+	Vector2i(46, 39),
+	Vector2i(48, 39),
+	Vector2i(50, 39),
+	Vector2i(52, 39),
+	Vector2i(54, 39),
+	Vector2i(56, 39),
+	Vector2i(58, 39),
+	Vector2i(60, 39),
+	Vector2i(62, 39)
 ]
 
 const TALL_GRASS_PATCH_A := [
@@ -519,6 +600,7 @@ var _sub_viewport: SubViewport
 var _world_root: Node2D
 var _player: PlayerCharacter
 var _sign_position := Vector2.ZERO
+var _route_two_sign_position := Vector2.ZERO
 var _notice_panel: PanelContainer
 var _notice_label: Label
 var _water_overlay_frames: Array[Texture2D] = []
@@ -628,7 +710,7 @@ func _build_terrain() -> void:
 	_paint_ascii_terrain(Vector2i(43, 9), POND_ART, {"S": "sand", "W": "water"})
 
 	# Main east-west lane, central route, and two-tile doorway lead.
-	_paint_rect(Rect2i(30, 7, 3, 24), "path")
+	_paint_rect(Rect2i(30, 0, 3, 31), "path")
 	_paint_rect(Rect2i(10, 30, 45, 3), "path")
 	_paint_rect(Rect2i(13, 24, 2, 7), "path")
 	_paint_rect(Rect2i(30, 20, 15, 2), "path")
@@ -907,9 +989,32 @@ func _build_props() -> void:
 	sign.add_child(sign_collision)
 	_world_root.add_child(sign)
 
+	# Route 2 signpost marks the northern trail beyond the forest opening.
+	_route_two_sign_position = Vector2(33.0 * TILE_SIZE, 2.5 * TILE_SIZE)
+	var route_sign := StaticBody2D.new()
+	route_sign.position = _route_two_sign_position
+	route_sign.z_index = clampi(roundi(route_sign.position.y), 0, 4095)
+	var route_sign_shadow := Sprite2D.new()
+	route_sign_shadow.texture = _make_ascii_texture(PLAYER_SHADOW_ART, 2)
+	route_sign_shadow.modulate = Color(0.0, 0.0, 0.0, 0.25)
+	route_sign_shadow.position = Vector2(0, 1)
+	route_sign_shadow.z_index = -1
+	route_sign.add_child(route_sign_shadow)
+	var route_sign_sprite := Sprite2D.new()
+	route_sign_sprite.texture = _make_ascii_texture(SIGN_ART, 2)
+	route_sign_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	route_sign_sprite.position = Vector2(8, -8)
+	route_sign.add_child(route_sign_sprite)
+	_add_body_collision(route_sign, Vector2(8, -3), Vector2(8, 6))
+	_world_root.add_child(route_sign)
+
+	_build_ambient_props()
+
 	# Collision follows only actual water cells, keeping the beach walkable.
 	_build_water_collision()
-	_add_boundary_wall(Vector2(MAP_PIXEL_SIZE.x * 0.5, -6), Vector2(MAP_PIXEL_SIZE.x, 12))
+	# Leave a 3-tile opening at the end of the north road.
+	_add_boundary_wall(Vector2(15.0 * TILE_SIZE, -6), Vector2(30.0 * TILE_SIZE, 12))
+	_add_boundary_wall(Vector2(48.5 * TILE_SIZE, -6), Vector2(31.0 * TILE_SIZE, 12))
 	_add_boundary_wall(
 		Vector2(MAP_PIXEL_SIZE.x * 0.5, MAP_PIXEL_SIZE.y + 6),
 		Vector2(MAP_PIXEL_SIZE.x, 12)
@@ -919,7 +1024,88 @@ func _build_props() -> void:
 		Vector2(MAP_PIXEL_SIZE.x + 6, MAP_PIXEL_SIZE.y * 0.5),
 		Vector2(12, MAP_PIXEL_SIZE.y)
 	)
+	_build_north_exit()
 
+
+
+func _build_ambient_props() -> void:
+	var flower_texture := _make_ascii_texture(FLOWER_PATCH_ART, 2)
+	for tile in [Vector2i(7, 35), Vector2i(46, 34)]:
+		var flowers := Node2D.new()
+		flowers.position = Vector2(
+			(float(tile.x) + 1.0) * TILE_SIZE,
+			(float(tile.y) + 0.5) * TILE_SIZE
+		)
+		flowers.z_index = clampi(roundi(flowers.position.y), 0, 4095)
+		var flower_sprite := Sprite2D.new()
+		flower_sprite.texture = flower_texture
+		flower_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		flowers.add_child(flower_sprite)
+		_world_root.add_child(flowers)
+
+	var boulder_texture := _make_ascii_texture(BOULDER_ART, 2)
+	for tile in [Vector2i(14, 35), Vector2i(52, 35)]:
+		var boulder := StaticBody2D.new()
+		boulder.position = Vector2(
+			(float(tile.x) + 0.5) * TILE_SIZE,
+			(float(tile.y) + 0.5) * TILE_SIZE
+		)
+		boulder.z_index = clampi(roundi(boulder.position.y), 0, 4095)
+		var boulder_shadow := Sprite2D.new()
+		boulder_shadow.texture = _make_ascii_texture(PLAYER_SHADOW_ART, 2)
+		boulder_shadow.modulate = Color(0.0, 0.0, 0.0, 0.25)
+		boulder_shadow.position = Vector2(0, 2)
+		boulder_shadow.z_index = -1
+		boulder.add_child(boulder_shadow)
+		var boulder_sprite := Sprite2D.new()
+		boulder_sprite.texture = boulder_texture
+		boulder_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		boulder_sprite.position = Vector2(0, -4)
+		boulder.add_child(boulder_sprite)
+		_add_body_collision(boulder, Vector2(0, 0), Vector2(12, 7))
+		_world_root.add_child(boulder)
+
+	var fence_texture := _make_ascii_texture(FENCE_ART, 2)
+	for tile in [Vector2i(20, 35), Vector2i(39, 35)]:
+		var fence := StaticBody2D.new()
+		fence.position = Vector2(
+			(float(tile.x) + 1.0) * TILE_SIZE,
+			(float(tile.y) + 0.5) * TILE_SIZE
+		)
+		fence.z_index = clampi(roundi(fence.position.y), 0, 4095)
+		var fence_sprite := Sprite2D.new()
+		fence_sprite.texture = fence_texture
+		fence_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		fence_sprite.position = Vector2(0, -4)
+		fence.add_child(fence_sprite)
+		_add_body_collision(fence, Vector2(0, 2), Vector2(30, 5))
+		_world_root.add_child(fence)
+
+
+func _build_north_exit() -> void:
+	var exit_area := Area2D.new()
+	exit_area.position = Vector2(31.5 * TILE_SIZE, 1.0 * TILE_SIZE)
+	exit_area.collision_layer = 0
+	exit_area.collision_mask = 1
+	var exit_shape := CollisionShape2D.new()
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(44, 32)
+	exit_shape.shape = shape
+	exit_area.add_child(exit_shape)
+	exit_area.body_entered.connect(_on_route_two_entered)
+	_world_root.add_child(exit_area)
+
+
+func _on_route_two_entered(body: Node2D) -> void:
+	if body != _player:
+		return
+	if _notice_label != null:
+		_notice_label.text = "ROUTE 2\nThe northern trail is not open yet."
+		_notice_panel.visible = true
+	# Keep the player at the trailhead instead of allowing them off the map.
+	_player.global_position = Vector2(31.5 * TILE_SIZE, 3.5 * TILE_SIZE)
+	_player.velocity = Vector2.ZERO
+	_player.facing = Vector2.DOWN
 
 func _add_body_collision(
 	body: StaticBody2D,
@@ -1002,8 +1188,8 @@ func _build_hud() -> void:
 
 	var info_panel := PanelContainer.new()
 	info_panel.position = Vector2(32, 32)
-	info_panel.size = Vector2(640, 144)
-	info_panel.custom_minimum_size = info_panel.size
+	info_panel.size = Vector2.ZERO
+	info_panel.custom_minimum_size = Vector2.ZERO
 	var info_panel_style := _make_hud_style(
 		Color(0.055, 0.12, 0.085, 0.94),
 		Color(0.57, 0.72, 0.47, 1.0)
@@ -1029,6 +1215,10 @@ func _build_hud() -> void:
 	starter_label.add_theme_font_size_override("font_size", 28)
 	starter_label.add_theme_color_override("font_color", Color(0.77, 0.86, 0.72, 1.0))
 	info_column.add_child(starter_label)
+
+	# Measure after both labels have their fonts and theme overrides. The panel
+	# then fits the text plus the 7px logical padding instead of a fixed height.
+	info_panel.size = info_panel.get_combined_minimum_size()
 
 	var exit_button := Button.new()
 	exit_button.text = "Field Camp"
@@ -1098,7 +1288,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if _notice_panel != null and _notice_panel.visible:
 		_notice_panel.visible = false
+	elif _player != null and _player.global_position.distance_to(_route_two_sign_position) <= 32.0:
+		_notice_label.text = "ROUTE 2\nThe northern trail continues beyond Route 1."
+		_notice_panel.visible = true
 	elif _player != null and _player.global_position.distance_to(_sign_position) <= 32.0:
+		_notice_label.text = "ROUTE 1\\nA quiet trail through the grasslands."
 		_notice_panel.visible = true
 
 	get_viewport().set_input_as_handled()

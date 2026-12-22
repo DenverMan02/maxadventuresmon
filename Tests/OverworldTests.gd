@@ -13,6 +13,13 @@ func _run_tests() -> void:
 	overworld._build_terrain()
 
 	assert(overworld.get_tile_type(Vector2i(31, 31)) == "path")
+	# North trail passes through the three-tile forest opening to the map edge.
+	for y in range(0, 31):
+		assert(overworld.get_tile_type(Vector2i(30, y)) == "path")
+		assert(overworld.get_tile_type(Vector2i(31, y)) == "path")
+		assert(overworld.get_tile_type(Vector2i(32, y)) == "path")
+	assert(overworld.get_tile_type(Vector2i(29, 0)) == "grass")
+	assert(overworld.get_tile_type(Vector2i(33, 0)) == "grass")
 	assert(overworld.get_tile_type(Vector2i(25, 10)) == "tall_grass")
 	assert(overworld.get_tile_type(Vector2i(47, 17)) == "water")
 	assert(overworld.get_tile_type(Vector2i(44, 13)) == "sand")
