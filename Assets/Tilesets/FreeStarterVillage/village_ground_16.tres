@@ -1,8 +1,8 @@
 [gd_resource type="TileSet" load_steps=7 format=3]
 
-[ext_resource type="Texture2D" path="res://village/16x16/tilesets/ground_tileset.png" id="1"]
-[ext_resource type="Texture2D" path="res://village/16x16/tilesets/winter_tileset.png" id="2"]
-[ext_resource type="Texture2D" path="res://village/16x16/tilesets/water_tileset_animated.png" id="3"]
+[ext_resource type="Texture2D" path="res://Assets/Tilesets/FreeStarterVillage/tilesets/ground_tileset.png" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Tilesets/FreeStarterVillage/tilesets/winter_tileset.png" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/Tilesets/FreeStarterVillage/tilesets/water_tileset_animated.png" id="3"]
 
 [sub_resource type="TileSetAtlasSource" id="1"]
 texture = ExtResource("1")
