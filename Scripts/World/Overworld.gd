@@ -6,6 +6,7 @@ signal exit_requested
 # render the overworld in its own low-resolution viewport, then scale it up.
 const VIEWPORT_SIZE := Vector2i(480, 270)
 const TILE_SIZE := 16
+const HUD_BORDER_WIDTH := 2
 const MAP_WIDTH := 64
 const MAP_HEIGHT := 44
 const MAP_PIXEL_SIZE := Vector2(MAP_WIDTH * TILE_SIZE, MAP_HEIGHT * TILE_SIZE)
@@ -359,6 +360,16 @@ const FENCE_ART := [
 	"....bb....bb...."
 ]
 
+# Decorative clusters are spread across the quieter lawns as well as the lower route.
+const FLOWER_PATCH_POSITIONS := [
+	Vector2i(7, 35),
+	Vector2i(46, 34),
+	Vector2i(5, 16),
+	Vector2i(57, 27),
+	Vector2i(28, 36),
+	Vector2i(56, 35)
+]
+
 const TREE_POSITIONS := [
 	Vector2i(2, 5),
 	Vector2i(4, 5),
@@ -479,36 +490,36 @@ const PLAYER_FRONT_ART := [
 	".jjjjjj.",
 	"..uuuu..",
 	"..uuuu..",
-	".oo..oo.",
-	".oo..oo."
+	".oo.oo..",
+	".oo.oo.."
 ]
 const PLAYER_BACK_ART := [
-	"..oooo..",
-	".oooooo.",
-	".oooooo.",
-	".oooooo.",
-	"..oooo..",
-	"..jjjj..",
-	".jJjjJj.",
-	".jjjjjj.",
-	"..uuuu..",
-	"..uuuu..",
-	".oo..oo.",
-	".oo..oo."
-]
-const PLAYER_SIDE_ART := [
 	"..eeee..",
 	".eeeeee.",
-	".hhhhh..",
-	".hhhooo.",
-	"..hhhh..",
+	".eeeeee.",
+	".eeeeee.",
+	"..oooo..",
 	"..jjjj..",
 	".jJjjJj.",
-	".jjjjjj.",
+	".jJJJJj.",
 	"..uuuu..",
 	"..uuuu..",
-	".oo..oo.",
-	".oo..oo."
+	".oo.oo..",
+	".oo.oo.."
+]
+const PLAYER_SIDE_ART := [
+	"...eee..",
+	"..eeeeee",
+	".hhhhhee",
+	".hhhho..",
+	".hhhho..",
+	"...jjj..",
+	"..jjJj..",
+	"...jjj..",
+	"...uuu..",
+	"...uuu..",
+	"...ooo..",
+	"...ooo.."
 ]
 
 
@@ -1030,7 +1041,7 @@ func _build_props() -> void:
 
 func _build_ambient_props() -> void:
 	var flower_texture := _make_ascii_texture(FLOWER_PATCH_ART, 2)
-	for tile in [Vector2i(7, 35), Vector2i(46, 34)]:
+	for tile in FLOWER_PATCH_POSITIONS:
 		var flowers := Node2D.new()
 		flowers.position = Vector2(
 			(float(tile.x) + 1.0) * TILE_SIZE,
@@ -1039,6 +1050,7 @@ func _build_ambient_props() -> void:
 		flowers.z_index = clampi(roundi(flowers.position.y), 0, 4095)
 		var flower_sprite := Sprite2D.new()
 		flower_sprite.texture = flower_texture
+		flower_sprite.flip_h = posmod(tile.x + tile.y, 2) == 0
 		flower_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		flowers.add_child(flower_sprite)
 		_world_root.add_child(flowers)
@@ -1269,7 +1281,8 @@ func _make_hud_style(background_color: Color, border_color: Color) -> StyleBoxFl
 	var style := StyleBoxFlat.new()
 	style.bg_color = background_color
 	style.border_color = border_color
-	style.set_border_width_all(1)
+	# Keep the same crisp, visible outline on the Route 1 panel and Field Camp.
+	style.set_border_width_all(HUD_BORDER_WIDTH)
 	style.set_corner_radius_all(1)
 	style.set_content_margin_all(5.0)
 	return style

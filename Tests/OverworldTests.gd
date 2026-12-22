@@ -8,6 +8,18 @@ func _initialize() -> void:
 
 
 func _run_tests() -> void:
+	# Lock in the directional sprite details that are easy to regress visually.
+	assert(OverworldScript.PLAYER_BACK_ART[0] == "..eeee..")
+	assert(OverworldScript.PLAYER_BACK_ART[4] == "..oooo..")
+	assert(OverworldScript.PLAYER_BACK_ART[6] == ".jJjjJj.")
+	assert(OverworldScript.PLAYER_BACK_ART[7] == ".jJJJJj.")
+	assert(OverworldScript.PLAYER_SIDE_ART[2] == ".hhhhhee")
+	assert(OverworldScript.PLAYER_SIDE_ART[3] == ".hhhho..")
+	assert(OverworldScript.PLAYER_SIDE_ART[4] == ".hhhho..")
+	assert(OverworldScript.PLAYER_SIDE_ART[5] == "...jjj..")
+	assert(OverworldScript.FLOWER_PATCH_POSITIONS.size() >= 6)
+	assert(OverworldScript.HUD_BORDER_WIDTH == 2)
+
 	var overworld = OverworldScript.new()
 	overworld._build_viewport()
 	overworld._build_terrain()
