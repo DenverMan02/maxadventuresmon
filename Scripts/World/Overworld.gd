@@ -19,7 +19,12 @@ const FONT_PIXEL_BOLD = preload("res://Fonts/power clear bold.ttf")
 const PALETTE := {
 	"transparent": Color(0.0, 0.0, 0.0, 0.0),
 	"outline": Color("#17452E"),
-	"eye": Color("#102019"),
+	"eye": Color("#201E24"),
+	"trainer_outline": Color("#37343A"),
+	"trainer_cap": Color("#D64A40"),
+	"trainer_cap_light": Color("#F58A72"),
+	"trainer_bag": Color("#A65F38"),
+	"trainer_bag_light": Color("#E2A059"),
 	"cap_light": Color("#F27A59"),
 	"hair": Color("#49332C"),
 	"skin": Color("#F1B88B"),
@@ -57,6 +62,10 @@ const ASCII_COLOR_KEYS := {
 	".": "transparent",
 	"o": "outline",
 	"E": "eye",
+	"R": "trainer_cap",
+	"A": "trainer_cap_light",
+	"Y": "trainer_bag",
+	"Z": "trainer_bag_light",
 	"a": "cap_light",
 	"H": "hair",
 	"N": "skin",
@@ -583,255 +592,94 @@ const TALL_GRASS_PATCH_C := [
 ]
 
 
-# 16x24 GBA-style chibi trainer matrices. Each frame has a complete
-# one-pixel dark silhouette outline; side frames are mirrored when facing left.
+# Three clean 16x24 idle poses. The outline is generated from transparency,
+# not drawn into these colour matrices, so it stays exactly one pixel wide.
 const PLAYER_FRONT_IDLE := [
-	"...oooeeeeooo...",
-	"..ooeaeeeeaeoo..",
-	".ooeaeeeeeeaeoo.",
-	".oeeeeeeeeeeeeo.",
-	".oeeaaaaaaaeeeo.",
-	".oooHHHHHHHHooo.",
-	"...oHNNNNNNHo...",
-	"...oHNENNENHo...",
-	"...oHNENNENHo...",
-	"...oHNNNNNNHo...",
-	"...oHNNNnNNHo...",
-	"...oNNNnnNNNo...",
-	".oooooNNNNooooo.",
-	".oKKKDDDDDDKKKo.",
-	".oKDDDDDDDDDDKo.",
-	".oKDDCCCCCCDDKo.",
-	".oKDDCCCCCCDDKo.",
-	".oNNKKKKKKKKNNo.",
-	".oNNCKKKKKKCNNo.",
-	".ooooVVVVVVoooo.",
-	"....oVVVVVVo....",
-	"...ooVVVVVVooo..",
-	"...oLLLLoLLLLo..",
-	"...oQQQQoQQQQo.."
-]
-const PLAYER_FRONT_STEP_LEFT := [
-	"...oooeeeeooo...",
-	"..ooeaeeeeaeoo..",
-	".ooeaeeeeeeaeoo.",
-	".oeeeeeeeeeeeeo.",
-	".oeeaaaaaaaeeeo.",
-	".oooHHHHHHHHooo.",
-	"...oHNNNNNNHo...",
-	"...oHNENNENHo...",
-	"...oHNENNENHo...",
-	"...oHNNNNNNHo...",
-	"...oHNNNnNNHo...",
-	"...oNNNnnNNNoooo",
-	"...oooNNNNoKKKKo",
-	"ooooCDDDDDDKDDKo",
-	"oKKKKDDDDDDKDDKo",
-	"oKDDKCCCCCCKDDKo",
-	"oKDDKCCCCCCKKNNo",
-	"oKDDKKKKKKKCoNNo",
-	"oNNKKKKKKKKCoooo",
-	"oNNoVVVooVVVo...",
-	"ooooVVVooVVVo...",
-	"..ooVVVooVVVoo..",
-	".ooLLLLooLLLLoo.",
-	".oQQQQQooQQQQQo."
-]
-const PLAYER_FRONT_STEP_RIGHT := [
-	"...oooeeeeooo...",
-	"..ooeaeeeeaeoo..",
-	".ooeaeeeeeeaeoo.",
-	".oeeeeeeeeeeeeo.",
-	".oeeaaaaaaaeeeo.",
-	".oooHHHHHHHHooo.",
-	"...oHNNNNNNHo...",
-	"...oHNENNENHo...",
-	"...oHNENNENHo...",
-	"...oHNNNNNNHo...",
-	"...oHNNNnNNHo...",
-	".oooNNNnnNNNo...",
-	".oKKKKNNNNooo...",
-	".oKDDDDDDDDCoooo",
-	".oKDDDDDDDDKKKKo",
-	".oKDDKCCCCCKDDKo",
-	".oNNKKCCCCCKDDKo",
-	".oNNCKKKKKKKDDKo",
-	".oooCKKKKKKKKNNo",
-	"...ooVVVooVVVNNo",
-	"....oVVVooVVVooo",
-	"...ooVVVooVVVoo.",
-	"..ooLLLLooLLLLoo",
-	"..oQQQQQooQQQQQo"
+	"......RRRR......",
+	".....RRRRRR.....",
+	"....RRRRRRRR....",
+	"...RRRRRRRRRR...",
+	"..RRRRRRRRRRAA..",
+	"..HHHHHHHHHHHH..",
+	"..HHHNNNNNNHHH..",
+	"..HHNNNNNNNNHH..",
+	"..HHNENNNNENHH..",
+	"..HHNNNNNNNNHH..",
+	"...HHNNNNNNHH...",
+	"....HHHHHHHH....",
+	".....HHHHHH.....",
+	"....CKCCCCKC....",
+	"...CKDDDDDDKC...",
+	"...CKDDDDDDKC...",
+	"...CKDDCCDDKC...",
+	"....CKKDDKKC....",
+	".....CCCCCC.....",
+	"......VVVV......",
+	".....VVVVVV.....",
+	"....VVV..VVV....",
+	"....LLLL..LLLL..",
+	"....QQQQ..QQQQ.."
 ]
 const PLAYER_BACK_IDLE := [
-	"...oooeeeeooo...",
-	"..ooeaeeeeaeoo..",
-	".ooeaeeeeeeaeoo.",
-	".oeeeeeeeeeeeeo.",
-	".oeeaaaaaaaeeeo.",
-	".oooHHHHHHHHooo.",
-	"...oHHHHHHHHo...",
-	"...oHHHHHHHHo...",
-	"...oHHaHHaHHo...",
-	"...oHHHHHHHHo...",
-	"...oHHHHHHHHo...",
-	"...oHHHHHHHHo...",
-	".ooooKDKKDKoooo.",
-	".oKKKCDCCDCKKKo.",
-	".oKDDCDDDDCDDKo.",
-	".oKDDCDKKDCDDKo.",
-	".oKDDCDKKDCDDKo.",
-	".oNNKCDCCDCKNNo.",
-	".oNNCKKKKKKCNNo.",
-	".ooooVVVVVVoooo.",
-	"....oVVVVVVo....",
-	"...ooVVVVVVooo..",
-	"...oLLLLoLLLLo..",
-	"...oQQQQoQQQQo.."
-]
-const PLAYER_BACK_STEP_LEFT := [
-	"...oooeeeeooo...",
-	"..ooeaeeeeaeoo..",
-	".ooeaeeeeeeaeoo.",
-	".oeeeeeeeeeeeeo.",
-	".oeeaaaaaaaeeeo.",
-	".oooHHHHHHHHooo.",
-	"...oHHHHHHHHo...",
-	"...oHHHHHHHHo...",
-	"...oHHaHHaHHo...",
-	"...oHHHHHHHHo...",
-	"...oHHHHHHHHo...",
-	"...oHHHHHHHHoooo",
-	"...ooKDKKDKKKKKo",
-	"ooooCCDCCDCKDDKo",
-	"oKKKKCDDDDCKDDKo",
-	"oKDDKCDKKDCKDDKo",
-	"oKDDKCDKKDCKKNNo",
-	"oKDDKCDCCDCCoNNo",
-	"oNNKKKKKKKKCoooo",
-	"oNNoVVVooVVVo...",
-	"ooooVVVooVVVo...",
-	"..ooVVVooVVVoo..",
-	".ooLLLLooLLLLoo.",
-	".oQQQQQooQQQQQo."
-]
-const PLAYER_BACK_STEP_RIGHT := [
-	"...oooeeeeooo...",
-	"..ooeaeeeeaeoo..",
-	".ooeaeeeeeeaeoo.",
-	".oeeeeeeeeeeeeo.",
-	".oeeaaaaaaaeeeo.",
-	".oooHHHHHHHHooo.",
-	"...oHHHHHHHHo...",
-	"...oHHHHHHHHo...",
-	"...oHHaHHaHHo...",
-	"...oHHHHHHHHo...",
-	"...oHHHHHHHHo...",
-	".oooHHHHHHHHo...",
-	".oKKKKDKKDKoo...",
-	".oKDDCDCCDCCoooo",
-	".oKDDCDDDDCKKKKo",
-	".oKDDCDKKDCKDDKo",
-	".oNNKCDKKDCKDDKo",
-	".oNNCCDCCDCKDDKo",
-	".oooCKKKKKKKKNNo",
-	"...ooVVVooVVVNNo",
-	"....oVVVooVVVooo",
-	"...ooVVVooVVVoo.",
-	"..ooLLLLooLLLLoo",
-	"..oQQQQQooQQQQQo"
+	"......RRRR......",
+	".....RRRRRR.....",
+	"....RRRRRRRR....",
+	"...RRRRRRRRRR...",
+	"..RRRRRRRRRRAA..",
+	"..HHHHHHHHHHHH..",
+	"..HHHHHHHHHHHH..",
+	"..HHHHHHHHHHHH..",
+	"..HHHYYYYYHHH...",
+	"..HHKYYYYYKHH...",
+	"...HKYYYYYKHH...",
+	"...HKYZZZYKHH...",
+	"....HKKYYKKH....",
+	"....CKCCCCKC....",
+	"...CKDDDDDDKC...",
+	"...CKDDCCCCKC...",
+	"...CKDDCCCCKC...",
+	"....CKKDDKKC....",
+	".....CCCCCC.....",
+	"......VVVV......",
+	".....VVVVVV.....",
+	"....VVV..VVV....",
+	"....LLLL..LLLL..",
+	"....QQQQ..QQQQ.."
 ]
 const PLAYER_SIDE_IDLE := [
-	"...oooeeeeooo...",
-	"..ooeaeeeeaeoo..",
-	"..oeaeeeeeeaeo..",
-	"..oeeeeeeeeeeooo",
-	"..ooeeeeeeeaaaeo",
-	"..oHHHHHHHHNoooo",
-	"..oHHHHHNNNNo...",
-	"..oHHHHHNNENo...",
-	"..oHHHHHNNENo...",
-	"..oHHHHHNNNNo...",
-	"..oHHHHHNnNNo...",
-	"..oNNNNNnNNNo...",
-	"..ooooNNNNooo...",
-	"..oKKKDDDKKKo...",
-	"..oKDDDDDDDKo...",
-	"..oKDDCKKDDKo...",
-	"..oKDDCKKDDKoo..",
-	"..oNNKCKKKKNNo..",
-	"..oNNCCCCCoNNo..",
-	"..oooVVVVVVooo..",
-	"....oVVVVVVo....",
-	"...ooVVVVVVooo..",
-	"...oLLLLoLLLLo..",
-	"...oQQQQoQQQQo.."
+	"......RRRR......",
+	".....RRRRRR.....",
+	"....RRRRRRRR....",
+	"...RRRRRRRRRR...",
+	"...RRRRRRRRRRAA.",
+	"...HHHHHHHHNNN..",
+	"..HHHHHHNNNNN...",
+	"..HHHHHNNNNNN...",
+	"..HHHHHNNNENN...",
+	"..HHHHHNNNENN...",
+	"...HHHHNNNNN....",
+	"...HHHHHHHHH....",
+	"....HHHHHHHH....",
+	".....CKDDCK.....",
+	"....CKDDDDKC....",
+	"....CKDDKDKC....",
+	"....CKDCDKKC....",
+	".....CKKKKC.....",
+	"......CCCCC.....",
+	"......VVVVV.....",
+	".....VVVVV......",
+	".....VVVVVV.....",
+	".....LLLLLL.....",
+	".....QQQQQQ....."
 ]
-const PLAYER_SIDE_STEP_LEFT := [
-	"...oooeeeeooo...",
-	"..ooeaeeeeaeoo..",
-	"..oeaeeeeeeaeo..",
-	"..oeeeeeeeeeeooo",
-	"..ooeeeeeeeaaaeo",
-	"..oHHHHHHHHNoooo",
-	"..oHHHHHNNNNo...",
-	"..oHHHHHNNENo...",
-	"..oHHHHHNNENo...",
-	"..oHHHHHNNNNo...",
-	"..oHHHHHNnNNo...",
-	"..oNNNNNnNNNo...",
-	"..ooooNNNKKKo...",
-	"..oKKKDDDKDDo...",
-	"..oDDKDDDKDDo...",
-	"..oDDKCKKKDDoo..",
-	"..oDDKCKKKKNNo..",
-	"..oNNKCKKCoNNo..",
-	"..oNNCCCCCoooo..",
-	"..oooVVVVVVo....",
-	"....oVVVVVVo....",
-	"...ooVVVVVVooo..",
-	"..ooLLLLoLLLLoo.",
-	"..oQQQQQoQQQQQo."
-]
-const PLAYER_SIDE_STEP_RIGHT := [
-	"...oooeeeeooo...",
-	"..ooeaeeeeaeoo..",
-	"..oeaeeeeeeaeo..",
-	"..oeeeeeeeeeeooo",
-	"..ooeeeeeeeaaaeo",
-	"..oHHHHHHHHNoooo",
-	"..oHHHHHNNNNo...",
-	"..oHHHHHNNENo...",
-	"..oHHHHHNNENo...",
-	"..oHHHHHNNNNo...",
-	"..oHHHHHNnNNo...",
-	"..oNNNNNnNNNo...",
-	"..ooKKKNNNooo...",
-	"...oDDDDDCooo...",
-	"...oDDDDDKKKo...",
-	"...oDDKKKKDDo...",
-	"...oNNKKKKDDo...",
-	"...oNNCKKKDDoo..",
-	"...ooCCCCKKNNo..",
-	"...oVVVooVVVNo..",
-	"...oVVVooVVVoo..",
-	"..ooVVVooVVVooo.",
-	".ooLLLLoooLLLLoo",
-	".oQQQQQo.oQQQQQo"
-]
-const PLAYER_ANIMATION_ART := {
-	"front_idle": PLAYER_FRONT_IDLE,
-	"front_step_left": PLAYER_FRONT_STEP_LEFT,
-	"front_step_right": PLAYER_FRONT_STEP_RIGHT,
-	"back_idle": PLAYER_BACK_IDLE,
-	"back_step_left": PLAYER_BACK_STEP_LEFT,
-	"back_step_right": PLAYER_BACK_STEP_RIGHT,
-	"side_idle": PLAYER_SIDE_IDLE,
-	"side_step_left": PLAYER_SIDE_STEP_LEFT,
-	"side_step_right": PLAYER_SIDE_STEP_RIGHT
+const PLAYER_IDLE_ART := {
+	"front": PLAYER_FRONT_IDLE,
+	"back": PLAYER_BACK_IDLE,
+	"side": PLAYER_SIDE_IDLE
 }
 
 
+class PlayerCharacter extends CharacterBody2D:
 class PlayerCharacter extends CharacterBody2D:
 	const MOVE_SPEED := 74.0
 	const WALK_FRAME_DURATION := 0.14
@@ -863,7 +711,7 @@ class PlayerCharacter extends CharacterBody2D:
 		add_child(_shadow_sprite)
 		_sprite = Sprite2D.new()
 		_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		_sprite.position = Vector2(0, -12)
+		_sprite.position = Vector2(0, -13)
 		add_child(_sprite)
 		_update_sprite()
 
@@ -915,7 +763,7 @@ class PlayerCharacter extends CharacterBody2D:
 		var next_texture := _sprite_textures.get("%s_%s" % [direction_key, frame_key]) as Texture2D
 		if _sprite.texture != next_texture:
 			_sprite.texture = next_texture
-		_sprite.position.y = -13.0 if _walk_animation_frame == 1 else -12.0
+		_sprite.position.y = -14.0 if _walk_animation_frame == 1 else -13.0
 
 
 var starter_name := ""
@@ -1010,6 +858,90 @@ func _make_ascii_texture(rows: Array, pixel_scale: int = 1) -> ImageTexture:
 	var texture := ImageTexture.create_from_image(image)
 	_world_texture_cache[cache_key] = texture
 	return texture
+
+
+func _make_outlined_character_texture(rows: Array) -> ImageTexture:
+	if rows.is_empty():
+		return null
+
+	var cache_key := "character_outline:1:"
+	for row_value in rows:
+		cache_key += str(row_value) + "\n"
+	if _world_texture_cache.has(cache_key):
+		return _world_texture_cache[cache_key] as ImageTexture
+
+	var source_texture := _make_ascii_texture(rows)
+	if source_texture == null:
+		return null
+	var source_image := source_texture.get_image()
+	var source_width := source_image.get_width()
+	var source_height := source_image.get_height()
+	var outlined_image := Image.create(
+		source_width + 2,
+		source_height + 2,
+		false,
+		Image.FORMAT_RGBA8
+	)
+	outlined_image.fill(PALETTE["transparent"])
+	var outline_color: Color = PALETTE["trainer_outline"]
+
+	# Expand each opaque pixel into its 8-neighbourhood, then paint the
+	# original colours over the centre. This creates one continuous 1px rim.
+	for y in range(source_height):
+		for x in range(source_width):
+			if source_image.get_pixel(x, y).a <= 0.01:
+				continue
+			for neighbour_y in range(-1, 2):
+				for neighbour_x in range(-1, 2):
+					outlined_image.set_pixel(
+						x + 1 + neighbour_x,
+						y + 1 + neighbour_y,
+						outline_color
+					)
+
+	outlined_image.blit_rect(
+		source_image,
+		Rect2i(0, 0, source_width, source_height),
+		Vector2i.ONE
+	)
+	var texture := ImageTexture.create_from_image(outlined_image)
+	_world_texture_cache[cache_key] = texture
+	return texture
+
+
+func _make_player_step_art(idle_rows: Array, direction: String, phase: int) -> Array:
+	var frame_rows: Array = idle_rows.duplicate()
+	var step_phase := 1 if phase == 1 else 2
+
+	if direction == "side":
+		# The visible sleeve swings slightly as the near leg alternates.
+		frame_rows[14] = "....CKDDCK......" if step_phase == 1 else ".....CKDDCK....."
+		if step_phase == 1:
+			frame_rows[20] = "....VVVVV......."
+			frame_rows[21] = "....VVVVVV......"
+			frame_rows[22] = "....LLLLLL......"
+			frame_rows[23] = "....QQQQQQ......"
+		else:
+			frame_rows[20] = ".......VVVVV...."
+			frame_rows[21] = "......VVVVVV...."
+			frame_rows[22] = "......LLLLLL...."
+			frame_rows[23] = "......QQQQQQ...."
+	else:
+		# Opposite sleeves and feet lead on alternating steps.
+		if step_phase == 1:
+			frame_rows[14] = "..CKDDDDDDDKC..."
+			frame_rows[15] = "...CKDDCCDDKC..."
+			frame_rows[21] = "...VVV...VVVV..."
+			frame_rows[22] = "...LLL...LLLL..."
+			frame_rows[23] = "...QQQ...QQQQ..."
+		else:
+			frame_rows[14] = "...CKDDDDDDDKC.."
+			frame_rows[15] = "...CKDDDDCCKC..."
+			frame_rows[21] = ".....VVVV...VVV."
+			frame_rows[22] = ".....LLLL...LLL."
+			frame_rows[23] = ".....QQQQ...QQQ."
+
+	return frame_rows
 
 
 func _make_ascii_texture_variants(variants: Array) -> Array:
@@ -1611,8 +1543,16 @@ func _add_boundary_wall(wall_position: Vector2, wall_size: Vector2) -> void:
 func _build_player() -> void:
 	_player = PlayerCharacter.new()
 	var animation_textures: Dictionary = {}
-	for animation_key in PLAYER_ANIMATION_ART:
-		animation_textures[str(animation_key)] = _make_ascii_texture(PLAYER_ANIMATION_ART[animation_key])
+	for direction_value in PLAYER_IDLE_ART:
+		var direction_key := str(direction_value)
+		var idle_rows: Array = PLAYER_IDLE_ART[direction_value]
+		animation_textures["%s_idle" % direction_key] = _make_outlined_character_texture(idle_rows)
+		animation_textures["%s_step_left" % direction_key] = _make_outlined_character_texture(
+			_make_player_step_art(idle_rows, direction_key, 1)
+		)
+		animation_textures["%s_step_right" % direction_key] = _make_outlined_character_texture(
+			_make_player_step_art(idle_rows, direction_key, 2)
+		)
 	animation_textures["shadow"] = _player_shadow_texture
 	_player.set_sprite_textures(animation_textures)
 	_player.position = Vector2(32.0 * TILE_SIZE, 31.5 * TILE_SIZE)
@@ -1620,6 +1560,7 @@ func _build_player() -> void:
 	_player.z_index = clampi(roundi(_player.position.y), 0, 4095)
 	_world_root.add_child(_player)
 	_player.reset_physics_interpolation()
+
 	var camera := Camera2D.new()
 	camera.position_smoothing_enabled = false
 	camera.process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
