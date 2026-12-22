@@ -3,6 +3,7 @@ extends SceneTree
 const OverworldScript = preload("res://Scripts/World/Overworld.gd")
 const TrainerCosmeticLayer = preload("res://Scripts/World/TrainerCosmeticLayer.gd")
 const TrainerAppearance = preload("res://Scripts/World/TrainerAppearance.gd")
+const TrainerCosmeticCatalog = preload("res://Scripts/World/TrainerCosmeticCatalog.gd")
 
 
 func _initialize() -> void:
@@ -20,6 +21,7 @@ func _assert_character_matrix(rows: Array) -> void:
 
 func _run_tests() -> void:
 	_test_trainer_cosmetic_resources()
+	_test_concept_default_loadout()
 	# Nine direction/animation matrices remain 16x24 and use known palette glyphs.
 	assert(OverworldScript.PLAYER_ANIMATION_ART.size() == 9)
 	for animation_key in OverworldScript.PLAYER_ANIMATION_ART:
@@ -154,3 +156,40 @@ func _test_trainer_cosmetic_resources() -> void:
 	assert(not incomplete_appearance.validate())
 
 
+
+
+
+func _test_concept_default_loadout() -> void:
+	var overworld := OverworldScript.new()
+	var texture_factory := Callable(overworld, "_make_ascii_texture")
+	var appearance := TrainerCosmeticCatalog.create_default_appearance(texture_factory)
+	assert(appearance != null)
+	assert(appearance.validate())
+	assert(appearance.layers.size() == 7)
+
+	for slot_name in ["base", "backpack", "bottom", "shoes", "top", "hair", "hat"]:
+		assert(appearance.get_layer(slot_name) != null)
+
+	for layer in appearance.layers:
+		assert(layer.validate_frame_sizes())
+		for direction in ["front", "back", "side"]:
+			for animation in ["idle", "step_left", "step_right"]:
+				var frame := layer.get_frame_texture(direction, animation)
+				assert(frame != null)
+				assert(frame.get_width() == 16)
+				assert(frame.get_height() == 24)
+
+	assert(appearance.get_layer("hat").cosmetic_id == &"cap_red")
+	var blue_beanie := TrainerCosmeticCatalog.create_layer(&"beanie_blue", texture_factory)
+	assert(blue_beanie != null)
+	appearance.set_layer(blue_beanie)
+	assert(appearance.get_layer("hat").cosmetic_id == &"beanie_blue")
+	assert(appearance.layers.size() == 7)
+
+	var red_hoodie := TrainerCosmeticCatalog.create_layer(&"hoodie_red", texture_factory)
+	assert(red_hoodie != null)
+	assert(red_hoodie.slot == "top")
+	appearance.set_layer(red_hoodie)
+	assert(appearance.get_layer("top").cosmetic_id == &"hoodie_red")
+	assert(appearance.layers.size() == 7)
+	overworld.free()

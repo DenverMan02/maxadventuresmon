@@ -15,6 +15,7 @@ const FONT_PIXEL = preload("res://Fonts/power clear.ttf")
 const FONT_PIXEL_BOLD = preload("res://Fonts/power clear bold.ttf")
 const TrainerCosmeticLayer = preload("res://Scripts/World/TrainerCosmeticLayer.gd")
 const TrainerAppearance = preload("res://Scripts/World/TrainerAppearance.gd")
+const TrainerCosmeticCatalog = preload("res://Scripts/World/TrainerCosmeticCatalog.gd")
 
 # Shared 16-colour pixel-art palette. Sprite-specific colours reuse these
 # tones so terrain, characters, trees, and buildings belong to one art style.
@@ -22,6 +23,19 @@ const PALETTE := {
 	"transparent": Color(0.0, 0.0, 0.0, 0.0),
 	"outline": Color("#17452E"),
 	"eye": Color("#102019"),
+	"trainer_outline": Color("#292D3A"),
+	"trainer_cap": Color("#D64A40"),
+	"trainer_cap_light": Color("#F58A72"),
+	"trainer_cap_dark": Color("#8F3435"),
+	"trainer_bag": Color("#A65F38"),
+	"trainer_bag_light": Color("#E2A059"),
+	"trainer_bag_dark": Color("#6F3C2D"),
+	"trainer_hat_blue": Color("#3467A7"),
+	"trainer_hat_blue_light": Color("#76A5E0"),
+	"trainer_hat_blue_dark": Color("#203A63"),
+	"trainer_hoodie": Color("#9A4B56"),
+	"trainer_hoodie_light": Color("#CA7780"),
+	"trainer_hoodie_dark": Color("#623744"),
 	"cap_light": Color("#F27A59"),
 	"hair": Color("#49332C"),
 	"skin": Color("#F1B88B"),
@@ -59,6 +73,19 @@ const ASCII_COLOR_KEYS := {
 	".": "transparent",
 	"o": "outline",
 	"E": "eye",
+	"O": "trainer_outline",
+	"R": "trainer_cap",
+	"A": "trainer_cap_light",
+	"X": "trainer_cap_dark",
+	"Y": "trainer_bag",
+	"Z": "trainer_bag_light",
+	"y": "trainer_bag_dark",
+	"1": "trainer_hat_blue",
+	"2": "trainer_hat_blue_light",
+	"3": "trainer_hat_blue_dark",
+	"4": "trainer_hoodie",
+	"5": "trainer_hoodie_light",
+	"6": "trainer_hoodie_dark",
 	"a": "cap_light",
 	"H": "hair",
 	"N": "skin",
@@ -971,6 +998,7 @@ class PlayerCharacter extends CharacterBody2D:
 		if _sprite.texture != next_texture:
 			_sprite.texture = next_texture
 		_sprite.position.y = -13.0 if _walk_animation_frame == 1 else -12.0
+		_appearance_root.position.y = -13.0 if _walk_animation_frame == 1 else -12.0
 
 		var use_modular_appearance := not _appearance_layer_nodes.is_empty()
 		_appearance_root.visible = use_modular_appearance
@@ -1689,6 +1717,10 @@ func _build_player() -> void:
 		animation_textures[str(animation_key)] = _make_player_texture(PLAYER_ANIMATION_ART[animation_key])
 	animation_textures["shadow"] = _player_shadow_texture
 	_player.set_sprite_textures(animation_textures)
+	var default_appearance := TrainerCosmeticCatalog.create_default_appearance(
+		Callable(self, "_make_ascii_texture")
+	)
+	_player.set_appearance(default_appearance)
 	_player.position = Vector2(32.0 * TILE_SIZE, 31.5 * TILE_SIZE)
 	_player.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	_player.z_index = clampi(roundi(_player.position.y), 0, 4095)

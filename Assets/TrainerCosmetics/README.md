@@ -52,3 +52,23 @@ should provide all three animation frames per direction.
 Do not edit the movement controller to add another hat or outfit. Cosmetic
 selection belongs in data resources; the controller only selects the current
 direction/animation frame and composites the visible layers.
+
+
+## Built-in concept-based starter sprites
+
+The starter appearance is assembled by
+`Scripts/World/TrainerCosmeticCatalog.gd` and assigned automatically when the
+overworld player is created. Its independent pieces are the base body, dark
+brown hair, red cap, blue adventure jacket, navy trousers, brown boots, and
+small backpack.
+
+The catalog also includes an alternative blue beanie and red hoodie. These
+replace only their matching slots. Each direction uses a transparent 16x24
+canvas. Jacket, trousers, and boots have left/right step variants; static
+cosmetics follow the same direction and bob with the player. All textures are
+created during initialization through the content-keyed cache.
+
+Use `create_appearance([...], texture_factory)` for a custom loadout or
+`create_layer(cosmetic_id, texture_factory)` to replace a single piece. Add
+new entries to the catalog's `COSMETICS` dictionary with front/back/side row
+maps to expand the cosmetic library without editing the player controller.
