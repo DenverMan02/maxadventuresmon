@@ -39,6 +39,7 @@ func _run_tests() -> void:
 	assert(OverworldScript.VIEWPORT_SIZE == Vector2i(1920, 1080))
 	# World scale is now 2x the authored 16px environment art.
 	assert(OverworldScript.WORLD_PIXEL_SCALE == 2)
+	assert(OverworldScript.PlayerCharacter.WORLD_PIXEL_SCALE == float(OverworldScript.WORLD_PIXEL_SCALE))
 	assert(OverworldScript.NOTICE_DISMISS_DISTANCE == 40.0)
 	assert(OverworldScript.MAP_WIDTH == 64)
 	assert(OverworldScript.MAP_HEIGHT == 44)

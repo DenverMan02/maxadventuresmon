@@ -616,7 +616,7 @@ const TALL_GRASS_PATCH_C := [
 # 16x24 GBA-style chibi trainer matrices. Each frame has a complete
 # one-pixel dark silhouette outline; side frames are mirrored when facing left.
 class PlayerCharacter extends CharacterBody2D:
-	const WORLD_PIXEL_SCALE := 4.0
+	const WORLD_PIXEL_SCALE := 2.0
 	const MOVE_SPEED := 74.0 * WORLD_PIXEL_SCALE
 	const WALK_FRAME_DURATION := 0.10
 	const WALK_FRAME_COUNT := 6
