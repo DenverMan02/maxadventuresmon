@@ -9,17 +9,25 @@ func _initialize() -> void:
 
 func _run_tests() -> void:
 	var overworld = OverworldScript.new()
+	overworld._build_viewport()
 	overworld._build_terrain()
 
 	assert(overworld.get_tile_type(Vector2i(31, 31)) == "path")
 	assert(overworld.get_tile_type(Vector2i(25, 10)) == "tall_grass")
 	assert(overworld.get_tile_type(Vector2i(47, 17)) == "water")
-	assert(overworld.get_tile_type(Vector2i(42, 17)) == "sand")
+	assert(overworld.get_tile_type(Vector2i(44, 13)) == "sand")
 	assert(overworld.get_tile_type(Vector2i(-1, 10)) == "blocked")
 	assert(overworld.get_tile_type(Vector2i(64, 10)) == "blocked")
 
+	# The two-tile doorway lead touches the house at its north end and the main road.
+	for y in range(24, 31):
+		assert(overworld.get_tile_type(Vector2i(13, y)) == "path")
+		assert(overworld.get_tile_type(Vector2i(14, y)) == "path")
+
 	assert(overworld.is_ground_walkable(Vector2i(31, 31)))
 	assert(overworld.is_ground_walkable(Vector2i(25, 10)))
+	assert(overworld.is_ground_walkable(Vector2i(44, 13)))
+	assert(overworld.is_ground_walkable(Vector2i(13, 24)))
 	assert(not overworld.is_ground_walkable(Vector2i(47, 17)))
 	assert(not overworld.is_ground_walkable(Vector2i(64, 10)))
 
