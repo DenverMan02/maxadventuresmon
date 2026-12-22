@@ -38,6 +38,9 @@ const ASCII_COLOR_KEYS := {
 	".": "transparent",
 	"o": "outline",
 	"x": "shadow",
+	"B": "wood",
+	"S": "sand",
+	"W": "water",
 	"g": "grass",
 	",": "grass_dark",
 	"+": "grass_light",
@@ -60,165 +63,167 @@ const ASCII_COLOR_KEYS := {
 }
 
 # These are literal 16x16 tile sprites, not noisy procedural colour blocks.
-const TILE_ART := {
-	"grass": [
-		"gggggggggggggggg", "gggggggggggggggg",
-		"gggggggggggggggg", "gggggggggggggggg",
-		"gggggggggggggggg", "ggggggg+gggggggg",
-		"gggggggggggggggg", "gggggggggggggggg",
-		"gggggggggggggggg", "gggggggggggggggg",
-		"gggggggggggggggg", "gggggggggggggggg",
-		"gggggggggggggggg", "gggggggggggggggg",
-		"gggggggggggggggg", "gggggggggggggggg"
+# Terrain and prop art is authored on a shared 16px tile grid.
+const GRASS_VARIANTS := [
+	[
+		"gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg",
+		"gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg",
+		"gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg",
+		"gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg"
 	],
-	"path": [
-		"pppppppppppppppp", "pppppppppppppppp",
-		"pppppppppppppppp", "pppppppppppppppp",
-		"ppppPppppppppppp", "pppppppppppppppp",
-		"pppppppppppppppp", "pppppppppppppppp",
-		"pppppppppppppppp", "pppppppppppppppp",
-		"pppppppppppppppp", "pppppppppppppppp",
-		"pppppppppppppppp", "pppppppppppppppp",
-		"pppppppppppppppp", "pppppppppppppppp"
+	[
+		"gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg",
+		"gggggggggggggggg", "ggggggg+gggggggg", "gggggg++gggggggg", "gggggg+,gggggggg",
+		"gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg",
+		"gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg"
 	],
-	"tall_grass": [
-		"gggggggggggggggg", "gggggggggggggggg",
-		"gggggggggggggggg", "gggggggggggggggg",
-		"gggttggggggttggg", "ggttTtggggttTtgg",
-		"ggtTTTtgggtTTTtg", "ggttTTtgggttTTtg",
-		"gggtttgggggtttgg", "ggggttggggggttgg",
-		"gggttTtggggttTtg", "ggttTTTtggttTTTt",
-		"gggtTTtgggtTTtgg", "ggggtttggggtttgg",
-		"gggggggggggggggg", "gggggggggggggggg"
+	[
+		"gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg",
+		"gggggggggggggggg", "gggggggggggggggg", "gggggggPgggggggg", "ggggggggPggggggg",
+		"gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg",
+		"gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg"
 	],
-	"sand": [
-		"ssssssssssssssss", "ssssssssssssssss",
-		"ssssssssssssssss", "ssssssssssssssss",
-		"ssssssssssssssss", "ssssssssssssssss",
-		"ssssssssssssssss", "ssssssssssssssss",
-		"ssssssssssssssss", "ssssssssssssssss",
-		"ssssssssssssssss", "ssssssssssssssss",
-		"ssssssssssssssss", "ssssssssssssssss",
-		"ssssssssssssssss", "ssssssssssssssss"
-	],
-	"water": [
-		"wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww",
-		"wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww",
-		"wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww",
-		"wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww",
-		"wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww",
-		"wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww",
-		"wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww",
-		"wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww"
+	[
+		"gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg",
+		"gggggggggggggggg", "gggggggggggggggg", "ggggggggggg+gggg", "gggggggggg++gggg",
+		"gggggggggg+,gggg", "gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg",
+		"gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg", "gggggggggggggggg"
 	]
-}
-
-# Prop sprites are written as readable ASCII grids and enlarged only with
-# nearest-neighbour replication. Trees become exactly 24x32 pixels.
+]
+const PATH_VARIANTS := [
+	[
+		"pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp",
+		"pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp",
+		"pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp",
+		"pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp"
+	],
+	[
+		"pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp",
+		"pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp", "ppppPppppppppppp",
+		"pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp",
+		"pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp", "pppppppppppppppp"
+	]
+]
+# Upward grass blades with a dark, layered base; no paired clover loops.
+const TALL_GRASS_VARIANTS := [
+	[
+		"gggggggggggggggg", "gggggtgggggggggg", "ggggtTtggggggggg", "gggtTTtggggtgggg",
+		"ggtTTTtggggtTtgg", "ggtTTtggggtTTtgg", "gggtTtgggggtTtgg", "ggggtggggggtgggg",
+		"gggggggggggggggg", "gggggggggggggggg", "ggg,,,,,,,,,,ggg", "gg,,,,,,,,,,,,gg",
+		"gg,,,,,,,,,,,,gg", "gggg,,,,,,,,gggg", "gggggggggggggggg", "gggggggggggggggg"
+	],
+	[
+		"gggggggggggggggg", "gggTgggggggggggg", "gggtTtgggggggtgg", "gggtTTtgggggtTtg",
+		"ggggtTtgggggtTtg", "gggggtggggggtTtg", "ggggggggggggtTtg", "gggggggggggggtgg",
+		"gggggggggggggggg", "gggggggggggggggg", "gggg,,,,,,,,gggg", "ggg,,,,,,,,,,ggg",
+		"gg,,,,,,,,,,,,gg", "gg,,,,,,,,,,,,gg", "gggggggggggggggg", "gggggggggggggggg"
+	],
+	[
+		"gggggggggggggggg", "ggggggtggggggggg", "gggggtTtgggggggg", "ggggtTTtgggggggg",
+		"gggtTTTtgggggggg", "ggggtTTtggggtggg", "gggggtTtggggtTtg", "ggggggtgggggtTTt",
+		"ggggggggggggtTtg", "gggggggggggggtgg", "gggggggggggggggg", "gggg,,,,,,,,gggg",
+		"ggg,,,,,,,,,,ggg", "gg,,,,,,,,,,,,gg", "gggggggggggggggg", "gggggggggggggggg"
+	],
+	[
+		"gggggggggggggggg", "ggggtggggggggggg", "ggggtTtggggggggg", "ggggtTTtgggggggg",
+		"gggggtTtgggggggg", "gggtTtTtgggggggg", "ggtTTtgtTtgggggg", "ggtTtggtTTtggggg",
+		"gggtgggggtTtgggg", "ggggggggggtTtggg", "gggggggggggtgggg", "gggg,,,,,,,,gggg",
+		"ggg,,,,,,,,,,ggg", "gg,,,,,,,,,,,,gg", "gggggggggggggggg", "gggggggggggggggg"
+	]
+]
+const SAND_ART := [
+	"ssssssssssssssss", "ssssssssssssssss", "ssssssssssssssss", "ssssssssssssssss",
+	"ssssssssssssssss", "ssssssssssssssss", "ssssssssssssssss", "ssssssssssssssss",
+	"ssssssssssssssss", "ssssssssssssssss", "ssssssssssssssss", "ssssssssssssssss",
+	"ssssssssssssssss", "ssssssssssssssss", "ssssssssssssssss", "ssssssssssssssss"
+]
+const WATER_ART := [
+	"wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww",
+	"wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww",
+	"wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww",
+	"wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww"
+]
+const POND_ART := [
+	".....SSSSSS.....", "...SSSSSSSSSS...", "..SSSSSSSSSSSS..", ".SSSSSSSSSSSSSS.",
+	"SSSSSSWWWWSSSSSS", "SSSSWWWWWWWWSSSS", "SSSWWWWWWWWWWSSS", "SSWWWWWWWWWWWWSS",
+	"SSWWWWWWWWWWWWSS", "SSSWWWWWWWWWWWSS", "SSSSWWWWWWWWSSSS", ".SSSSSWWWWWSSSS.",
+	"..SSSSSSSSSSSS..", "...SSSSSSSSSS...", ".....SSSSSS.....", "......SSSS......"
+]
+const WATER_RIPPLE_FRAMES := [
+	[
+		"................", "................", "....~~~.........", "................",
+		"................", "...........~~...", "................", "................",
+		"..~~~~..........", "................", "................", "........~~......",
+		"................", "................", "................", "................"
+	],
+	[
+		"................", "................", ".....~~~........", "................",
+		"................", "............~~..", "................", "................",
+		"...~~~~.........", "................", "................", ".........~~.....",
+		"................", "................", "................", "................"
+	]
+]
 const TREE_ART := [
-	"....tttt....",
-	"...tTTTTt...",
-	"..tTTTTTTt..",
-	".tTTTTTTTTt.",
-	"tTTTTTTTTTTt",
-	"tTTTTTTTTTTt",
-	".tTTTTTTTTt.",
-	"..tTTTTTTt..",
-	"...tTTTTt...",
-	"....tttt....",
-	".....tt.....",
-	".....bb.....",
-	".....bb.....",
-	".....bb.....",
-	"....bbbb....",
-	"....bbbb...."
+	"......tttt......", "....ttTTTTtt....", "..ttTTTTTTTTtt..", ".ttTTTTTTTTTTtt.",
+	"ttTTTTTTTTTTTTtt", "ttTTTTTTTTTTTTtt", ".ttTTTTTTTTTTtt.", "..ttTTTTTTTTtt..",
+	"...ttTTTTTTtt...", "....ttTTTTtt....", ".....ttTTtt.....", "......tttt......",
+	".......bb.......", ".......bb.......", ".......bb.......", "......bbbb......",
+	"......bbbb......", "......bbbb......", "......bbbb......", "......bbbb......"
 ]
-
-# 8x12 logical sprites scale to 16x24 pixels. The side sprite is flipped for
-# left-facing movement, avoiding four separately-maintained character sheets.
-const PLAYER_FRONT_ART := [
-	"..eeee..",
-	".eeeeee.",
-	".hhhhhh.",
-	".hhoooh.",
-	"..hhhh..",
-	"..jjjj..",
-	".jJjjJj.",
-	".jjjjjj.",
-	"..uuuu..",
-	"..uuuu..",
-	".oo..oo.",
-	".oo..oo."
+const SHADOW_ART := [
+	".....xxxxxx.....", "...xxxxxxxxxx...", "..xxxxxxxxxxxx..", "...xxxxxxxxxx..."
 ]
-const PLAYER_BACK_ART := [
-	"..oooo..",
-	".oooooo.",
-	".oooooo.",
-	".oooooo.",
-	"..oooo..",
-	"..jjjj..",
-	".jJjjJj.",
-	".jjjjjj.",
-	"..uuuu..",
-	"..uuuu..",
-	".oo..oo.",
-	".oo..oo."
-]
-const PLAYER_SIDE_ART := [
-	"..eeee..",
-	".eeeeee.",
-	".hhhhh..",
-	".hhhooo.",
-	"..hhhh..",
-	"..jjjj..",
-	".jJjjJj.",
-	".jjjjjj.",
-	"..uuuu..",
-	"..uuuu..",
-	".oo..oo.",
-	".oo..oo."
-]
-
-# A 24x16 cottage sprite, enlarged 2x to 48x32 pixels.
+const PLAYER_SHADOW_ART := ["..xxxx..", ".xxxxxx.", "..xxxx.."]
 const CABIN_ART := [
-	"........rrrrrrrr........",
-	"......rrrrrrrrrrrr......",
-	"....rrrrrrrrrrrrrrrr....",
-	"..rrrrrrrrrrrrrrrrrrrr..",
-	"rrrrrrrrrrrrrrrrrrrrrrrr",
-	"rrrrrrrrrrrrrrrrrrrrrrrr",
-	"oooooooooooooooooooooooo",
-	"occcccc~~cccccc~~cccccco",
-	"occcccc~~cccccc~~cccccco",
-	"occcccccccccccccccccccco",
-	"occcccccccbbccccccccccco",
-	"occcccccccbbccccccccccco",
-	"occcccccccbbccccccccccco",
-	"occcccccccbbccccccccccco",
-	"oooooooooobboooooooooooo",
-	"           bbbb         "
+	"........rrrrrrrrrrrrrrrr........",
+	"......rrrrrrrrrrrrrrrrrrrr......",
+	"....rrrrrrrrrrrrrrrrrrrrrrrr....",
+	"..rrrrrrrrrrrrrrrrrrrrrrrrrrrr..",
+	"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+	"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+	"oooooooooooooooooooooooooooooooo",
+	"oBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBo",
+	"oBccccccccccccccccccccccccccccBo",
+	"oBccccccccccccccccccccccccccccBo",
+	"oBccb~~~~~~bccccccccb~~~~~~bccBo",
+	"oBccb~~~~~~bccccccccb~~~~~~bccBo",
+	"oBccb~~~~~~bccccccccb~~~~~~bccBo",
+	"oBccb~~~~~~bccccccccb~~~~~~bccBo",
+	"oBccccccccccccccccccccccccccccBo",
+	"oBccccccccccBBBBBBBBccccccccccBo",
+	"oBccccccccccbddddddbccccccccccBo",
+	"oBccccccccccbddddddbccccccccccBo",
+	"oBccccccccccbddddddbccccccccccBo",
+	"oBccccccccccbddddPdbccccccccccBo",
+	"oBccccccccccbddddddbccccccccccBo",
+	"oBccccccccccbddddddbccccccccccBo",
+	"oBccccccccccbddddddbccccccccccBo",
+	"oBccccccccccbddddddbccccccccccBo"
 ]
-
 const SIGN_ART := [
-	"..bbbb..",
-	".bbbbbb.",
-	".bccccb.",
-	".bc~~cb.",
-	".bccccb.",
-	"..bbbb..",
-	"...bb...",
-	"...bb..."
+	"..bbbb..", ".bbbbbb.", ".bccccb.", ".bc~~cb.",
+	".bccccb.", "..bbbb..", "...bb...", "...bb..."
+]
+const TREE_POSITIONS := [
+	Vector2i(5, 5), Vector2i(12, 5), Vector2i(19, 5), Vector2i(26, 5),
+	Vector2i(38, 5), Vector2i(45, 5), Vector2i(52, 5), Vector2i(59, 5),
+	Vector2i(3, 10), Vector2i(3, 18), Vector2i(3, 26), Vector2i(3, 34),
+	Vector2i(60, 10), Vector2i(60, 18), Vector2i(60, 26), Vector2i(60, 34),
+	Vector2i(5, 40), Vector2i(12, 40), Vector2i(19, 40), Vector2i(26, 40),
+	Vector2i(38, 40), Vector2i(45, 40), Vector2i(52, 40), Vector2i(59, 40)
 ]
 
-const TREE_POSITIONS := [
-	Vector2i(4, 5), Vector2i(8, 4), Vector2i(13, 5), Vector2i(19, 4),
-	Vector2i(25, 4), Vector2i(39, 4), Vector2i(46, 5), Vector2i(53, 4),
-	Vector2i(59, 6), Vector2i(5, 12), Vector2i(20, 12), Vector2i(21, 18),
-	Vector2i(7, 20), Vector2i(8, 27), Vector2i(19, 28), Vector2i(21, 34),
-	Vector2i(39, 28), Vector2i(40, 33), Vector2i(55, 29), Vector2i(58, 35),
-	Vector2i(5, 38), Vector2i(12, 40), Vector2i(19, 41), Vector2i(27, 41),
-	Vector2i(37, 41), Vector2i(46, 40), Vector2i(54, 41), Vector2i(60, 39),
-	Vector2i(42, 9), Vector2i(55, 10), Vector2i(57, 18), Vector2i(40, 24)
+const TALL_GRASS_PATCH_A := [
+	"....GGGG....", "..GGGGGGGG..", ".GGGGGGGGGG.", "GGGGGGGGGGGG",
+	"GGGGGGGGGGGG", ".GGGGGGGGGG.", "..GGGGGGGG..", "....GGGG...."
+]
+const TALL_GRASS_PATCH_B := [
+	"...GGGGGG...", ".GGGGGGGGGG.", "GGGGGGGGGGGG", "GGGGGGGGGGGG",
+	".GGGGGGGGGG.", "..GGGGGGGG..", "...GGGGGG...", ".....GG....."
+]
+const TALL_GRASS_PATCH_C := [
+	".....GG.....", "...GGGGGG...", "..GGGGGGGG..", ".GGGGGGGGGG.",
+	"GGGGGGGGGGGG", "GGGGGGGGGGGG", ".GGGGGGGGGG.", "...GGGGGG..."
 ]
 
 
@@ -227,6 +232,7 @@ class PlayerCharacter extends CharacterBody2D:
 
 	var facing := Vector2.DOWN
 	var _sprite: Sprite2D
+	var _shadow_sprite: Sprite2D
 	var _sprite_textures: Dictionary = {}
 
 	func set_sprite_textures(textures: Dictionary) -> void:
@@ -239,6 +245,14 @@ class PlayerCharacter extends CharacterBody2D:
 		collision.shape = shape
 		collision.position = Vector2(0, -3)
 		add_child(collision)
+
+		_shadow_sprite = Sprite2D.new()
+		_shadow_sprite.texture = _sprite_textures.get("shadow") as Texture2D
+		_shadow_sprite.modulate = Color(0.0, 0.0, 0.0, 0.25)
+		_shadow_sprite.position = Vector2(0, 1)
+		_shadow_sprite.z_index = -1
+		_shadow_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		add_child(_shadow_sprite)
 
 		_sprite = Sprite2D.new()
 		_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -303,6 +317,13 @@ var _player: PlayerCharacter
 var _sign_position := Vector2.ZERO
 var _notice_panel: PanelContainer
 var _notice_label: Label
+var _water_overlay_frames: Array[Texture2D] = []
+var _water_overlay_sprite: Sprite2D
+var _water_animation_timer := 0.0
+var _water_animation_frame := 0
+var _tree_shadow_texture: ImageTexture
+var _house_shadow_texture: ImageTexture
+var _player_shadow_texture: ImageTexture
 
 
 func _ready() -> void:
@@ -375,12 +396,21 @@ func _make_ascii_texture(rows: Array, pixel_scale: int = 1) -> ImageTexture:
 	return ImageTexture.create_from_image(image)
 
 
+func _make_ascii_texture_variants(variants: Array) -> Array:
+	var textures: Array = []
+	for rows in variants:
+		textures.append(_make_ascii_texture(rows))
+	return textures
+
+
 func _build_terrain() -> void:
 	_tiles.clear()
 	_tile_textures.clear()
-
-	for tile_name in TILE_ART:
-		_tile_textures[tile_name] = _make_ascii_texture(TILE_ART[tile_name])
+	_tile_textures["grass"] = _make_ascii_texture_variants(GRASS_VARIANTS)
+	_tile_textures["path"] = _make_ascii_texture_variants(PATH_VARIANTS)
+	_tile_textures["tall_grass"] = _make_ascii_texture_variants(TALL_GRASS_VARIANTS)
+	_tile_textures["sand"] = [_make_ascii_texture(SAND_ART)]
+	_tile_textures["water"] = [_make_ascii_texture(WATER_ART)]
 
 	for y in range(MAP_HEIGHT):
 		var row: Array[String] = []
@@ -388,17 +418,45 @@ func _build_terrain() -> void:
 			row.append("grass")
 		_tiles.append(row)
 
-	# Preserve the existing prototype layout for this first art-foundation pass.
-	# The ASCII route-map redesign is deliberately a separate next step.
-	_paint_rect(Rect2i(41, 10, 15, 15), "sand")
-	_paint_rect(Rect2i(43, 12, 11, 11), "water")
-	_paint_rect(Rect2i(22, 7, 19, 12), "tall_grass")
-	_paint_rect(Rect2i(30, 7, 4, 37), "path")
-	_paint_rect(Rect2i(10, 30, 45, 3), "path")
-	_paint_rect(Rect2i(14, 24, 3, 8), "path")
-	_paint_rect(Rect2i(34, 20, 9, 2), "path")
+	_paint_ascii_terrain(Vector2i(18, 8), TALL_GRASS_PATCH_A, {"G": "tall_grass"})
+	_paint_ascii_terrain(Vector2i(36, 12), TALL_GRASS_PATCH_B, {"G": "tall_grass"})
+	_paint_ascii_terrain(Vector2i(5, 23), TALL_GRASS_PATCH_C, {"G": "tall_grass"})
+	_paint_ascii_terrain(Vector2i(43, 9), POND_ART, {"S": "sand", "W": "water"})
 
+	# Main east-west lane, central route, and two-tile doorway lead.
+	_paint_rect(Rect2i(30, 7, 3, 24), "path")
+	_paint_rect(Rect2i(10, 30, 45, 3), "path")
+	_paint_rect(Rect2i(13, 24, 2, 7), "path")
+	_paint_rect(Rect2i(34, 20, 9, 2), "path")
 	_build_terrain_texture()
+
+
+func _get_tile_variant_index(tile_type: String, x: int, y: int) -> int:
+	var seed := posmod(x * 37 + y * 61 + x * y * 13, 100)
+	match tile_type:
+		"grass":
+			if seed < 4:
+				return 2
+			if seed < 22:
+				return 1
+			if seed < 30:
+				return 3
+		"path":
+			if seed < 18:
+				return 1
+		"tall_grass":
+			return posmod(x * 3 + y * 5, TALL_GRASS_VARIANTS.size())
+	return 0
+
+
+func _paint_ascii_terrain(origin: Vector2i, rows: Array, char_types: Dictionary) -> void:
+	for y in range(rows.size()):
+		var row_text := str(rows[y])
+		for x in range(row_text.length()):
+			var glyph := row_text.substr(x, 1)
+			var tile_type := str(char_types.get(glyph, ""))
+			if not tile_type.is_empty():
+				_set_tile(origin.x + x, origin.y + y, tile_type)
 
 
 func _build_terrain_texture() -> void:
@@ -414,19 +472,126 @@ func _build_terrain_texture() -> void:
 		var row: Array = _tiles[y]
 		for x in range(MAP_WIDTH):
 			var tile_name := str(row[x])
-			var tile_texture := _tile_textures[tile_name] as ImageTexture
-			var tile_image := tile_texture.get_image()
+			var variants: Array = _tile_textures[tile_name]
+			var variant_index := _get_tile_variant_index(tile_name, x, y)
+			var tile_texture := variants[variant_index] as ImageTexture
 			terrain_image.blit_rect(
-				tile_image,
+				tile_texture.get_image(),
 				Rect2i(0, 0, TILE_SIZE, TILE_SIZE),
 				Vector2i(x * TILE_SIZE, y * TILE_SIZE)
 			)
 
+	_apply_terrain_edges(terrain_image)
 	var terrain_sprite := Sprite2D.new()
 	terrain_sprite.texture = ImageTexture.create_from_image(terrain_image)
 	terrain_sprite.centered = false
+	terrain_sprite.z_index = -20
 	terrain_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_world_root.add_child(terrain_sprite)
+	_build_water_overlay_frames()
+
+
+func _apply_terrain_edges(terrain_image: Image) -> void:
+	for y in range(MAP_HEIGHT):
+		for x in range(MAP_WIDTH):
+			var current := get_tile_type(Vector2i(x, y))
+			for direction in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+				var neighbor := get_tile_type(Vector2i(x, y) + direction)
+				if neighbor == current:
+					continue
+				var edge_color := _get_terrain_edge_color(current, neighbor)
+				if edge_color.a <= 0.01:
+					continue
+				var edge_width := 1
+				if current == "water":
+					edge_width = 1
+				_paint_tile_edge(terrain_image, x, y, direction, edge_color, edge_width)
+
+
+func _get_terrain_edge_color(current: String, neighbor: String) -> Color:
+	if current == "water" and ["sand", "grass", "path"].has(neighbor):
+		return PALETTE["water_light"]
+	if current == "sand":
+		if neighbor == "water":
+			return PALETTE["path_light"]
+		if ["grass", "tall_grass"].has(neighbor):
+			return PALETTE["path_dark"]
+		if neighbor == "path":
+			return PALETTE["path_light"]
+	if current == "path" and ["grass", "tall_grass", "sand"].has(neighbor):
+		return PALETTE["path_dark"]
+	if current == "grass" and ["path", "sand"].has(neighbor):
+		return PALETTE["grass_dark"]
+	if current == "tall_grass" and ["path", "sand"].has(neighbor):
+		return PALETTE["grass_dark"]
+	return PALETTE["transparent"]
+
+
+func _paint_tile_edge(
+	image: Image,
+	tile_x: int,
+	tile_y: int,
+	direction: Vector2i,
+	edge_color: Color,
+	edge_width: int
+) -> void:
+	var origin := Vector2i(tile_x * TILE_SIZE, tile_y * TILE_SIZE)
+	var edge_rect := Rect2i(origin, Vector2i(TILE_SIZE, edge_width))
+	if direction == Vector2i.DOWN:
+		edge_rect.position.y += TILE_SIZE - edge_width
+	elif direction == Vector2i.LEFT:
+		edge_rect.size = Vector2i(edge_width, TILE_SIZE)
+	elif direction == Vector2i.RIGHT:
+		edge_rect.position.x += TILE_SIZE - edge_width
+		edge_rect.size = Vector2i(edge_width, TILE_SIZE)
+	image.fill_rect(edge_rect, edge_color)
+
+
+func _build_water_overlay_frames() -> void:
+	_water_overlay_frames.clear()
+	var ripple_tiles := [
+		_make_ascii_texture(WATER_RIPPLE_FRAMES[0]).get_image(),
+		_make_ascii_texture(WATER_RIPPLE_FRAMES[1]).get_image()
+	]
+	for frame_index in range(2):
+		var overlay_image := Image.create(
+			MAP_WIDTH * TILE_SIZE,
+			MAP_HEIGHT * TILE_SIZE,
+			false,
+			Image.FORMAT_RGBA8
+		)
+		overlay_image.fill(PALETTE["transparent"])
+		for y in range(MAP_HEIGHT):
+			for x in range(MAP_WIDTH):
+				if get_tile_type(Vector2i(x, y)) != "water":
+					continue
+				var seed := posmod(x * 17 + y * 29, 11)
+				if seed >= 4:
+					continue
+				var ripple_index := posmod(seed + x + y + frame_index, 2)
+				overlay_image.blit_rect(
+					ripple_tiles[ripple_index],
+					Rect2i(0, 0, TILE_SIZE, TILE_SIZE),
+					Vector2i(x * TILE_SIZE, y * TILE_SIZE)
+				)
+		_water_overlay_frames.append(ImageTexture.create_from_image(overlay_image))
+	_water_overlay_sprite = Sprite2D.new()
+	_water_overlay_sprite.texture = _water_overlay_frames[0]
+	_water_overlay_sprite.centered = false
+	_water_overlay_sprite.z_index = -19
+	_water_overlay_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_world_root.add_child(_water_overlay_sprite)
+
+
+func _process(delta: float) -> void:
+	if _water_overlay_sprite == null or _water_overlay_frames.size() < 2:
+		return
+	_water_animation_timer += delta
+	if _water_animation_timer < 0.42:
+		return
+	_water_animation_timer = 0.0
+	_water_animation_frame = 1 - _water_animation_frame
+	_water_overlay_sprite.texture = _water_overlay_frames[_water_animation_frame]
 
 
 func _paint_rect(area: Rect2i, tile_type: String) -> void:
@@ -454,7 +619,11 @@ func is_ground_walkable(tile: Vector2i) -> bool:
 
 
 func _build_props() -> void:
+	_tree_shadow_texture = _make_ascii_texture(SHADOW_ART, 2)
+	_house_shadow_texture = _make_ascii_texture(SHADOW_ART, 2)
+	_player_shadow_texture = _make_ascii_texture(PLAYER_SHADOW_ART, 2)
 	var tree_texture := _make_ascii_texture(TREE_ART, 2)
+
 	for tree_tile in TREE_POSITIONS:
 		var tree := StaticBody2D.new()
 		tree.position = Vector2(
@@ -462,50 +631,66 @@ func _build_props() -> void:
 			(float(tree_tile.y) + 0.5) * TILE_SIZE
 		)
 		tree.z_index = clampi(roundi(tree.position.y), 0, 4095)
-
+		var shadow := Sprite2D.new()
+		shadow.texture = _tree_shadow_texture
+		shadow.modulate = Color(0.0, 0.0, 0.0, 0.25)
+		shadow.position = Vector2(0, 2)
+		shadow.z_index = -1
+		shadow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		tree.add_child(shadow)
 		var sprite := Sprite2D.new()
 		sprite.texture = tree_texture
 		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		sprite.position = Vector2(0, -16)
+		sprite.position = Vector2(0, -20)
 		tree.add_child(sprite)
-
 		var collision := CollisionShape2D.new()
 		var shape := RectangleShape2D.new()
-		shape.size = Vector2(12, 6)
+		shape.size = Vector2(14, 7)
 		collision.shape = shape
 		collision.position = Vector2(0, -3)
 		tree.add_child(collision)
 		_world_root.add_child(tree)
 
+	# House origin is the bottom-centre of the doorway. Sprite size is 64x48px.
+	# The two-tile path starts at the exact same y coordinate: no grass gap.
 	var cabin := StaticBody2D.new()
-	cabin.position = Vector2(13.5 * TILE_SIZE, 22.5 * TILE_SIZE)
+	cabin.position = Vector2(14.0 * TILE_SIZE, 24.0 * TILE_SIZE)
 	cabin.z_index = clampi(roundi(cabin.position.y), 0, 4095)
-
+	var cabin_shadow := Sprite2D.new()
+	cabin_shadow.texture = _house_shadow_texture
+	cabin_shadow.scale = Vector2(1.9, 1.0)
+	cabin_shadow.modulate = Color(0.0, 0.0, 0.0, 0.25)
+	cabin_shadow.position = Vector2(0, 2)
+	cabin_shadow.z_index = -1
+	cabin_shadow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	cabin.add_child(cabin_shadow)
 	var cabin_sprite := Sprite2D.new()
 	cabin_sprite.texture = _make_ascii_texture(CABIN_ART, 2)
+	cabin_sprite.centered = false
 	cabin_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	cabin_sprite.position = Vector2(0, -16)
+	cabin_sprite.position = Vector2(-32, -48)
 	cabin.add_child(cabin_sprite)
-
-	var cabin_collision := CollisionShape2D.new()
-	var cabin_shape := RectangleShape2D.new()
-	cabin_shape.size = Vector2(44, 8)
-	cabin_collision.shape = cabin_shape
-	cabin_collision.position = Vector2(0, -4)
-	cabin.add_child(cabin_collision)
+	# Block the walls but leave the framed 12x16 doorway open.
+	_add_body_collision(cabin, Vector2(0, -24), Vector2(64, 16))
+	_add_body_collision(cabin, Vector2(-20, -8), Vector2(24, 16))
+	_add_body_collision(cabin, Vector2(20, -8), Vector2(24, 16))
 	_world_root.add_child(cabin)
 
 	var sign := StaticBody2D.new()
-	_sign_position = Vector2(36.5 * TILE_SIZE, 31.0 * TILE_SIZE)
+	_sign_position = Vector2(36.5 * TILE_SIZE, 29.0 * TILE_SIZE)
 	sign.position = _sign_position
 	sign.z_index = clampi(roundi(sign.position.y), 0, 4095)
-
+	var sign_shadow := Sprite2D.new()
+	sign_shadow.texture = _make_ascii_texture(PLAYER_SHADOW_ART, 2)
+	sign_shadow.modulate = Color(0.0, 0.0, 0.0, 0.25)
+	sign_shadow.position = Vector2(0, 1)
+	sign_shadow.z_index = -1
+	sign.add_child(sign_shadow)
 	var sign_sprite := Sprite2D.new()
 	sign_sprite.texture = _make_ascii_texture(SIGN_ART, 2)
 	sign_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	sign_sprite.position = Vector2(0, -8)
 	sign.add_child(sign_sprite)
-
 	var sign_collision := CollisionShape2D.new()
 	var sign_shape := RectangleShape2D.new()
 	sign_shape.size = Vector2(8, 6)
@@ -514,29 +699,51 @@ func _build_props() -> void:
 	sign.add_child(sign_collision)
 	_world_root.add_child(sign)
 
-	# The pond is a solid obstacle even though its sandy shore is walkable.
-	_add_boundary_wall(
-		Vector2(48.5 * TILE_SIZE, 17.5 * TILE_SIZE),
-		Vector2(11.0 * TILE_SIZE, 11.0 * TILE_SIZE)
-	)
-
-	# Invisible boundary colliders keep the player inside the authored map.
-	_add_boundary_wall(
-		Vector2(MAP_PIXEL_SIZE.x * 0.5, -6),
-		Vector2(MAP_PIXEL_SIZE.x, 12)
-	)
+	# Collision follows only actual water cells, keeping the beach walkable.
+	_build_water_collision()
+	_add_boundary_wall(Vector2(MAP_PIXEL_SIZE.x * 0.5, -6), Vector2(MAP_PIXEL_SIZE.x, 12))
 	_add_boundary_wall(
 		Vector2(MAP_PIXEL_SIZE.x * 0.5, MAP_PIXEL_SIZE.y + 6),
 		Vector2(MAP_PIXEL_SIZE.x, 12)
 	)
-	_add_boundary_wall(
-		Vector2(-6, MAP_PIXEL_SIZE.y * 0.5),
-		Vector2(12, MAP_PIXEL_SIZE.y)
-	)
+	_add_boundary_wall(Vector2(-6, MAP_PIXEL_SIZE.y * 0.5), Vector2(12, MAP_PIXEL_SIZE.y))
 	_add_boundary_wall(
 		Vector2(MAP_PIXEL_SIZE.x + 6, MAP_PIXEL_SIZE.y * 0.5),
 		Vector2(12, MAP_PIXEL_SIZE.y)
 	)
+
+
+func _add_body_collision(
+	body: StaticBody2D,
+	local_position: Vector2,
+	collision_size: Vector2
+) -> void:
+	var collision := CollisionShape2D.new()
+	var shape := RectangleShape2D.new()
+	shape.size = collision_size
+	collision.shape = shape
+	collision.position = local_position
+	body.add_child(collision)
+
+
+func _build_water_collision() -> void:
+	for y in range(MAP_HEIGHT):
+		var x := 0
+		while x < MAP_WIDTH:
+			if get_tile_type(Vector2i(x, y)) != "water":
+				x += 1
+				continue
+			var run_start := x
+			while x < MAP_WIDTH and get_tile_type(Vector2i(x, y)) == "water":
+				x += 1
+			var run_width := x - run_start
+			_add_boundary_wall(
+				Vector2(
+					(float(run_start) + float(run_width) * 0.5) * TILE_SIZE,
+					(float(y) + 0.5) * TILE_SIZE
+				),
+				Vector2(float(run_width) * TILE_SIZE, TILE_SIZE)
+			)
 
 
 func _add_boundary_wall(wall_position: Vector2, wall_size: Vector2) -> void:
@@ -555,12 +762,12 @@ func _build_player() -> void:
 	_player.set_sprite_textures({
 		"front": _make_ascii_texture(PLAYER_FRONT_ART, 2),
 		"back": _make_ascii_texture(PLAYER_BACK_ART, 2),
-		"side": _make_ascii_texture(PLAYER_SIDE_ART, 2)
+		"side": _make_ascii_texture(PLAYER_SIDE_ART, 2),
+		"shadow": _player_shadow_texture
 	})
 	_player.position = Vector2(32.0 * TILE_SIZE, 31.5 * TILE_SIZE)
 	_player.z_index = clampi(roundi(_player.position.y), 0, 4095)
 	_world_root.add_child(_player)
-
 	var camera := Camera2D.new()
 	camera.position_smoothing_enabled = true
 	camera.position_smoothing_speed = 8.0
@@ -587,7 +794,7 @@ func _build_hud() -> void:
 
 	var info_panel := PanelContainer.new()
 	info_panel.position = Vector2(32, 32)
-	info_panel.size = Vector2(760, 168)
+	info_panel.size = Vector2(600, 112)
 	info_panel.custom_minimum_size = info_panel.size
 	info_panel.add_theme_stylebox_override(
 		"panel",
@@ -602,27 +809,27 @@ func _build_hud() -> void:
 	var area_label := Label.new()
 	area_label.text = "ROUTE 1"
 	area_label.add_theme_font_override("font", FONT_PIXEL_BOLD)
-	area_label.add_theme_font_size_override("font_size", 48)
+	area_label.add_theme_font_size_override("font_size", 44)
 	area_label.add_theme_color_override("font_color", Color(0.91, 0.95, 0.80, 1.0))
 	info_column.add_child(area_label)
 
 	var starter_label := Label.new()
 	starter_label.text = "%s is ready to explore." % starter_name
 	starter_label.add_theme_font_override("font", FONT_PIXEL)
-	starter_label.add_theme_font_size_override("font_size", 32)
+	starter_label.add_theme_font_size_override("font_size", 28)
 	starter_label.add_theme_color_override("font_color", Color(0.77, 0.86, 0.72, 1.0))
 	info_column.add_child(starter_label)
 
 	var exit_button := Button.new()
 	exit_button.text = "Field Camp"
-	exit_button.position = Vector2(1544, 32)
-	exit_button.size = Vector2(344, 112)
+	exit_button.position = Vector2(1664, 32)
+	exit_button.size = Vector2(224, 80)
 	exit_button.custom_minimum_size = exit_button.size
 	exit_button.focus_mode = Control.FOCUS_ALL
 	exit_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	exit_button.add_to_group("game_navigation_primary")
 	exit_button.add_theme_font_override("font", FONT_PIXEL_BOLD)
-	exit_button.add_theme_font_size_override("font_size", 36)
+	exit_button.add_theme_font_size_override("font_size", 32)
 	exit_button.add_theme_color_override("font_color", Color(0.91, 0.95, 0.80, 1.0))
 	exit_button.add_theme_stylebox_override(
 		"normal",
@@ -654,7 +861,7 @@ func _build_hud() -> void:
 	_notice_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_notice_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_notice_label.add_theme_font_override("font", FONT_PIXEL)
-	_notice_label.add_theme_font_size_override("font_size", 32)
+	_notice_label.add_theme_font_size_override("font_size", 28)
 	_notice_label.add_theme_color_override("font_color", Color(0.91, 0.95, 0.80, 1.0))
 	_notice_panel.add_child(_notice_label)
 
@@ -681,7 +888,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if _notice_panel != null and _notice_panel.visible:
 		_notice_panel.visible = false
-	elif _player != null and _player.global_position.distance_to(_sign_position) <= 40.0:
+	elif _player != null and _player.global_position.distance_to(_sign_position) <= 32.0:
 		_notice_panel.visible = true
 
 	get_viewport().set_input_as_handled()
