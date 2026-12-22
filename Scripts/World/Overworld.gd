@@ -487,7 +487,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key_event := event as InputEventKey
 	if not key_event.pressed or key_event.echo:
 		return
-	if key_event.keycode != KEY_E and key_event.keycode != KEY_ENTER:
+	if key_event.keycode != KEY_E:
 		return
 
 	if _notice_panel != null and _notice_panel.visible:
