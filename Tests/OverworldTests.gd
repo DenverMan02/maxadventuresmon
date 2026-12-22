@@ -8,6 +8,24 @@ func _initialize() -> void:
 
 
 func _run_tests() -> void:
+	# Round 6 palette, scenery, and notice regressions.
+	assert(OverworldScript.PALETTE["grass"] == Color("#60C84C"))
+	assert(OverworldScript.PALETTE["path"] == Color("#E5AB42"))
+	assert(OverworldScript.PALETTE["sand"] == Color("#F6D98A"))
+	assert(OverworldScript.PALETTE["water"] == Color("#27A9E0"))
+	assert(OverworldScript.TREE_ART.size() == 20)
+	assert(OverworldScript.TREE_ART_VARIANT_B.size() == 20)
+	assert(OverworldScript.TREE_ART_VARIANT_C.size() == 20)
+	assert(OverworldScript.TREE_SECONDARY_POSITIONS.size() >= 30)
+	assert(OverworldScript.FENCE_POSITIONS.size() >= 6)
+	assert(OverworldScript.PEBBLE_POSITIONS.size() >= 4)
+	assert(OverworldScript.LEDGE_POSITIONS.size() == 2)
+	assert(OverworldScript.should_dismiss_notice(Vector2(25, 0), Vector2.ZERO))
+	assert(not OverworldScript.should_dismiss_notice(Vector2(10, 0), Vector2.ZERO))
+	assert(OverworldScript.PLAYER_SIDE_ART[0] == "...ee...")
+	assert(OverworldScript.PLAYER_SIDE_ART[2] == ".eeeeeee")
+	assert(OverworldScript.PLAYER_SIDE_ART[3] == ".ohhhho.")
+	assert(OverworldScript.PLAYER_SIDE_ART[4] == ".ohhhhh.")
 	# Lock in the directional sprite details that are easy to regress visually.
 	assert(OverworldScript.PLAYER_BACK_ART[0] == "..eeee..")
 	assert(OverworldScript.PLAYER_BACK_ART[4] == "..oooo..")
