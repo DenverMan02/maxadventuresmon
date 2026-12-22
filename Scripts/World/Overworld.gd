@@ -2,11 +2,11 @@ extends Control
 
 signal exit_requested
 
-# The overworld now renders at native 1920x1080 resolution with true 64px tiles.
-# Existing 16px-authored scenery is expanded with nearest-neighbour pixels.
+# The overworld renders at native 1920x1080 resolution with true 32px tiles.
+# Existing 16px-authored scenery is expanded 2x with nearest-neighbour pixels.
 const VIEWPORT_SIZE := Vector2i(1920, 1080)
-const TILE_SIZE := 64
-const WORLD_PIXEL_SCALE := 4
+const TILE_SIZE := 32
+const WORLD_PIXEL_SCALE := 2
 const HUD_BORDER_WIDTH := 2
 const NOTICE_DISMISS_DISTANCE := 20.0 * WORLD_PIXEL_SCALE
 const MAP_WIDTH := 64
@@ -820,7 +820,7 @@ func _build_viewport() -> void:
 	_sub_viewport.add_child(_world_root)
 
 	# Display the native 1920x1080 world render without a second pixel-scaling pass.
-	# Nearest-neighbour filtering remains enabled for the pixel-art textures.
+	# Nearest-neighbour filtering keeps the 32px tile artwork crisp.
 	var viewport_display := TextureRect.new()
 	viewport_display.texture = _sub_viewport.get_texture()
 	viewport_display.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -1044,8 +1044,8 @@ func _paint_tile_edge(
 
 
 func _build_water_overlay_frames() -> void:
-	# Keep only two tiny 64x64 ripple textures and instance them on selected
-	# water cells. Full-map animated overlay textures would each consume ~44 MiB.
+	# Keep only two tiny 32x32 ripple textures and instance them on selected
+	# water cells. Full-map animated overlay textures would waste substantial memory.
 	_water_overlay_sprites.clear()
 	_water_ripple_textures = [
 		_make_ascii_texture(WATER_RIPPLE_FRAMES[0]),
@@ -1161,7 +1161,7 @@ func _build_props() -> void:
 		tree.add_child(collision)
 		_world_root.add_child(tree)
 
-	# House origin is the bottom-centre of the doorway. Sprite size is 256x200px.
+	# House origin is the bottom-centre of the doorway. Sprite size is 128x100px.
 	# The two-tile path starts at the exact same y coordinate: no grass gap.
 	var cabin := StaticBody2D.new()
 	cabin.position = Vector2(14.0 * TILE_SIZE, 24.0 * TILE_SIZE)
