@@ -55,4 +55,5 @@ func validate() -> bool:
 		if seen_slots.has(layer.slot) or not layer.validate_frame_sizes():
 			return false
 		seen_slots[layer.slot] = true
-	return get_layer("base") != null
+	var base_layer := get_layer("base")
+	return base_layer != null and base_layer.frame_textures.size() > 0

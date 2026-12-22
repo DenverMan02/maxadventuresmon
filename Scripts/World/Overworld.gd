@@ -929,7 +929,7 @@ class PlayerCharacter extends CharacterBody2D:
 			_appearance_root.remove_child(child)
 			child.queue_free()
 		_appearance_layer_nodes.clear()
-		if _appearance == null or _appearance.get_layer("base") == null:
+		if _appearance == null or not _appearance.validate():
 			_appearance_root.visible = false
 			if _sprite != null:
 				_sprite.visible = true

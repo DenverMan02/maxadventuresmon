@@ -38,6 +38,8 @@ func has_frame(direction: String, animation: String) -> bool:
 
 
 func validate_frame_sizes() -> bool:
+	if frame_textures.is_empty():
+		return false
 	for texture_value in frame_textures.values():
 		if not texture_value is Texture2D:
 			return false

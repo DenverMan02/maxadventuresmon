@@ -143,6 +143,14 @@ func _test_trainer_cosmetic_resources() -> void:
 
 	appearance.remove_layer("hat")
 	assert(appearance.get_layer("hat") == null)
-	assert(not appearance.validate())
+	assert(appearance.validate())
+
+	var empty_base := TrainerCosmeticLayer.new()
+	empty_base.cosmetic_id = &"empty_base"
+	empty_base.slot = "base"
+	assert(not empty_base.validate_frame_sizes())
+	var incomplete_appearance := TrainerAppearance.new()
+	incomplete_appearance.set_layer(empty_base)
+	assert(not incomplete_appearance.validate())
 
 
