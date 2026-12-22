@@ -37,20 +37,21 @@ func _run_tests() -> void:
 	assert(grass_tile.get_width() == 16 and grass_tile.get_height() == 16)
 	assert(OverworldScript.TILE_SIZE == 24)
 	assert(OverworldScript.VIEWPORT_SIZE == Vector2i(1920, 1080))
-	# Native 16px source art and the 1.5x world transform combine with the camera into an integer 4x scale.
+	# Original 16px grid with clean 4x display pixels and matching camera framing.
 	assert(OverworldScript.SOURCE_TILE_SIZE == 16)
-	assert(OverworldScript.WORLD_PIXEL_SCALE == 1.5)
-	assert(OverworldScript.CAMERA_ZOOM == 64.0 / 24.0)
+	assert(OverworldScript.TILE_SIZE == 16)
+	assert(OverworldScript.WORLD_PIXEL_SCALE == 1.0)
+	assert(OverworldScript.CAMERA_ZOOM == 4.0)
 	assert(OverworldScript.FINAL_ART_SCALE == 4.0)
-	assert(OverworldScript.PLAYER_APPEARANCE_SCALE == 0.75)
+	assert(OverworldScript.PLAYER_APPEARANCE_SCALE == 0.5)
 	assert(OverworldScript.PlayerCharacter.WORLD_PIXEL_SCALE == float(OverworldScript.WORLD_PIXEL_SCALE))
-	assert(OverworldScript.PlayerCharacter.MOVE_SPEED == 111.0)
-	assert(OverworldScript.NOTICE_DISMISS_DISTANCE == 30.0)
+	assert(OverworldScript.PlayerCharacter.MOVE_SPEED == 74.0)
+	assert(OverworldScript.NOTICE_DISMISS_DISTANCE == 20.0)
 	assert(OverworldScript.MAP_WIDTH == 64)
 	assert(OverworldScript.MAP_HEIGHT == 44)
-	assert(OverworldScript.MAP_PIXEL_SIZE == Vector2(1536, 1056))
-	assert(OverworldScript.TILE_SIZE * OverworldScript.MAP_WIDTH == 1536)
-	assert(OverworldScript.TILE_SIZE * OverworldScript.MAP_HEIGHT == 1056)
+	assert(OverworldScript.MAP_PIXEL_SIZE == Vector2(1024, 704))
+	assert(OverworldScript.TILE_SIZE * OverworldScript.MAP_WIDTH == 1024)
+	assert(OverworldScript.TILE_SIZE * OverworldScript.MAP_HEIGHT == 704)
 
 
 	# Movement-related behaviour, map layout, and route scenery remain intact.
