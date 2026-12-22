@@ -1,13 +1,214 @@
-extends Node2D
+extends Control
 
 signal exit_requested
 
-const TILE_SIZE := 48
+# The main game UI is authored in 1920x1080 coordinates. Keep that intact and
+# render the overworld in its own low-resolution viewport, then scale it up.
+const VIEWPORT_SIZE := Vector2i(480, 270)
+const TILE_SIZE := 16
 const MAP_WIDTH := 64
 const MAP_HEIGHT := 44
 const MAP_PIXEL_SIZE := Vector2(MAP_WIDTH * TILE_SIZE, MAP_HEIGHT * TILE_SIZE)
 const FONT_PIXEL = preload("res://Fonts/power clear.ttf")
 const FONT_PIXEL_BOLD = preload("res://Fonts/power clear bold.ttf")
+
+# Shared 16-colour pixel-art palette. Sprite-specific colours reuse these
+# tones so terrain, characters, trees, and buildings belong to one art style.
+const PALETTE := {
+	"transparent": Color(0.0, 0.0, 0.0, 0.0),
+	"outline": Color("#293B34"),
+	"shadow": Color("#3B4A3A"),
+	"grass": Color("#729B5C"),
+	"grass_dark": Color("#527749"),
+	"grass_light": Color("#91B66D"),
+	"path": Color("#B88D59"),
+	"path_dark": Color("#8D6946"),
+	"path_light": Color("#D7B779"),
+	"sand": Color("#DFCA92"),
+	"water": Color("#478B9B"),
+	"water_light": Color("#8ABFBD"),
+	"leaf": Color("#34734B"),
+	"leaf_light": Color("#68A76D"),
+	"wood": Color("#83583B"),
+	"roof": Color("#A4524A")
+}
+
+const ASCII_COLOR_KEYS := {
+	" ": "transparent",
+	".": "transparent",
+	"o": "outline",
+	"x": "shadow",
+	"g": "grass",
+	",": "grass_dark",
+	"+": "grass_light",
+	"p": "path",
+	"d": "path_dark",
+	"P": "path_light",
+	"s": "sand",
+	"w": "water",
+	"~": "water_light",
+	"t": "leaf",
+	"T": "leaf_light",
+	"b": "wood",
+	"r": "roof",
+	"c": "path_light",
+	"h": "sand",
+	"j": "water",
+	"J": "water_light",
+	"u": "path_dark",
+	"e": "roof"
+}
+
+# These are literal 16x16 tile sprites, not noisy procedural colour blocks.
+const TILE_ART := {
+	"grass": [
+		"gggggggggggggggg", "gggggggggggggggg",
+		"gggggggggggggggg", "gggggggggggggggg",
+		"gggggggggggggggg", "ggggggg+gggggggg",
+		"gggggggggggggggg", "gggggggggggggggg",
+		"gggggggggggggggg", "gggggggggggggggg",
+		"gggggggggggggggg", "gggggggggggggggg",
+		"gggggggggggggggg", "gggggggggggggggg",
+		"gggggggggggggggg", "gggggggggggggggg"
+	],
+	"path": [
+		"pppppppppppppppp", "pppppppppppppppp",
+		"pppppppppppppppp", "pppppppppppppppp",
+		"ppppPppppppppppp", "pppppppppppppppp",
+		"pppppppppppppppp", "pppppppppppppppp",
+		"pppppppppppppppp", "pppppppppppppppp",
+		"pppppppppppppppp", "pppppppppppppppp",
+		"pppppppppppppppp", "pppppppppppppppp",
+		"pppppppppppppppp", "pppppppppppppppp"
+	],
+	"tall_grass": [
+		"gggggggggggggggg", "gggggggggggggggg",
+		"gggggggggggggggg", "gggggggggggggggg",
+		"gggttggggggttggg", "ggttTtggggttTtgg",
+		"ggtTTTtgggtTTTtg", "ggttTTtgggttTTtg",
+		"gggtttgggggtttgg", "ggggttggggggttgg",
+		"gggttTtggggttTtg", "ggttTTTtggttTTTt",
+		"gggtTTtgggtTTtgg", "ggggtttggggtttgg",
+		"gggggggggggggggg", "gggggggggggggggg"
+	],
+	"sand": [
+		"ssssssssssssssss", "ssssssssssssssss",
+		"ssssssssssssssss", "ssssssssssssssss",
+		"ssssssssssssssss", "ssssssssssssssss",
+		"ssssssssssssssss", "ssssssssssssssss",
+		"ssssssssssssssss", "ssssssssssssssss",
+		"ssssssssssssssss", "ssssssssssssssss",
+		"ssssssssssssssss", "ssssssssssssssss",
+		"ssssssssssssssss", "ssssssssssssssss"
+	],
+	"water": [
+		"wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww",
+		"wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww",
+		"wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww",
+		"wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww",
+		"wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww",
+		"wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww",
+		"wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww",
+		"wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww"
+	]
+}
+
+# Prop sprites are written as readable ASCII grids and enlarged only with
+# nearest-neighbour replication. Trees become exactly 24x32 pixels.
+const TREE_ART := [
+	"....tttt....",
+	"...tTTTTt...",
+	"..tTTTTTTt..",
+	".tTTTTTTTTt.",
+	"tTTTTTTTTTTt",
+	"tTTTTTTTTTTt",
+	".tTTTTTTTTt.",
+	"..tTTTTTTt..",
+	"...tTTTTt...",
+	"....tttt....",
+	".....tt.....",
+	".....bb.....",
+	".....bb.....",
+	".....bb.....",
+	"....bbbb....",
+	"....bbbb...."
+]
+
+# 8x12 logical sprites scale to 16x24 pixels. The side sprite is flipped for
+# left-facing movement, avoiding four separately-maintained character sheets.
+const PLAYER_FRONT_ART := [
+	"..eeee..",
+	".eeeeee.",
+	".hhhhhh.",
+	".hhoooh.",
+	"..hhhh..",
+	"..jjjj..",
+	".jJjjJj.",
+	".jjjjjj.",
+	"..uuuu..",
+	"..uuuu..",
+	".oo..oo.",
+	".oo..oo."
+]
+const PLAYER_BACK_ART := [
+	"..oooo..",
+	".oooooo.",
+	".oooooo.",
+	".oooooo.",
+	"..oooo..",
+	"..jjjj..",
+	".jJjjJj.",
+	".jjjjjj.",
+	"..uuuu..",
+	"..uuuu..",
+	".oo..oo.",
+	".oo..oo."
+]
+const PLAYER_SIDE_ART := [
+	"..eeee..",
+	".eeeeee.",
+	".hhhhh..",
+	".hhhooo.",
+	"..hhhh..",
+	"..jjjj..",
+	".jJjjJj.",
+	".jjjjjj.",
+	"..uuuu..",
+	"..uuuu..",
+	".oo..oo.",
+	".oo..oo."
+]
+
+# A 24x16 cottage sprite, enlarged 2x to 48x32 pixels.
+const CABIN_ART := [
+	"........rrrrrrrr........",
+	"......rrrrrrrrrrrr......",
+	"....rrrrrrrrrrrrrrrr....",
+	"..rrrrrrrrrrrrrrrrrrrr..",
+	"rrrrrrrrrrrrrrrrrrrrrrrr",
+	"rrrrrrrrrrrrrrrrrrrrrrrr",
+	"oooooooooooooooooooooooo",
+	"occcccc~~cccccc~~cccccco",
+	"occcccc~~cccccc~~cccccco",
+	"occcccccccccccccccccccco",
+	"occcccccccbbccccccccccco",
+	"occcccccccbbccccccccccco",
+	"occcccccccbbccccccccccco",
+	"occcccccccbbccccccccccco",
+	"oooooooooobboooooooooooo",
+	"           bbbb         "
+]
+
+const SIGN_ART := [
+	"..bbbb..",
+	".bbbbbb.",
+	".bccccb.",
+	".bc~~cb.",
+	".bccccb.",
+	"..bbbb..",
+	"...bb...",
+	"...bb..."
+]
 
 const TREE_POSITIONS := [
 	Vector2i(4, 5), Vector2i(8, 4), Vector2i(13, 5), Vector2i(19, 4),
@@ -22,20 +223,30 @@ const TREE_POSITIONS := [
 
 
 class PlayerCharacter extends CharacterBody2D:
-	const MOVE_SPEED := 205.0
+	const MOVE_SPEED := 74.0
 
 	var facing := Vector2.DOWN
-	var _walk_clock := 0.0
+	var _sprite: Sprite2D
+	var _sprite_textures: Dictionary = {}
+
+	func set_sprite_textures(textures: Dictionary) -> void:
+		_sprite_textures = textures
 
 	func _ready() -> void:
 		var collision := CollisionShape2D.new()
 		var shape := RectangleShape2D.new()
-		shape.size = Vector2(22, 16)
+		shape.size = Vector2(10, 6)
 		collision.shape = shape
-		collision.position = Vector2(0, 8)
+		collision.position = Vector2(0, -3)
 		add_child(collision)
 
-	func _physics_process(delta: float) -> void:
+		_sprite = Sprite2D.new()
+		_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_sprite.position = Vector2(0, -12)
+		add_child(_sprite)
+		_update_sprite()
+
+	func _physics_process(_delta: float) -> void:
 		var horizontal := (
 			Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
 		)
@@ -62,119 +273,32 @@ class PlayerCharacter extends CharacterBody2D:
 		if direction != Vector2.ZERO:
 			facing = direction
 			velocity = direction * MOVE_SPEED
-			_walk_clock += delta
 		else:
 			velocity = Vector2.ZERO
-			_walk_clock = 0.0
 
 		move_and_slide()
 		z_index = clampi(roundi(global_position.y), 0, 4095)
-		queue_redraw()
+		_update_sprite()
 
-	func _draw() -> void:
-		var step := 0
-		if velocity.length_squared() > 1.0:
-			step = int(floor(_walk_clock * 9.0)) % 2
+	func _update_sprite() -> void:
+		if _sprite == null:
+			return
 
-		# Ground shadow and shoes.
-		draw_rect(Rect2(-13, 15, 26, 7), Color(0.05, 0.13, 0.08, 0.28))
-		draw_rect(Rect2(-10, 10 + step, 8, 7), Color(0.20, 0.16, 0.13, 1.0))
-		draw_rect(Rect2(2, 10 + (1 - step), 8, 7), Color(0.20, 0.16, 0.13, 1.0))
-		draw_rect(Rect2(-9, 7 + step, 7, 5), Color(0.83, 0.82, 0.72, 1.0))
-		draw_rect(Rect2(2, 7 + (1 - step), 7, 5), Color(0.83, 0.82, 0.72, 1.0))
-
-		# Trousers and jacket.
-		draw_rect(Rect2(-9, -1, 18, 13), Color(0.13, 0.22, 0.32, 1.0))
-		draw_rect(Rect2(-12, -8, 24, 16), Color(0.16, 0.43, 0.31, 1.0))
-		draw_rect(Rect2(-12, -5, 4, 11), Color(0.12, 0.34, 0.25, 1.0))
-		draw_rect(Rect2(8, -5, 4, 11), Color(0.12, 0.34, 0.25, 1.0))
-		draw_rect(Rect2(-2, -7, 4, 13), Color(0.88, 0.81, 0.60, 1.0))
-
-		# Head and hair.
-		draw_rect(Rect2(-9, -27, 18, 20), Color(0.24, 0.15, 0.11, 1.0))
-		draw_rect(Rect2(-7, -25, 14, 16), Color(0.86, 0.62, 0.43, 1.0))
+		var sprite_key := "front"
+		_sprite.flip_h = false
 		if facing == Vector2.UP:
-			draw_rect(Rect2(-8, -26, 16, 18), Color(0.20, 0.12, 0.09, 1.0))
-			draw_rect(Rect2(-8, -29, 16, 6), Color(0.18, 0.22, 0.30, 1.0))
-		else:
-			draw_rect(Rect2(-10, -30, 20, 8), Color(0.75, 0.22, 0.18, 1.0))
-			draw_rect(Rect2(-6, -33, 12, 4), Color(0.86, 0.31, 0.23, 1.0))
-			draw_rect(Rect2(-4, -21, 8, 3), Color(0.20, 0.12, 0.09, 1.0))
-
-		# Face details shift with the direction the trainer is facing.
-		if facing == Vector2.DOWN:
-			draw_rect(Rect2(-5, -16, 2, 2), Color(0.12, 0.13, 0.15, 1.0))
-			draw_rect(Rect2(3, -16, 2, 2), Color(0.12, 0.13, 0.15, 1.0))
-		elif facing == Vector2.LEFT:
-			draw_rect(Rect2(-7, -17, 2, 3), Color(0.12, 0.13, 0.15, 1.0))
-		elif facing == Vector2.RIGHT:
-			draw_rect(Rect2(5, -17, 2, 3), Color(0.12, 0.13, 0.15, 1.0))
-
-
-class TreeProp extends StaticBody2D:
-	func _ready() -> void:
-		var collision := CollisionShape2D.new()
-		var shape := RectangleShape2D.new()
-		shape.size = Vector2(28, 18)
-		collision.shape = shape
-		collision.position = Vector2(0, 15)
-		add_child(collision)
-
-	func _draw() -> void:
-		draw_rect(Rect2(-24, 15, 48, 11), Color(0.05, 0.15, 0.08, 0.28))
-		draw_rect(Rect2(-7, -1, 14, 28), Color(0.34, 0.20, 0.10, 1.0))
-		draw_rect(Rect2(-21, -34, 42, 34), Color(0.04, 0.24, 0.13, 1.0))
-		draw_rect(Rect2(-27, -26, 54, 25), Color(0.07, 0.34, 0.17, 1.0))
-		draw_rect(Rect2(-20, -43, 40, 24), Color(0.10, 0.43, 0.20, 1.0))
-		draw_rect(Rect2(-12, -49, 24, 12), Color(0.16, 0.52, 0.24, 1.0))
-		draw_rect(Rect2(-19, -28, 9, 8), Color(0.20, 0.60, 0.27, 1.0))
-		draw_rect(Rect2(8, -18, 8, 7), Color(0.13, 0.49, 0.21, 1.0))
-
-
-class CabinProp extends StaticBody2D:
-	func _ready() -> void:
-		var collision := CollisionShape2D.new()
-		var shape := RectangleShape2D.new()
-		shape.size = Vector2(300, 148)
-		collision.shape = shape
-		collision.position = Vector2(0, -48)
-		add_child(collision)
-
-	func _draw() -> void:
-		draw_rect(Rect2(-185, -58, 370, 130), Color(0.05, 0.14, 0.08, 0.20))
-		draw_rect(Rect2(-166, -100, 332, 156), Color(0.77, 0.69, 0.48, 1.0))
-		draw_rect(Rect2(-174, -111, 348, 20), Color(0.93, 0.84, 0.61, 1.0))
-		var roof := PackedVector2Array([
-			Vector2(-190, -104), Vector2(0, -190), Vector2(190, -104),
-			Vector2(174, -14), Vector2(-174, -14)
-		])
-		draw_colored_polygon(roof, Color(0.38, 0.17, 0.13, 1.0))
-		draw_rect(Rect2(-150, -95, 300, 12), Color(0.53, 0.25, 0.17, 1.0))
-		draw_rect(Rect2(-111, -74, 48, 42), Color(0.23, 0.44, 0.52, 1.0))
-		draw_rect(Rect2(63, -74, 48, 42), Color(0.23, 0.44, 0.52, 1.0))
-		draw_rect(Rect2(-18, -22, 36, 78), Color(0.28, 0.17, 0.11, 1.0))
-		draw_rect(Rect2(-12, -15, 24, 28), Color(0.73, 0.83, 0.68, 1.0))
-
-
-class SignProp extends StaticBody2D:
-	func _ready() -> void:
-		var collision := CollisionShape2D.new()
-		var shape := RectangleShape2D.new()
-		shape.size = Vector2(20, 18)
-		collision.shape = shape
-		collision.position = Vector2(0, 9)
-		add_child(collision)
-
-	func _draw() -> void:
-		draw_rect(Rect2(-4, -2, 8, 30), Color(0.35, 0.20, 0.11, 1.0))
-		draw_rect(Rect2(-22, -23, 44, 24), Color(0.40, 0.24, 0.12, 1.0))
-		draw_rect(Rect2(-18, -19, 36, 16), Color(0.86, 0.75, 0.49, 1.0))
-		draw_rect(Rect2(-13, -14, 26, 2), Color(0.42, 0.27, 0.15, 1.0))
-		draw_rect(Rect2(-8, -9, 16, 2), Color(0.42, 0.27, 0.15, 1.0))
+			sprite_key = "back"
+		elif facing.x != 0.0:
+			sprite_key = "side"
+			_sprite.flip_h = facing.x < 0.0
+		_sprite.texture = _sprite_textures.get(sprite_key) as Texture2D
 
 
 var starter_name := ""
 var _tiles: Array = []
+var _tile_textures: Dictionary = {}
+var _sub_viewport: SubViewport
+var _world_root: Node2D
 var _player: PlayerCharacter
 var _sign_position := Vector2.ZERO
 var _notice_panel: PanelContainer
@@ -182,35 +306,127 @@ var _notice_label: Label
 
 
 func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_PASS
+	_build_viewport()
 	_build_terrain()
 	_build_props()
 	_build_player()
 	_build_hud()
-	queue_redraw()
+
+
+func _build_viewport() -> void:
+	_sub_viewport = SubViewport.new()
+	_sub_viewport.size = VIEWPORT_SIZE
+	_sub_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_sub_viewport.canvas_item_default_texture_filter = (
+		Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
+	)
+	_sub_viewport.disable_3d = true
+	_sub_viewport.snap_2d_transforms_to_pixel = true
+	_sub_viewport.snap_2d_vertices_to_pixel = true
+	add_child(_sub_viewport)
+
+	_world_root = Node2D.new()
+	_sub_viewport.add_child(_world_root)
+
+	# Display the fixed 480x270 render at the full game viewport size.
+	# The TextureRect performs nearest-neighbour scaling; it does not resize
+	# the SubViewport itself.
+	var viewport_display := TextureRect.new()
+	viewport_display.texture = _sub_viewport.get_texture()
+	viewport_display.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	viewport_display.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	viewport_display.stretch_mode = TextureRect.STRETCH_SCALE
+	viewport_display.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	viewport_display.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(viewport_display)
+	move_child(viewport_display, 0)
+
+func _make_ascii_texture(rows: Array, pixel_scale: int = 1) -> ImageTexture:
+	if rows.is_empty() or pixel_scale < 1:
+		return null
+
+	var width := 0
+	for row_value in rows:
+		width = maxi(width, str(row_value).length())
+	var height := rows.size()
+	var image := Image.create(
+		width * pixel_scale,
+		height * pixel_scale,
+		false,
+		Image.FORMAT_RGBA8
+	)
+	image.fill(PALETTE["transparent"])
+
+	for y in range(height):
+		var row_text := str(rows[y])
+		for x in range(row_text.length()):
+			var glyph := row_text.substr(x, 1)
+			var palette_key := str(ASCII_COLOR_KEYS.get(glyph, "transparent"))
+			if palette_key == "transparent":
+				continue
+			var color: Color = PALETTE[palette_key]
+			image.fill_rect(
+				Rect2i(x * pixel_scale, y * pixel_scale, pixel_scale, pixel_scale),
+				color
+			)
+
+	return ImageTexture.create_from_image(image)
 
 
 func _build_terrain() -> void:
 	_tiles.clear()
+	_tile_textures.clear()
+
+	for tile_name in TILE_ART:
+		_tile_textures[tile_name] = _make_ascii_texture(TILE_ART[tile_name])
+
 	for y in range(MAP_HEIGHT):
 		var row: Array[String] = []
 		for x in range(MAP_WIDTH):
 			row.append("grass")
 		_tiles.append(row)
 
-	# A sandy edge frames the pond; a matching physics body blocks the water.
+	# Preserve the existing prototype layout for this first art-foundation pass.
+	# The ASCII route-map redesign is deliberately a separate next step.
 	_paint_rect(Rect2i(41, 10, 15, 15), "sand")
 	_paint_rect(Rect2i(43, 12, 11, 11), "water")
-
-	# Tall grass grows north of the main path.
 	_paint_rect(Rect2i(22, 7, 19, 12), "tall_grass")
-
-	# The main path crosses the area and leads north through the grass.
 	_paint_rect(Rect2i(30, 7, 4, 37), "path")
 	_paint_rect(Rect2i(10, 30, 45, 3), "path")
 	_paint_rect(Rect2i(14, 24, 3, 8), "path")
-
-	# Shoreline path connects to the pond lookout.
 	_paint_rect(Rect2i(34, 20, 9, 2), "path")
+
+	_build_terrain_texture()
+
+
+func _build_terrain_texture() -> void:
+	var terrain_image := Image.create(
+		MAP_WIDTH * TILE_SIZE,
+		MAP_HEIGHT * TILE_SIZE,
+		false,
+		Image.FORMAT_RGBA8
+	)
+	terrain_image.fill(PALETTE["grass"])
+
+	for y in range(MAP_HEIGHT):
+		var row: Array = _tiles[y]
+		for x in range(MAP_WIDTH):
+			var tile_name := str(row[x])
+			var tile_texture := _tile_textures[tile_name] as ImageTexture
+			var tile_image := tile_texture.get_image()
+			terrain_image.blit_rect(
+				tile_image,
+				Rect2i(0, 0, TILE_SIZE, TILE_SIZE),
+				Vector2i(x * TILE_SIZE, y * TILE_SIZE)
+			)
+
+	var terrain_sprite := Sprite2D.new()
+	terrain_sprite.texture = ImageTexture.create_from_image(terrain_image)
+	terrain_sprite.centered = false
+	terrain_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_world_root.add_child(terrain_sprite)
 
 
 func _paint_rect(area: Rect2i, tile_type: String) -> void:
@@ -237,101 +453,66 @@ func is_ground_walkable(tile: Vector2i) -> bool:
 	return ["grass", "path", "tall_grass", "sand"].has(get_tile_type(tile))
 
 
-func _draw() -> void:
-	for y in range(MAP_HEIGHT):
-		var row: Array = _tiles[y]
-		for x in range(MAP_WIDTH):
-			var tile_type := str(row[x])
-			var tile_rect := Rect2(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE + 1, TILE_SIZE + 1)
-			var pattern := posmod(x * 17 + y * 29, 11)
-
-			match tile_type:
-				"path":
-					draw_rect(tile_rect, Color(0.69, 0.53, 0.32, 1.0))
-					if pattern < 3:
-						draw_rect(
-							Rect2(x * TILE_SIZE + 9 + pattern * 7, y * TILE_SIZE + 13, 4, 3),
-							Color(0.78, 0.62, 0.39, 1.0)
-						)
-					if pattern == 7:
-						draw_rect(
-							Rect2(x * TILE_SIZE + 30, y * TILE_SIZE + 34, 3, 3),
-							Color(0.53, 0.39, 0.25, 1.0)
-						)
-				"sand":
-					draw_rect(tile_rect, Color(0.78, 0.70, 0.49, 1.0))
-					if pattern < 3:
-						draw_rect(
-							Rect2(x * TILE_SIZE + 12, y * TILE_SIZE + 20, 3, 3),
-							Color(0.88, 0.79, 0.56, 1.0)
-						)
-				"water":
-					draw_rect(tile_rect, Color(0.20, 0.48, 0.62, 1.0))
-					if pattern < 4:
-						draw_rect(
-							Rect2(x * TILE_SIZE + 8, y * TILE_SIZE + 17 + pattern * 3, 19, 3),
-							Color(0.38, 0.70, 0.77, 0.9)
-						)
-					elif pattern == 8:
-						draw_rect(
-							Rect2(x * TILE_SIZE + 31, y * TILE_SIZE + 9, 7, 3),
-							Color(0.58, 0.81, 0.78, 0.8)
-						)
-				"tall_grass":
-					draw_rect(tile_rect, Color(0.22, 0.48, 0.22, 1.0))
-					draw_rect(
-						Rect2(x * TILE_SIZE + 4, y * TILE_SIZE + 8, 40, 35),
-						Color(0.18, 0.42, 0.19, 1.0)
-					)
-					for blade in range(4):
-						var blade_x := x * TILE_SIZE + 7 + blade * 10
-						var blade_y := y * TILE_SIZE + 13 + posmod(pattern + blade * 3, 15)
-						draw_line(
-							Vector2(blade_x, blade_y + 11),
-							Vector2(blade_x + 3, blade_y),
-							Color(0.48, 0.69, 0.27, 1.0),
-							3.0
-						)
-				_:
-					var grass_color := Color(0.27, 0.52, 0.27, 1.0)
-					if pattern < 3:
-						grass_color = Color(0.29, 0.55, 0.29, 1.0)
-					elif pattern > 8:
-						grass_color = Color(0.24, 0.48, 0.25, 1.0)
-					draw_rect(tile_rect, grass_color)
-					if pattern == 4 or pattern == 9:
-						draw_rect(
-							Rect2(x * TILE_SIZE + 13, y * TILE_SIZE + 18, 3, 3),
-							Color(0.39, 0.62, 0.30, 1.0)
-						)
-
-			if tile_type == "grass" and pattern == 2:
-				draw_rect(
-					Rect2(x * TILE_SIZE + 32, y * TILE_SIZE + 27, 3, 3),
-					Color(0.88, 0.76, 0.49, 1.0)
-				)
-
-
 func _build_props() -> void:
+	var tree_texture := _make_ascii_texture(TREE_ART, 2)
 	for tree_tile in TREE_POSITIONS:
-		var tree := TreeProp.new()
+		var tree := StaticBody2D.new()
 		tree.position = Vector2(
 			(float(tree_tile.x) + 0.5) * TILE_SIZE,
 			(float(tree_tile.y) + 0.5) * TILE_SIZE
 		)
 		tree.z_index = clampi(roundi(tree.position.y), 0, 4095)
-		add_child(tree)
 
-	var cabin := CabinProp.new()
+		var sprite := Sprite2D.new()
+		sprite.texture = tree_texture
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		sprite.position = Vector2(0, -16)
+		tree.add_child(sprite)
+
+		var collision := CollisionShape2D.new()
+		var shape := RectangleShape2D.new()
+		shape.size = Vector2(12, 6)
+		collision.shape = shape
+		collision.position = Vector2(0, -3)
+		tree.add_child(collision)
+		_world_root.add_child(tree)
+
+	var cabin := StaticBody2D.new()
 	cabin.position = Vector2(13.5 * TILE_SIZE, 22.5 * TILE_SIZE)
 	cabin.z_index = clampi(roundi(cabin.position.y), 0, 4095)
-	add_child(cabin)
 
-	var sign := SignProp.new()
+	var cabin_sprite := Sprite2D.new()
+	cabin_sprite.texture = _make_ascii_texture(CABIN_ART, 2)
+	cabin_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	cabin_sprite.position = Vector2(0, -16)
+	cabin.add_child(cabin_sprite)
+
+	var cabin_collision := CollisionShape2D.new()
+	var cabin_shape := RectangleShape2D.new()
+	cabin_shape.size = Vector2(44, 8)
+	cabin_collision.shape = cabin_shape
+	cabin_collision.position = Vector2(0, -4)
+	cabin.add_child(cabin_collision)
+	_world_root.add_child(cabin)
+
+	var sign := StaticBody2D.new()
 	_sign_position = Vector2(36.5 * TILE_SIZE, 31.0 * TILE_SIZE)
 	sign.position = _sign_position
 	sign.z_index = clampi(roundi(sign.position.y), 0, 4095)
-	add_child(sign)
+
+	var sign_sprite := Sprite2D.new()
+	sign_sprite.texture = _make_ascii_texture(SIGN_ART, 2)
+	sign_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sign_sprite.position = Vector2(0, -8)
+	sign.add_child(sign_sprite)
+
+	var sign_collision := CollisionShape2D.new()
+	var sign_shape := RectangleShape2D.new()
+	sign_shape.size = Vector2(8, 6)
+	sign_collision.shape = sign_shape
+	sign_collision.position = Vector2(0, -3)
+	sign.add_child(sign_collision)
+	_world_root.add_child(sign)
 
 	# The pond is a solid obstacle even though its sandy shore is walkable.
 	_add_boundary_wall(
@@ -341,20 +522,20 @@ func _build_props() -> void:
 
 	# Invisible boundary colliders keep the player inside the authored map.
 	_add_boundary_wall(
-		Vector2(MAP_PIXEL_SIZE.x * 0.5, -12),
-		Vector2(MAP_PIXEL_SIZE.x, 24)
+		Vector2(MAP_PIXEL_SIZE.x * 0.5, -6),
+		Vector2(MAP_PIXEL_SIZE.x, 12)
 	)
 	_add_boundary_wall(
-		Vector2(MAP_PIXEL_SIZE.x * 0.5, MAP_PIXEL_SIZE.y + 12),
-		Vector2(MAP_PIXEL_SIZE.x, 24)
+		Vector2(MAP_PIXEL_SIZE.x * 0.5, MAP_PIXEL_SIZE.y + 6),
+		Vector2(MAP_PIXEL_SIZE.x, 12)
 	)
 	_add_boundary_wall(
-		Vector2(-12, MAP_PIXEL_SIZE.y * 0.5),
-		Vector2(24, MAP_PIXEL_SIZE.y)
+		Vector2(-6, MAP_PIXEL_SIZE.y * 0.5),
+		Vector2(12, MAP_PIXEL_SIZE.y)
 	)
 	_add_boundary_wall(
-		Vector2(MAP_PIXEL_SIZE.x + 12, MAP_PIXEL_SIZE.y * 0.5),
-		Vector2(24, MAP_PIXEL_SIZE.y)
+		Vector2(MAP_PIXEL_SIZE.x + 6, MAP_PIXEL_SIZE.y * 0.5),
+		Vector2(12, MAP_PIXEL_SIZE.y)
 	)
 
 
@@ -366,13 +547,19 @@ func _add_boundary_wall(wall_position: Vector2, wall_size: Vector2) -> void:
 	shape.size = wall_size
 	collision.shape = shape
 	wall.add_child(collision)
-	add_child(wall)
+	_world_root.add_child(wall)
 
 
 func _build_player() -> void:
 	_player = PlayerCharacter.new()
+	_player.set_sprite_textures({
+		"front": _make_ascii_texture(PLAYER_FRONT_ART, 2),
+		"back": _make_ascii_texture(PLAYER_BACK_ART, 2),
+		"side": _make_ascii_texture(PLAYER_SIDE_ART, 2)
+	})
 	_player.position = Vector2(32.0 * TILE_SIZE, 31.5 * TILE_SIZE)
 	_player.z_index = clampi(roundi(_player.position.y), 0, 4095)
+	_world_root.add_child(_player)
 
 	var camera := Camera2D.new()
 	camera.position_smoothing_enabled = true
@@ -381,13 +568,16 @@ func _build_player() -> void:
 	camera.limit_top = 0
 	camera.limit_right = int(MAP_PIXEL_SIZE.x)
 	camera.limit_bottom = int(MAP_PIXEL_SIZE.y)
-	add_child(_player)
+	camera.zoom = Vector2.ONE
 	_player.add_child(camera)
 	camera.make_current()
 
 
 func _build_hud() -> void:
+	# This HUD is drawn in the main viewport over the low-res world texture.
+	# Coordinates and font sizes are the 480x270 layout multiplied by four.
 	var layer := CanvasLayer.new()
+	layer.layer = 10
 	add_child(layer)
 
 	var hud_root := Control.new()
@@ -396,8 +586,9 @@ func _build_hud() -> void:
 	layer.add_child(hud_root)
 
 	var info_panel := PanelContainer.new()
-	info_panel.position = Vector2(28, 24)
-	info_panel.custom_minimum_size = Vector2(410, 106)
+	info_panel.position = Vector2(32, 32)
+	info_panel.size = Vector2(760, 168)
+	info_panel.custom_minimum_size = info_panel.size
 	info_panel.add_theme_stylebox_override(
 		"panel",
 		_make_hud_style(Color(0.055, 0.12, 0.085, 0.94), Color(0.57, 0.72, 0.47, 1.0))
@@ -405,32 +596,33 @@ func _build_hud() -> void:
 	hud_root.add_child(info_panel)
 
 	var info_column := VBoxContainer.new()
-	info_column.add_theme_constant_override("separation", 2)
+	info_column.add_theme_constant_override("separation", 0)
 	info_panel.add_child(info_column)
 
 	var area_label := Label.new()
 	area_label.text = "ROUTE 1"
 	area_label.add_theme_font_override("font", FONT_PIXEL_BOLD)
-	area_label.add_theme_font_size_override("font_size", 26)
+	area_label.add_theme_font_size_override("font_size", 48)
 	area_label.add_theme_color_override("font_color", Color(0.91, 0.95, 0.80, 1.0))
 	info_column.add_child(area_label)
 
 	var starter_label := Label.new()
 	starter_label.text = "%s is ready to explore." % starter_name
 	starter_label.add_theme_font_override("font", FONT_PIXEL)
-	starter_label.add_theme_font_size_override("font_size", 17)
+	starter_label.add_theme_font_size_override("font_size", 32)
 	starter_label.add_theme_color_override("font_color", Color(0.77, 0.86, 0.72, 1.0))
 	info_column.add_child(starter_label)
 
 	var exit_button := Button.new()
 	exit_button.text = "Field Camp"
-	exit_button.position = Vector2(1640, 28)
-	exit_button.custom_minimum_size = Vector2(240, 62)
+	exit_button.position = Vector2(1544, 32)
+	exit_button.size = Vector2(344, 112)
+	exit_button.custom_minimum_size = exit_button.size
 	exit_button.focus_mode = Control.FOCUS_ALL
 	exit_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	exit_button.add_to_group("game_navigation_primary")
 	exit_button.add_theme_font_override("font", FONT_PIXEL_BOLD)
-	exit_button.add_theme_font_size_override("font_size", 20)
+	exit_button.add_theme_font_size_override("font_size", 36)
 	exit_button.add_theme_color_override("font_color", Color(0.91, 0.95, 0.80, 1.0))
 	exit_button.add_theme_stylebox_override(
 		"normal",
@@ -445,10 +637,10 @@ func _build_hud() -> void:
 	exit_button.grab_focus()
 
 	_notice_panel = PanelContainer.new()
-	_notice_panel.anchor_left = 0.24
-	_notice_panel.anchor_right = 0.76
-	_notice_panel.anchor_top = 0.78
-	_notice_panel.anchor_bottom = 0.94
+	_notice_panel.anchor_left = 0.20
+	_notice_panel.anchor_right = 0.80
+	_notice_panel.anchor_top = 0.82
+	_notice_panel.anchor_bottom = 0.97
 	_notice_panel.add_theme_stylebox_override(
 		"panel",
 		_make_hud_style(Color(0.055, 0.12, 0.085, 0.96), Color(0.57, 0.72, 0.47, 1.0))
@@ -462,18 +654,17 @@ func _build_hud() -> void:
 	_notice_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_notice_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_notice_label.add_theme_font_override("font", FONT_PIXEL)
-	_notice_label.add_theme_font_size_override("font_size", 21)
+	_notice_label.add_theme_font_size_override("font_size", 32)
 	_notice_label.add_theme_color_override("font_color", Color(0.91, 0.95, 0.80, 1.0))
 	_notice_panel.add_child(_notice_label)
-
 
 func _make_hud_style(background_color: Color, border_color: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = background_color
 	style.border_color = border_color
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(5)
-	style.set_content_margin_all(14.0)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(1)
+	style.set_content_margin_all(5.0)
 	return style
 
 
@@ -485,14 +676,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey):
 		return
 	var key_event := event as InputEventKey
-	if not key_event.pressed or key_event.echo:
-		return
-	if key_event.keycode != KEY_E:
+	if not key_event.pressed or key_event.echo or key_event.keycode != KEY_E:
 		return
 
 	if _notice_panel != null and _notice_panel.visible:
 		_notice_panel.visible = false
-	elif _player != null and _player.global_position.distance_to(_sign_position) <= 112.0:
+	elif _player != null and _player.global_position.distance_to(_sign_position) <= 40.0:
 		_notice_panel.visible = true
 
 	get_viewport().set_input_as_handled()
