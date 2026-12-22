@@ -1035,15 +1035,18 @@ func _paint_tile_edge(
 	edge_color: Color,
 	edge_width: int
 ) -> void:
-	var origin := Vector2i(tile_x * TILE_SIZE, tile_y * TILE_SIZE)
-	var edge_rect := Rect2i(origin, Vector2i(TILE_SIZE, edge_width))
+	var origin := Vector2i(
+		tile_x * SOURCE_TILE_SIZE,
+		tile_y * SOURCE_TILE_SIZE
+	)
+	var edge_rect := Rect2i(origin, Vector2i(SOURCE_TILE_SIZE, edge_width))
 	if direction == Vector2i.DOWN:
-		edge_rect.position.y += TILE_SIZE - edge_width
+		edge_rect.position.y += SOURCE_TILE_SIZE - edge_width
 	elif direction == Vector2i.LEFT:
-		edge_rect.size = Vector2i(edge_width, TILE_SIZE)
+		edge_rect.size = Vector2i(edge_width, SOURCE_TILE_SIZE)
 	elif direction == Vector2i.RIGHT:
-		edge_rect.position.x += TILE_SIZE - edge_width
-		edge_rect.size = Vector2i(edge_width, TILE_SIZE)
+		edge_rect.position.x += SOURCE_TILE_SIZE - edge_width
+		edge_rect.size = Vector2i(edge_width, SOURCE_TILE_SIZE)
 	image.fill_rect(edge_rect, edge_color)
 
 
