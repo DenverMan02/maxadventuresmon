@@ -259,6 +259,7 @@ static func validate_layout(layout: Dictionary) -> Dictionary:
 		errors.append("The house front door is not connected to a path tile.")
 
 	var path_cells := _collect_cells(cells, PATH, width, height)
+	var exit_specs: Array[Dictionary] = layout.get("exits", [])
 	var border_width := int(layout.get("forest_border_width", 3))
 	var generation_errors: Array = layout.get("generation_errors", [])
 	for generation_error in generation_errors:
@@ -274,7 +275,7 @@ static func validate_layout(layout: Dictionary) -> Dictionary:
 				continue
 			var border_point := Vector2i(x, y)
 			if _is_exit_gap(
-				border_point, layout.get("exits", []), width, height, border_width
+				border_point, exit_specs, width, height, border_width
 			):
 				continue
 			if _cell(cells, border_point) != FOREST:
@@ -282,7 +283,7 @@ static func validate_layout(layout: Dictionary) -> Dictionary:
 				break
 
 	var reachable := _flood_path(cells, house_door, width, height)
-	for exit_spec in layout.get("exits", []):
+	for exit_spec in exit_specs:
 		var exit_position: Vector2i = exit_spec["position"]
 		if not reachable.has(exit_position):
 			errors.append("The %s exit is disconnected from the house door." % exit_spec["direction"])
