@@ -183,10 +183,10 @@ const TOWN_STYLES := [
 		"tree_palette": "lakeside",
 		"layout_pattern": "shoreline",
 		"feature_cluster_radius": 7,
-		"ground_terrain_id": SAND_TERRAIN_ID,
+		"ground_terrain_id": GRASS_TERRAIN_ID,
 		"ground_atlas_source_id": GROUND_ATLAS_SOURCE_ID,
-		"ground_fill_coords": Vector2i(11, 0),
-		"ground_name": "Shore sand",
+		"ground_fill_coords": Vector2i(3, 0),
+		"ground_name": "Lakeside meadow",
 		"road_terrain_id": DIRT_TERRAIN_ID,
 		"exits": ["north", "west"],
 		"road_width": 1,
@@ -513,6 +513,9 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 		town_style, rng, crop_plots, props
 	)
 	var crop_soil_cells := _collect_crop_soil_cells(crop_plots)
+	var shoreline_cells: Array[Vector2i] = []
+	if str(town_style.get("id", "")) == "lakeside":
+		shoreline_cells = _collect_shoreline_cells(cells, pond_cells, width, height)
 	var water_props := _place_water_props(pond_cells, rng)
 	var trainer_spawns := _place_trainer_spawns(
 		cells, path_cells, width, height, trainer_count, house_door, exit_specs, rng
@@ -520,7 +523,7 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 
 	var spawn: Vector2i = exit_specs[0]["position"] if not exit_specs.is_empty() else house_door
 	var layout := {
-		"generator_version": 6,
+		"generator_version": 7,
 		"seed": seed_value,
 		"town_style": town_style,
 		"town_layout": str(town_style.get("layout_pattern", "village")),
@@ -536,6 +539,7 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 		"animal_spawns": animal_spawns,
 		"animated_features": animated_features,
 		"crop_soil_cells": crop_soil_cells,
+		"shoreline_cells": shoreline_cells,
 		"width": width,
 		"forest_border_width": border_width,
 		"height": height,
@@ -636,6 +640,34 @@ static func validate_layout(layout: Dictionary) -> Dictionary:
 	var ground_fill_coords: Vector2i = layout.get("town_ground_fill_coords", Vector2i(-1, -1))
 	if not is_full_terrain_tile(STARTER_VILLAGE_TILE_SET, ground_source_id, ground_fill_coords, ground_terrain_id):
 		errors.append("The map-wide ground type does not use a verified full-fill tile.")
+
+	var pond_lookup: Dictionary = {}
+	for pond_value in layout.get("pond_cells", []):
+		var pond_cell: Vector2i = pond_value
+		pond_lookup[pond_cell] = true
+	var shoreline_lookup: Dictionary = {}
+	var shoreline_cells: Array = layout.get("shoreline_cells", [])
+	if str(layout.get("town_style", {}).get("id", "")) == "lakeside" and shoreline_cells.is_empty():
+		errors.append("Lakeside Town has no connected beach around its pond.")
+	for shoreline_value in shoreline_cells:
+		var shoreline_cell: Vector2i = shoreline_value
+		if (
+			not _in_bounds(shoreline_cell, width, height)
+			or not [GRASS, PROP].has(str(_cell(cells, shoreline_cell)))
+		):
+			errors.append("A shoreline tile is outside the valid grass/prop ground area.")
+			continue
+		if shoreline_lookup.has(shoreline_cell):
+			errors.append("The shoreline contains a duplicate cell.")
+			continue
+		shoreline_lookup[shoreline_cell] = true
+		var touches_pond := false
+		for neighbor_offset in NEIGHBOR_OFFSETS:
+			if pond_lookup.has(shoreline_cell + neighbor_offset):
+				touches_pond = true
+				break
+		if not touches_pond:
+			errors.append("A shoreline tile does not touch the pond.")
 
 	for crop_soil_value in layout.get("crop_soil_cells", []):
 		var crop_soil_cell: Vector2i = crop_soil_value
@@ -760,6 +792,7 @@ static func validate_layout(layout: Dictionary) -> Dictionary:
 		"crop_count": _count_crop_plants(layout.get("crop_plots", [])),
 		"animal_count": layout.get("animal_spawns", []).size(),
 		"animated_feature_count": layout.get("animated_features", []).size(),
+		"shoreline_tile_count": layout.get("shoreline_cells", []).size(),
 		"ground_terrain_id": int(layout.get("town_ground_terrain_id", GRASS_TERRAIN_ID)),
 		"ground_name": str(layout.get("town_ground_name", "Grass")),
 		"town_road_width": int(layout.get("town_road_width", 3)),
@@ -796,6 +829,7 @@ static func apply_terrain_layers(
 		or road_coords == Vector2i(-1, -1)
 		or crop_soil_coords == Vector2i(-1, -1)
 		or water_coords == Vector2i(-1, -1)
+		or (not shoreline_cells.is_empty() and _find_full_terrain_tile(runtime_tile_set, GROUND_ATLAS_SOURCE_ID, SAND_TERRAIN_ID) == Vector2i(-1, -1))
 	):
 		push_error("Starter Village TileSet is missing a valid full-fill map ground, road, crop soil, or water tile.")
 		return false
@@ -811,6 +845,10 @@ static func apply_terrain_layers(
 	var path_cells: Array[Vector2i] = []
 	var water_cells: Array[Vector2i] = []
 	var crop_soil_cells: Array[Vector2i] = []
+	var shoreline_cells: Array[Vector2i] = []
+	for shoreline_value in layout.get("shoreline_cells", []):
+		var shoreline_cell: Vector2i = shoreline_value
+		shoreline_cells.append(shoreline_cell)
 	for crop_soil_value in layout.get("crop_soil_cells", []):
 		var crop_soil_cell: Vector2i = crop_soil_value
 		crop_soil_cells.append(crop_soil_cell)
@@ -827,6 +865,10 @@ static func apply_terrain_layers(
 				WATER:
 					water_cells.append(point)
 					terrain_layer.set_cell(point, WATER_ATLAS_SOURCE_ID, water_coords)
+
+	# Lakeside sand is a connected beach terrain on the ground layer, blending into its grass base.
+	if not shoreline_cells.is_empty():
+		ground_layer.set_cells_terrain_connect(shoreline_cells, TILESET_TERRAIN_SET, SAND_TERRAIN_ID)
 
 	# Crop fields are the only intentional dirt overlay, and remain rectangular plots.
 	for crop_soil_cell in crop_soil_cells:
@@ -1654,6 +1696,35 @@ static func _collect_crop_soil_cells(
 			var plant_position: Vector2i = plant["position"]
 			if not result.has(plant_position):
 				result.append(plant_position)
+	return result
+
+
+static func _collect_shoreline_cells(
+	cells: Array,
+	pond_cells: Array[Vector2i],
+	width: int,
+	height: int
+) -> Array[Vector2i]:
+	var shoreline_lookup: Dictionary = {}
+	for pond_cell in pond_cells:
+		for neighbor_offset in NEIGHBOR_OFFSETS:
+			var shoreline_cell: Vector2i = pond_cell + neighbor_offset
+			if not _in_bounds(shoreline_cell, width, height):
+				continue
+			var cell_type := str(_cell(cells, shoreline_cell))
+			if not [GRASS, PROP].has(cell_type):
+				continue
+			shoreline_lookup[shoreline_cell] = true
+
+	var result: Array[Vector2i] = []
+	for shoreline_value in shoreline_lookup.keys():
+		var shoreline_cell: Vector2i = shoreline_value
+		result.append(shoreline_cell)
+	result.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
+		if a.y == b.y:
+			return a.x < b.x
+		return a.y < b.y
+	)
 	return result
 
 

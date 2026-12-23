@@ -231,7 +231,9 @@ func _test_all_town_styles() -> void:
 		if style_id == "woodland":
 			assert(int(layout["town_ground_terrain_id"]) == TownGenerator.SNOW_TERRAIN_ID)
 		if style_id == "lakeside":
-			assert(int(layout["town_ground_terrain_id"]) == TownGenerator.SAND_TERRAIN_ID)
+			assert(int(layout["town_ground_terrain_id"]) == TownGenerator.GRASS_TERRAIN_ID)
+			assert(layout["town_ground_fill_coords"] == Vector2i(3, 0))
+			assert(not layout["shoreline_cells"].is_empty())
 		assert(layout.get("animated_features", []).size() >= 1)
 		assert(layout["exits"].size() == style["exits"].size())
 		assert(int(layout.get("town_road_width", 0)) == int(style["road_width"]))
@@ -328,10 +330,12 @@ func _test_terrain_layer_rendering() -> void:
 	assert(ground_layer.get_used_cells().size() == 64 * 44)
 	for ground_cell in ground_layer.get_used_cells():
 		assert(ground_layer.get_cell_source_id(ground_cell) == int(layout["town_ground_atlas_source_id"]))
-		assert(ground_layer.get_cell_atlas_coords(ground_cell) == layout["town_ground_fill_coords"])
 		var ground_data := ground_layer.get_cell_tile_data(ground_cell)
 		assert(ground_data != null)
-		assert(ground_data.get_terrain() == int(layout["town_ground_terrain_id"]))
+		if layout.get("shoreline_cells", []).has(ground_cell):
+			assert(ground_data.get_terrain() == TownGenerator.SAND_TERRAIN_ID)
+		else:
+			assert(ground_data.get_terrain() == int(layout["town_ground_terrain_id"]))
 
 	var path_cell: Vector2i = layout["path_cells"][0]
 	var water_cell: Vector2i = layout["pond_cells"][0]
@@ -374,8 +378,9 @@ func _test_winter_terrain_rendering() -> void:
 		"trainer_spawn_count": 0
 	})
 	assert(lakeside["validation"]["valid"], str(lakeside["validation"]["errors"]))
-	assert(int(lakeside["town_ground_terrain_id"]) == TownGenerator.SAND_TERRAIN_ID)
-	assert(lakeside["town_ground_fill_coords"] == Vector2i(11, 0))
+	assert(int(lakeside["town_ground_terrain_id"]) == TownGenerator.GRASS_TERRAIN_ID)
+	assert(lakeside["town_ground_fill_coords"] == Vector2i(3, 0))
+	assert(not lakeside["shoreline_cells"].is_empty())
 
 	var ground_layer := TileMapLayer.new()
 	var terrain_layer := TileMapLayer.new()
@@ -390,8 +395,13 @@ func _test_winter_terrain_rendering() -> void:
 	assert(TownGenerator.apply_terrain_layers(lakeside, ground_layer, terrain_layer))
 	var lakeside_ground: Vector2i = lakeside["spawn"]
 	assert(ground_layer.get_cell_source_id(lakeside_ground) == TownGenerator.GROUND_ATLAS_SOURCE_ID)
-	assert(ground_layer.get_cell_atlas_coords(lakeside_ground) == Vector2i(11, 0))
-	assert(ground_layer.get_cell_tile_data(lakeside_ground).get_terrain() == TownGenerator.SAND_TERRAIN_ID)
+	assert(ground_layer.get_cell_atlas_coords(lakeside_ground) == Vector2i(3, 0))
+	assert(ground_layer.get_cell_tile_data(lakeside_ground).get_terrain() == TownGenerator.GRASS_TERRAIN_ID)
+	for shoreline_cell in lakeside["shoreline_cells"]:
+		var shoreline_data := ground_layer.get_cell_tile_data(shoreline_cell)
+		assert(shoreline_data != null)
+		assert(shoreline_data.get_terrain_set() == TownGenerator.TILESET_TERRAIN_SET)
+		assert(shoreline_data.get_terrain() == TownGenerator.SAND_TERRAIN_ID)
 
 	ground_layer.queue_free()
 	terrain_layer.queue_free()
