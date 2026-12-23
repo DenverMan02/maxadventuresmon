@@ -973,6 +973,8 @@ static func _place_fenced_yard(
 		# Remove a centered gate from the lower fence while retaining connected runs.
 		var gate := Vector2i(center.x, bottom)
 		fence_positions.erase(gate)
+		if not _valid_prop_cell(cells, gate, width, height, house_door, exit_specs, props):
+			continue
 		var valid := true
 		for point in fence_positions:
 			if not _valid_prop_cell(cells, point, width, height, house_door, exit_specs, props):
