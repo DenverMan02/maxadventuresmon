@@ -197,7 +197,7 @@ func _build_hud() -> void:
 	controls.add_child(back_button)
 
 	_status_label = Label.new()
-	_status_label.text = "Generating layout..."
+	_status_label.text = "Building town..."
 	_status_label.add_theme_font_override("font", OverworldScript.FONT_PIXEL_BOLD)
 	_status_label.add_theme_font_size_override("font_size", 21)
 	_status_label.add_theme_color_override("font_color", Color(0.64, 0.94, 0.66, 1.0))
@@ -341,7 +341,7 @@ func _rebuild_world() -> void:
 
 	_build_forest()
 	_build_tall_grass()
-	_build_house()
+	_build_main_building()
 	_build_props()
 	_build_pond_decorations()
 	_build_water_collision()
@@ -370,7 +370,7 @@ func _build_forest() -> void:
 		_objects_layer.add_child(tree)
 
 
-func _build_house() -> void:
+func _build_main_building() -> void:
 	var house: Dictionary = _layout.get("house", {})
 	if house.is_empty():
 		return
@@ -380,7 +380,7 @@ func _build_house() -> void:
 		float(rect.end.y) * TILE_SIZE
 	)
 	var building := StaticBody2D.new()
-	building.name = "StarterHouse"
+	building.name = "TownLandmark"
 	building.position = anchor
 	building.z_index = clampi(roundi(anchor.y), 0, 4095)
 
@@ -775,6 +775,6 @@ func _update_status() -> void:
 		int(metrics.get("water_tiles", 0)),
 		int(metrics.get("tall_grass_patch_count", 0)),
 		int(metrics.get("trainer_count", 0)),
-		int(metrics.get("town_feature_prop_count", 0))
+		int(_layout.get("town_feature_prop_count", 0))
 	]
 	_seed_input.value = int(_layout.get("seed", DEFAULT_SEED))

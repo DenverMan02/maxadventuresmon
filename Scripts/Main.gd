@@ -1188,12 +1188,12 @@ func _show_main_menu() -> void:
 	)
 	menu.add_child(overworld_button)
 
-	var procedural_route_button := _make_button(
+	var town_generator_button := _make_button(
 		"Town Generator",
 		Callable(self, "_show_town_generator_test"),
 		58.0
 	)
-	menu.add_child(procedural_route_button)
+	menu.add_child(town_generator_button)
 
 	var expeditions_button := _make_button(
 		"Expeditions",

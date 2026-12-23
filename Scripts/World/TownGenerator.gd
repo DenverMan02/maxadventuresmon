@@ -309,7 +309,7 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 		cells, width, height, house_door, exit_specs, path_cells, rng, props
 	)
 	var town_feature_prop_count := _place_town_theme_props(
-		cells, width, height, house_door, exit_specs, path_cells, town_style, rng, props
+		cells, width, height, house_door, exit_specs, path_cells, pond_cells, town_style, rng, props
 	)
 	var water_props := _place_water_props(pond_cells, rng)
 	var trainer_spawns := _place_trainer_spawns(
@@ -471,7 +471,9 @@ static func validate_layout(layout: Dictionary) -> Dictionary:
 		"tree_count": layout.get("forest_tree_positions", []).size(),
 		"exit_count": layout.get("exits", []).size(),
 		"loop_count": layout.get("loop_paths", []).size(),
-		"trainer_count": layout.get("trainer_spawns", []).size()
+		"trainer_count": layout.get("trainer_spawns", []).size(),
+		"town_feature_prop_count": int(layout.get("town_feature_prop_count", 0)),
+		"town_style": str(layout.get("town_style", {}).get("id", "unknown"))
 	}
 	return {"valid": errors.is_empty(), "errors": errors, "metrics": metrics}
 
@@ -1165,6 +1167,7 @@ static func _place_town_theme_props(
 	house_door: Vector2i,
 	exit_specs: Array[Dictionary],
 	path_cells: Array[Vector2i],
+	pond_cells: Array[Vector2i],
 	town_style: Dictionary,
 	rng: RandomNumberGenerator,
 	props: Array[Dictionary]
@@ -1185,6 +1188,12 @@ static func _place_town_theme_props(
 			)
 			if _nearest_path_distance(point, path_cells) > 10.0:
 				continue
+			if prop_type == "reeds":
+				if pond_cells.is_empty():
+					continue
+				var distance_to_shore := _nearest_path_distance(point, pond_cells)
+				if distance_to_shore < 1.0 or distance_to_shore > 2.5:
+					continue
 			if not _valid_prop_cell(cells, point, width, height, house_door, exit_specs, props):
 				continue
 			_add_prop(cells, props, point, prop_type)
