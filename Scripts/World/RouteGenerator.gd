@@ -992,6 +992,9 @@ static func _place_fenced_yard(
 			)
 			_add_prop(cells, props, point, "fence", run_id, orientation)
 			run.append(point)
+		# The gate is a real map prop, not an empty hole in the lower fence.
+		_add_prop(cells, props, gate, "fence_gate", run_id, "horizontal")
+		run.append(gate)
 		runs.append(run)
 		break
 	return runs

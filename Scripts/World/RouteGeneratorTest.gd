@@ -326,6 +326,8 @@ func _build_props() -> void:
 		match prop_type:
 			"fence":
 				_add_fence(tile, str(prop.get("orientation", "horizontal")))
+			"fence_gate":
+				_add_fence_gate(tile)
 			"bush":
 				_add_simple_prop(tile, OverworldScript.VILLAGE_BUSH_TEXTURE, Vector2(0, -8))
 			"rock":
@@ -361,11 +363,11 @@ func _add_fence(tile: Vector2i, orientation: String) -> void:
 	if is_corner:
 		sprite.texture = OverworldScript.VILLAGE_FENCE_POST_TEXTURE
 		sprite.z_index = 1
+	elif is_vertical:
+		# Match the established hand-built overworld fence orientation.
+		sprite.texture = OverworldScript.VILLAGE_FENCE_VERTICAL_TEXTURE
 	else:
-		# fence_v.png is a single upright post, not a vertical rail segment.
-		# Rotate the horizontal rail panel so adjoining tiles form a continuous run.
 		sprite.texture = OverworldScript.VILLAGE_FENCE_TEXTURE
-		sprite.rotation = PI * 0.5 if is_vertical else 0.0
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	fence.add_child(sprite)
 
@@ -374,6 +376,16 @@ func _add_fence(tile: Vector2i, orientation: String) -> void:
 		collision_size = Vector2(4, 14) if is_vertical else Vector2(14, 4)
 	_add_collision(fence, Vector2(0, 2), collision_size)
 	_objects_layer.add_child(fence)
+
+
+func _add_fence_gate(tile: Vector2i) -> void:
+	# Use the same gate art and ground anchor as the hand-built Route 1 yard.
+	var gate := Sprite2D.new()
+	gate.texture = OverworldScript.VILLAGE_FENCE_GATE_TEXTURE
+	gate.position = _tile_center(tile) + Vector2(0, -1)
+	gate.z_index = clampi(roundi(gate.position.y), 0, 4095)
+	gate.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_objects_layer.add_child(gate)
 
 
 func _add_simple_prop(
