@@ -69,6 +69,86 @@ class FenceVerticalArt extends Node2D:
 		draw_rect(Rect2(x + 3.0, -8.0, 1.0, 16.0), RAIL_SHADOW)
 
 
+class WanderingTownAnimal extends CharacterBody2D:
+	var _sprite: AnimatedSprite2D
+	var _randomizer := RandomNumberGenerator.new()
+	var _wander_origin := Vector2.ZERO
+	var _target_position := Vector2.ZERO
+	var _wander_radius := 48.0
+	var _walk_speed := 18.0
+	var _wait_remaining := 3.0
+	var _walk_remaining := 0.0
+	var _walking := false
+	var _facing_right := true
+
+	func configure(
+		frames: SpriteFrames,
+		seed_value: int,
+		wander_radius: float,
+		walk_speed: float
+	) -> void:
+		_randomizer.seed = seed_value
+		_wander_origin = position
+		_wander_radius = wander_radius
+		_walk_speed = walk_speed
+		_sprite = AnimatedSprite2D.new()
+		_sprite.sprite_frames = frames
+		_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		add_child(_sprite)
+		var collision := CollisionShape2D.new()
+		var shape := RectangleShape2D.new()
+		shape.size = Vector2(10.0, 7.0)
+		collision.shape = shape
+		collision.position = Vector2(0.0, 2.0)
+		add_child(collision)
+		collision_layer = 0
+		collision_mask = 1
+		_wait_remaining = _randomizer.randf_range(2.0, 6.0)
+		_sprite.play("idle_right")
+
+	func _physics_process(delta: float) -> void:
+		if _walking:
+			_walk_remaining -= delta
+			var to_target := _target_position - position
+			if to_target.length() <= 2.0 or _walk_remaining <= 0.0:
+				_finish_walk()
+				return
+			if position.distance_to(_wander_origin) >= _wander_radius:
+				_finish_walk()
+				return
+			velocity = to_target.normalized() * _walk_speed
+			_facing_right = velocity.x >= 0.0
+			_sprite.play("walk_right" if _facing_right else "walk_left")
+			move_and_slide()
+			if get_slide_collision_count() > 0:
+				_finish_walk()
+		else:
+			velocity = Vector2.ZERO
+			_wait_remaining -= delta
+			if _wait_remaining <= 0.0:
+				_begin_walk()
+
+	func _begin_walk() -> void:
+		for attempt in range(10):
+			var offset := Vector2(
+				_randomizer.randf_range(-_wander_radius, _wander_radius),
+				_randomizer.randf_range(-_wander_radius, _wander_radius)
+			)
+			if offset.length() < 12.0 or offset.length() > _wander_radius:
+				continue
+			_target_position = _wander_origin + offset
+			_walk_remaining = _randomizer.randf_range(0.8, 2.2)
+			_walking = true
+			return
+		_wait_remaining = _randomizer.randf_range(2.0, 5.0)
+
+	func _finish_walk() -> void:
+		velocity = Vector2.ZERO
+		_walking = false
+		_wait_remaining = _randomizer.randf_range(2.5, 7.0)
+		_sprite.play("idle_right" if _facing_right else "idle_left")
+
+
 signal exit_requested
 
 const VIEWPORT_SIZE := Vector2i(1920, 1080)
@@ -207,12 +287,42 @@ const TOWN_CROP_TEXTURES := {
 	"carrot_3": preload("res://Assets/Tilesets/FreeStarterVillage/farming/crops/carrot_stage3.png")
 }
 const TOWN_ANIMAL_SHEETS := {
-	"cow": preload("res://Assets/Tilesets/FreeStarterVillage/animals/cow_idle_left.png"),
-	"sheep": preload("res://Assets/Tilesets/FreeStarterVillage/animals/sheep_idle_left.png"),
-	"pig": preload("res://Assets/Tilesets/FreeStarterVillage/animals/pig_idle_left.png"),
-	"chicken": preload("res://Assets/Tilesets/FreeStarterVillage/animals/chicken_idle_left.png"),
-	"cat": preload("res://Assets/Tilesets/FreeStarterVillage/animals/cat_idle_left.png"),
-	"dog": preload("res://Assets/Tilesets/FreeStarterVillage/animals/dog_idle_right.png")
+	"cow": {
+		"idle_left": preload("res://Assets/Tilesets/FreeStarterVillage/animals/cow_idle_left.png"),
+		"idle_right": preload("res://Assets/Tilesets/FreeStarterVillage/animals/cow_idle_right.png"),
+		"walk_left": preload("res://Assets/Tilesets/FreeStarterVillage/animals/cow_walk_left.png"),
+		"walk_right": preload("res://Assets/Tilesets/FreeStarterVillage/animals/cow_walk_right.png")
+	},
+	"sheep": {
+		"idle_left": preload("res://Assets/Tilesets/FreeStarterVillage/animals/sheep_idle_left.png"),
+		"idle_right": preload("res://Assets/Tilesets/FreeStarterVillage/animals/sheep_idle_right.png"),
+		"walk_left": preload("res://Assets/Tilesets/FreeStarterVillage/animals/sheep_walk_left.png"),
+		"walk_right": preload("res://Assets/Tilesets/FreeStarterVillage/animals/sheep_walk_right.png")
+	},
+	"pig": {
+		"idle_left": preload("res://Assets/Tilesets/FreeStarterVillage/animals/pig_idle_left.png"),
+		"idle_right": preload("res://Assets/Tilesets/FreeStarterVillage/animals/pig_idle_right.png"),
+		"walk_left": preload("res://Assets/Tilesets/FreeStarterVillage/animals/pig_walk_left.png"),
+		"walk_right": preload("res://Assets/Tilesets/FreeStarterVillage/animals/pig_walk_right.png")
+	},
+	"chicken": {
+		"idle_left": preload("res://Assets/Tilesets/FreeStarterVillage/animals/chicken_idle_left.png"),
+		"idle_right": preload("res://Assets/Tilesets/FreeStarterVillage/animals/chicken_idle_right.png"),
+		"walk_left": preload("res://Assets/Tilesets/FreeStarterVillage/animals/chicken_walk_left.png"),
+		"walk_right": preload("res://Assets/Tilesets/FreeStarterVillage/animals/chicken_walk_right.png")
+	},
+	"cat": {
+		"idle_left": preload("res://Assets/Tilesets/FreeStarterVillage/animals/cat_idle_left.png"),
+		"idle_right": preload("res://Assets/Tilesets/FreeStarterVillage/animals/cat_idle_right.png"),
+		"walk_left": preload("res://Assets/Tilesets/FreeStarterVillage/animals/cat_walk_left.png"),
+		"walk_right": preload("res://Assets/Tilesets/FreeStarterVillage/animals/cat_walk_right.png")
+	},
+	"dog": {
+		"idle_left": preload("res://Assets/Tilesets/FreeStarterVillage/animals/dog_idle_left.png"),
+		"idle_right": preload("res://Assets/Tilesets/FreeStarterVillage/animals/dog_idle_right.png"),
+		"walk_left": preload("res://Assets/Tilesets/FreeStarterVillage/animals/dog_walk_left.png"),
+		"walk_right": preload("res://Assets/Tilesets/FreeStarterVillage/animals/dog_walk_right.png")
+	}
 }
 const TOWN_ANIMAL_FRAME_SIZES := {
 	"cow": Vector2i(36, 28),
@@ -229,7 +339,6 @@ const TOWN_AMBIENT_SHEETS := {
 	"campfire": preload("res://Assets/Tilesets/FreeStarterVillage/animations/campfire.png"),
 	"lamp_post": preload("res://Assets/Tilesets/FreeStarterVillage/animations/lamp_post.png"),
 	"flag_banner": preload("res://Assets/Tilesets/FreeStarterVillage/animations/flag_banner.png"),
-	"string_lights": preload("res://Assets/Tilesets/FreeStarterVillage/animations/string_lights.png"),
 	"fireflies": preload("res://Assets/Tilesets/FreeStarterVillage/animations/fireflies.png"),
 	"falling_leaves": preload("res://Assets/Tilesets/FreeStarterVillage/animations/falling_leaves.png"),
 	"laundry_line": preload("res://Assets/Tilesets/FreeStarterVillage/animations/laundry_line.png")
@@ -241,7 +350,6 @@ const TOWN_AMBIENT_FRAME_SIZES := {
 	"campfire": Vector2i(24, 26),
 	"lamp_post": Vector2i(16, 34),
 	"flag_banner": Vector2i(22, 36),
-	"string_lights": Vector2i(32, 16),
 	"fireflies": Vector2i(32, 32),
 	"falling_leaves": Vector2i(32, 32),
 	"laundry_line": Vector2i(60, 32)
@@ -253,7 +361,6 @@ const TOWN_AMBIENT_FRAME_COUNTS := {
 	"campfire": 6,
 	"lamp_post": 3,
 	"flag_banner": 6,
-	"string_lights": 4,
 	"fireflies": 8,
 	"falling_leaves": 8,
 	"laundry_line": 5
@@ -265,7 +372,6 @@ const TOWN_AMBIENT_FRAME_RATES := {
 	"campfire": 7.0,
 	"lamp_post": 3.0,
 	"flag_banner": 5.0,
-	"string_lights": 3.0,
 	"fireflies": 8.0,
 	"falling_leaves": 5.0,
 	"laundry_line": 3.0
@@ -799,27 +905,72 @@ func _build_crop_plots() -> void:
 
 
 func _build_farm_animals() -> void:
+	var animal_index := 0
 	for animal_value in _layout.get("animal_spawns", []):
 		var animal_data: Dictionary = animal_value
 		var animal_type := str(animal_data.get("type", ""))
-		var sheet_value: Variant = TOWN_ANIMAL_SHEETS.get(animal_type)
-		var frame_size_value: Variant = TOWN_ANIMAL_FRAME_SIZES.get(animal_type)
-		if not sheet_value is Texture2D or typeof(frame_size_value) != TYPE_VECTOR2I:
+		var frames := _make_animal_sprite_frames(animal_type)
+		if frames.get_animation_names().is_empty():
 			continue
-		var frame_size: Vector2i = frame_size_value
-		var body := StaticBody2D.new()
+		var wander_radius := 48.0
+		var walk_speed := 16.0
+		match animal_type:
+			"cow":
+				wander_radius = 36.0
+				walk_speed = 10.0
+			"sheep":
+				wander_radius = 40.0
+				walk_speed = 12.0
+			"pig":
+				wander_radius = 40.0
+				walk_speed = 13.0
+			"chicken":
+				wander_radius = 54.0
+				walk_speed = 19.0
+			"cat":
+				wander_radius = 60.0
+				walk_speed = 20.0
+			"dog":
+				wander_radius = 64.0
+				walk_speed = 22.0
+		var animal := WanderingTownAnimal.new()
 		var tile: Vector2i = animal_data["position"]
-		body.position = _tile_center(tile)
-		body.z_index = clampi(roundi(body.position.y), 0, 4095)
-		var animal := AnimatedSprite2D.new()
-		animal.sprite_frames = _make_looping_sprite_frames(
-			sheet_value as Texture2D, frame_size, 4, 4.0
-		)
-		animal.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		body.add_child(animal)
-		_add_collision(body, Vector2(0, 2), Vector2(10, 6))
-		_objects_layer.add_child(body)
-		animal.play("idle")
+		animal.position = _tile_center(tile)
+		animal.z_index = clampi(roundi(animal.position.y), 0, 4095)
+		var animal_seed := int(_layout.get("seed", DEFAULT_SEED)) + animal_index * 7919
+		animal.configure(frames, animal_seed, wander_radius, walk_speed)
+		_objects_layer.add_child(animal)
+		animal_index += 1
+
+
+func _make_animal_sprite_frames(animal_type: String) -> SpriteFrames:
+	var frames := SpriteFrames.new()
+	if frames.has_animation("default"):
+		frames.remove_animation("default")
+	var sheet_values: Dictionary = TOWN_ANIMAL_SHEETS.get(animal_type, {})
+	var frame_size_value: Variant = TOWN_ANIMAL_FRAME_SIZES.get(animal_type)
+	if typeof(frame_size_value) != TYPE_VECTOR2I:
+		return frames
+	var frame_size: Vector2i = frame_size_value
+	for animation_name in ["idle_left", "idle_right", "walk_left", "walk_right"]:
+		var sheet_value: Variant = sheet_values.get(animation_name)
+		if not sheet_value is Texture2D:
+			continue
+		frames.add_animation(animation_name)
+		frames.set_animation_speed(animation_name, 3.5 if animation_name.begins_with("idle") else 7.0)
+		frames.set_animation_loop(animation_name, true)
+		var sheet := sheet_value as Texture2D
+		for frame_index in range(4):
+			var atlas_frame := AtlasTexture.new()
+			atlas_frame.atlas = sheet
+			atlas_frame.region = Rect2(
+				float(frame_index * frame_size.x),
+				0.0,
+				float(frame_size.x),
+				float(frame_size.y)
+			)
+			frames.add_frame(animation_name, atlas_frame)
+	return frames
 
 
 func _build_animated_town_features() -> void:
@@ -834,14 +985,46 @@ func _build_animated_town_features() -> void:
 		var frame_size: Vector2i = frame_size_value
 		var frame_count := int(TOWN_AMBIENT_FRAME_COUNTS.get(feature_type, 1))
 		var fps := float(TOWN_AMBIENT_FRAME_RATES.get(feature_type, 5.0))
+		var body := Node2D.new()
+		var anchor := Vector2.ZERO
+
+		if feature_type == "falling_leaves":
+			var tree_tile: Vector2i = feature["position"]
+			anchor = _tile_center(tree_tile)
+			body.position = anchor
+			body.z_index = clampi(roundi(anchor.y), 0, 4095)
+			var leaves := AnimatedSprite2D.new()
+			leaves.sprite_frames = _make_looping_sprite_frames(sheet, frame_size, frame_count, fps)
+			leaves.centered = true
+			leaves.position = Vector2(0.0, -22.0)
+			leaves.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			body.add_child(leaves)
+			_objects_layer.add_child(body)
+			leaves.play("idle")
+			continue
+
 		var rect: Rect2i = feature["rect"]
-		var anchor := Vector2(
+		anchor = Vector2(
 			(float(rect.position.x) + float(rect.size.x) * 0.5) * TILE_SIZE,
 			float(rect.end.y) * TILE_SIZE
 		)
-		var body := StaticBody2D.new()
 		body.position = anchor
 		body.z_index = clampi(roundi(anchor.y), 0, 4095)
+
+		if feature_type == "lamp_post":
+			# A fixed, ground-anchored frame prevents visible drift in the lamp's tiny flicker strip.
+			var lamp_frame := AtlasTexture.new()
+			lamp_frame.atlas = sheet
+			lamp_frame.region = Rect2(0.0, 0.0, float(frame_size.x), float(frame_size.y))
+			var lamp := Sprite2D.new()
+			lamp.texture = lamp_frame
+			lamp.centered = false
+			lamp.position = Vector2(-8.0, -float(frame_size.y))
+			lamp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			body.add_child(lamp)
+			_objects_layer.add_child(body)
+			continue
+
 		var animated := AnimatedSprite2D.new()
 		animated.sprite_frames = _make_looping_sprite_frames(sheet, frame_size, frame_count, fps)
 		animated.centered = false
@@ -849,9 +1032,19 @@ func _build_animated_town_features() -> void:
 		animated.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		body.add_child(animated)
 		if feature_type == "windmill":
-			_add_collision(body, Vector2(0, -5), Vector2(22, 12))
+			var collision := CollisionShape2D.new()
+			var shape := RectangleShape2D.new()
+			shape.size = Vector2(22.0, 12.0)
+			collision.shape = shape
+			collision.position = Vector2(0.0, -5.0)
+			body.add_child(collision)
 		elif feature_type == "fountain" or feature_type == "forge":
-			_add_collision(body, Vector2(0, -4), Vector2(24, 10))
+			var collision := CollisionShape2D.new()
+			var shape := RectangleShape2D.new()
+			shape.size = Vector2(24.0, 10.0)
+			collision.shape = shape
+			collision.position = Vector2(0.0, -4.0)
+			body.add_child(collision)
 		_objects_layer.add_child(body)
 		animated.play("idle")
 
@@ -1063,12 +1256,14 @@ func _update_status() -> void:
 		Color(0.64, 0.94, 0.66, 1.0) if is_valid else Color(1.0, 0.70, 0.48, 1.0)
 	)
 	_metrics_label.text = (
-		"Roads: %d   Forest: %d   Pond: %d tiles   Grass zones: %d   NPC slots: %d   Buildings: %d   Crops: %d   Animals: %d   Animated: %d\n"
+		"Roads: %d   Forest: %d   Pond: %d tiles   Ground patches: %d (%d tiles)   Grass zones: %d   NPC slots: %d   Buildings: %d   Crops: %d   Animals: %d   Animated: %d\n"
 		+ "WASD / arrows: move   R: random seed   F5: regenerate   Esc: Field Camp"
 	) % [
 		int(metrics.get("path_tiles", 0)),
 		int(metrics.get("forest_tiles", 0)),
 		int(metrics.get("water_tiles", 0)),
+		int(metrics.get("ground_patch_count", 0)),
+		int(metrics.get("ground_patch_tiles", 0)),
 		int(metrics.get("tall_grass_patch_count", 0)),
 		int(metrics.get("trainer_count", 0)),
 		int(_layout.get("town_building_count", 0)),

@@ -87,6 +87,7 @@ func _test_seeded_generation() -> void:
 	assert(first["crop_plots"] == second["crop_plots"])
 	assert(first["animal_spawns"] == second["animal_spawns"])
 	assert(first["animated_features"] == second["animated_features"])
+	assert(first["ground_patches"] == second["ground_patches"])
 	assert(first["town_layout"] == second["town_layout"])
 	for crop_plot in first["crop_plots"]:
 		assert(first["town_style"].get("crop_types", []).has(str(crop_plot["type"])))
@@ -175,10 +176,15 @@ func _test_all_town_styles() -> void:
 		if style_id == "garden":
 			assert(layout.get("crop_plots", []).size() >= 1)
 		assert(layout.get("animated_features", []).size() >= 1)
+		assert(layout.get("ground_patches", []).size() >= 1)
 		assert(layout["exits"].size() == style["exits"].size())
 		assert(int(layout.get("town_road_width", 0)) == int(style["road_width"]))
 		assert(int(layout.get("town_road_terrain_id", -1)) == int(style["road_terrain_id"]))
 		assert(layout.get("town_buildings", []).size() >= 1)
+		assert(layout.get("ground_patches", []).size() >= 1)
+		for ground_patch in layout["ground_patches"]:
+			assert([TownGenerator.DIRT_TERRAIN_ID, TownGenerator.STONE_PATH_TERRAIN_ID, TownGenerator.SAND_TERRAIN_ID].has(int(ground_patch["terrain_id"])))
+			assert(ground_patch["cells"].size() >= 1)
 		assert(layout["fence_runs"].is_empty())
 		for prop in layout["props"]:
 			assert(not ["fence", "fence_gate"].has(str(prop["type"])))
@@ -273,6 +279,11 @@ func _test_terrain_layer_rendering() -> void:
 	assert(path_tile_data.get_terrain_set() == TownGenerator.TILESET_TERRAIN_SET)
 	assert(path_tile_data.get_terrain() == int(layout["town_road_terrain_id"]))
 	assert(terrain_layer.get_cell_source_id(path_cell) == TownGenerator.GROUND_ATLAS_SOURCE_ID)
+	for patch in layout["ground_patches"]:
+		for patch_cell in patch["cells"]:
+			var patch_tile_data := terrain_layer.get_cell_tile_data(patch_cell)
+			assert(patch_tile_data != null)
+			assert(patch_tile_data.get_terrain() == int(patch["terrain_id"]))
 	assert(terrain_layer.get_cell_source_id(water_cell) == TownGenerator.WATER_ATLAS_SOURCE_ID)
 
 	ground_layer.queue_free()

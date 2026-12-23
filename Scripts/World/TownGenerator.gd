@@ -54,6 +54,7 @@ const TOWN_STYLES := [
 		"layout_pattern": "orchard_lane",
 		"feature_cluster_radius": 8,
 		"road_terrain_id": DIRT_TERRAIN_ID,
+		"ground_patch_recipes": [{"terrain_id": DIRT_TERRAIN_ID, "count": 3, "anchor": "path", "radius": 2}],
 		"exits": ["north", "south", "west"],
 		"road_width": 1,
 		"loop_count": 0,
@@ -91,6 +92,7 @@ const TOWN_STYLES := [
 		"layout_pattern": "farm_lane",
 		"feature_cluster_radius": 8,
 		"road_terrain_id": DIRT_TERRAIN_ID,
+		"ground_patch_recipes": [{"terrain_id": DIRT_TERRAIN_ID, "count": 3, "anchor": "path", "radius": 2}],
 		"exits": ["west", "east"],
 		"road_width": 3,
 		"loop_count": 0,
@@ -129,6 +131,7 @@ const TOWN_STYLES := [
 		"layout_pattern": "market_square",
 		"feature_cluster_radius": 7,
 		"road_terrain_id": STONE_PATH_TERRAIN_ID,
+		"ground_patch_recipes": [{"terrain_id": STONE_PATH_TERRAIN_ID, "count": 2, "anchor": "path", "radius": 2}],
 		"exits": ["north", "east", "south", "west"],
 		"road_width": 5,
 		"loop_count": 2,
@@ -169,6 +172,7 @@ const TOWN_STYLES := [
 		"layout_pattern": "shoreline",
 		"feature_cluster_radius": 7,
 		"road_terrain_id": DIRT_TERRAIN_ID,
+		"ground_patch_recipes": [{"terrain_id": SAND_TERRAIN_ID, "count": 4, "anchor": "pond", "radius": 2}],
 		"exits": ["north", "west"],
 		"road_width": 1,
 		"loop_count": 0,
@@ -207,6 +211,7 @@ const TOWN_STYLES := [
 		"layout_pattern": "forest_clearing",
 		"feature_cluster_radius": 8,
 		"road_terrain_id": DIRT_TERRAIN_ID,
+		"ground_patch_recipes": [{"terrain_id": DIRT_TERRAIN_ID, "count": 4, "anchor": "path", "radius": 2}],
 		"exits": ["north", "south", "east"],
 		"road_width": 1,
 		"loop_count": 1,
@@ -246,6 +251,7 @@ const TOWN_STYLES := [
 		"layout_pattern": "garden_boulevard",
 		"feature_cluster_radius": 7,
 		"road_terrain_id": STONE_PATH_TERRAIN_ID,
+		"ground_patch_recipes": [{"terrain_id": STONE_PATH_TERRAIN_ID, "count": 3, "anchor": "path", "radius": 2}],
 		"exits": ["north", "east", "south", "west"],
 		"road_width": 3,
 		"loop_count": 2,
@@ -261,7 +267,7 @@ const TOWN_STYLES := [
 			{"type": "bush", "count": 2}
 		],
 		"animal_types": ["cat", "chicken"],
-		"ambient_features": ["fountain", "campfire", "string_lights", "lamp_post"],
+		"ambient_features": ["fountain", "campfire", "lamp_post"],
 		"pond_scale": 0.92,
 		"feature_props": [
 			{"type": "town_tree_blossom", "count": 3},
@@ -481,6 +487,18 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 		cells, width, height, house, house_door, exit_specs, path_cells,
 		pond_cells, town_plaza, town_style, rng, props
 	)
+	var animal_spawns := _place_town_animals(
+		cells, width, height, house_door, exit_specs, path_cells,
+		town_style, rng, crop_plots
+	)
+	var animated_features := _place_town_animated_features(
+		cells, width, height, house_door, exit_specs, path_cells,
+		town_style, rng, crop_plots, props
+	)
+	var ground_patches := _place_ground_patches(
+		cells, width, height, house_door, exit_specs, path_cells,
+		pond_cells, crop_plots, town_style, rng
+	)
 	var water_props := _place_water_props(pond_cells, rng)
 	var trainer_spawns := _place_trainer_spawns(
 		cells, path_cells, width, height, trainer_count, house_door, exit_specs, rng
@@ -488,7 +506,7 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 
 	var spawn: Vector2i = exit_specs[0]["position"] if not exit_specs.is_empty() else house_door
 	var layout := {
-		"generator_version": 4,
+		"generator_version": 5,
 		"seed": seed_value,
 		"town_style": town_style,
 		"town_layout": str(town_style.get("layout_pattern", "village")),
@@ -499,6 +517,7 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 		"crop_plots": crop_plots,
 		"animal_spawns": animal_spawns,
 		"animated_features": animated_features,
+		"ground_patches": ground_patches,
 		"width": width,
 		"forest_border_width": border_width,
 		"height": height,
@@ -521,6 +540,8 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 		"crop_count": _count_crop_plants(crop_plots),
 		"animal_count": animal_spawns.size(),
 		"animated_feature_count": animated_features.size(),
+		"ground_patch_count": ground_patches.size(),
+		"ground_patch_tiles": _count_ground_patch_tiles(ground_patches),
 		"fence_runs": fence_runs,
 		"water_props": water_props,
 		"trainer_spawns": trainer_spawns,
@@ -587,6 +608,21 @@ static func validate_layout(layout: Dictionary) -> Dictionary:
 				break
 
 	var reachable := _flood_path(cells, house_door, width, height)
+	for ground_patch_value in layout.get("ground_patches", []):
+		var ground_patch: Dictionary = ground_patch_value
+		var patch_terrain_id := int(ground_patch.get("terrain_id", -1))
+		if not [DIRT_TERRAIN_ID, STONE_PATH_TERRAIN_ID, SAND_TERRAIN_ID].has(patch_terrain_id):
+			errors.append("A ground patch uses an unsupported terrain type.")
+		for patch_cell_value in ground_patch.get("cells", []):
+			var patch_cell: Vector2i = patch_cell_value
+			if not _in_bounds(patch_cell, width, height):
+				errors.append("A ground patch is outside the map.")
+				continue
+			if _cell(cells, patch_cell) == PATH or _cell(cells, patch_cell) == WATER or _cell(cells, patch_cell) == HOUSE:
+				errors.append("A ground patch overlaps a road, pond, or building.")
+		if ground_patch.get("cells", []).is_empty():
+			errors.append("An empty ground patch was generated.")
+
 	for crop_plot_value in layout.get("crop_plots", []):
 		var crop_plot: Dictionary = crop_plot_value
 		var crop_rect: Rect2i = crop_plot["rect"]
@@ -694,6 +730,8 @@ static func validate_layout(layout: Dictionary) -> Dictionary:
 		"crop_count": _count_crop_plants(layout.get("crop_plots", [])),
 		"animal_count": layout.get("animal_spawns", []).size(),
 		"animated_feature_count": layout.get("animated_features", []).size(),
+		"ground_patch_count": layout.get("ground_patches", []).size(),
+		"ground_patch_tiles": _count_ground_patch_tiles(layout.get("ground_patches", [])),
 		"town_road_width": int(layout.get("town_road_width", 3)),
 		"town_layout": str(layout.get("town_layout", "village")),
 		"town_style": str(layout.get("town_style", {}).get("id", "unknown"))
@@ -736,6 +774,7 @@ static func apply_terrain_layers(
 	var cells: Array = layout.get("cells", [])
 	var path_cells: Array[Vector2i] = []
 	var water_cells: Array[Vector2i] = []
+	var patch_cells_by_terrain: Dictionary = {}
 	for y in range(height):
 		for x in range(width):
 			var point := Vector2i(x, y)
@@ -749,13 +788,36 @@ static func apply_terrain_layers(
 					water_cells.append(point)
 					terrain_layer.set_cell(point, WATER_ATLAS_SOURCE_ID, water_coords)
 
-	# Terrain connection picks the correct edge/corner tile for this town's road material.
-	terrain_layer.set_cells_terrain_connect(
-		path_cells, TILESET_TERRAIN_SET, road_terrain_id
-	)
-	terrain_layer.set_cells_terrain_connect(
-		water_cells, TILESET_TERRAIN_SET, WATER_TERRAIN_ID
-	)
+	# Add seeded dirt, sand and stone clearings over selected grass cells.
+	for patch_value in layout.get("ground_patches", []):
+		var patch: Dictionary = patch_value
+		var patch_terrain_id := int(patch.get("terrain_id", DIRT_TERRAIN_ID))
+		var patch_coords := _find_full_terrain_tile(
+			runtime_tile_set, GROUND_ATLAS_SOURCE_ID, patch_terrain_id
+		)
+		if patch_coords == Vector2i(-1, -1):
+			push_error("Starter Village TileSet is missing a ground-patch terrain fill tile.")
+			return false
+		var patch_cells: Array[Vector2i] = []
+		for patch_point_value in patch.get("cells", []):
+			var patch_point: Vector2i = patch_point_value
+			patch_cells.append(patch_point)
+			terrain_layer.set_cell(patch_point, GROUND_ATLAS_SOURCE_ID, patch_coords)
+		if not patch_cells_by_terrain.has(patch_terrain_id):
+			patch_cells_by_terrain[patch_terrain_id] = []
+		var terrain_group: Array = patch_cells_by_terrain[patch_terrain_id]
+		terrain_group.append_array(patch_cells)
+		patch_cells_by_terrain[patch_terrain_id] = terrain_group
+
+	# Terrain connection picks correct edge/corner tiles for paths, clearings and water.
+	terrain_layer.set_cells_terrain_connect(path_cells, TILESET_TERRAIN_SET, road_terrain_id)
+	for terrain_key in patch_cells_by_terrain.keys():
+		var patch_terrain_id := int(terrain_key)
+		var connected_patch_cells: Array = patch_cells_by_terrain[terrain_key]
+		terrain_layer.set_cells_terrain_connect(
+			connected_patch_cells, TILESET_TERRAIN_SET, patch_terrain_id
+		)
+	terrain_layer.set_cells_terrain_connect(water_cells, TILESET_TERRAIN_SET, WATER_TERRAIN_ID)
 	return true
 
 
@@ -1552,6 +1614,118 @@ static func _count_crop_plants(crop_plots: Array) -> int:
 	return total
 
 
+static func _place_ground_patches(
+	cells: Array,
+	width: int,
+	height: int,
+	house_door: Vector2i,
+	exit_specs: Array[Dictionary],
+	path_cells: Array[Vector2i],
+	pond_cells: Array[Vector2i],
+	crop_plots: Array[Dictionary],
+	town_style: Dictionary,
+	rng: RandomNumberGenerator
+) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var reserved: Dictionary = {}
+
+	for crop_plot_value in crop_plots:
+		var crop_plot: Dictionary = crop_plot_value
+		var crop_soil_cells: Array[Vector2i] = []
+		for plant_value in crop_plot.get("plants", []):
+			var plant: Dictionary = plant_value
+			var plant_position: Vector2i = plant["position"]
+			crop_soil_cells.append(plant_position)
+			reserved[plant_position] = true
+		if not crop_soil_cells.is_empty():
+			result.append({
+				"terrain_id": DIRT_TERRAIN_ID,
+				"kind": "crop_soil",
+				"cells": crop_soil_cells
+			})
+
+	var recipes: Array = town_style.get("ground_patch_recipes", [])
+	for recipe_value in recipes:
+		var recipe: Dictionary = recipe_value
+		var terrain_id := int(recipe.get("terrain_id", DIRT_TERRAIN_ID))
+		if not [DIRT_TERRAIN_ID, STONE_PATH_TERRAIN_ID, SAND_TERRAIN_ID].has(terrain_id):
+			continue
+		var patch_count := int(recipe.get("count", 0))
+		var radius := int(recipe.get("radius", 2))
+		var anchor_mode := str(recipe.get("anchor", "path"))
+		for patch_index in range(patch_count):
+			var placed_patch := false
+			for attempt in range(100):
+				var anchor := Vector2i.ZERO
+				if anchor_mode == "pond":
+					if pond_cells.is_empty():
+						break
+					var water_point: Vector2i = pond_cells[rng.randi_range(0, pond_cells.size() - 1)]
+					var shoreline_direction: Vector2i = CARDINAL_DIRECTIONS[
+						rng.randi_range(0, CARDINAL_DIRECTIONS.size() - 1)
+					]
+					anchor = water_point + shoreline_direction * rng.randi_range(1, 3)
+				else:
+					if path_cells.is_empty():
+						break
+					var road_point: Vector2i = path_cells[rng.randi_range(0, path_cells.size() - 1)]
+					var side_direction: Vector2i = CARDINAL_DIRECTIONS[
+						rng.randi_range(0, CARDINAL_DIRECTIONS.size() - 1)
+					]
+					anchor = road_point + side_direction * rng.randi_range(2, 5)
+
+				var patch_cells: Array[Vector2i] = []
+				var radius_x := maxi(1, radius + rng.randi_range(-1, 1))
+				var radius_y := maxi(1, radius - 1 + rng.randi_range(0, 1))
+				for y_offset in range(-radius_y, radius_y + 1):
+					for x_offset in range(-radius_x, radius_x + 1):
+						var normalized_x := float(x_offset) / float(radius_x)
+						var normalized_y := float(y_offset) / float(radius_y)
+						var shape_score := normalized_x * normalized_x + normalized_y * normalized_y
+						if shape_score > 1.15 + rng.randf_range(-0.08, 0.12):
+							continue
+						var point := anchor + Vector2i(x_offset, y_offset)
+						if not _in_bounds(point, width, height) or _cell(cells, point) != GRASS:
+							continue
+						if reserved.has(point) or _distance_between(point, house_door) < 3.0:
+							continue
+						if _nearest_path_distance(point, path_cells) > 7.0:
+							continue
+						if anchor_mode == "pond" and _nearest_path_distance(point, pond_cells) > 4.5:
+							continue
+						var near_exit := false
+						for exit_spec in exit_specs:
+							if _chebyshev_distance(point, exit_spec["position"]) <= 3:
+								near_exit = true
+								break
+						if near_exit:
+							continue
+						patch_cells.append(point)
+
+				if patch_cells.size() < 4:
+					continue
+				for patch_cell in patch_cells:
+					reserved[patch_cell] = true
+				result.append({
+					"terrain_id": terrain_id,
+					"kind": "natural",
+					"cells": patch_cells
+				})
+				placed_patch = true
+				break
+			if not placed_patch:
+				continue
+	return result
+
+
+static func _count_ground_patch_tiles(ground_patches: Array) -> int:
+	var total := 0
+	for patch_value in ground_patches:
+		var patch: Dictionary = patch_value
+		total += patch.get("cells", []).size()
+	return total
+
+
 static func _place_town_animals(
 	cells: Array,
 	width: int,
@@ -1617,6 +1791,15 @@ static func _place_town_animated_features(
 			crop_occupied[plant["position"]] = true
 	for feature_value in town_style.get("ambient_features", []):
 		var feature_type := str(feature_value)
+		if feature_type == "falling_leaves":
+			for prop in props:
+				if str(prop.get("type", "")) == "town_tree_autumn":
+					result.append({
+						"type": "falling_leaves",
+						"position": prop["position"]
+					})
+					break
+			continue
 		var footprint := Vector2i(2, 2)
 		match feature_type:
 			"windmill":
@@ -1631,8 +1814,6 @@ static func _place_town_animated_features(
 				footprint = Vector2i(1, 3)
 			"flag_banner":
 				footprint = Vector2i(2, 3)
-			"string_lights":
-				footprint = Vector2i(4, 1)
 			"fireflies", "falling_leaves":
 				footprint = Vector2i(2, 2)
 			"laundry_line":
