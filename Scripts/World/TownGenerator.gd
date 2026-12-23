@@ -2112,7 +2112,7 @@ static func _place_rare_winter_decorations(
 		})
 
 	var extra_types: Array[String] = [
-		"gift_boxes", "snowman", "candy_cane", "sled", "snow_drift", "snow_drift_large", "snowy_lamp"
+		"gift_boxes", "snowman", "candy_cane", "sled", "snow_drift", "snow_drift_large", "snowy_lamp", "market_stall"
 	]
 	for index in range(extra_types.size() - 1, 0, -1):
 		var swap_index := rng.randi_range(0, index)

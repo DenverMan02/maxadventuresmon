@@ -194,6 +194,24 @@ const TOWN_WINTER_SECONDARY_BUILDING_TEXTURES := {
 	"shop_potions": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/shop_potions_winter.png"),
 	"shop_smithy_sign": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/shop_smithy_sign_winter.png")
 }
+const TOWN_WINTER_MAIN_ROOF_TEXTURES := {
+	"orchard": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/house_small_red_roof_snow.png"),
+	"farmstead": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/barn_roof_snow.png"),
+	"market": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/shop_bakery_roof_snow.png"),
+	"lakeside": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/house_small_blue_roof_snow.png"),
+	"woodland": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/inn_roof_snow.png"),
+	"garden": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/chapel_roof_snow.png")
+}
+const TOWN_WINTER_SECONDARY_ROOF_TEXTURES := {
+	"house_small_red": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/house_small_red_roof_snow.png"),
+	"house_small_green": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/house_small_green_roof_snow.png"),
+	"house_small_blue": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/house_small_blue_roof_snow.png"),
+	"house_large_blue": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/house_large_blue_roof_snow.png"),
+	"house_large_red": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/house_large_red_roof_snow.png"),
+	"shop_bakery": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/shop_bakery_roof_snow.png"),
+	"shop_potions": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/shop_potions_roof_snow.png"),
+	"shop_smithy_sign": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/shop_smithy_sign_roof_snow.png")
+}
 const TOWN_TREE_PALETTES := {
 	"orchard": [
 		preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_apple.png"),
@@ -430,6 +448,7 @@ const CHIMNEY_SMOKE_SHEET = preload(
 )
 const TOWN_CHIMNEY_OFFSETS := {
 	"inn": Vector2i(22, 2),
+	"barn": Vector2i(47, 2),
 	"house_small_red": Vector2i(8, 2),
 	"house_small_green": Vector2i(8, 2),
 	"house_small_blue": Vector2i(26, 2),
@@ -769,6 +788,7 @@ func _build_main_building() -> void:
 	_add_collision(building, Vector2(0, -24), Vector2(collision_width, 12))
 	_add_collision(building, Vector2(-collision_width * 0.5 + 3.0, -8), Vector2(8, 16))
 	_add_collision(building, Vector2(collision_width * 0.5 - 3.0, -8), Vector2(8, 16))
+	_add_winter_roof_snow(building, style_id, building_texture, true)
 	_add_chimney_smoke(building, building_id, building_texture)
 	_add_winter_door_wreath(building, "main", -1, building_texture)
 	_objects_layer.add_child(building)
@@ -806,6 +826,7 @@ func _build_secondary_town_buildings() -> void:
 		_add_collision(building, Vector2(0, -20), Vector2(collision_width, 12))
 		_add_collision(building, Vector2(-collision_width * 0.5 + 3.0, -8), Vector2(8, 16))
 		_add_collision(building, Vector2(collision_width * 0.5 - 3.0, -8), Vector2(8, 16))
+		_add_winter_roof_snow(building, building_type, texture, false)
 		_add_chimney_smoke(building, building_type, texture)
 		_add_winter_door_wreath(building, "secondary", building_index, texture)
 		_objects_layer.add_child(building)
@@ -1085,6 +1106,35 @@ func _is_winter_town() -> bool:
 	return bool(_layout.get("winter_town", false))
 
 
+func _add_winter_roof_snow(
+	building: Node2D,
+	building_key: String,
+	building_texture: Texture2D,
+	is_main_building: bool
+) -> void:
+	if not _is_winter_town():
+		return
+	var roof_textures: Dictionary = (
+		TOWN_WINTER_MAIN_ROOF_TEXTURES
+		if is_main_building
+		else TOWN_WINTER_SECONDARY_ROOF_TEXTURES
+	)
+	var roof_value: Variant = roof_textures.get(building_key)
+	if not roof_value is Texture2D:
+		return
+	var roof := Sprite2D.new()
+	roof.name = "SnowCoveredRoof"
+	roof.texture = roof_value as Texture2D
+	roof.centered = false
+	roof.position = Vector2(
+		-float(building_texture.get_width()) * 0.5,
+		-float(building_texture.get_height())
+	)
+	roof.z_index = 1
+	roof.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	building.add_child(roof)
+
+
 func _add_chimney_smoke(
 	building: Node2D,
 	building_type: String,
@@ -1099,6 +1149,7 @@ func _add_chimney_smoke(
 		CHIMNEY_SMOKE_SHEET, Vector2i(16, 24), 7, 4.5
 	)
 	smoke.centered = true
+	smoke.z_index = 3
 	smoke.position = Vector2(
 		-float(building_texture.get_width()) * 0.5 + float(chimney_offset.x),
 		-float(building_texture.get_height()) + float(chimney_offset.y) - 12.0
