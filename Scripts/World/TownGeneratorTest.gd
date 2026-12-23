@@ -8,7 +8,86 @@ const CAMERA_ZOOM := 4.0
 const PLAYER_SCALE := 0.5
 const DEFAULT_SEED := 164208
 
-const RouteGenerator = preload("res://Scripts/World/RouteGenerator.gd")
+
+const TOWN_BUILDING_TEXTURES := {
+	"orchard": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/house_small_red.png"),
+	"farmstead": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/barn.png"),
+	"market": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/shop_bakery.png"),
+	"lakeside": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/house_small_blue.png"),
+	"woodland": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/inn.png"),
+	"garden": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/chapel.png")
+}
+const TOWN_TREE_PALETTES := {
+	"orchard": [
+		preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_apple.png"),
+		preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_round_blossom.png"),
+		preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_oak_small.png")
+	],
+	"farm": [
+		preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_oak.png"),
+		preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_apple.png"),
+		preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_oak_small.png")
+	],
+	"market": [
+		preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_oak.png"),
+		preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_round_blossom.png"),
+		preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_oak_small.png")
+	],
+	"lakeside": [
+		preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_oak_small.png"),
+		preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_round_blossom.png"),
+		preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_apple.png")
+	],
+	"woodland": [
+		preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_pine.png"),
+		preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_pine_large.png"),
+		preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_oak_large.png")
+	],
+	"garden": [
+		preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_round_blossom.png"),
+		preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_apple.png"),
+		preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_oak.png")
+	]
+}
+const TOWN_TREE_PROP_TEXTURES := {
+	"town_tree_apple": preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_apple.png"),
+	"town_tree_oak": preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_oak_small.png"),
+	"town_tree_pine": preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_pine.png"),
+	"town_tree_blossom": preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_round_blossom.png")
+}
+const TOWN_PROP_TEXTURES := {
+	"bush_berries": preload("res://Assets/Tilesets/FreeStarterVillage/nature/bush_berries.png"),
+	"beehive": preload("res://Assets/Tilesets/FreeStarterVillage/props/beehive.png"),
+	"barrel_apples": preload("res://Assets/Tilesets/FreeStarterVillage/props/barrel_apples.png"),
+	"flowers_red": preload("res://Assets/Tilesets/FreeStarterVillage/nature/flowers_red.png"),
+	"hay_bale": preload("res://Assets/Tilesets/FreeStarterVillage/props/hay_bale.png"),
+	"scarecrow": preload("res://Assets/Tilesets/FreeStarterVillage/props/scarecrow.png"),
+	"wheelbarrow": preload("res://Assets/Tilesets/FreeStarterVillage/props/wheelbarrow.png"),
+	"sack_grain": preload("res://Assets/Tilesets/FreeStarterVillage/props/sack_grain.png"),
+	"water_trough": preload("res://Assets/Tilesets/FreeStarterVillage/props/water_trough.png"),
+	"market_stall_bread": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/market_stall_bread.png"),
+	"market_stall_fruit": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/market_stall_fruit.png"),
+	"market_stall_green": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/market_stall_green.png"),
+	"cart": preload("res://Assets/Tilesets/FreeStarterVillage/props/cart.png"),
+	"crate": preload("res://Assets/Tilesets/FreeStarterVillage/props/crate.png"),
+	"barrel": preload("res://Assets/Tilesets/FreeStarterVillage/props/barrel.png"),
+	"flower_pot_red": preload("res://Assets/Tilesets/FreeStarterVillage/props/flower_pot_red.png"),
+	"notice_board": preload("res://Assets/Tilesets/FreeStarterVillage/props/notice_board.png"),
+	"reeds": preload("res://Assets/Tilesets/FreeStarterVillage/nature/reeds.png"),
+	"rock_mossy": preload("res://Assets/Tilesets/FreeStarterVillage/nature/rock_mossy.png"),
+	"barrel_water": preload("res://Assets/Tilesets/FreeStarterVillage/props/barrel_water.png"),
+	"bucket": preload("res://Assets/Tilesets/FreeStarterVillage/props/bucket.png"),
+	"mushrooms_brown": preload("res://Assets/Tilesets/FreeStarterVillage/nature/mushrooms_brown.png"),
+	"mushrooms_red": preload("res://Assets/Tilesets/FreeStarterVillage/nature/mushrooms_red.png"),
+	"log_pile": preload("res://Assets/Tilesets/FreeStarterVillage/nature/log_pile.png"),
+	"stump": preload("res://Assets/Tilesets/FreeStarterVillage/nature/stump.png"),
+	"rose_arch": preload("res://Assets/Tilesets/FreeStarterVillage/props/rose_arch.png"),
+	"flower_pot_yellow": preload("res://Assets/Tilesets/FreeStarterVillage/props/flower_pot_yellow.png"),
+	"flowers_white_yellow": preload("res://Assets/Tilesets/FreeStarterVillage/nature/flowers_white_yellow.png"),
+	"well": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/well.png")
+}
+
+const TownGenerator = preload("res://Scripts/World/TownGenerator.gd")
 const OverworldScript = preload("res://Scripts/World/Overworld.gd")
 const TrainerCosmeticCatalog = preload("res://Scripts/World/TrainerCosmeticCatalog.gd")
 
@@ -77,7 +156,7 @@ func _build_hud() -> void:
 	panel.add_child(column)
 
 	var title := Label.new()
-	title.text = "PROCEDURAL ROUTE TEST"
+	title.text = "TOWN GENERATOR"
 	title.add_theme_font_override("font", OverworldScript.FONT_PIXEL_BOLD)
 	title.add_theme_font_size_override("font_size", 30)
 	title.add_theme_color_override("font_color", Color(0.92, 0.97, 0.82, 1.0))
@@ -217,7 +296,7 @@ func _generate_map(seed_value: int) -> void:
 		"tall_grass_patch_count": 4,
 		"trainer_spawn_count": 2
 	}
-	_layout = RouteGenerator.generate_layout(config)
+	_layout = TownGenerator.generate_layout(config)
 	_map_size = Vector2i(int(_layout["width"]), int(_layout["height"]))
 	_rebuild_world()
 	_update_status()
@@ -229,7 +308,7 @@ func _rebuild_world() -> void:
 		_world_root.queue_free()
 
 	_world_root = Node2D.new()
-	_world_root.name = "GeneratedRouteWorld"
+	_world_root.name = "GeneratedTownWorld"
 	_world_root.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	_sub_viewport.add_child(_world_root)
 
@@ -245,8 +324,8 @@ func _rebuild_world() -> void:
 	_terrain_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_world_root.add_child(_terrain_layer)
 
-	if not RouteGenerator.apply_terrain_layers(_layout, _ground_layer, _terrain_layer):
-		push_error("Could not render the generated route terrain.")
+	if not TownGenerator.apply_terrain_layers(_layout, _ground_layer, _terrain_layer):
+		push_error("Could not render the generated town terrain.")
 		return
 
 	_tall_grass_layer = Node2D.new()
@@ -265,7 +344,6 @@ func _rebuild_world() -> void:
 	_build_house()
 	_build_props()
 	_build_pond_decorations()
-	_build_trainer_markers()
 	_build_water_collision()
 	_build_forest_collision()
 	_build_map_boundary()
@@ -274,7 +352,9 @@ func _rebuild_world() -> void:
 
 func _build_forest() -> void:
 	var positions: Array = _layout.get("forest_tree_positions", [])
-	var textures: Array = OverworldScript.VILLAGE_TREE_TEXTURES
+	var town_style: Dictionary = _layout.get("town_style", {})
+	var palette_id := str(town_style.get("tree_palette", "market"))
+	var textures: Array = TOWN_TREE_PALETTES.get(palette_id, OverworldScript.VILLAGE_TREE_TEXTURES)
 	for index in range(positions.size()):
 		var tile: Vector2i = positions[index]
 		var texture: Texture2D = textures[posmod(tile.x * 3 + tile.y, textures.size())]
@@ -304,17 +384,26 @@ func _build_house() -> void:
 	building.position = anchor
 	building.z_index = clampi(roundi(anchor.y), 0, 4095)
 
+	var town_style: Dictionary = _layout.get("town_style", {})
+	var style_id := str(town_style.get("id", "orchard"))
+	var building_texture: Texture2D = TOWN_BUILDING_TEXTURES.get(
+		style_id, OverworldScript.VILLAGE_HOUSE_TEXTURE
+	)
 	var sprite := Sprite2D.new()
-	sprite.texture = OverworldScript.VILLAGE_HOUSE_TEXTURE
+	sprite.texture = building_texture
 	sprite.centered = false
-	sprite.position = Vector2(-26, -62)
+	sprite.position = Vector2(
+		-float(building_texture.get_width()) * 0.5,
+		-float(building_texture.get_height())
+	)
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	building.add_child(sprite)
 
-	# Preserve an open doorway in the bottom wall.
-	_add_collision(building, Vector2(0, -24), Vector2(52, 12))
-	_add_collision(building, Vector2(-20, -8), Vector2(12, 16))
-	_add_collision(building, Vector2(20, -8), Vector2(12, 16))
+	# The main building gets a wide rear wall but leaves the doorway approach open.
+	var collision_width := minf(float(building_texture.get_width()) - 12.0, 62.0)
+	_add_collision(building, Vector2(0, -24), Vector2(collision_width, 12))
+	_add_collision(building, Vector2(-collision_width * 0.5 + 3.0, -8), Vector2(8, 16))
+	_add_collision(building, Vector2(collision_width * 0.5 - 3.0, -8), Vector2(8, 16))
 	_objects_layer.add_child(building)
 
 
@@ -328,28 +417,34 @@ func _build_props() -> void:
 				_add_fence(tile, str(prop.get("orientation", "horizontal")))
 			"fence_gate":
 				_add_fence_gate(tile)
-			"bush":
-				_add_simple_prop(tile, OverworldScript.VILLAGE_BUSH_TEXTURE, Vector2(0, -8))
-			"rock":
-				_add_collidable_prop(
-					tile, OverworldScript.VILLAGE_ROCK_TEXTURE, Vector2(0, -6),
-					Vector2(10, 6), Vector2.ZERO
-				)
-			"flower_cluster":
-				_add_simple_prop(
-					tile, OverworldScript.VILLAGE_FLOWERS_TEXTURE, Vector2(0, -7),
-					posmod(tile.x + tile.y, 2) == 0
-				)
-			"bench":
-				_add_collidable_prop(
-					tile, OverworldScript.VILLAGE_BENCH_TEXTURE, Vector2(0, -8),
-					Vector2(28, 5), Vector2(0, 2)
-				)
-			"signpost":
-				_add_collidable_prop(
-					tile, OverworldScript.VILLAGE_SIGN_TEXTURE, Vector2(0, -11),
-					Vector2(8, 6), Vector2(0, -3)
-				)
+			_:
+				if str(prop.get("type", "")).begins_with("town_tree_"):
+					_add_town_tree(tile, str(prop.get("type", "")))
+				elif TOWN_PROP_TEXTURES.has(prop_type):
+					_add_town_theme_prop(tile, prop_type)
+				elif prop_type == "bush":
+					_add_simple_prop(tile, OverworldScript.VILLAGE_BUSH_TEXTURE, Vector2(0, -8))
+				elif prop_type == "rock":
+					_add_collidable_prop(
+						tile, OverworldScript.VILLAGE_ROCK_TEXTURE, Vector2(0, -6),
+						Vector2(10, 6), Vector2.ZERO
+					)
+				elif prop_type == "flower_cluster":
+					_add_simple_prop(
+						tile, OverworldScript.VILLAGE_FLOWERS_TEXTURE, Vector2(0, -7),
+						posmod(tile.x + tile.y, 2) == 0
+					)
+				elif prop_type == "bench":
+					_add_collidable_prop(
+						tile, OverworldScript.VILLAGE_BENCH_TEXTURE, Vector2(0, -8),
+						Vector2(28, 5), Vector2(0, 2)
+					)
+				elif prop_type == "signpost":
+					_add_collidable_prop(
+						tile, OverworldScript.VILLAGE_SIGN_TEXTURE, Vector2(0, -11),
+						Vector2(8, 6), Vector2(0, -3)
+					)
+
 
 
 func _add_fence(tile: Vector2i, orientation: String) -> void:
@@ -386,6 +481,42 @@ func _add_fence_gate(tile: Vector2i) -> void:
 	gate.z_index = clampi(roundi(gate.position.y), 0, 4095)
 	gate.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_objects_layer.add_child(gate)
+
+
+func _add_town_tree(tile: Vector2i, prop_type: String) -> void:
+	var texture_value: Variant = TOWN_TREE_PROP_TEXTURES.get(prop_type)
+	if not texture_value is Texture2D:
+		return
+	var tree := StaticBody2D.new()
+	tree.position = _tile_center(tile)
+	tree.z_index = clampi(roundi(tree.position.y), 0, 4095)
+	var sprite := Sprite2D.new()
+	sprite.texture = texture_value as Texture2D
+	sprite.position.y = -float(sprite.texture.get_height()) * 0.5
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	tree.add_child(sprite)
+	_add_collision(tree, Vector2(0, -3), Vector2(12, 7))
+	_objects_layer.add_child(tree)
+
+
+func _add_town_theme_prop(tile: Vector2i, prop_type: String) -> void:
+	var texture_value: Variant = TOWN_PROP_TEXTURES.get(prop_type)
+	if not texture_value is Texture2D:
+		return
+	var texture := texture_value as Texture2D
+	var prop := StaticBody2D.new()
+	prop.position = _tile_center(tile)
+	prop.z_index = clampi(roundi(prop.position.y), 0, 4095)
+	var sprite := Sprite2D.new()
+	sprite.texture = texture
+	# Align the artwork's bottom edge to the same 16px ground anchor.
+	sprite.position.y = -maxf(0.0, float(texture.get_height() - TILE_SIZE) * 0.5)
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	prop.add_child(sprite)
+	if texture.get_width() > TILE_SIZE or texture.get_height() > TILE_SIZE:
+		var collision_width := minf(float(texture.get_width()) - 4.0, 18.0)
+		_add_collision(prop, Vector2(0, 3), Vector2(collision_width, 8))
+	_objects_layer.add_child(prop)
 
 
 func _add_simple_prop(
@@ -458,27 +589,6 @@ func _build_pond_decorations() -> void:
 				lily_index += 1
 
 
-func _build_trainer_markers() -> void:
-	for tile_value in _layout.get("trainer_spawns", []):
-		var tile: Vector2i = tile_value
-		var marker := Node2D.new()
-		marker.position = _tile_center(tile)
-		marker.z_index = clampi(roundi(marker.position.y), 0, 4095)
-		var label := Label.new()
-		label.text = "!"
-		label.position = Vector2(-4, -25)
-		label.size = Vector2(12, 18)
-		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		label.add_theme_font_override("font", OverworldScript.FONT_PIXEL_BOLD)
-		label.add_theme_font_size_override("font_size", 10)
-		label.add_theme_color_override("font_color", Color(1.0, 0.80, 0.30, 1.0))
-		label.add_theme_color_override("font_shadow_color", Color(0.12, 0.16, 0.10, 1.0))
-		label.add_theme_constant_override("shadow_offset_x", 1)
-		label.add_theme_constant_override("shadow_offset_y", 1)
-		marker.add_child(label)
-		_objects_layer.add_child(marker)
-
-
 func _build_tall_grass() -> void:
 	var grass_shader := Shader.new()
 	grass_shader.code = "shader_type canvas_item;\nvoid fragment() {\nvec4 texel = texture(TEXTURE, UV);\nfloat luminance = dot(texel.rgb, vec3(0.2126, 0.7152, 0.0722));\nfloat shadow_mask = (1.0 - smoothstep(0.035, 0.24, luminance)) * texel.a;\nvec3 forest_green = vec3(0.055, 0.19, 0.075);\ntexel.rgb = mix(texel.rgb, forest_green, shadow_mask * 0.9);\nCOLOR = texel * COLOR;\n}\n"
@@ -487,7 +597,7 @@ func _build_tall_grass() -> void:
 	var textures: Array = OverworldScript.VILLAGE_TALL_GRASS_TEXTURES
 	for y in range(_map_size.y):
 		for x in range(_map_size.x):
-			if str(_layout["cells"][y][x]) != RouteGenerator.TALL_GRASS:
+			if str(_layout["cells"][y][x]) != TownGenerator.TALL_GRASS:
 				continue
 			var tile := Vector2i(x, y)
 			var tuft := Sprite2D.new()
@@ -503,11 +613,11 @@ func _build_water_collision() -> void:
 	for y in range(_map_size.y):
 		var x := 0
 		while x < _map_size.x:
-			if str(_layout["cells"][y][x]) != RouteGenerator.WATER:
+			if str(_layout["cells"][y][x]) != TownGenerator.WATER:
 				x += 1
 				continue
 			var run_start := x
-			while x < _map_size.x and str(_layout["cells"][y][x]) == RouteGenerator.WATER:
+			while x < _map_size.x and str(_layout["cells"][y][x]) == TownGenerator.WATER:
 				x += 1
 			var run_width := x - run_start
 			_add_boundary_wall(
@@ -523,11 +633,11 @@ func _build_forest_collision() -> void:
 	for y in range(_map_size.y):
 		var x := 0
 		while x < _map_size.x:
-			if str(_layout["cells"][y][x]) != RouteGenerator.FOREST:
+			if str(_layout["cells"][y][x]) != TownGenerator.FOREST:
 				x += 1
 				continue
 			var run_start := x
-			while x < _map_size.x and str(_layout["cells"][y][x]) == RouteGenerator.FOREST:
+			while x < _map_size.x and str(_layout["cells"][y][x]) == TownGenerator.FOREST:
 				x += 1
 			var run_width := x - run_start
 			_add_boundary_wall(
@@ -557,7 +667,7 @@ func _build_player() -> void:
 	if appearance != null and appearance.validate():
 		player.set_appearance(appearance)
 	else:
-		push_warning("Could not load the PixelLab player appearance for the procedural route test.")
+		push_warning("Could not load the PixelLab player appearance for the town generator.")
 	player.position = _tile_center(_layout["house_door"])
 	player.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	_objects_layer.add_child(player)
@@ -643,25 +753,28 @@ func _update_status() -> void:
 	var validation: Dictionary = _layout.get("validation", {})
 	var metrics: Dictionary = validation.get("metrics", {})
 	var is_valid := bool(validation.get("valid", false))
+	var town_style: Dictionary = _layout.get("town_style", {})
+	var town_name := str(town_style.get("display_name", "Unnamed Town"))
 	_status_label.text = (
-		"LAYOUT VALID  |  seed %d  |  attempt %d"
-		% [int(_layout.get("seed", 0)), int(_layout.get("seed_attempt", 0)) + 1]
+		"%s  |  TOWN VALID  |  seed %d  |  attempt %d"
+		% [town_name, int(_layout.get("seed", 0)), int(_layout.get("seed_attempt", 0)) + 1]
 		if is_valid else
-		"LAYOUT NEEDS REVIEW  |  seed %d"
-		% int(_layout.get("seed", 0))
+		"%s  |  TOWN NEEDS REVIEW  |  seed %d"
+		% [town_name, int(_layout.get("seed", 0))]
 	)
 	_status_label.add_theme_color_override(
 		"font_color",
 		Color(0.64, 0.94, 0.66, 1.0) if is_valid else Color(1.0, 0.70, 0.48, 1.0)
 	)
 	_metrics_label.text = (
-		"Paths: %d   Forest: %d   Pond: %d tiles   Grass patches: %d   Trainers: %d\n"
+		"Roads: %d   Forest: %d   Pond: %d tiles   Grass zones: %d   NPC slots: %d   Local features: %d\n"
 		+ "WASD / arrows: move   R: random seed   F5: regenerate   Esc: Field Camp"
 	) % [
 		int(metrics.get("path_tiles", 0)),
 		int(metrics.get("forest_tiles", 0)),
 		int(metrics.get("water_tiles", 0)),
 		int(metrics.get("tall_grass_patch_count", 0)),
-		int(metrics.get("trainer_count", 0))
+		int(metrics.get("trainer_count", 0)),
+		int(metrics.get("town_feature_prop_count", 0))
 	]
 	_seed_input.value = int(_layout.get("seed", DEFAULT_SEED))

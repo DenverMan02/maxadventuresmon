@@ -56,7 +56,7 @@ const BATTLE_GRASS_PLATFORM := "res://Assets/Backgrounds/Battles/grass_morning_b
 
 const BattleEngineScript = preload("res://Scripts/Battle/BattleEngine.gd")
 const OverworldScript = preload("res://Scripts/World/Overworld.gd")
-const RouteGeneratorTestScript = preload("res://Scripts/World/RouteGeneratorTest.gd")
+const TownGeneratorTestScript = preload("res://Scripts/World/TownGeneratorTest.gd")
 const ExpeditionRulesScript = preload("res://Scripts/Data/ExpeditionRules.gd")
 const IndividualValueRules = preload("res://Scripts/Data/IndividualValueRules.gd")
 const NatureRules = preload("res://Scripts/Data/NatureRules.gd")
@@ -1189,8 +1189,8 @@ func _show_main_menu() -> void:
 	menu.add_child(overworld_button)
 
 	var procedural_route_button := _make_button(
-		"Procedural Route Test",
-		Callable(self, "_show_route_generator_test"),
+		"Town Generator",
+		Callable(self, "_show_town_generator_test"),
 		58.0
 	)
 	menu.add_child(procedural_route_button)
@@ -2242,18 +2242,18 @@ func _show_overworld() -> void:
 	add_child(overworld)
 
 
-func _show_route_generator_test() -> void:
+func _show_town_generator_test() -> void:
 	if _current_starter.is_empty():
 		return
 
 	_overworld_active = true
-	_active_screen_title = "Procedural Route Test"
+	_active_screen_title = "Town Generator"
 	_party_screen_active = false
 	_clear_screen()
 
-	var route_test := RouteGeneratorTestScript.new()
-	route_test.exit_requested.connect(_show_main_menu)
-	add_child(route_test)
+	var town_test := TownGeneratorTestScript.new()
+	town_test.exit_requested.connect(_show_main_menu)
+	add_child(town_test)
 
 
 func _show_expedition_screen() -> void:

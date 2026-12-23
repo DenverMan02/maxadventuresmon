@@ -1,6 +1,6 @@
 @tool
 extends Node2D
-class_name RouteGenerator
+class_name TownGenerator
 
 signal layout_generated(layout: Dictionary)
 
@@ -39,6 +39,104 @@ const NEIGHBOR_OFFSETS: Array[Vector2i] = [
 ]
 const VALID_CELL_TYPES := [
 	GRASS, PATH, WATER, TALL_GRASS, FOREST, HOUSE, PROP
+]
+
+
+# Each seed selects a town identity, not just a different arrangement of the same props.
+# Profiles deliberately change the main silhouette, tree palette, water scale, and local activity.
+const TOWN_STYLES := [
+	{
+		"id": "orchard",
+		"display_name": "Orchard Town",
+		"main_building": "house_small_red",
+		"tree_palette": "orchard",
+		"pond_scale": 1.0,
+		"feature_props": [
+			{"type": "town_tree_apple", "count": 3},
+			{"type": "bush_berries", "count": 2},
+			{"type": "beehive", "count": 1},
+			{"type": "barrel_apples", "count": 2},
+			{"type": "flowers_red", "count": 2}
+		]
+	},
+	{
+		"id": "farmstead",
+		"display_name": "Farmstead",
+		"main_building": "barn",
+		"tree_palette": "farm",
+		"pond_scale": 0.78,
+		"feature_props": [
+			{"type": "town_tree_oak", "count": 2},
+			{"type": "hay_bale", "count": 4},
+			{"type": "scarecrow", "count": 1},
+			{"type": "wheelbarrow", "count": 1},
+			{"type": "sack_grain", "count": 2},
+			{"type": "water_trough", "count": 1}
+		]
+	},
+	{
+		"id": "market",
+		"display_name": "Market Town",
+		"main_building": "shop_bakery",
+		"tree_palette": "market",
+		"pond_scale": 0.86,
+		"feature_props": [
+			{"type": "market_stall_bread", "count": 1},
+			{"type": "market_stall_fruit", "count": 1},
+			{"type": "market_stall_green", "count": 1},
+			{"type": "cart", "count": 1},
+			{"type": "crate", "count": 2},
+			{"type": "barrel", "count": 2},
+			{"type": "flower_pot_red", "count": 2},
+			{"type": "notice_board", "count": 1}
+		]
+	},
+	{
+		"id": "lakeside",
+		"display_name": "Lakeside Town",
+		"main_building": "house_small_blue",
+		"tree_palette": "lakeside",
+		"pond_scale": 1.42,
+		"feature_props": [
+			{"type": "town_tree_oak", "count": 2},
+			{"type": "reeds", "count": 3},
+			{"type": "rock_mossy", "count": 2},
+			{"type": "barrel_water", "count": 1},
+			{"type": "bucket", "count": 2},
+			{"type": "water_trough", "count": 1}
+		]
+	},
+	{
+		"id": "woodland",
+		"display_name": "Woodland Town",
+		"main_building": "inn",
+		"tree_palette": "woodland",
+		"pond_scale": 1.12,
+		"feature_props": [
+			{"type": "town_tree_pine", "count": 3},
+			{"type": "mushrooms_brown", "count": 2},
+			{"type": "mushrooms_red", "count": 2},
+			{"type": "log_pile", "count": 2},
+			{"type": "stump", "count": 1},
+			{"type": "rock_mossy", "count": 2},
+			{"type": "bush_berries", "count": 1}
+		]
+	},
+	{
+		"id": "garden",
+		"display_name": "Garden Town",
+		"main_building": "chapel",
+		"tree_palette": "garden",
+		"pond_scale": 0.92,
+		"feature_props": [
+			{"type": "town_tree_blossom", "count": 3},
+			{"type": "rose_arch", "count": 1},
+			{"type": "flower_pot_yellow", "count": 2},
+			{"type": "flowers_white_yellow", "count": 3},
+			{"type": "bench", "count": 1},
+			{"type": "well", "count": 1}
+		]
+	}
 ]
 
 @export_range(32, 256, 1) var map_width: int = 64
@@ -123,6 +221,22 @@ static func generate_layout(config: Dictionary = {}) -> Dictionary:
 	return best_candidate
 
 
+static func _select_town_style(seed_value: int, requested_style: String = "auto") -> Dictionary:
+	if requested_style != "auto":
+		for style_value in TOWN_STYLES:
+			var style: Dictionary = style_value
+			if str(style.get("id", "")) == requested_style:
+				return style.duplicate(true)
+
+	# Use a separate seeded RNG so changing town identity does not consume
+	# random values that determine road or building placement.
+	var style_rng := RandomNumberGenerator.new()
+	style_rng.seed = seed_value ^ 0x5F3759DF
+	var selected_index := style_rng.randi_range(0, TOWN_STYLES.size() - 1)
+	var selected_style: Dictionary = TOWN_STYLES[selected_index]
+	return selected_style.duplicate(true)
+
+
 static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 	var width := clampi(int(config.get("width", 64)), 32, 256)
 	var height := clampi(int(config.get("height", 44)), 32, 256)
@@ -135,6 +249,7 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_value
+	var town_style := _select_town_style(seed_value, str(config.get("town_style", "auto")))
 	var cells := _make_grid(width, height)
 
 	# Generation stage 1: reserve exits and the forest border.
@@ -157,7 +272,7 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 		)
 		if connection.is_empty():
 			connection_errors.append(
-				"Could not connect the house door to the %s exit." % exit_spec["direction"]
+				"Could not connect the main building to the %s town boundary." % exit_spec["direction"]
 			)
 			continue
 		_paint_path(cells, connection, width, height, 3)
@@ -168,14 +283,14 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 			"cells": connection
 		})
 
-	# Generation stage 4: create optional connected loops off the main route.
+	# Generation stage 4: create optional connected streets through the town.
 	var loop_paths := _create_route_loops(
 		cells, main_connections, width, height, rng, loop_count
 	)
 
 	# Generation stage 5: place one organic pond, away from paths and buildings.
 	var pond_cells: Array[Vector2i] = []
-	var pond := _place_pond(cells, width, height, house, rng)
+	var pond := _place_pond(cells, width, height, house, town_style, rng)
 	if not pond.is_empty():
 		pond_cells = pond["cells"]
 
@@ -193,6 +308,9 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 	_place_scattered_props(
 		cells, width, height, house_door, exit_specs, path_cells, rng, props
 	)
+	var town_feature_prop_count := _place_town_theme_props(
+		cells, width, height, house_door, exit_specs, path_cells, town_style, rng, props
+	)
 	var water_props := _place_water_props(pond_cells, rng)
 	var trainer_spawns := _place_trainer_spawns(
 		cells, path_cells, width, height, trainer_count, house_door, exit_specs, rng
@@ -200,8 +318,9 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 
 	var spawn: Vector2i = exit_specs[0]["position"] if not exit_specs.is_empty() else house_door
 	var layout := {
-		"generator_version": 2,
+		"generator_version": 3,
 		"seed": seed_value,
+		"town_style": town_style,
 		"width": width,
 		"forest_border_width": border_width,
 		"height": height,
@@ -218,6 +337,7 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 		"forest_tree_positions": forest_tree_positions,
 		"path_cells": path_cells,
 		"props": props,
+		"town_feature_prop_count": town_feature_prop_count,
 		"fence_runs": fence_runs,
 		"water_props": water_props,
 		"trainer_spawns": trainer_spawns,
@@ -255,9 +375,9 @@ static func validate_layout(layout: Dictionary) -> Dictionary:
 	var house: Dictionary = layout.get("house", {})
 	var house_door: Vector2i = layout.get("house_door", Vector2i(-1, -1))
 	if house.is_empty():
-		errors.append("The route has no reserved house landmark.")
+		errors.append("The town has no reserved main-building landmark.")
 	elif not _in_bounds(house_door, width, height) or _cell(cells, house_door) != PATH:
-		errors.append("The house front door is not connected to a path tile.")
+		errors.append("The main-building entrance is not connected to a town road.")
 
 	var path_cells := _collect_cells(cells, PATH, width, height)
 	var exit_specs: Array[Dictionary] = layout.get("exits", [])
@@ -287,14 +407,14 @@ static func validate_layout(layout: Dictionary) -> Dictionary:
 	for exit_spec in exit_specs:
 		var exit_position: Vector2i = exit_spec["position"]
 		if not reachable.has(exit_position):
-			errors.append("The %s exit is disconnected from the house door." % exit_spec["direction"])
+			errors.append("The %s town boundary is disconnected from the main building." % exit_spec["direction"])
 		if not _exit_gap_is_clear(
 			exit_spec, cells, width, height, int(layout.get("forest_border_width", 3))
 		):
 			errors.append("The %s exit does not have a clear three-tile gap through the forest border." % exit_spec["direction"])
 
 	if path_cells.size() < height:
-		errors.append("The main route is too short to be a useful playable level.")
+		errors.append("The town road network is too short to connect the town meaningfully.")
 
 	var pond_cells: Array = layout.get("pond_cells", [])
 	for pond_cell in pond_cells:
@@ -363,7 +483,7 @@ static func apply_terrain_layers(
 	tile_set: TileSet = STARTER_VILLAGE_TILE_SET
 ) -> bool:
 	if ground_layer == null or terrain_layer == null or tile_set == null:
-		push_error("RouteGenerator requires ground, terrain, and TileSet resources.")
+		push_error("TownGenerator requires ground, terrain, and TileSet resources.")
 		return false
 
 	var runtime_tile_set := tile_set.duplicate() as TileSet
@@ -752,16 +872,18 @@ static func _place_pond(
 	width: int,
 	height: int,
 	house: Dictionary,
+	town_style: Dictionary,
 	rng: RandomNumberGenerator
 ) -> Dictionary:
 	var path_cells := _collect_cells(cells, PATH, width, height)
+	var pond_scale := float(town_style.get("pond_scale", 1.0))
 	for attempt in range(120):
 		var center := Vector2i(
 			rng.randi_range(7, width - 8),
 			rng.randi_range(7, height - 8)
 		)
-		var radius_x := rng.randi_range(4, 6)
-		var radius_y := rng.randi_range(3, 4)
+		var radius_x := clampi(roundi(float(rng.randi_range(4, 6)) * pond_scale), 3, 8)
+		var radius_y := clampi(roundi(float(rng.randi_range(3, 4)) * pond_scale), 2, 6)
 		var blob := _make_pond_blob(center, radius_x, radius_y, rng)
 		if blob.size() < 12:
 			continue
@@ -1034,6 +1156,41 @@ static func _place_scattered_props(
 				continue
 			_add_prop(cells, props, point, str(request["type"]))
 			placed += 1
+
+
+static func _place_town_theme_props(
+	cells: Array,
+	width: int,
+	height: int,
+	house_door: Vector2i,
+	exit_specs: Array[Dictionary],
+	path_cells: Array[Vector2i],
+	town_style: Dictionary,
+	rng: RandomNumberGenerator,
+	props: Array[Dictionary]
+) -> int:
+	var total_placed := 0
+	var requests: Array = town_style.get("feature_props", [])
+	for request_value in requests:
+		var request: Dictionary = request_value
+		var prop_type := str(request.get("type", ""))
+		var desired_count := maxi(int(request.get("count", 0)), 0)
+		var placed := 0
+		for attempt in range(maxi(40, desired_count * 32)):
+			if placed >= desired_count:
+				break
+			var point := Vector2i(
+				rng.randi_range(4, width - 5),
+				rng.randi_range(4, height - 5)
+			)
+			if _nearest_path_distance(point, path_cells) > 10.0:
+				continue
+			if not _valid_prop_cell(cells, point, width, height, house_door, exit_specs, props):
+				continue
+			_add_prop(cells, props, point, prop_type)
+			placed += 1
+			total_placed += 1
+	return total_placed
 
 
 static func _valid_prop_cell(

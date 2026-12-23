@@ -1,6 +1,6 @@
 extends SceneTree
 
-const RouteGenerator = preload("res://Scripts/World/RouteGenerator.gd")
+const TownGenerator = preload("res://Scripts/World/TownGenerator.gd")
 const STARTER_TILE_SET = preload("res://Assets/Tilesets/FreeStarterVillage/village_ground_16.tres")
 
 
@@ -11,45 +11,46 @@ func _initialize() -> void:
 func _run_tests() -> void:
 	_test_verified_tileset_metadata()
 	_test_seeded_generation()
+	_test_all_town_styles()
 	_test_additional_exits_and_sizes()
 	_test_terrain_layer_rendering()
-	print("All procedural route generator tests passed.")
+	print("All procedural town generator tests passed.")
 	quit()
 
 
 func _test_verified_tileset_metadata() -> void:
 	assert(STARTER_TILE_SET.tile_size == Vector2i(16, 16))
-	assert(STARTER_TILE_SET.has_source(RouteGenerator.GROUND_ATLAS_SOURCE_ID))
-	assert(STARTER_TILE_SET.has_source(RouteGenerator.WATER_ATLAS_SOURCE_ID))
-	assert(RouteGenerator.TILESET_TERRAIN_SET == 0)
-	assert(RouteGenerator.GRASS_TERRAIN_ID == 0)
-	assert(RouteGenerator.DIRT_TERRAIN_ID == 1)
-	assert(RouteGenerator.STONE_PATH_TERRAIN_ID == 2)
-	assert(RouteGenerator.WATER_TERRAIN_ID == 5)
+	assert(STARTER_TILE_SET.has_source(TownGenerator.GROUND_ATLAS_SOURCE_ID))
+	assert(STARTER_TILE_SET.has_source(TownGenerator.WATER_ATLAS_SOURCE_ID))
+	assert(TownGenerator.TILESET_TERRAIN_SET == 0)
+	assert(TownGenerator.GRASS_TERRAIN_ID == 0)
+	assert(TownGenerator.DIRT_TERRAIN_ID == 1)
+	assert(TownGenerator.STONE_PATH_TERRAIN_ID == 2)
+	assert(TownGenerator.WATER_TERRAIN_ID == 5)
 
 	# These are discovered from the imported TileData metadata, not guessed.
 	assert(
-		RouteGenerator.find_full_terrain_tile(
-			STARTER_TILE_SET, RouteGenerator.GROUND_ATLAS_SOURCE_ID,
-			RouteGenerator.GRASS_TERRAIN_ID
+		TownGenerator.find_full_terrain_tile(
+			STARTER_TILE_SET, TownGenerator.GROUND_ATLAS_SOURCE_ID,
+			TownGenerator.GRASS_TERRAIN_ID
 		) == Vector2i(0, 0)
 	)
 	assert(
-		RouteGenerator.find_full_terrain_tile(
-			STARTER_TILE_SET, RouteGenerator.GROUND_ATLAS_SOURCE_ID,
-			RouteGenerator.DIRT_TERRAIN_ID
+		TownGenerator.find_full_terrain_tile(
+			STARTER_TILE_SET, TownGenerator.GROUND_ATLAS_SOURCE_ID,
+			TownGenerator.DIRT_TERRAIN_ID
 		) == Vector2i(4, 0)
 	)
 	assert(
-		RouteGenerator.find_full_terrain_tile(
-			STARTER_TILE_SET, RouteGenerator.GROUND_ATLAS_SOURCE_ID,
-			RouteGenerator.STONE_PATH_TERRAIN_ID
+		TownGenerator.find_full_terrain_tile(
+			STARTER_TILE_SET, TownGenerator.GROUND_ATLAS_SOURCE_ID,
+			TownGenerator.STONE_PATH_TERRAIN_ID
 		) == Vector2i(8, 0)
 	)
 	assert(
-		RouteGenerator.find_full_terrain_tile(
-			STARTER_TILE_SET, RouteGenerator.WATER_ATLAS_SOURCE_ID,
-			RouteGenerator.WATER_TERRAIN_ID
+		TownGenerator.find_full_terrain_tile(
+			STARTER_TILE_SET, TownGenerator.WATER_ATLAS_SOURCE_ID,
+			TownGenerator.WATER_TERRAIN_ID
 		) == Vector2i(0, 0)
 	)
 
@@ -65,8 +66,8 @@ func _test_seeded_generation() -> void:
 		"tall_grass_patch_count": 4,
 		"trainer_spawn_count": 2
 	}
-	var first := RouteGenerator.generate_layout(config)
-	var second := RouteGenerator.generate_layout(config)
+	var first := TownGenerator.generate_layout(config)
+	var second := TownGenerator.generate_layout(config)
 	assert(first["validation"]["valid"], str(first["validation"]["errors"]))
 	assert(second["validation"]["valid"], str(second["validation"]["errors"]))
 	assert(first["seed"] == 164208)
@@ -106,15 +107,15 @@ func _test_seeded_generation() -> void:
 	var house_rect: Rect2i = first["house"]["rect"]
 	assert(house_rect.size == Vector2i(6, 5))
 	assert(first["house_door"] == first["house"]["door"])
-	assert(cells[first["house_door"].y][first["house_door"].x] == RouteGenerator.PATH)
+	assert(cells[first["house_door"].y][first["house_door"].x] == TownGenerator.PATH)
 	assert(first["tall_grass_patches"].size() >= 3)
 	assert(not first["pond_cells"].is_empty())
 	assert(not first["forest_tree_positions"].is_empty())
 
 	var allowed_types := [
-		RouteGenerator.GRASS, RouteGenerator.PATH, RouteGenerator.WATER,
-		RouteGenerator.TALL_GRASS, RouteGenerator.FOREST, RouteGenerator.HOUSE,
-		RouteGenerator.PROP
+		TownGenerator.GRASS, TownGenerator.PATH, TownGenerator.WATER,
+		TownGenerator.TALL_GRASS, TownGenerator.FOREST, TownGenerator.HOUSE,
+		TownGenerator.PROP
 	]
 	for y in range(first["height"]):
 		for x in range(first["width"]):
@@ -122,7 +123,7 @@ func _test_seeded_generation() -> void:
 
 	for prop in first["props"]:
 		var position: Vector2i = prop["position"]
-		assert(cells[position.y][position.x] == RouteGenerator.PROP)
+		assert(cells[position.y][position.x] == TownGenerator.PROP)
 		assert(maxi(abs(position.x - first["house_door"].x), abs(position.y - first["house_door"].y)) > 2)
 		for exit_spec in first["exits"]:
 			assert(maxi(abs(position.x - exit_spec["position"].x), abs(position.y - exit_spec["position"].y)) > 2)
@@ -133,13 +134,37 @@ func _test_seeded_generation() -> void:
 
 	var changed_seed_config := config.duplicate(true)
 	changed_seed_config["seed"] = 164209
-	var changed_seed := RouteGenerator.generate_layout(changed_seed_config)
+	var changed_seed := TownGenerator.generate_layout(changed_seed_config)
 	assert(changed_seed["validation"]["valid"], str(changed_seed["validation"]["errors"]))
 	assert(first["cells"] != changed_seed["cells"])
 
 
+func _test_all_town_styles() -> void:
+	var seen_styles: Dictionary = {}
+	for style_value in TownGenerator.TOWN_STYLES:
+		var style: Dictionary = style_value
+		var style_id := str(style["id"])
+		var layout := TownGenerator.generate_layout({
+			"width": 64,
+			"height": 44,
+			"seed": 164208,
+			"town_style": style_id,
+			"exits": ["north", "south"],
+			"loop_count": 1,
+			"tall_grass_patch_count": 4,
+			"trainer_spawn_count": 2
+		})
+		assert(str(layout["town_style"]["id"]) == style_id)
+		assert(layout["validation"]["valid"], "%s: %s" % [style_id, str(layout["validation"]["errors"])])
+		assert(not str(style.get("main_building", "")).is_empty())
+		assert(not str(style.get("tree_palette", "")).is_empty())
+		assert(int(layout.get("town_feature_prop_count", 0)) > 0)
+		seen_styles[style_id] = true
+	assert(seen_styles.size() == TownGenerator.TOWN_STYLES.size())
+
+
 func _test_additional_exits_and_sizes() -> void:
-	var alternate := RouteGenerator.generate_layout({
+	var alternate := TownGenerator.generate_layout({
 		"width": 48,
 		"height": 56,
 		"seed": 90210,
@@ -193,7 +218,7 @@ func _test_pond_is_irregular_and_connected(pond_cells: Array) -> void:
 
 
 func _test_terrain_layer_rendering() -> void:
-	var layout := RouteGenerator.generate_layout({
+	var layout := TownGenerator.generate_layout({
 		"width": 64,
 		"height": 44,
 		"seed": 55831,
@@ -205,7 +230,7 @@ func _test_terrain_layer_rendering() -> void:
 	var terrain_layer := TileMapLayer.new()
 	root.add_child(ground_layer)
 	root.add_child(terrain_layer)
-	assert(RouteGenerator.apply_terrain_layers(layout, ground_layer, terrain_layer))
+	assert(TownGenerator.apply_terrain_layers(layout, ground_layer, terrain_layer))
 
 	# No grey void: every logical map cell receives an actual grass underlay.
 	assert(ground_layer.get_used_rect() == Rect2i(0, 0, 64, 44))
@@ -213,8 +238,8 @@ func _test_terrain_layer_rendering() -> void:
 
 	var path_cell: Vector2i = layout["path_cells"][0]
 	var water_cell: Vector2i = layout["pond_cells"][0]
-	assert(terrain_layer.get_cell_source_id(path_cell) == RouteGenerator.GROUND_ATLAS_SOURCE_ID)
-	assert(terrain_layer.get_cell_source_id(water_cell) == RouteGenerator.WATER_ATLAS_SOURCE_ID)
+	assert(terrain_layer.get_cell_source_id(path_cell) == TownGenerator.GROUND_ATLAS_SOURCE_ID)
+	assert(terrain_layer.get_cell_source_id(water_cell) == TownGenerator.WATER_ATLAS_SOURCE_ID)
 
 	ground_layer.queue_free()
 	terrain_layer.queue_free()
