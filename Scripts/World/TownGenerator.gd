@@ -52,6 +52,7 @@ const TOWN_STYLES := [
 		"main_building": "house_small_red",
 		"tree_palette": "orchard",
 		"layout_pattern": "orchard_lane",
+		"feature_cluster_radius": 8,
 		"road_terrain_id": DIRT_TERRAIN_ID,
 		"exits": ["north", "south", "west"],
 		"road_width": 1,
@@ -75,6 +76,7 @@ const TOWN_STYLES := [
 		"main_building": "barn",
 		"tree_palette": "farm",
 		"layout_pattern": "farm_lane",
+		"feature_cluster_radius": 8,
 		"road_terrain_id": DIRT_TERRAIN_ID,
 		"exits": ["west", "east"],
 		"road_width": 3,
@@ -99,6 +101,7 @@ const TOWN_STYLES := [
 		"main_building": "shop_bakery",
 		"tree_palette": "market",
 		"layout_pattern": "market_square",
+		"feature_cluster_radius": 7,
 		"road_terrain_id": STONE_PATH_TERRAIN_ID,
 		"exits": ["north", "east", "south", "west"],
 		"road_width": 5,
@@ -125,6 +128,7 @@ const TOWN_STYLES := [
 		"main_building": "house_small_blue",
 		"tree_palette": "lakeside",
 		"layout_pattern": "shoreline",
+		"feature_cluster_radius": 7,
 		"road_terrain_id": SAND_TERRAIN_ID,
 		"exits": ["east", "west", "south"],
 		"road_width": 1,
@@ -149,6 +153,7 @@ const TOWN_STYLES := [
 		"main_building": "inn",
 		"tree_palette": "woodland",
 		"layout_pattern": "forest_clearing",
+		"feature_cluster_radius": 8,
 		"road_terrain_id": DIRT_TERRAIN_ID,
 		"exits": ["north", "south", "east"],
 		"road_width": 1,
@@ -174,6 +179,7 @@ const TOWN_STYLES := [
 		"main_building": "chapel",
 		"tree_palette": "garden",
 		"layout_pattern": "garden_boulevard",
+		"feature_cluster_radius": 7,
 		"road_terrain_id": STONE_PATH_TERRAIN_ID,
 		"exits": ["north", "east", "south", "west"],
 		"road_width": 3,
@@ -382,7 +388,8 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 		cells, width, height, house_door, exit_specs, path_cells, rng, props
 	)
 	var town_feature_prop_count := _place_town_theme_props(
-		cells, width, height, house_door, exit_specs, path_cells, pond_cells, town_style, rng, props
+		cells, width, height, house, house_door, exit_specs, path_cells,
+		pond_cells, town_plaza, town_style, rng, props
 	)
 	var water_props := _place_water_props(pond_cells, rng)
 	var trainer_spawns := _place_trainer_spawns(
@@ -1419,32 +1426,91 @@ static func _place_scattered_props(
 			placed += 1
 
 
+static func _town_feature_anchor(
+	cells: Array,
+	width: int,
+	height: int,
+	house: Dictionary,
+	house_door: Vector2i,
+	path_cells: Array[Vector2i],
+	pond_cells: Array[Vector2i],
+	town_plaza: Dictionary,
+	town_style: Dictionary
+) -> Vector2i:
+	var layout_pattern := str(town_style.get("layout_pattern", ""))
+	match layout_pattern:
+		"market_square", "garden_boulevard":
+			if not town_plaza.is_empty():
+				return town_plaza["center"]
+			return house_door
+		"orchard_lane":
+			return Vector2i(
+				clampi(house_door.x + 7, 4, width - 5),
+				clampi(house_door.y - 4, 4, height - 5)
+			)
+		"farm_lane":
+			return Vector2i(
+				clampi(house_door.x - 8, 4, width - 5),
+				clampi(house_door.y - 4, 4, height - 5)
+			)
+		"forest_clearing":
+			return Vector2i(
+				clampi(house_door.x - 7, 4, width - 5),
+				clampi(house_door.y - 7, 4, height - 5)
+			)
+		"shoreline":
+			var best_candidate := Vector2i(-1, -1)
+			var best_score := INF
+			for water_point in pond_cells:
+				for direction in CARDINAL_DIRECTIONS:
+					for distance in range(2, 5):
+						var candidate: Vector2i = water_point + direction * distance
+						if not _in_bounds(candidate, width, height) or _cell(cells, candidate) != GRASS:
+							continue
+						var path_distance := _nearest_path_distance(candidate, path_cells)
+						if path_distance > 10.0 or path_distance >= best_score:
+							continue
+						best_candidate = candidate
+						best_score = path_distance
+			if _in_bounds(best_candidate, width, height):
+				return best_candidate
+	return house_door
+
+
 static func _place_town_theme_props(
 	cells: Array,
 	width: int,
 	height: int,
+	house: Dictionary,
 	house_door: Vector2i,
 	exit_specs: Array[Dictionary],
 	path_cells: Array[Vector2i],
 	pond_cells: Array[Vector2i],
+	town_plaza: Dictionary,
 	town_style: Dictionary,
 	rng: RandomNumberGenerator,
 	props: Array[Dictionary]
 ) -> int:
 	var total_placed := 0
+	var feature_anchor := _town_feature_anchor(
+		cells, width, height, house, house_door, path_cells, pond_cells, town_plaza, town_style
+	)
+	var cluster_radius := int(town_style.get("feature_cluster_radius", 8))
 	var requests: Array = town_style.get("feature_props", [])
 	for request_value in requests:
 		var request: Dictionary = request_value
 		var prop_type := str(request.get("type", ""))
 		var desired_count := maxi(int(request.get("count", 0)), 0)
 		var placed := 0
-		for attempt in range(maxi(40, desired_count * 32)):
+		for attempt in range(maxi(100, desired_count * 72)):
 			if placed >= desired_count:
 				break
-			var point := Vector2i(
-				rng.randi_range(4, width - 5),
-				rng.randi_range(4, height - 5)
+			var point := feature_anchor + Vector2i(
+				rng.randi_range(-cluster_radius, cluster_radius),
+				rng.randi_range(-cluster_radius, cluster_radius)
 			)
+			point.x = clampi(point.x, 4, width - 5)
+			point.y = clampi(point.y, 4, height - 5)
 			if _nearest_path_distance(point, path_cells) > 10.0:
 				continue
 			if prop_type == "reeds":
