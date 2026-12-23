@@ -64,7 +64,7 @@ const TOWN_STYLES := [
 		"crop_types": [],
 		"crop_plot_count": 0,
 		"animal_types": ["chicken", "cat"],
-		"ambient_features": ["campfire"],
+		"ambient_features": ["campfire", "falling_leaves"],
 		"pond_scale": 1.0,
 		"feature_props": [
 			{"type": "town_tree_apple", "count": 3},
@@ -75,7 +75,8 @@ const TOWN_STYLES := [
 			{"type": "mailbox", "count": 2},
 			{"type": "birdhouse", "count": 1},
 			{"type": "planter_box", "count": 2},
-			{"type": "bush_flowers_pink", "count": 2}
+			{"type": "bush_flowers_pink", "count": 2},
+			{"type": "town_tree_autumn", "count": 1}
 		]
 	},
 	{
@@ -96,7 +97,7 @@ const TOWN_STYLES := [
 		"crop_types": ["wheat", "corn", "pumpkin", "tomato"],
 		"crop_plot_count": 3,
 		"animal_types": ["cow", "cow", "sheep", "pig", "chicken"],
-		"ambient_features": ["windmill", "campfire"],
+		"ambient_features": ["windmill", "campfire", "laundry_line"],
 		"pond_scale": 0.78,
 		"feature_props": [
 			{"type": "town_tree_oak", "count": 2},
@@ -129,7 +130,7 @@ const TOWN_STYLES := [
 		"crop_types": [],
 		"crop_plot_count": 0,
 		"animal_types": ["cat", "dog"],
-		"ambient_features": ["fountain", "forge"],
+		"ambient_features": ["fountain", "forge", "lamp_post", "flag_banner"],
 		"pond_scale": 0.86,
 		"feature_props": [
 			{"type": "market_stall_bread", "count": 1},
@@ -164,7 +165,7 @@ const TOWN_STYLES := [
 		"crop_types": [],
 		"crop_plot_count": 0,
 		"animal_types": ["dog"],
-		"ambient_features": ["campfire", "fountain"],
+		"ambient_features": ["campfire", "fountain", "lamp_post"],
 		"pond_scale": 1.42,
 		"feature_props": [
 			{"type": "town_tree_oak", "count": 2},
@@ -197,7 +198,7 @@ const TOWN_STYLES := [
 		"crop_types": [],
 		"crop_plot_count": 0,
 		"animal_types": ["cat", "dog", "sheep"],
-		"ambient_features": ["campfire", "windmill"],
+		"ambient_features": ["campfire", "windmill", "fireflies"],
 		"pond_scale": 1.12,
 		"feature_props": [
 			{"type": "town_tree_pine", "count": 3},
@@ -231,7 +232,7 @@ const TOWN_STYLES := [
 		"crop_types": ["sunflower", "tomato"],
 		"crop_plot_count": 2,
 		"animal_types": ["cat", "chicken"],
-		"ambient_features": ["fountain", "campfire"],
+		"ambient_features": ["fountain", "campfire", "string_lights", "lamp_post"],
 		"pond_scale": 0.92,
 		"feature_props": [
 			{"type": "town_tree_blossom", "count": 3},
@@ -243,7 +244,8 @@ const TOWN_STYLES := [
 			{"type": "planter_box", "count": 3},
 			{"type": "pot_blue", "count": 2},
 			{"type": "picnic_basket", "count": 1},
-			{"type": "birdhouse", "count": 1}
+			{"type": "birdhouse", "count": 1},
+			{"type": "bush_flowers_yellow", "count": 2}
 		]
 	}
 ]
@@ -556,6 +558,34 @@ static func validate_layout(layout: Dictionary) -> Dictionary:
 				break
 
 	var reachable := _flood_path(cells, house_door, width, height)
+	for crop_plot_value in layout.get("crop_plots", []):
+		var crop_plot: Dictionary = crop_plot_value
+		var crop_rect: Rect2i = crop_plot["rect"]
+		for plant_value in crop_plot.get("plants", []):
+			var plant: Dictionary = plant_value
+			var plant_position: Vector2i = plant["position"]
+			if not _in_bounds(plant_position, width, height) or _cell(cells, plant_position) != PROP:
+				errors.append("A crop plant is outside its reserved field.")
+			if int(plant.get("stage", 0)) < 1 or int(plant.get("stage", 0)) > 3:
+				errors.append("A crop plant has an invalid growth stage.")
+		if crop_plot.get("plants", []).size() != crop_rect.size.x * crop_rect.size.y:
+			errors.append("A crop field contains an incomplete planting grid.")
+
+	for animal_value in layout.get("animal_spawns", []):
+		var animal: Dictionary = animal_value
+		var animal_position: Vector2i = animal["position"]
+		if not _in_bounds(animal_position, width, height) or _cell(cells, animal_position) != PROP:
+			errors.append("A town animal spawn is not on a reserved tile.")
+
+	for feature_value in layout.get("animated_features", []):
+		var feature: Dictionary = feature_value
+		var feature_rect: Rect2i = feature["rect"]
+		for y in range(feature_rect.position.y, feature_rect.end.y):
+			for x in range(feature_rect.position.x, feature_rect.end.x):
+				if _cell(cells, Vector2i(x, y)) != PROP:
+					errors.append("An animated landmark has an unreserved footprint.")
+					break
+
 	for town_building in layout.get("town_buildings", []):
 		var building_door: Vector2i = town_building["door"]
 		if _cell(cells, building_door) != PATH or not reachable.has(building_door):
@@ -1545,6 +1575,16 @@ static func _place_town_animated_features(
 				footprint = Vector2i(4, 4)
 			"campfire":
 				footprint = Vector2i(2, 2)
+			"lamp_post":
+				footprint = Vector2i(1, 3)
+			"flag_banner":
+				footprint = Vector2i(2, 3)
+			"string_lights":
+				footprint = Vector2i(4, 1)
+			"fireflies", "falling_leaves":
+				footprint = Vector2i(2, 2)
+			"laundry_line":
+				footprint = Vector2i(4, 2)
 		var placed := false
 		for attempt in range(240):
 			var rect := Rect2i(

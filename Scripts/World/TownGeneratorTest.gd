@@ -132,7 +132,8 @@ const TOWN_TREE_PROP_TEXTURES := {
 	"town_tree_apple": preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_apple.png"),
 	"town_tree_oak": preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_oak_small.png"),
 	"town_tree_pine": preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_pine.png"),
-	"town_tree_blossom": preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_round_blossom.png")
+	"town_tree_blossom": preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_round_blossom.png"),
+	"town_tree_autumn": preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_round_autumn.png")
 }
 const TOWN_PROP_TEXTURES := {
 	"bush_berries": preload("res://Assets/Tilesets/FreeStarterVillage/nature/bush_berries.png"),
@@ -225,25 +226,49 @@ const TOWN_AMBIENT_SHEETS := {
 	"windmill": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/windmill_anim.png"),
 	"fountain": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/fountain_anim.png"),
 	"forge": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/blacksmith_forge_anim.png"),
-	"campfire": preload("res://Assets/Tilesets/FreeStarterVillage/animations/campfire.png")
+	"campfire": preload("res://Assets/Tilesets/FreeStarterVillage/animations/campfire.png"),
+	"lamp_post": preload("res://Assets/Tilesets/FreeStarterVillage/animations/lamp_post.png"),
+	"flag_banner": preload("res://Assets/Tilesets/FreeStarterVillage/animations/flag_banner.png"),
+	"string_lights": preload("res://Assets/Tilesets/FreeStarterVillage/animations/string_lights.png"),
+	"fireflies": preload("res://Assets/Tilesets/FreeStarterVillage/animations/fireflies.png"),
+	"falling_leaves": preload("res://Assets/Tilesets/FreeStarterVillage/animations/falling_leaves.png"),
+	"laundry_line": preload("res://Assets/Tilesets/FreeStarterVillage/animations/laundry_line.png")
 }
 const TOWN_AMBIENT_FRAME_SIZES := {
 	"windmill": Vector2i(86, 114),
 	"fountain": Vector2i(54, 50),
 	"forge": Vector2i(64, 54),
-	"campfire": Vector2i(24, 26)
+	"campfire": Vector2i(24, 26),
+	"lamp_post": Vector2i(16, 34),
+	"flag_banner": Vector2i(22, 36),
+	"string_lights": Vector2i(32, 16),
+	"fireflies": Vector2i(32, 32),
+	"falling_leaves": Vector2i(32, 32),
+	"laundry_line": Vector2i(60, 32)
 }
 const TOWN_AMBIENT_FRAME_COUNTS := {
 	"windmill": 8,
 	"fountain": 6,
 	"forge": 6,
-	"campfire": 6
+	"campfire": 6,
+	"lamp_post": 3,
+	"flag_banner": 6,
+	"string_lights": 4,
+	"fireflies": 8,
+	"falling_leaves": 8,
+	"laundry_line": 5
 }
 const TOWN_AMBIENT_FRAME_RATES := {
 	"windmill": 7.0,
 	"fountain": 6.0,
 	"forge": 6.0,
-	"campfire": 7.0
+	"campfire": 7.0,
+	"lamp_post": 3.0,
+	"flag_banner": 5.0,
+	"string_lights": 3.0,
+	"fireflies": 8.0,
+	"falling_leaves": 5.0,
+	"laundry_line": 3.0
 }
 
 const TownGenerator = preload("res://Scripts/World/TownGenerator.gd")
@@ -779,7 +804,7 @@ func _build_farm_animals() -> void:
 		var animal_type := str(animal_data.get("type", ""))
 		var sheet_value: Variant = TOWN_ANIMAL_SHEETS.get(animal_type)
 		var frame_size_value: Variant = TOWN_ANIMAL_FRAME_SIZES.get(animal_type)
-		if not sheet_value is Texture2D or not frame_size_value is Vector2i:
+		if not sheet_value is Texture2D or typeof(frame_size_value) != TYPE_VECTOR2I:
 			continue
 		var frame_size: Vector2i = frame_size_value
 		var body := StaticBody2D.new()
@@ -803,7 +828,7 @@ func _build_animated_town_features() -> void:
 		var feature_type := str(feature.get("type", ""))
 		var sheet_value: Variant = TOWN_AMBIENT_SHEETS.get(feature_type)
 		var frame_size_value: Variant = TOWN_AMBIENT_FRAME_SIZES.get(feature_type)
-		if not sheet_value is Texture2D or not frame_size_value is Vector2i:
+		if not sheet_value is Texture2D or typeof(frame_size_value) != TYPE_VECTOR2I:
 			continue
 		var sheet := sheet_value as Texture2D
 		var frame_size: Vector2i = frame_size_value

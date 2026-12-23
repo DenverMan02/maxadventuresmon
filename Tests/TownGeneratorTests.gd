@@ -88,6 +88,17 @@ func _test_seeded_generation() -> void:
 	assert(first["animal_spawns"] == second["animal_spawns"])
 	assert(first["animated_features"] == second["animated_features"])
 	assert(first["town_layout"] == second["town_layout"])
+	for crop_plot in first["crop_plots"]:
+		assert(crop_plot["plants"].size() == crop_plot["rect"].size.x * crop_plot["rect"].size.y)
+		for plant in crop_plot["plants"]:
+			assert(first["cells"][plant["position"].y][plant["position"].x] == TownGenerator.PROP)
+	for animal in first["animal_spawns"]:
+		assert(first["cells"][animal["position"].y][animal["position"].x] == TownGenerator.PROP)
+	for feature in first["animated_features"]:
+		var feature_rect: Rect2i = feature["rect"]
+		for y in range(feature_rect.position.y, feature_rect.end.y):
+			for x in range(feature_rect.position.x, feature_rect.end.x):
+				assert(first["cells"][y][x] == TownGenerator.PROP)
 	assert(first["trainer_spawns"] == second["trainer_spawns"])
 	assert(first["props"] == second["props"])
 	assert(first["tall_grass_patches"] == second["tall_grass_patches"])
@@ -158,6 +169,7 @@ func _test_all_town_styles() -> void:
 		if style_id == "farmstead":
 			assert(layout.get("crop_plots", []).size() >= 2)
 			assert(layout.get("animal_spawns", []).size() >= 3)
+			assert(layout.get("crop_count", 0) >= 24)
 		if style_id == "garden":
 			assert(layout.get("crop_plots", []).size() >= 1)
 		assert(layout.get("animated_features", []).size() >= 1)
