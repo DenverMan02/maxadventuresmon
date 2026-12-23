@@ -880,6 +880,10 @@ static func apply_terrain_layers(
 	var road_coords := _find_full_terrain_tile(runtime_tile_set, GROUND_ATLAS_SOURCE_ID, road_terrain_id)
 	var crop_soil_coords := _find_full_terrain_tile(runtime_tile_set, GROUND_ATLAS_SOURCE_ID, DIRT_TERRAIN_ID)
 	var water_coords := _find_full_terrain_tile(runtime_tile_set, WATER_ATLAS_SOURCE_ID, WATER_TERRAIN_ID)
+	var shoreline_cells: Array[Vector2i] = []
+	for shoreline_value in layout.get("shoreline_cells", []):
+		var shoreline_cell: Vector2i = shoreline_value
+		shoreline_cells.append(shoreline_cell)
 	if (
 		not is_full_terrain_tile(runtime_tile_set, ground_source_id, ground_fill_coords, ground_terrain_id)
 		or road_coords == Vector2i(-1, -1)
@@ -901,10 +905,6 @@ static func apply_terrain_layers(
 	var path_cells: Array[Vector2i] = []
 	var water_cells: Array[Vector2i] = []
 	var crop_soil_cells: Array[Vector2i] = []
-	var shoreline_cells: Array[Vector2i] = []
-	for shoreline_value in layout.get("shoreline_cells", []):
-		var shoreline_cell: Vector2i = shoreline_value
-		shoreline_cells.append(shoreline_cell)
 	for crop_soil_value in layout.get("crop_soil_cells", []):
 		var crop_soil_cell: Vector2i = crop_soil_value
 		crop_soil_cells.append(crop_soil_cell)
@@ -1017,38 +1017,38 @@ static func _make_exit_specs(
 		if not ["north", "south", "east", "west"].has(direction) or seen.has(direction):
 			continue
 		seen[direction] = true
-		var position := Vector2i.ZERO
+		var exit_position := Vector2i.ZERO
 		match direction:
 			"north":
-				position = Vector2i(
-					clampi(int(width / 2) + rng.randi_range(-5, 5), border_width + 2, width - border_width - 3),
+				exit_position = Vector2i(
+					clampi(floori(float(width) / 2.0) + rng.randi_range(-5, 5), border_width + 2, width - border_width - 3),
 					0
 				)
 			"south":
-				position = Vector2i(
-					clampi(int(width / 2) + rng.randi_range(-5, 5), border_width + 2, width - border_width - 3),
+				exit_position = Vector2i(
+					clampi(floori(float(width) / 2.0) + rng.randi_range(-5, 5), border_width + 2, width - border_width - 3),
 					height - 1
 				)
 			"east":
-				position = Vector2i(
+				exit_position = Vector2i(
 					width - 1,
-					clampi(int(height / 2) + rng.randi_range(-4, 4), border_width + 2, height - border_width - 3)
+					clampi(floori(float(height) / 2.0) + rng.randi_range(-4, 4), border_width + 2, height - border_width - 3)
 				)
 			"west":
-				position = Vector2i(
+				exit_position = Vector2i(
 					0,
-					clampi(int(height / 2) + rng.randi_range(-4, 4), border_width + 2, height - border_width - 3)
+					clampi(floori(float(height) / 2.0) + rng.randi_range(-4, 4), border_width + 2, height - border_width - 3)
 				)
 		result.append({
 			"direction": direction,
-			"position": position,
-			"center": position.x if direction in ["north", "south"] else position.y
+			"position": exit_position,
+			"center": exit_position.x if direction in ["north", "south"] else exit_position.y
 		})
 	if result.is_empty():
 		result.append({
 			"direction": "north",
-			"position": Vector2i(int(width / 2), 0),
-			"center": int(width / 2)
+			"position": Vector2i(floori(float(width) / 2.0), 0),
+			"center": floori(float(width) / 2.0)
 		})
 	return result
 
@@ -1083,19 +1083,19 @@ static func _is_exit_gap(
 	border_width: int
 ) -> bool:
 	for exit_spec in exit_specs:
-		var position: Vector2i = exit_spec["position"]
+		var exit_position: Vector2i = exit_spec["position"]
 		match str(exit_spec["direction"]):
 			"north":
-				if point.y < border_width and abs(point.x - position.x) <= 1:
+				if point.y < border_width and abs(point.x - exit_position.x) <= 1:
 					return true
 			"south":
-				if point.y >= height - border_width and abs(point.x - position.x) <= 1:
+				if point.y >= height - border_width and abs(point.x - exit_position.x) <= 1:
 					return true
 			"east":
-				if point.x >= width - border_width and abs(point.y - position.y) <= 1:
+				if point.x >= width - border_width and abs(point.y - exit_position.y) <= 1:
 					return true
 			"west":
-				if point.x < border_width and abs(point.y - position.y) <= 1:
+				if point.x < border_width and abs(point.y - exit_position.y) <= 1:
 					return true
 	return false
 
@@ -1122,7 +1122,7 @@ static func _place_house(
 	for y in range(house_rect.position.y, house_rect.end.y):
 		for x in range(house_rect.position.x, house_rect.end.x):
 			cells[y][x] = HOUSE
-	var door := Vector2i(house_rect.position.x + int(house_size.x / 2), house_rect.end.y)
+	var door := Vector2i(house_rect.position.x + floori(float(house_size.x) / 2.0), house_rect.end.y)
 	cells[door.y][door.x] = PATH
 	return {
 		"rect": house_rect,
@@ -1222,7 +1222,7 @@ static func _paint_town_plaza(
 	var route: Array = main_connections[0].get("cells", [])
 	if route.size() < plaza_size * 2:
 		return {}
-	var half_size := int(plaza_size / 2)
+	var half_size := floori(float(plaza_size) / 2.0)
 	var first_index := int(route.size() * 0.34)
 	var last_index := int(route.size() * 0.68)
 	for route_index in range(first_index, last_index):
@@ -1282,8 +1282,8 @@ static func _create_route_loops(
 			var finish: Vector2i = source_path[second_index]
 			var side := -1 if rng.randi_range(0, 1) == 0 else 1
 			var midpoint := Vector2i(
-				int((start.x + finish.x) / 2) + side * rng.randi_range(8, 13),
-				int((start.y + finish.y) / 2) + rng.randi_range(-5, 5)
+				floori(float(start.x + finish.x) / 2.0) + side * rng.randi_range(8, 13),
+				floori(float(start.y + finish.y) / 2.0) + rng.randi_range(-5, 5)
 			)
 			midpoint.x = clampi(midpoint.x, 3, width - 4)
 			midpoint.y = clampi(midpoint.y, 3, height - 4)
@@ -1326,7 +1326,7 @@ static func _paint_path(
 	height: int,
 	brush_width: int
 ) -> void:
-	var radius := int((brush_width - 1) / 2)
+	var radius := floori(float(brush_width - 1) / 2.0)
 	for point in path:
 		for offset_y in range(-radius, radius + 1):
 			for offset_x in range(-radius, radius + 1):
@@ -1580,8 +1580,8 @@ static func _place_town_buildings(
 				footprint.y
 			)
 			var center := Vector2i(
-				rect.position.x + int(rect.size.x / 2),
-				rect.position.y + int(rect.size.y / 2)
+				rect.position.x + floori(float(rect.size.x) / 2.0),
+				rect.position.y + floori(float(rect.size.y) / 2.0)
 			)
 			if _distance_to_rect(center, house["rect"]) < 6.0:
 				continue
@@ -1690,8 +1690,8 @@ static func _place_crop_plots(
 				plot_size.y
 			)
 			var center := Vector2i(
-				rect.position.x + int(rect.size.x / 2),
-				rect.position.y + int(rect.size.y / 2)
+				rect.position.x + floori(float(rect.size.x) / 2.0),
+				rect.position.y + floori(float(rect.size.y) / 2.0)
 			)
 			var road_distance := _nearest_path_distance(center, path_cells)
 			if road_distance < 2.0 or road_distance > 8.0:
@@ -1885,7 +1885,7 @@ static func _place_town_animated_features(
 				footprint.x,
 				footprint.y
 			)
-			var center := Vector2i(rect.position.x + int(rect.size.x / 2), rect.position.y + int(rect.size.y / 2))
+			var center := Vector2i(rect.position.x + floori(float(rect.size.x) / 2.0), rect.position.y + floori(float(rect.size.y) / 2.0))
 			var road_distance := _nearest_path_distance(center, path_cells)
 			if road_distance < 2.0 or road_distance > 9.0 or _distance_between(center, house_door) < 5.0:
 				continue
@@ -1950,7 +1950,6 @@ static func _town_feature_anchor(
 	cells: Array,
 	width: int,
 	height: int,
-	house: Dictionary,
 	house_door: Vector2i,
 	path_cells: Array[Vector2i],
 	pond_cells: Array[Vector2i],
@@ -2013,7 +2012,7 @@ static func _place_town_theme_props(
 ) -> int:
 	var total_placed := 0
 	var feature_anchor := _town_feature_anchor(
-		cells, width, height, house, house_door, path_cells, pond_cells, town_plaza, town_style
+		cells, width, height, house_door, path_cells, pond_cells, town_plaza, town_style
 	)
 	var cluster_radius := int(town_style.get("feature_cluster_radius", 8))
 	var requests: Array = town_style.get("feature_props", [])
@@ -2220,11 +2219,11 @@ static func _place_water_props(
 			return a.x < b.x
 		return a.y < b.y
 	)
-	var center: Vector2i = sorted_cells[int(sorted_cells.size() / 2)]
+	var center: Vector2i = sorted_cells[floori(float(sorted_cells.size()) / 2.0)]
 	result.append({"type": "duck", "position": center})
 	if sorted_cells.size() >= 8:
-		var first_index := rng.randi_range(0, int(sorted_cells.size() / 3))
-		var last_index := rng.randi_range(int(sorted_cells.size() * 2 / 3), sorted_cells.size() - 1)
+		var first_index := rng.randi_range(0, floori(float(sorted_cells.size()) / 3.0))
+		var last_index := rng.randi_range(floori(float(sorted_cells.size() * 2) / 3.0), sorted_cells.size() - 1)
 		result.append({"type": "lily_pad", "position": sorted_cells[first_index]})
 		result.append({"type": "lily_pad", "position": sorted_cells[last_index]})
 	return result
@@ -2326,11 +2325,11 @@ static func _exit_gap_is_clear(
 	height: int,
 	border_width: int
 ) -> bool:
-	var position: Vector2i = exit_spec["position"]
+	var exit_origin: Vector2i = exit_spec["position"]
 	var direction := str(exit_spec["direction"])
 	for offset in range(-1, 2):
 		for depth in range(border_width):
-			var point := position
+			var point := exit_origin
 			match direction:
 				"north":
 					point.x += offset
