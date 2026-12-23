@@ -220,7 +220,7 @@ const TOWN_STYLES := [
 	},
 	{
 		"id": "woodland",
-		"display_name": "Woodland Town",
+		"display_name": "Snowy Woodland",
 		"main_building": "inn",
 		"tree_palette": "woodland",
 		"layout_pattern": "forest_clearing",
@@ -2099,7 +2099,7 @@ static func _place_rare_winter_decorations(
 	props: Array[Dictionary]
 ) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
-	if str(town_style.get("id", "")) != "woodland" or rng.randf() >= 0.24:
+	if int(town_style.get("ground_terrain_id", GRASS_TERRAIN_ID)) != SNOW_TERRAIN_ID or rng.randf() >= 0.24:
 		return result
 
 	# A festive town is uncommon, but when it happens it has a readable little cluster.
@@ -2160,7 +2160,7 @@ static func _place_rare_butterflies(
 	props: Array[Dictionary]
 ) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
-	if str(town_style.get("id", "")) == "woodland" or rng.randf() >= 0.24:
+	if int(town_style.get("ground_terrain_id", GRASS_TERRAIN_ID)) == SNOW_TERRAIN_ID or rng.randf() >= 0.24:
 		return result
 
 	var flower_anchors: Array[Vector2i] = []

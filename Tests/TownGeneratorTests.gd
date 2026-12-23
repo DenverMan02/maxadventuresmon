@@ -272,6 +272,7 @@ func _test_seasonal_generation() -> void:
 	})
 	assert(winter["validation"]["valid"], str(winter["validation"]["errors"]))
 	assert(winter["winter_town"])
+	assert(winter["validation"]["metrics"]["chimney_smoke_enabled"])
 	assert(winter["butterfly_spawns"].is_empty())
 	assert(winter["ground_terrain_id"] == TownGenerator.SNOW_TERRAIN_ID)
 	for decoration in winter["winter_decorations"]:
@@ -280,7 +281,7 @@ func _test_seasonal_generation() -> void:
 		assert(winter["cells"][decoration["position"].y][decoration["position"].x] == TownGenerator.PROP)
 
 	var found_holiday_town := false
-	for seed_value in range(1, 17):
+	for seed_value in range(1, 25):
 		var seasonal_winter := TownGenerator.generate_layout({
 			"width": 64,
 			"height": 44,
@@ -296,7 +297,7 @@ func _test_seasonal_generation() -> void:
 	assert(found_holiday_town, "The seeded woodland sample did not produce a rare decorated holiday town.")
 
 	var found_butterflies := false
-	for seed_value in range(1, 17):
+	for seed_value in range(1, 25):
 		var warm_town := TownGenerator.generate_layout({
 			"width": 64,
 			"height": 44,
