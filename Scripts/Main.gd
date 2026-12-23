@@ -2251,7 +2251,7 @@ func _show_town_generator_test() -> void:
 	_party_screen_active = false
 	_clear_screen()
 
-	var town_test := TownGeneratorTestScript.new()
+	var town_test: Control = TownGeneratorTestScript.new()
 	town_test.exit_requested.connect(_show_main_menu)
 	add_child(town_test)
 
