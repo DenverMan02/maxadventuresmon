@@ -164,6 +164,7 @@ func _test_all_town_styles() -> void:
 		assert(layout["validation"]["valid"], "%s: %s" % [style_id, str(layout["validation"]["errors"])])
 		assert(not str(style.get("main_building", "")).is_empty())
 		assert(not str(style.get("tree_palette", "")).is_empty())
+		assert(not style.get("background_props", []).is_empty())
 		assert(int(layout.get("town_feature_prop_count", 0)) > 0)
 		assert(int(layout["validation"]["metrics"].get("town_feature_prop_count", 0)) > 0)
 		if style_id == "farmstead":

@@ -63,6 +63,10 @@ const TOWN_STYLES := [
 		"secondary_buildings": ["house_small_green", "shop_bakery", "house_large_red"],
 		"crop_types": [],
 		"crop_plot_count": 0,
+		"background_props": [
+			{"type": "bush", "count": 2},
+			{"type": "flower_cluster", "count": 3}
+		],
 		"animal_types": ["chicken", "cat"],
 		"ambient_features": ["campfire", "falling_leaves"],
 		"pond_scale": 1.0,
@@ -96,6 +100,11 @@ const TOWN_STYLES := [
 		"secondary_buildings": ["house_small_red", "house_small_green", "house_large_red"],
 		"crop_types": ["wheat", "corn", "pumpkin", "tomato"],
 		"crop_plot_count": 3,
+		"background_props": [
+			{"type": "bush", "count": 3},
+			{"type": "rock", "count": 2},
+			{"type": "signpost", "count": 1}
+		],
 		"animal_types": ["cow", "cow", "sheep", "pig", "chicken"],
 		"ambient_features": ["windmill", "campfire", "laundry_line"],
 		"pond_scale": 0.78,
@@ -129,6 +138,11 @@ const TOWN_STYLES := [
 		"secondary_buildings": ["shop_potions", "house_small_green", "house_small_red", "house_large_blue"],
 		"crop_types": [],
 		"crop_plot_count": 0,
+		"background_props": [
+			{"type": "bench", "count": 2},
+			{"type": "signpost", "count": 2},
+			{"type": "flower_cluster", "count": 1}
+		],
 		"animal_types": ["cat", "dog"],
 		"ambient_features": ["fountain", "forge", "lamp_post", "flag_banner"],
 		"pond_scale": 0.86,
@@ -164,6 +178,11 @@ const TOWN_STYLES := [
 		"secondary_buildings": ["house_large_blue", "house_small_red", "house_small_green"],
 		"crop_types": [],
 		"crop_plot_count": 0,
+		"background_props": [
+			{"type": "rock", "count": 3},
+			{"type": "bench", "count": 1},
+			{"type": "flower_cluster", "count": 1}
+		],
 		"animal_types": ["dog"],
 		"ambient_features": ["campfire", "fountain", "lamp_post"],
 		"pond_scale": 1.42,
@@ -197,6 +216,11 @@ const TOWN_STYLES := [
 		"secondary_buildings": ["house_small_green", "house_small_blue", "shop_potions", "house_large_red"],
 		"crop_types": [],
 		"crop_plot_count": 0,
+		"background_props": [
+			{"type": "bush", "count": 4},
+			{"type": "rock", "count": 3},
+			{"type": "flower_cluster", "count": 1}
+		],
 		"animal_types": ["cat", "dog", "sheep"],
 		"ambient_features": ["campfire", "windmill", "fireflies"],
 		"pond_scale": 1.12,
@@ -231,6 +255,11 @@ const TOWN_STYLES := [
 		"secondary_buildings": ["house_small_blue", "shop_bakery", "house_large_red"],
 		"crop_types": ["sunflower", "tomato"],
 		"crop_plot_count": 2,
+		"background_props": [
+			{"type": "flower_cluster", "count": 5},
+			{"type": "bench", "count": 2},
+			{"type": "bush", "count": 2}
+		],
 		"animal_types": ["cat", "chicken"],
 		"ambient_features": ["fountain", "campfire", "string_lights", "lamp_post"],
 		"pond_scale": 0.92,
@@ -446,7 +475,7 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 	# Fenced pens are intentionally disabled while town composition is being revised.
 	var fence_runs: Array[Array] = []
 	_place_scattered_props(
-		cells, width, height, house_door, exit_specs, path_cells, rng, props
+		cells, width, height, house_door, exit_specs, path_cells, town_style, rng, props
 	)
 	var town_feature_prop_count := _place_town_theme_props(
 		cells, width, height, house, house_door, exit_specs, path_cells,
@@ -1630,16 +1659,13 @@ static func _place_scattered_props(
 	house_door: Vector2i,
 	exit_specs: Array[Dictionary],
 	path_cells: Array[Vector2i],
+	town_style: Dictionary,
 	rng: RandomNumberGenerator,
 	props: Array[Dictionary]
 ) -> void:
-	var requests := [
-		{"type": "bush", "count": 5},
-		{"type": "rock", "count": 3},
-		{"type": "flower_cluster", "count": 4},
-		{"type": "bench", "count": 1},
-		{"type": "signpost", "count": 1}
-	]
+	# Each town gets a different background dressing recipe rather than
+	# the same bushes/rocks/flowers/benches shuffled into new coordinates.
+	var requests: Array = town_style.get("background_props", [])
 	for request in requests:
 		var placed := 0
 		for attempt in range(100):
