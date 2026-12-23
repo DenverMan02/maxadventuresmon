@@ -19,6 +19,7 @@ const TILESET_TERRAIN_SET := 0
 const GRASS_TERRAIN_ID := 0
 const DIRT_TERRAIN_ID := 1
 const STONE_PATH_TERRAIN_ID := 2
+const SAND_TERRAIN_ID := 3
 const WATER_TERRAIN_ID := 5
 const GROUND_ATLAS_SOURCE_ID := 0
 const WATER_ATLAS_SOURCE_ID := 2
@@ -51,6 +52,7 @@ const TOWN_STYLES := [
 		"main_building": "house_small_red",
 		"tree_palette": "orchard",
 		"layout_pattern": "orchard_lane",
+		"road_terrain_id": DIRT_TERRAIN_ID,
 		"exits": ["north", "south", "west"],
 		"road_width": 1,
 		"loop_count": 0,
@@ -73,6 +75,7 @@ const TOWN_STYLES := [
 		"main_building": "barn",
 		"tree_palette": "farm",
 		"layout_pattern": "farm_lane",
+		"road_terrain_id": DIRT_TERRAIN_ID,
 		"exits": ["west", "east"],
 		"road_width": 3,
 		"loop_count": 0,
@@ -96,6 +99,7 @@ const TOWN_STYLES := [
 		"main_building": "shop_bakery",
 		"tree_palette": "market",
 		"layout_pattern": "market_square",
+		"road_terrain_id": STONE_PATH_TERRAIN_ID,
 		"exits": ["north", "east", "south", "west"],
 		"road_width": 5,
 		"loop_count": 2,
@@ -121,6 +125,7 @@ const TOWN_STYLES := [
 		"main_building": "house_small_blue",
 		"tree_palette": "lakeside",
 		"layout_pattern": "shoreline",
+		"road_terrain_id": SAND_TERRAIN_ID,
 		"exits": ["east", "west", "south"],
 		"road_width": 1,
 		"loop_count": 1,
@@ -144,6 +149,7 @@ const TOWN_STYLES := [
 		"main_building": "inn",
 		"tree_palette": "woodland",
 		"layout_pattern": "forest_clearing",
+		"road_terrain_id": DIRT_TERRAIN_ID,
 		"exits": ["north", "south", "east"],
 		"road_width": 1,
 		"loop_count": 1,
@@ -168,6 +174,7 @@ const TOWN_STYLES := [
 		"main_building": "chapel",
 		"tree_palette": "garden",
 		"layout_pattern": "garden_boulevard",
+		"road_terrain_id": STONE_PATH_TERRAIN_ID,
 		"exits": ["north", "east", "south", "west"],
 		"road_width": 3,
 		"loop_count": 2,
@@ -246,6 +253,8 @@ func reroll_seed() -> void:
 
 static func generate_layout(config: Dictionary = {}) -> Dictionary:
 	var base_seed := int(config.get("seed", 164208))
+	var requested_style := str(config.get("town_style", "auto"))
+	var base_style := _select_town_style(base_seed, requested_style)
 	var best_candidate: Dictionary = {}
 	var best_error_count := 2147483647
 	# A failed placement attempt is retried with a deterministic derived seed.
@@ -254,6 +263,7 @@ static func generate_layout(config: Dictionary = {}) -> Dictionary:
 		var attempt_config := config.duplicate(true)
 		var attempt_seed := base_seed + attempt * 104729
 		attempt_config["seed"] = attempt_seed
+		attempt_config["town_style"] = str(base_style.get("id", "orchard"))
 		var candidate := _generate_layout_once(attempt_config)
 		candidate["seed"] = base_seed
 		candidate["attempt_seed"] = attempt_seed
@@ -298,6 +308,9 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 	var town_style := _select_town_style(seed_value, str(config.get("town_style", "auto")))
 	var loop_count := clampi(int(config.get("loop_count", town_style.get("loop_count", 1))), 0, 2)
 	var road_width := clampi(int(config.get("road_width", town_style.get("road_width", 3))), 1, 5)
+	var road_terrain_id := int(config.get("road_terrain_id", town_style.get("road_terrain_id", DIRT_TERRAIN_ID)))
+	if not [DIRT_TERRAIN_ID, STONE_PATH_TERRAIN_ID, SAND_TERRAIN_ID].has(road_terrain_id):
+		road_terrain_id = DIRT_TERRAIN_ID
 	var plaza_size := clampi(int(config.get("plaza_size", town_style.get("plaza_size", 0))), 0, 9)
 	var requested_exits: Array = config.get("exits", town_style.get("exits", ["north", "south"]))
 	var cells := _make_grid(width, height)
@@ -337,11 +350,6 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 	var loop_paths := _create_route_loops(
 		cells, main_connections, width, height, rng, loop_count, road_width
 	)
-	var town_plaza := _paint_town_plaza(
-		cells, width, height, main_connections, house, plaza_size
-	)
-
-	# Generation stage 5: create a landmark square where this town's plan calls for one.
 	var town_plaza := _paint_town_plaza(
 		cells, width, height, main_connections, house, plaza_size
 	)
@@ -388,6 +396,7 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 		"town_style": town_style,
 		"town_layout": str(town_style.get("layout_pattern", "village")),
 		"town_road_width": road_width,
+		"town_road_terrain_id": road_terrain_id,
 		"town_plaza": town_plaza,
 		"town_buildings": town_buildings,
 		"width": width,
@@ -570,14 +579,15 @@ static func apply_terrain_layers(
 	var grass_coords := _find_full_terrain_tile(
 		runtime_tile_set, GROUND_ATLAS_SOURCE_ID, GRASS_TERRAIN_ID
 	)
-	var dirt_coords := _find_full_terrain_tile(
-		runtime_tile_set, GROUND_ATLAS_SOURCE_ID, DIRT_TERRAIN_ID
+	var road_terrain_id := int(layout.get("town_road_terrain_id", DIRT_TERRAIN_ID))
+	var road_coords := _find_full_terrain_tile(
+		runtime_tile_set, GROUND_ATLAS_SOURCE_ID, road_terrain_id
 	)
 	var water_coords := _find_full_terrain_tile(
 		runtime_tile_set, WATER_ATLAS_SOURCE_ID, WATER_TERRAIN_ID
 	)
-	if grass_coords == Vector2i(-1, -1) or dirt_coords == Vector2i(-1, -1) or water_coords == Vector2i(-1, -1):
-		push_error("Starter Village TileSet is missing a full grass, dirt, or water fill tile.")
+	if grass_coords == Vector2i(-1, -1) or road_coords == Vector2i(-1, -1) or water_coords == Vector2i(-1, -1):
+		push_error("Starter Village TileSet is missing a full grass, selected road, or water fill tile.")
 		return false
 
 	ground_layer.tile_set = runtime_tile_set
@@ -598,14 +608,14 @@ static func apply_terrain_layers(
 			match _cell(cells, point):
 				PATH:
 					path_cells.append(point)
-					terrain_layer.set_cell(point, GROUND_ATLAS_SOURCE_ID, dirt_coords)
+					terrain_layer.set_cell(point, GROUND_ATLAS_SOURCE_ID, road_coords)
 				WATER:
 					water_cells.append(point)
 					terrain_layer.set_cell(point, WATER_ATLAS_SOURCE_ID, water_coords)
 
-	# Warm dirt is terrain 1. Terrain 2 is the grey stone path and is not used.
+	# Terrain connection picks the correct edge/corner tile for this town's road material.
 	terrain_layer.set_cells_terrain_connect(
-		path_cells, TILESET_TERRAIN_SET, DIRT_TERRAIN_ID
+		path_cells, TILESET_TERRAIN_SET, road_terrain_id
 	)
 	terrain_layer.set_cells_terrain_connect(
 		water_cells, TILESET_TERRAIN_SET, WATER_TERRAIN_ID

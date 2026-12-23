@@ -27,6 +27,13 @@ func _test_verified_tileset_metadata() -> void:
 	assert(TownGenerator.DIRT_TERRAIN_ID == 1)
 	assert(TownGenerator.STONE_PATH_TERRAIN_ID == 2)
 	assert(TownGenerator.WATER_TERRAIN_ID == 5)
+	assert(TownGenerator.SAND_TERRAIN_ID == 3)
+	assert(
+		TownGenerator.find_full_terrain_tile(
+			STARTER_TILE_SET, TownGenerator.GROUND_ATLAS_SOURCE_ID,
+			TownGenerator.SAND_TERRAIN_ID
+		) != Vector2i(-1, -1)
+	)
 
 	# These are discovered from the imported TileData metadata, not guessed.
 	assert(
@@ -97,7 +104,7 @@ func _test_seeded_generation() -> void:
 			continue
 		fence_segment_count += 1
 		var orientation := str(prop["orientation"])
-		if orientation == "corner":
+		if orientation.begins_with("corner_"):
 			fence_corner_count += 1
 		elif orientation == "vertical":
 			vertical_fence_count += 1
@@ -110,7 +117,7 @@ func _test_seeded_generation() -> void:
 	assert(cells.size() == 44)
 	assert(cells[0].size() == 64)
 	var house_rect: Rect2i = first["house"]["rect"]
-	assert(house_rect.size == Vector2i(6, 5))
+	assert(house_rect.size == first["town_style"]["main_building_size"])
 	assert(first["house_door"] == first["house"]["door"])
 	assert(cells[first["house_door"].y][first["house_door"].x] == TownGenerator.PATH)
 	assert(first["tall_grass_patches"].size() >= 3)
@@ -165,6 +172,7 @@ func _test_all_town_styles() -> void:
 		assert(int(layout["validation"]["metrics"].get("town_feature_prop_count", 0)) > 0)
 		assert(layout["exits"].size() == style["exits"].size())
 		assert(int(layout.get("town_road_width", 0)) == int(style["road_width"]))
+		assert(int(layout.get("town_road_terrain_id", -1)) == int(style["road_terrain_id"]))
 		assert(layout.get("town_buildings", []).size() >= 1)
 		if int(style["plaza_size"]) > 0:
 			assert(not layout.get("town_plaza", {}).is_empty())
@@ -247,6 +255,10 @@ func _test_terrain_layer_rendering() -> void:
 
 	var path_cell: Vector2i = layout["path_cells"][0]
 	var water_cell: Vector2i = layout["pond_cells"][0]
+	var path_tile_data := terrain_layer.get_cell_tile_data(path_cell)
+	assert(path_tile_data != null)
+	assert(path_tile_data.get_terrain_set() == TownGenerator.TILESET_TERRAIN_SET)
+	assert(path_tile_data.get_terrain() == int(layout["town_road_terrain_id"]))
 	assert(terrain_layer.get_cell_source_id(path_cell) == TownGenerator.GROUND_ATLAS_SOURCE_ID)
 	assert(terrain_layer.get_cell_source_id(water_cell) == TownGenerator.WATER_ATLAS_SOURCE_ID)
 
