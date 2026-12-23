@@ -762,7 +762,7 @@ static func _place_pond(
 		)
 		var radius_x := rng.randi_range(4, 6)
 		var radius_y := rng.randi_range(3, 4)
-		var blob := _make_organic_blob(center, radius_x, radius_y, rng)
+		var blob := _make_pond_blob(center, radius_x, radius_y, rng)
 		if blob.size() < 12:
 			continue
 		var valid := true
@@ -836,6 +836,66 @@ static func _place_tall_grass(
 			})
 			break
 	return patches
+
+
+static func _make_pond_blob(
+	center: Vector2i,
+	radius_x: int,
+	radius_y: int,
+	rng: RandomNumberGenerator
+) -> Array[Vector2i]:
+	# Vary the shoreline by angle instead of adding independent square-cell noise.
+	# The two-, three-, and five-lobed waves keep the outline asymmetric and soft.
+	var phase_two := rng.randf_range(0.0, TAU)
+	var phase_three := rng.randf_range(0.0, TAU)
+	var phase_five := rng.randf_range(0.0, TAU)
+	var cove_angle := rng.randf_range(0.0, TAU)
+	var blob: Dictionary = {}
+
+	for y in range(center.y - radius_y - 1, center.y + radius_y + 2):
+		for x in range(center.x - radius_x - 1, center.x + radius_x + 2):
+			var nx := float(x - center.x) / float(radius_x)
+			var ny := float(y - center.y) / float(radius_y)
+			var angle := atan2(ny, nx)
+			var normalized_distance := sqrt(nx * nx + ny * ny)
+			var shoreline_wave := (
+				0.17 * sin(angle * 2.0 + phase_two)
+				+ 0.12 * sin(angle * 3.0 + phase_three)
+				+ 0.07 * sin(angle * 5.0 + phase_five)
+			)
+			# A shallow, broad indentation gives the pond a natural inlet rather
+			# than a uniformly oval or rectangular perimeter.
+			var cove_alignment := maxf(0.0, cos(angle - cove_angle))
+			var cove := 0.14 * pow(cove_alignment, 8.0)
+			var shoreline_jitter := rng.randf_range(-0.035, 0.035)
+			var shoreline_radius := 1.0 + shoreline_wave - cove + shoreline_jitter
+			if normalized_distance <= shoreline_radius:
+				blob[Vector2i(x, y)] = true
+
+	blob[center] = true
+
+	# One majority pass removes tiny teeth while preserving broad coves and lobes.
+	var smoothed_blob: Dictionary = {}
+	for y in range(center.y - radius_y - 1, center.y + radius_y + 2):
+		for x in range(center.x - radius_x - 1, center.x + radius_x + 2):
+			var point := Vector2i(x, y)
+			var neighbors := 0
+			for offset in NEIGHBOR_OFFSETS:
+				if blob.has(point + offset):
+					neighbors += 1
+			var was_inside := blob.has(point)
+			if point == center or (was_inside and neighbors >= 3) or (not was_inside and neighbors >= 6):
+				smoothed_blob[point] = true
+
+	var result: Array[Vector2i] = []
+	for key in smoothed_blob.keys():
+		result.append(key)
+	result.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
+		if a.y == b.y:
+			return a.x < b.x
+		return a.y < b.y
+	)
+	return result
 
 
 static func _make_organic_blob(
@@ -923,7 +983,14 @@ static func _place_fenced_yard(
 		var run_id := "yard_%d" % runs.size()
 		var run: Array[Vector2i] = []
 		for point in fence_positions:
-			_add_prop(cells, props, point, "fence", run_id, "horizontal" if point.y == top or point.y == bottom else "vertical")
+			var is_corner := (
+				(point.x == left or point.x == right)
+				and (point.y == top or point.y == bottom)
+			)
+			var orientation := "corner" if is_corner else (
+				"horizontal" if point.y == top or point.y == bottom else "vertical"
+			)
+			_add_prop(cells, props, point, "fence", run_id, orientation)
 			run.append(point)
 		runs.append(run)
 		break

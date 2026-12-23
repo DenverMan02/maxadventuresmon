@@ -75,6 +75,19 @@ func _test_seeded_generation() -> void:
 	assert(first["house"] == second["house"])
 	assert(first["props"] == second["props"])
 	assert(first["tall_grass_patches"] == second["tall_grass_patches"])
+	assert(first["pond_cells"] == second["pond_cells"])
+	_test_pond_is_irregular_and_connected(first["pond_cells"])
+
+	var fence_corner_count := 0
+	var fence_segment_count := 0
+	for prop in first["props"]:
+		if str(prop["type"]) != "fence":
+			continue
+		fence_segment_count += 1
+		if str(prop["orientation"]) == "corner":
+			fence_corner_count += 1
+	assert(fence_segment_count >= 8)
+	assert(fence_corner_count == 4)
 
 	var cells: Array = first["cells"]
 	assert(cells.size() == 44)
@@ -130,6 +143,40 @@ func _test_additional_exits_and_sizes() -> void:
 	assert(alternate["height"] == 56)
 	assert(alternate["exits"].size() == 3)
 	assert(alternate["validation"]["metrics"]["exit_count"] == 3)
+
+
+
+func _test_pond_is_irregular_and_connected(pond_cells: Array) -> void:
+	assert(pond_cells.size() >= 12)
+	var water_lookup: Dictionary = {}
+	var row_widths: Dictionary = {}
+	for value in pond_cells:
+		var point: Vector2i = value
+		water_lookup[point] = true
+		row_widths[point.y] = int(row_widths.get(point.y, 0)) + 1
+
+	var distinct_row_widths: Dictionary = {}
+	for width_value in row_widths.values():
+		distinct_row_widths[int(width_value)] = true
+	assert(distinct_row_widths.size() >= 3, "Pond shoreline is too uniformly shaped.")
+
+	var visited: Dictionary = {}
+	var queue: Array[Vector2i] = [pond_cells[0]]
+	visited[queue[0]] = true
+	var directions: Array[Vector2i] = [
+		Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT
+	]
+	var queue_index := 0
+	while queue_index < queue.size():
+		var current: Vector2i = queue[queue_index]
+		queue_index += 1
+		for direction in directions:
+			var neighbor: Vector2i = current + direction
+			if not water_lookup.has(neighbor) or visited.has(neighbor):
+				continue
+			visited[neighbor] = true
+			queue.append(neighbor)
+	assert(visited.size() == pond_cells.size(), "Pond water must be one connected body.")
 
 
 func _test_terrain_layer_rendering() -> void:

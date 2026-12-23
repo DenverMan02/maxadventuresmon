@@ -351,13 +351,28 @@ func _build_props() -> void:
 
 
 func _add_fence(tile: Vector2i, orientation: String) -> void:
-	var horizontal := orientation == "horizontal"
-	var texture := (
-		OverworldScript.VILLAGE_FENCE_TEXTURE
-		if horizontal else OverworldScript.VILLAGE_FENCE_VERTICAL_TEXTURE
-	)
-	var collision_size := Vector2(14, 4) if horizontal else Vector2(4, 14)
-	_add_collidable_prop(tile, texture, Vector2.ZERO, collision_size, Vector2(0, 2))
+	var is_corner := orientation == "corner"
+	var is_vertical := orientation == "vertical"
+	var fence := StaticBody2D.new()
+	fence.position = _tile_center(tile)
+	fence.z_index = clampi(roundi(fence.position.y), 0, 4095)
+
+	var sprite := Sprite2D.new()
+	if is_corner:
+		sprite.texture = OverworldScript.VILLAGE_FENCE_POST_TEXTURE
+	else:
+		# fence_v.png is a single upright post, not a vertical rail segment.
+		# Rotate the horizontal rail panel so adjoining tiles form a continuous run.
+		sprite.texture = OverworldScript.VILLAGE_FENCE_TEXTURE
+		sprite.rotation = PI * 0.5 if is_vertical else 0.0
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	fence.add_child(sprite)
+
+	var collision_size := Vector2(6, 6)
+	if not is_corner:
+		collision_size = Vector2(4, 14) if is_vertical else Vector2(14, 4)
+	_add_collision(fence, Vector2(0, 2), collision_size)
+	_objects_layer.add_child(fence)
 
 
 func _add_simple_prop(
