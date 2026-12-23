@@ -77,6 +77,9 @@ func _test_verified_tileset_metadata() -> void:
 			TownGenerator.ICE_TERRAIN_ID
 		) == Vector2i(7, 0)
 	)
+	assert(TownGenerator.is_full_terrain_tile(STARTER_TILE_SET, 0, Vector2i(2, 0), TownGenerator.GRASS_TERRAIN_ID))
+	assert(TownGenerator.is_full_terrain_tile(STARTER_TILE_SET, 0, Vector2i(9, 0), TownGenerator.STONE_PATH_TERRAIN_ID))
+	assert(TownGenerator.is_full_terrain_tile(STARTER_TILE_SET, 1, Vector2i(13, 0), TownGenerator.SNOW_TERRAIN_ID))
 
 
 func _test_seeded_generation() -> void:
@@ -104,7 +107,7 @@ func _test_seeded_generation() -> void:
 	assert(first["crop_plots"] == second["crop_plots"])
 	assert(first["animal_spawns"] == second["animal_spawns"])
 	assert(first["animated_features"] == second["animated_features"])
-	assert(first["ground_patches"] == second["ground_patches"])
+	assert(first["crop_soil_cells"] == second["crop_soil_cells"])
 	assert(first["town_layout"] == second["town_layout"])
 	for crop_plot in first["crop_plots"]:
 		assert(first["town_style"].get("crop_types", []).has(str(crop_plot["type"])))
@@ -176,6 +179,7 @@ func _test_seeded_generation() -> void:
 
 func _test_all_town_styles() -> void:
 	var seen_styles: Dictionary = {}
+	var seen_ground_tiles: Dictionary = {}
 	for style_value in TownGenerator.TOWN_STYLES:
 		var style: Dictionary = style_value
 		var style_id := str(style["id"])
@@ -206,34 +210,38 @@ func _test_all_town_styles() -> void:
 			assert(leaf_effect_attached)
 		if style_id == "garden":
 			assert(layout.get("crop_plots", []).size() >= 1)
+		if style_id == "garden":
+			assert(layout.get("crop_plots", []).size() >= 1)
+		assert(int(layout["town_ground_terrain_id"]) == int(style["ground_terrain_id"]))
+		assert(int(layout["town_ground_atlas_source_id"]) == int(style["ground_atlas_source_id"]))
+		assert(layout["town_ground_fill_coords"] == style["ground_fill_coords"])
+		assert(
+			TownGenerator.is_full_terrain_tile(
+				STARTER_TILE_SET,
+				int(layout["town_ground_atlas_source_id"]),
+				layout["town_ground_fill_coords"],
+				int(layout["town_ground_terrain_id"])
+			)
+		)
+		var ground_key := "%d:%d:%d:%d" % [
+			int(layout["town_ground_atlas_source_id"]),
+			int(layout["town_ground_terrain_id"]),
+			layout["town_ground_fill_coords"].x,
+			layout["town_ground_fill_coords"].y
+		]
+		seen_ground_tiles[ground_key] = true
 		if style_id == "woodland":
-			var woodland_has_snow := false
-			for patch in layout["ground_patches"]:
-				if int(patch["terrain_id"]) == TownGenerator.SNOW_TERRAIN_ID:
-					woodland_has_snow = true
-			assert(woodland_has_snow)
+			assert(int(layout["town_ground_terrain_id"]) == TownGenerator.SNOW_TERRAIN_ID)
 		if style_id == "lakeside":
-			var lakeside_has_ice := false
-			for patch in layout["ground_patches"]:
-				if int(patch["terrain_id"]) == TownGenerator.ICE_TERRAIN_ID:
-					lakeside_has_ice = true
-			assert(lakeside_has_ice)
+			assert(int(layout["town_ground_terrain_id"]) == TownGenerator.SAND_TERRAIN_ID)
 		assert(layout.get("animated_features", []).size() >= 1)
-		assert(layout.get("ground_patches", []).size() >= 1)
 		assert(layout["exits"].size() == style["exits"].size())
 		assert(int(layout.get("town_road_width", 0)) == int(style["road_width"]))
 		assert(int(layout.get("town_road_terrain_id", -1)) == int(style["road_terrain_id"]))
 		assert(layout.get("town_buildings", []).size() >= 1)
 
-		for ground_patch in layout["ground_patches"]:
-			assert([
-				TownGenerator.DIRT_TERRAIN_ID,
-				TownGenerator.STONE_PATH_TERRAIN_ID,
-				TownGenerator.SAND_TERRAIN_ID,
-				TownGenerator.SNOW_TERRAIN_ID,
-				TownGenerator.ICE_TERRAIN_ID
-			].has(int(ground_patch["terrain_id"])))
-			assert(ground_patch["cells"].size() >= 1)
+		for crop_soil_cell in layout["crop_soil_cells"]:
+			assert(layout["cells"][crop_soil_cell.y][crop_soil_cell.x] == TownGenerator.PROP)
 		assert(layout["fence_runs"].is_empty())
 		for prop in layout["props"]:
 			assert(not ["fence", "fence_gate"].has(str(prop["type"])))
@@ -246,6 +254,7 @@ func _test_all_town_styles() -> void:
 			assert(not layout.get("town_plaza", {}).is_empty())
 		seen_styles[style_id] = true
 	assert(seen_styles.size() == TownGenerator.TOWN_STYLES.size())
+	assert(seen_ground_tiles.size() == TownGenerator.TOWN_STYLES.size())
 
 
 func _test_additional_exits_and_sizes() -> void:
@@ -317,43 +326,32 @@ func _test_terrain_layer_rendering() -> void:
 	root.add_child(terrain_layer)
 	assert(TownGenerator.apply_terrain_layers(layout, ground_layer, terrain_layer))
 
-	# No grey void: every logical map cell receives an actual grass underlay.
 	assert(ground_layer.get_used_rect() == Rect2i(0, 0, 64, 44))
 	assert(ground_layer.get_used_cells().size() == 64 * 44)
+	for ground_cell in ground_layer.get_used_cells():
+		assert(ground_layer.get_cell_source_id(ground_cell) == int(layout["town_ground_atlas_source_id"]))
+		assert(ground_layer.get_cell_atlas_coords(ground_cell) == layout["town_ground_fill_coords"])
+		var ground_data := ground_layer.get_cell_tile_data(ground_cell)
+		assert(ground_data != null)
+		assert(ground_data.get_terrain() == int(layout["town_ground_terrain_id"]))
 
 	var path_cell: Vector2i = layout["path_cells"][0]
-	var water_cell := Vector2i(-1, -1)
-	for candidate_value in layout["pond_cells"]:
-		var candidate: Vector2i = candidate_value
-		var is_frozen := false
-		for patch in layout["ground_patches"]:
-			if int(patch["terrain_id"]) == TownGenerator.ICE_TERRAIN_ID and patch["cells"].has(candidate):
-				is_frozen = true
-				break
-		if not is_frozen:
-			water_cell = candidate
-			break
-	assert(water_cell != Vector2i(-1, -1), "A pond must retain some unfrozen water.")
-	var path_tile_data := terrain_layer.get_cell_tile_data(path_cell)
-	assert(path_tile_data != null)
-	assert(path_tile_data.get_terrain_set() == TownGenerator.TILESET_TERRAIN_SET)
-	assert(path_tile_data.get_terrain() == int(layout["town_road_terrain_id"]))
+	var water_cell: Vector2i = layout["pond_cells"][0]
+	var path_data := terrain_layer.get_cell_tile_data(path_cell)
+	assert(path_data != null)
+	assert(path_data.get_terrain_set() == TownGenerator.TILESET_TERRAIN_SET)
+	assert(path_data.get_terrain() == int(layout["town_road_terrain_id"]))
 	assert(terrain_layer.get_cell_source_id(path_cell) == TownGenerator.GROUND_ATLAS_SOURCE_ID)
-	for patch in layout["ground_patches"]:
-		for patch_cell in patch["cells"]:
-			var patch_tile_data := terrain_layer.get_cell_tile_data(patch_cell)
-			assert(patch_tile_data != null)
-			assert(patch_tile_data.get_terrain() == int(patch["terrain_id"]))
-			var expected_source := (
-				TownGenerator.WINTER_ATLAS_SOURCE_ID
-				if [TownGenerator.SNOW_TERRAIN_ID, TownGenerator.ICE_TERRAIN_ID].has(int(patch["terrain_id"]))
-				else TownGenerator.GROUND_ATLAS_SOURCE_ID
-			)
-			assert(terrain_layer.get_cell_source_id(patch_cell) == expected_source)
 	assert(terrain_layer.get_cell_source_id(water_cell) == TownGenerator.WATER_ATLAS_SOURCE_ID)
+
+	for crop_soil_cell in layout["crop_soil_cells"]:
+		var crop_soil_data := terrain_layer.get_cell_tile_data(crop_soil_cell)
+		assert(crop_soil_data != null)
+		assert(crop_soil_data.get_terrain() == TownGenerator.DIRT_TERRAIN_ID)
 
 	ground_layer.queue_free()
 	terrain_layer.queue_free()
+
 
 func _test_winter_terrain_rendering() -> void:
 	var woodland := TownGenerator.generate_layout({
@@ -365,12 +363,9 @@ func _test_winter_terrain_rendering() -> void:
 		"trainer_spawn_count": 0
 	})
 	assert(woodland["validation"]["valid"], str(woodland["validation"]["errors"]))
-	var snow_patch: Dictionary = {}
-	for patch in woodland["ground_patches"]:
-		if int(patch["terrain_id"]) == TownGenerator.SNOW_TERRAIN_ID:
-			snow_patch = patch
-			break
-	assert(not snow_patch.is_empty(), "Woodland towns must generate snowy ground.")
+	assert(int(woodland["town_ground_terrain_id"]) == TownGenerator.SNOW_TERRAIN_ID)
+	assert(int(woodland["town_ground_atlas_source_id"]) == TownGenerator.WINTER_ATLAS_SOURCE_ID)
+	assert(woodland["town_ground_fill_coords"] == Vector2i(13, 0))
 
 	var lakeside := TownGenerator.generate_layout({
 		"width": 64,
@@ -381,27 +376,24 @@ func _test_winter_terrain_rendering() -> void:
 		"trainer_spawn_count": 0
 	})
 	assert(lakeside["validation"]["valid"], str(lakeside["validation"]["errors"]))
-	var ice_patch: Dictionary = {}
-	for patch in lakeside["ground_patches"]:
-		if int(patch["terrain_id"]) == TownGenerator.ICE_TERRAIN_ID:
-			ice_patch = patch
-			break
-	assert(not ice_patch.is_empty(), "Lakeside towns must generate ice on the pond.")
+	assert(int(lakeside["town_ground_terrain_id"]) == TownGenerator.SAND_TERRAIN_ID)
+	assert(lakeside["town_ground_fill_coords"] == Vector2i(11, 0))
 
 	var ground_layer := TileMapLayer.new()
 	var terrain_layer := TileMapLayer.new()
 	root.add_child(ground_layer)
 	root.add_child(terrain_layer)
 	assert(TownGenerator.apply_terrain_layers(woodland, ground_layer, terrain_layer))
-	var snow_cell: Vector2i = snow_patch["cells"][0]
-	assert(terrain_layer.get_cell_source_id(snow_cell) == TownGenerator.WINTER_ATLAS_SOURCE_ID)
-	assert(terrain_layer.get_cell_tile_data(snow_cell).get_terrain() == TownGenerator.SNOW_TERRAIN_ID)
+	var woodland_ground: Vector2i = woodland["spawn"]
+	assert(ground_layer.get_cell_source_id(woodland_ground) == TownGenerator.WINTER_ATLAS_SOURCE_ID)
+	assert(ground_layer.get_cell_atlas_coords(woodland_ground) == Vector2i(13, 0))
+	assert(ground_layer.get_cell_tile_data(woodland_ground).get_terrain() == TownGenerator.SNOW_TERRAIN_ID)
 
 	assert(TownGenerator.apply_terrain_layers(lakeside, ground_layer, terrain_layer))
-	var ice_cell: Vector2i = ice_patch["cells"][0]
-	assert(terrain_layer.get_cell_source_id(ice_cell) == TownGenerator.WINTER_ATLAS_SOURCE_ID)
-	assert(terrain_layer.get_cell_tile_data(ice_cell).get_terrain() == TownGenerator.ICE_TERRAIN_ID)
+	var lakeside_ground: Vector2i = lakeside["spawn"]
+	assert(ground_layer.get_cell_source_id(lakeside_ground) == TownGenerator.GROUND_ATLAS_SOURCE_ID)
+	assert(ground_layer.get_cell_atlas_coords(lakeside_ground) == Vector2i(11, 0))
+	assert(ground_layer.get_cell_tile_data(lakeside_ground).get_terrain() == TownGenerator.SAND_TERRAIN_ID)
 
 	ground_layer.queue_free()
 	terrain_layer.queue_free()
-

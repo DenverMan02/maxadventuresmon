@@ -1011,12 +1011,16 @@ func _build_animated_town_features() -> void:
 		body.z_index = clampi(roundi(anchor.y), 0, 4095)
 
 		if feature_type == "lamp_post":
-			# A fixed, ground-anchored frame prevents visible drift in the lamp's tiny flicker strip.
-			var lamp_frame := AtlasTexture.new()
-			lamp_frame.atlas = sheet
-			lamp_frame.region = Rect2(0.0, 0.0, float(frame_size.x), float(frame_size.y))
+			# Create a real single-frame texture, not an atlas view into the 3-frame strip.
+			var lamp_image := sheet.get_image()
+			if lamp_image == null or lamp_image.get_width() < frame_size.x or lamp_image.get_height() < frame_size.y:
+				continue
+			var lamp_frame_image := lamp_image.get_region(
+				Rect2i(0, 0, frame_size.x, frame_size.y)
+			)
+			var lamp_frame_texture := ImageTexture.create_from_image(lamp_frame_image)
 			var lamp := Sprite2D.new()
-			lamp.texture = lamp_frame
+			lamp.texture = lamp_frame_texture
 			lamp.centered = false
 			lamp.position = Vector2(-8.0, -float(frame_size.y))
 			lamp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -1255,14 +1259,13 @@ func _update_status() -> void:
 		Color(0.64, 0.94, 0.66, 1.0) if is_valid else Color(1.0, 0.70, 0.48, 1.0)
 	)
 	_metrics_label.text = (
-		"Roads: %d   Forest: %d   Pond: %d tiles   Ground patches: %d (%d tiles)   Grass zones: %d   NPC slots: %d   Buildings: %d   Crops: %d   Animals: %d   Animated: %d\n"
+		"Ground: %s   Roads: %d   Forest: %d   Pond: %d tiles   Grass zones: %d   NPC slots: %d   Buildings: %d   Crops: %d   Animals: %d   Animated: %d\n"
 		+ "WASD / arrows: move   R: random seed   F5: regenerate   Esc: Field Camp"
 	) % [
+		str(metrics.get("ground_name", _layout.get("town_ground_name", "Grass"))),
 		int(metrics.get("path_tiles", 0)),
 		int(metrics.get("forest_tiles", 0)),
 		int(metrics.get("water_tiles", 0)),
-		int(metrics.get("ground_patch_count", 0)),
-		int(metrics.get("ground_patch_tiles", 0)),
 		int(metrics.get("tall_grass_patch_count", 0)),
 		int(metrics.get("trainer_count", 0)),
 		int(_layout.get("town_building_count", 0)),
