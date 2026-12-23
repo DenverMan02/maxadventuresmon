@@ -60,14 +60,22 @@ const TOWN_STYLES := [
 		"plaza_size": 0,
 		"main_building_anchor": Vector2(0.22, 0.65),
 		"main_building_size": Vector2i(6, 5),
-		"secondary_buildings": ["house_small_green", "shop_bakery"],
+		"secondary_buildings": ["house_small_green", "shop_bakery", "house_large_red"],
+		"crop_types": [],
+		"crop_plot_count": 0,
+		"animal_types": ["chicken", "cat"],
+		"ambient_features": ["campfire"],
 		"pond_scale": 1.0,
 		"feature_props": [
 			{"type": "town_tree_apple", "count": 3},
 			{"type": "bush_berries", "count": 2},
 			{"type": "beehive", "count": 1},
 			{"type": "barrel_apples", "count": 2},
-			{"type": "flowers_red", "count": 2}
+			{"type": "flowers_red", "count": 2},
+			{"type": "mailbox", "count": 2},
+			{"type": "birdhouse", "count": 1},
+			{"type": "planter_box", "count": 2},
+			{"type": "bush_flowers_pink", "count": 2}
 		]
 	},
 	{
@@ -84,7 +92,11 @@ const TOWN_STYLES := [
 		"plaza_size": 0,
 		"main_building_anchor": Vector2(0.72, 0.57),
 		"main_building_size": Vector2i(7, 6),
-		"secondary_buildings": ["house_small_red", "house_small_green"],
+		"secondary_buildings": ["house_small_red", "house_small_green", "house_large_red"],
+		"crop_types": ["wheat", "corn", "pumpkin", "tomato"],
+		"crop_plot_count": 3,
+		"animal_types": ["cow", "cow", "sheep", "pig", "chicken"],
+		"ambient_features": ["windmill", "campfire"],
 		"pond_scale": 0.78,
 		"feature_props": [
 			{"type": "town_tree_oak", "count": 2},
@@ -92,7 +104,11 @@ const TOWN_STYLES := [
 			{"type": "scarecrow", "count": 1},
 			{"type": "wheelbarrow", "count": 1},
 			{"type": "sack_grain", "count": 2},
-			{"type": "water_trough", "count": 1}
+			{"type": "water_trough", "count": 1},
+			{"type": "milk_churn", "count": 2},
+			{"type": "woodpile", "count": 1},
+			{"type": "crate_small", "count": 2},
+			{"type": "washtub", "count": 1}
 		]
 	},
 	{
@@ -109,7 +125,11 @@ const TOWN_STYLES := [
 		"plaza_size": 7,
 		"main_building_anchor": Vector2(0.48, 0.66),
 		"main_building_size": Vector2i(6, 5),
-		"secondary_buildings": ["shop_potions", "house_small_green", "house_small_red"],
+		"secondary_buildings": ["shop_potions", "house_small_green", "house_small_red", "house_large_blue"],
+		"crop_types": [],
+		"crop_plot_count": 0,
+		"animal_types": ["cat", "dog"],
+		"ambient_features": ["fountain", "forge"],
 		"pond_scale": 0.86,
 		"feature_props": [
 			{"type": "market_stall_bread", "count": 1},
@@ -119,7 +139,11 @@ const TOWN_STYLES := [
 			{"type": "crate", "count": 2},
 			{"type": "barrel", "count": 2},
 			{"type": "flower_pot_red", "count": 2},
-			{"type": "notice_board", "count": 1}
+			{"type": "notice_board", "count": 1},
+			{"type": "picnic_basket", "count": 2},
+			{"type": "pot_clay", "count": 2},
+			{"type": "crate_small", "count": 2},
+			{"type": "mailbox", "count": 1}
 		]
 	},
 	{
@@ -136,7 +160,11 @@ const TOWN_STYLES := [
 		"plaza_size": 0,
 		"main_building_anchor": Vector2(0.22, 0.52),
 		"main_building_size": Vector2i(6, 5),
-		"secondary_buildings": ["house_large_blue", "house_small_red"],
+		"secondary_buildings": ["house_large_blue", "house_small_red", "house_small_green"],
+		"crop_types": [],
+		"crop_plot_count": 0,
+		"animal_types": ["dog"],
+		"ambient_features": ["campfire", "fountain"],
 		"pond_scale": 1.42,
 		"feature_props": [
 			{"type": "town_tree_oak", "count": 2},
@@ -144,7 +172,11 @@ const TOWN_STYLES := [
 			{"type": "rock_mossy", "count": 2},
 			{"type": "barrel_water", "count": 1},
 			{"type": "bucket", "count": 2},
-			{"type": "water_trough", "count": 1}
+			{"type": "water_trough", "count": 1},
+			{"type": "picnic_basket", "count": 2},
+			{"type": "stepping_stones", "count": 2},
+			{"type": "pot_blue", "count": 1},
+			{"type": "washtub", "count": 1}
 		]
 	},
 	{
@@ -161,7 +193,11 @@ const TOWN_STYLES := [
 		"plaza_size": 0,
 		"main_building_anchor": Vector2(0.68, 0.64),
 		"main_building_size": Vector2i(7, 7),
-		"secondary_buildings": ["house_small_green", "house_small_blue", "shop_potions"],
+		"secondary_buildings": ["house_small_green", "house_small_blue", "shop_potions", "house_large_red"],
+		"crop_types": [],
+		"crop_plot_count": 0,
+		"animal_types": ["cat", "dog", "sheep"],
+		"ambient_features": ["campfire", "windmill"],
 		"pond_scale": 1.12,
 		"feature_props": [
 			{"type": "town_tree_pine", "count": 3},
@@ -170,7 +206,11 @@ const TOWN_STYLES := [
 			{"type": "log_pile", "count": 2},
 			{"type": "stump", "count": 1},
 			{"type": "rock_mossy", "count": 2},
-			{"type": "bush_berries", "count": 1}
+			{"type": "bush_berries", "count": 1},
+			{"type": "woodpile", "count": 3},
+			{"type": "birdhouse", "count": 2},
+			{"type": "pot_clay", "count": 2},
+			{"type": "crate_small", "count": 1}
 		]
 	},
 	{
@@ -187,7 +227,11 @@ const TOWN_STYLES := [
 		"plaza_size": 5,
 		"main_building_anchor": Vector2(0.52, 0.61),
 		"main_building_size": Vector2i(5, 8),
-		"secondary_buildings": ["house_small_blue", "shop_bakery"],
+		"secondary_buildings": ["house_small_blue", "shop_bakery", "house_large_red"],
+		"crop_types": ["sunflower", "tomato"],
+		"crop_plot_count": 2,
+		"animal_types": ["cat", "chicken"],
+		"ambient_features": ["fountain", "campfire"],
 		"pond_scale": 0.92,
 		"feature_props": [
 			{"type": "town_tree_blossom", "count": 3},
@@ -195,7 +239,11 @@ const TOWN_STYLES := [
 			{"type": "flower_pot_yellow", "count": 2},
 			{"type": "flowers_white_yellow", "count": 3},
 			{"type": "bench", "count": 1},
-			{"type": "well", "count": 1}
+			{"type": "well", "count": 1},
+			{"type": "planter_box", "count": 3},
+			{"type": "pot_blue", "count": 2},
+			{"type": "picnic_basket", "count": 1},
+			{"type": "birdhouse", "count": 1}
 		]
 	}
 ]
@@ -374,6 +422,18 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 	)
 	path_cells = _collect_cells(cells, PATH, width, height)
 
+	# Crop plots, livestock and landmark animations give each town actual activity.
+	var crop_plots := _place_crop_plots(
+		cells, width, height, house, house_door, exit_specs, path_cells,
+		pond_cells, town_style, rng
+	)
+	var animal_spawns := _place_town_animals(
+		cells, width, height, house_door, exit_specs, path_cells, town_style, rng, crop_plots
+	)
+	var animated_features := _place_town_animated_features(
+		cells, width, height, house_door, exit_specs, path_cells, town_style, rng, crop_plots
+	)
+
 	# Generation stage 8: grow clustered encounter grass, never single-tile noise.
 	var tall_grass_patches := _place_tall_grass(
 		cells, width, height, house, pond_cells, grass_patch_count, rng
@@ -405,6 +465,9 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 		"town_road_terrain_id": road_terrain_id,
 		"town_plaza": town_plaza,
 		"town_buildings": town_buildings,
+		"crop_plots": crop_plots,
+		"animal_spawns": animal_spawns,
+		"animated_features": animated_features,
 		"width": width,
 		"forest_border_width": border_width,
 		"height": height,
@@ -423,6 +486,10 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 		"props": props,
 		"town_feature_prop_count": town_feature_prop_count,
 		"town_building_count": town_buildings.size(),
+		"crop_plot_count": crop_plots.size(),
+		"crop_count": _count_crop_plants(crop_plots),
+		"animal_count": animal_spawns.size(),
+		"animated_feature_count": animated_features.size(),
 		"fence_runs": fence_runs,
 		"water_props": water_props,
 		"trainer_spawns": trainer_spawns,
@@ -564,6 +631,10 @@ static func validate_layout(layout: Dictionary) -> Dictionary:
 		"trainer_count": layout.get("trainer_spawns", []).size(),
 		"town_feature_prop_count": int(layout.get("town_feature_prop_count", 0)),
 		"town_building_count": layout.get("town_buildings", []).size(),
+		"crop_plot_count": layout.get("crop_plots", []).size(),
+		"crop_count": _count_crop_plants(layout.get("crop_plots", [])),
+		"animal_count": layout.get("animal_spawns", []).size(),
+		"animated_feature_count": layout.get("animated_features", []).size(),
 		"town_road_width": int(layout.get("town_road_width", 3)),
 		"town_layout": str(layout.get("town_layout", "village")),
 		"town_style": str(layout.get("town_style", {}).get("id", "unknown"))
@@ -1317,6 +1388,199 @@ static func _place_town_buildings(
 		if not placed:
 			continue
 	return placed_buildings
+
+
+static func _place_crop_plots(
+	cells: Array,
+	width: int,
+	height: int,
+	house: Dictionary,
+	house_door: Vector2i,
+	exit_specs: Array[Dictionary],
+	path_cells: Array[Vector2i],
+	pond_cells: Array[Vector2i],
+	town_style: Dictionary,
+	rng: RandomNumberGenerator
+) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var crop_types: Array = town_style.get("crop_types", [])
+	var plot_count := mini(int(town_style.get("crop_plot_count", crop_types.size())), crop_types.size())
+	for crop_index in range(plot_count):
+		var crop_type := str(crop_types[crop_index])
+		var plot_size := Vector2i(4, 3)
+		if crop_type == "sunflower":
+			plot_size = Vector2i(3, 3)
+		var placed := false
+		for attempt in range(260):
+			var rect := Rect2i(
+				rng.randi_range(4, width - plot_size.x - 4),
+				rng.randi_range(4, height - plot_size.y - 4),
+				plot_size.x,
+				plot_size.y
+			)
+			var center := Vector2i(
+				rect.position.x + int(rect.size.x / 2),
+				rect.position.y + int(rect.size.y / 2)
+			)
+			var road_distance := _nearest_path_distance(center, path_cells)
+			if road_distance < 2.0 or road_distance > 8.0:
+				continue
+			if _distance_to_rect(center, house["rect"]) < 5.0 or _distance_between(center, house_door) < 5.0:
+				continue
+			if not pond_cells.is_empty() and _nearest_path_distance(center, pond_cells) < 3.0:
+				continue
+			var valid := true
+			for y in range(rect.position.y, rect.end.y):
+				for x in range(rect.position.x, rect.end.x):
+					var point := Vector2i(x, y)
+					if _cell(cells, point) != GRASS:
+						valid = false
+						break
+					for exit_spec in exit_specs:
+						if _chebyshev_distance(point, exit_spec["position"]) <= 3:
+							valid = false
+						break
+				if not valid:
+					break
+			if not valid:
+				continue
+			var plants: Array[Dictionary] = []
+			for y in range(rect.position.y, rect.end.y):
+				for x in range(rect.position.x, rect.end.x):
+					var point := Vector2i(x, y)
+					plants.append({
+						"position": point,
+						"crop": crop_type,
+						"stage": rng.randi_range(1, 3)
+					})
+					cells[y][x] = PROP
+			result.append({"type": crop_type, "rect": rect, "plants": plants})
+			placed = true
+			break
+		if not placed:
+			continue
+	return result
+
+
+static func _count_crop_plants(crop_plots: Array) -> int:
+	var total := 0
+	for plot_value in crop_plots:
+		var plot: Dictionary = plot_value
+		total += plot.get("plants", []).size()
+	return total
+
+
+static func _place_town_animals(
+	cells: Array,
+	width: int,
+	height: int,
+	house_door: Vector2i,
+	exit_specs: Array[Dictionary],
+	path_cells: Array[Vector2i],
+	town_style: Dictionary,
+	rng: RandomNumberGenerator,
+	crop_plots: Array[Dictionary]
+) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var occupied: Dictionary = {}
+	for plot_value in crop_plots:
+		var plot: Dictionary = plot_value
+		for plant_value in plot.get("plants", []):
+			var plant: Dictionary = plant_value
+			occupied[plant["position"]] = true
+	for animal_value in town_style.get("animal_types", []):
+		var animal_type := str(animal_value)
+		for attempt in range(180):
+			var anchor: Vector2i = path_cells[rng.randi_range(0, path_cells.size() - 1)] if not path_cells.is_empty() else house_door
+			var point := anchor + Vector2i(rng.randi_range(-6, 6), rng.randi_range(-5, 5))
+			if not _in_bounds(point, width, height) or _cell(cells, point) != GRASS:
+				continue
+			if _distance_between(point, house_door) < 4.0 or _nearest_path_distance(point, path_cells) > 7.0:
+				continue
+			var too_close := false
+			for exit_spec in exit_specs:
+				if _distance_between(point, exit_spec["position"]) < 4.0:
+					too_close = true
+					break
+			for existing in result:
+				if _distance_between(point, existing["position"]) < 3.0:
+					too_close = true
+					break
+			if too_close or occupied.has(point):
+				continue
+			occupied[point] = true
+			cells[point.y][point.x] = PROP
+			result.append({"type": animal_type, "position": point})
+			break
+	return result
+
+
+static func _place_town_animated_features(
+	cells: Array,
+	width: int,
+	height: int,
+	house_door: Vector2i,
+	exit_specs: Array[Dictionary],
+	path_cells: Array[Vector2i],
+	town_style: Dictionary,
+	rng: RandomNumberGenerator,
+	crop_plots: Array[Dictionary]
+) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var crop_occupied: Dictionary = {}
+	for plot_value in crop_plots:
+		var plot: Dictionary = plot_value
+		for plant_value in plot.get("plants", []):
+			var plant: Dictionary = plant_value
+			crop_occupied[plant["position"]] = true
+	for feature_value in town_style.get("ambient_features", []):
+		var feature_type := str(feature_value)
+		var footprint := Vector2i(2, 2)
+		match feature_type:
+			"windmill":
+				footprint = Vector2i(6, 8)
+			"fountain":
+				footprint = Vector2i(4, 3)
+			"forge":
+				footprint = Vector2i(4, 4)
+			"campfire":
+				footprint = Vector2i(2, 2)
+		var placed := false
+		for attempt in range(240):
+			var rect := Rect2i(
+				rng.randi_range(4, width - footprint.x - 4),
+				rng.randi_range(4, height - footprint.y - 4),
+				footprint.x,
+				footprint.y
+			)
+			var center := Vector2i(rect.position.x + int(rect.size.x / 2), rect.position.y + int(rect.size.y / 2))
+			var road_distance := _nearest_path_distance(center, path_cells)
+			if road_distance < 2.0 or road_distance > 9.0 or _distance_between(center, house_door) < 5.0:
+				continue
+			var clear := true
+			for y in range(rect.position.y, rect.end.y):
+				for x in range(rect.position.x, rect.end.x):
+					var point := Vector2i(x, y)
+					if _cell(cells, point) != GRASS or crop_occupied.has(point):
+						clear = false
+						break
+					for exit_spec in exit_specs:
+						if _chebyshev_distance(point, exit_spec["position"]) <= 3:
+							clear = false
+						break
+				if not clear:
+					break
+			if not clear:
+				continue
+			for y in range(rect.position.y, rect.end.y):
+				for x in range(rect.position.x, rect.end.x):
+					cells[y][x] = PROP
+			result.append({"type": feature_type, "rect": rect, "position": center})
+			placed = true
+			break
+		if not placed:
+			continue
+	return result
 
 
 static func _place_scattered_props(

@@ -91,8 +91,10 @@ const TOWN_SECONDARY_BUILDING_TEXTURES := {
 	"house_small_green": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/house_small_green.png"),
 	"house_small_blue": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/house_small_blue.png"),
 	"house_large_blue": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/house_large_blue.png"),
+	"house_large_red": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/house_large_red.png"),
 	"shop_bakery": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/shop_bakery.png"),
-	"shop_potions": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/shop_potions.png")
+	"shop_potions": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/shop_potions.png"),
+	"shop_smithy_sign": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/shop_smithy_sign.png")
 }
 const TOWN_TREE_PALETTES := {
 	"orchard": [
@@ -161,7 +163,87 @@ const TOWN_PROP_TEXTURES := {
 	"rose_arch": preload("res://Assets/Tilesets/FreeStarterVillage/props/rose_arch.png"),
 	"flower_pot_yellow": preload("res://Assets/Tilesets/FreeStarterVillage/props/flower_pot_yellow.png"),
 	"flowers_white_yellow": preload("res://Assets/Tilesets/FreeStarterVillage/nature/flowers_white_yellow.png"),
-	"well": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/well.png")
+	"well": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/well.png"),
+	"mailbox": preload("res://Assets/Tilesets/FreeStarterVillage/props/mailbox.png"),
+	"birdhouse": preload("res://Assets/Tilesets/FreeStarterVillage/props/birdhouse.png"),
+	"crate_small": preload("res://Assets/Tilesets/FreeStarterVillage/props/crate_small.png"),
+	"milk_churn": preload("res://Assets/Tilesets/FreeStarterVillage/props/milk_churn.png"),
+	"picnic_basket": preload("res://Assets/Tilesets/FreeStarterVillage/props/picnic_basket.png"),
+	"planter_box": preload("res://Assets/Tilesets/FreeStarterVillage/props/planter_box.png"),
+	"pot_blue": preload("res://Assets/Tilesets/FreeStarterVillage/props/pot_blue.png"),
+	"pot_clay": preload("res://Assets/Tilesets/FreeStarterVillage/props/pot_clay.png"),
+	"sack": preload("res://Assets/Tilesets/FreeStarterVillage/props/sack.png"),
+	"stepping_stones": preload("res://Assets/Tilesets/FreeStarterVillage/props/stepping_stones.png"),
+	"washtub": preload("res://Assets/Tilesets/FreeStarterVillage/props/washtub.png"),
+	"woodpile": preload("res://Assets/Tilesets/FreeStarterVillage/props/woodpile.png"),
+	"bush_flowers_pink": preload("res://Assets/Tilesets/FreeStarterVillage/nature/bush_flowers_pink.png"),
+	"bush_flowers_yellow": preload("res://Assets/Tilesets/FreeStarterVillage/nature/bush_flowers_yellow.png"),
+	"tree_round_autumn": preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_round_autumn.png")
+}
+
+
+const TOWN_CROP_TEXTURES := {
+	"wheat_1": preload("res://Assets/Tilesets/FreeStarterVillage/farming/crops/wheat_stage1.png"),
+	"wheat_2": preload("res://Assets/Tilesets/FreeStarterVillage/farming/crops/wheat_stage2.png"),
+	"wheat_3": preload("res://Assets/Tilesets/FreeStarterVillage/farming/crops/wheat_stage3.png"),
+	"corn_1": preload("res://Assets/Tilesets/FreeStarterVillage/farming/crops/corn_stage1.png"),
+	"corn_2": preload("res://Assets/Tilesets/FreeStarterVillage/farming/crops/corn_stage2.png"),
+	"corn_3": preload("res://Assets/Tilesets/FreeStarterVillage/farming/crops/corn_stage3.png"),
+	"pumpkin_1": preload("res://Assets/Tilesets/FreeStarterVillage/farming/crops/pumpkin_stage1.png"),
+	"pumpkin_2": preload("res://Assets/Tilesets/FreeStarterVillage/farming/crops/pumpkin_stage2.png"),
+	"pumpkin_3": preload("res://Assets/Tilesets/FreeStarterVillage/farming/crops/pumpkin_stage3.png"),
+	"tomato_1": preload("res://Assets/Tilesets/FreeStarterVillage/farming/crops/tomato_stage1.png"),
+	"tomato_2": preload("res://Assets/Tilesets/FreeStarterVillage/farming/crops/tomato_stage2.png"),
+	"tomato_3": preload("res://Assets/Tilesets/FreeStarterVillage/farming/crops/tomato_stage3.png"),
+	"sunflower_1": preload("res://Assets/Tilesets/FreeStarterVillage/farming/crops/sunflower_stage1.png"),
+	"sunflower_2": preload("res://Assets/Tilesets/FreeStarterVillage/farming/crops/sunflower_stage2.png"),
+	"sunflower_3": preload("res://Assets/Tilesets/FreeStarterVillage/farming/crops/sunflower_stage3.png"),
+	"cabbage_1": preload("res://Assets/Tilesets/FreeStarterVillage/farming/crops/cabbage_stage1.png"),
+	"cabbage_2": preload("res://Assets/Tilesets/FreeStarterVillage/farming/crops/cabbage_stage2.png"),
+	"cabbage_3": preload("res://Assets/Tilesets/FreeStarterVillage/farming/crops/cabbage_stage3.png"),
+	"carrot_1": preload("res://Assets/Tilesets/FreeStarterVillage/farming/crops/carrot_stage1.png"),
+	"carrot_2": preload("res://Assets/Tilesets/FreeStarterVillage/farming/crops/carrot_stage2.png"),
+	"carrot_3": preload("res://Assets/Tilesets/FreeStarterVillage/farming/crops/carrot_stage3.png")
+}
+const TOWN_ANIMAL_SHEETS := {
+	"cow": preload("res://Assets/Tilesets/FreeStarterVillage/animals/cow_idle_left.png"),
+	"sheep": preload("res://Assets/Tilesets/FreeStarterVillage/animals/sheep_idle_left.png"),
+	"pig": preload("res://Assets/Tilesets/FreeStarterVillage/animals/pig_idle_left.png"),
+	"chicken": preload("res://Assets/Tilesets/FreeStarterVillage/animals/chicken_idle_left.png"),
+	"cat": preload("res://Assets/Tilesets/FreeStarterVillage/animals/cat_idle_left.png"),
+	"dog": preload("res://Assets/Tilesets/FreeStarterVillage/animals/dog_idle_right.png")
+}
+const TOWN_ANIMAL_FRAME_SIZES := {
+	"cow": Vector2i(36, 28),
+	"sheep": Vector2i(28, 24),
+	"pig": Vector2i(28, 22),
+	"chicken": Vector2i(16, 16),
+	"cat": Vector2i(20, 16),
+	"dog": Vector2i(26, 22)
+}
+const TOWN_AMBIENT_SHEETS := {
+	"windmill": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/windmill_anim.png"),
+	"fountain": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/fountain_anim.png"),
+	"forge": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/blacksmith_forge_anim.png"),
+	"campfire": preload("res://Assets/Tilesets/FreeStarterVillage/animations/campfire.png")
+}
+const TOWN_AMBIENT_FRAME_SIZES := {
+	"windmill": Vector2i(86, 114),
+	"fountain": Vector2i(54, 50),
+	"forge": Vector2i(64, 54),
+	"campfire": Vector2i(24, 26)
+}
+const TOWN_AMBIENT_FRAME_COUNTS := {
+	"windmill": 8,
+	"fountain": 6,
+	"forge": 6,
+	"campfire": 6
+}
+const TOWN_AMBIENT_FRAME_RATES := {
+	"windmill": 7.0,
+	"fountain": 6.0,
+	"forge": 6.0,
+	"campfire": 7.0
 }
 
 const TownGenerator = preload("res://Scripts/World/TownGenerator.gd")
@@ -419,6 +501,9 @@ func _rebuild_world() -> void:
 	_build_main_building()
 	_build_secondary_town_buildings()
 	_build_props()
+	_build_crop_plots()
+	_build_farm_animals()
+	_build_animated_town_features()
 	_build_pond_decorations()
 	_build_water_collision()
 	_build_forest_collision()
@@ -667,6 +752,85 @@ func _add_collidable_prop(
 	_objects_layer.add_child(prop)
 
 
+func _build_crop_plots() -> void:
+	for plot_value in _layout.get("crop_plots", []):
+		var plot: Dictionary = plot_value
+		for plant_value in plot.get("plants", []):
+			var plant: Dictionary = plant_value
+			var crop_type := str(plant.get("crop", ""))
+			var stage := int(plant.get("stage", 1))
+			var texture_value: Variant = TOWN_CROP_TEXTURES.get("%s_%d" % [crop_type, stage])
+			if not texture_value is Texture2D:
+				continue
+			var texture := texture_value as Texture2D
+			var tile: Vector2i = plant["position"]
+			var crop := Sprite2D.new()
+			crop.texture = texture
+			crop.position = _tile_center(tile)
+			crop.position.y -= maxf(0.0, float(texture.get_height() - TILE_SIZE) * 0.5)
+			crop.z_index = clampi(roundi(crop.position.y), 0, 4095)
+			crop.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			_objects_layer.add_child(crop)
+
+
+func _build_farm_animals() -> void:
+	for animal_value in _layout.get("animal_spawns", []):
+		var animal_data: Dictionary = animal_value
+		var animal_type := str(animal_data.get("type", ""))
+		var sheet_value: Variant = TOWN_ANIMAL_SHEETS.get(animal_type)
+		var frame_size_value: Variant = TOWN_ANIMAL_FRAME_SIZES.get(animal_type)
+		if not sheet_value is Texture2D or not frame_size_value is Vector2i:
+			continue
+		var frame_size: Vector2i = frame_size_value
+		var body := StaticBody2D.new()
+		var tile: Vector2i = animal_data["position"]
+		body.position = _tile_center(tile)
+		body.z_index = clampi(roundi(body.position.y), 0, 4095)
+		var animal := AnimatedSprite2D.new()
+		animal.sprite_frames = _make_looping_sprite_frames(
+			sheet_value as Texture2D, frame_size, 4, 4.0
+		)
+		animal.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		body.add_child(animal)
+		_add_collision(body, Vector2(0, 2), Vector2(10, 6))
+		_objects_layer.add_child(body)
+		animal.play("idle")
+
+
+func _build_animated_town_features() -> void:
+	for feature_value in _layout.get("animated_features", []):
+		var feature: Dictionary = feature_value
+		var feature_type := str(feature.get("type", ""))
+		var sheet_value: Variant = TOWN_AMBIENT_SHEETS.get(feature_type)
+		var frame_size_value: Variant = TOWN_AMBIENT_FRAME_SIZES.get(feature_type)
+		if not sheet_value is Texture2D or not frame_size_value is Vector2i:
+			continue
+		var sheet := sheet_value as Texture2D
+		var frame_size: Vector2i = frame_size_value
+		var frame_count := int(TOWN_AMBIENT_FRAME_COUNTS.get(feature_type, 1))
+		var fps := float(TOWN_AMBIENT_FRAME_RATES.get(feature_type, 5.0))
+		var rect: Rect2i = feature["rect"]
+		var anchor := Vector2(
+			(float(rect.position.x) + float(rect.size.x) * 0.5) * TILE_SIZE,
+			float(rect.end.y) * TILE_SIZE
+		)
+		var body := StaticBody2D.new()
+		body.position = anchor
+		body.z_index = clampi(roundi(anchor.y), 0, 4095)
+		var animated := AnimatedSprite2D.new()
+		animated.sprite_frames = _make_looping_sprite_frames(sheet, frame_size, frame_count, fps)
+		animated.centered = false
+		animated.position = Vector2(-float(frame_size.x) * 0.5, -float(frame_size.y))
+		animated.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		body.add_child(animated)
+		if feature_type == "windmill":
+			_add_collision(body, Vector2(0, -5), Vector2(22, 12))
+		elif feature_type == "fountain" or feature_type == "forge":
+			_add_collision(body, Vector2(0, -4), Vector2(24, 10))
+		_objects_layer.add_child(body)
+		animated.play("idle")
+
+
 func _build_pond_decorations() -> void:
 	var water_props: Array = _layout.get("water_props", [])
 	var lily_index := 0
@@ -874,7 +1038,7 @@ func _update_status() -> void:
 		Color(0.64, 0.94, 0.66, 1.0) if is_valid else Color(1.0, 0.70, 0.48, 1.0)
 	)
 	_metrics_label.text = (
-		"Roads: %d   Forest: %d   Pond: %d tiles   Grass zones: %d   NPC slots: %d   Buildings: %d\n"
+		"Roads: %d   Forest: %d   Pond: %d tiles   Grass zones: %d   NPC slots: %d   Buildings: %d   Crops: %d   Animals: %d   Animated: %d\n"
 		+ "WASD / arrows: move   R: random seed   F5: regenerate   Esc: Field Camp"
 	) % [
 		int(metrics.get("path_tiles", 0)),
@@ -882,6 +1046,9 @@ func _update_status() -> void:
 		int(metrics.get("water_tiles", 0)),
 		int(metrics.get("tall_grass_patch_count", 0)),
 		int(metrics.get("trainer_count", 0)),
-		int(_layout.get("town_building_count", 0))
+		int(_layout.get("town_building_count", 0)),
+		int(metrics.get("crop_count", 0)),
+		int(metrics.get("animal_count", 0)),
+		int(metrics.get("animated_feature_count", 0))
 	]
 	_seed_input.value = int(_layout.get("seed", DEFAULT_SEED))
