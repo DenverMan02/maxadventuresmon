@@ -267,7 +267,6 @@ const TOWN_WINTER_BUSH_TEXTURES := [
 	preload("res://Assets/Tilesets/FreeStarterVillage/nature/winter/bush_green_snow.png"),
 	preload("res://Assets/Tilesets/FreeStarterVillage/nature/winter/bush_round_snow.png")
 ]
-}
 const TOWN_PROP_TEXTURES := {
 	"bush_berries": preload("res://Assets/Tilesets/FreeStarterVillage/nature/bush_berries.png"),
 	"beehive": preload("res://Assets/Tilesets/FreeStarterVillage/props/beehive.png"),
