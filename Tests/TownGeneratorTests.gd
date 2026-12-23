@@ -210,8 +210,6 @@ func _test_all_town_styles() -> void:
 			assert(leaf_effect_attached)
 		if style_id == "garden":
 			assert(layout.get("crop_plots", []).size() >= 1)
-		if style_id == "garden":
-			assert(layout.get("crop_plots", []).size() >= 1)
 		assert(int(layout["town_ground_terrain_id"]) == int(style["ground_terrain_id"]))
 		assert(int(layout["town_ground_atlas_source_id"]) == int(style["ground_atlas_source_id"]))
 		assert(layout["town_ground_fill_coords"] == style["ground_fill_coords"])

@@ -4,8 +4,8 @@ class_name TownGenerator
 
 signal layout_generated(layout: Dictionary)
 
-# Logical cell types. FOREST, HOUSE, and PROP are rendered over the grass
-# underlay; PATH, WATER, and TALL_GRASS are terrain overlays.
+# Logical cell types. FOREST, HOUSE, and PROP are rendered over the selected
+# map-wide ground underlay; PATH, WATER, and TALL_GRASS are terrain overlays.
 const GRASS := "GRASS"
 const PATH := "PATH"
 const WATER := "WATER"
@@ -834,7 +834,8 @@ static func apply_terrain_layers(
 
 	terrain_layer.set_cells_terrain_connect(path_cells, TILESET_TERRAIN_SET, road_terrain_id)
 	terrain_layer.set_cells_terrain_connect(water_cells, TILESET_TERRAIN_SET, WATER_TERRAIN_ID)
-	terrain_layer.set_cells_terrain_connect(crop_soil_cells, TILESET_TERRAIN_SET, DIRT_TERRAIN_ID)
+	if not crop_soil_cells.is_empty():
+		terrain_layer.set_cells_terrain_connect(crop_soil_cells, TILESET_TERRAIN_SET, DIRT_TERRAIN_ID)
 	return true
 
 
