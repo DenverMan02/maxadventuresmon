@@ -226,7 +226,13 @@ func _test_all_town_styles() -> void:
 		assert(layout.get("town_buildings", []).size() >= 1)
 
 		for ground_patch in layout["ground_patches"]:
-			assert([TownGenerator.DIRT_TERRAIN_ID, TownGenerator.STONE_PATH_TERRAIN_ID, TownGenerator.SAND_TERRAIN_ID].has(int(ground_patch["terrain_id"])))
+			assert([
+				TownGenerator.DIRT_TERRAIN_ID,
+				TownGenerator.STONE_PATH_TERRAIN_ID,
+				TownGenerator.SAND_TERRAIN_ID,
+				TownGenerator.SNOW_TERRAIN_ID,
+				TownGenerator.ICE_TERRAIN_ID
+			].has(int(ground_patch["terrain_id"])))
 			assert(ground_patch["cells"].size() >= 1)
 		assert(layout["fence_runs"].is_empty())
 		for prop in layout["props"]:
