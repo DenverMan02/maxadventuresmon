@@ -18,11 +18,11 @@ class FenceCornerArt extends Node2D:
 		var vertical_start := 0.0 if goes_south else -8.0
 
 		if goes_east or goes_west:
-			for rail_y in [-5.0, 1.0]:
-				_draw_horizontal_rail(horizontal_start, 8.0 if goes_east else 0.0, rail_y)
+			_draw_horizontal_rail(horizontal_start, 8.0 if goes_east else 0.0, -5.0)
+			_draw_horizontal_rail(horizontal_start, 8.0 if goes_east else 0.0, 1.0)
 		if goes_north or goes_south:
-			for rail_x in [-5.0, 1.0]:
-				_draw_vertical_rail(rail_x, vertical_start, 8.0 if goes_south else 0.0)
+			_draw_vertical_rail(-5.0, vertical_start, 8.0 if goes_south else 0.0)
+			_draw_vertical_rail(1.0, vertical_start, 8.0 if goes_south else 0.0)
 
 		# The central post caps both rails, making the corner a continuous junction.
 		draw_rect(Rect2(-4.0, -4.0, 8.0, 8.0), RAIL_OUTLINE)
@@ -49,6 +49,24 @@ class FenceCornerArt extends Node2D:
 		draw_rect(Rect2(x + 1.0, top, 1.0, rail_height), RAIL_HIGHLIGHT)
 		draw_rect(Rect2(x + 2.0, top, 1.0, rail_height), RAIL_WOOD)
 		draw_rect(Rect2(x + 3.0, top, 1.0, rail_height), RAIL_SHADOW)
+
+
+class FenceVerticalArt extends Node2D:
+	const RAIL_OUTLINE := Color(0.20, 0.12, 0.075, 1.0)
+	const RAIL_SHADOW := Color(0.35, 0.22, 0.12, 1.0)
+	const RAIL_WOOD := Color(0.59, 0.37, 0.20, 1.0)
+	const RAIL_HIGHLIGHT := Color(0.82, 0.61, 0.36, 1.0)
+
+	func _draw() -> void:
+		# Two uninterrupted upright rails; the old vertical asset was only a post.
+		_draw_vertical_rail(-5.0)
+		_draw_vertical_rail(1.0)
+
+	func _draw_vertical_rail(x: float) -> void:
+		draw_rect(Rect2(x, -8.0, 4.0, 16.0), RAIL_OUTLINE)
+		draw_rect(Rect2(x + 1.0, -8.0, 1.0, 16.0), RAIL_HIGHLIGHT)
+		draw_rect(Rect2(x + 2.0, -8.0, 1.0, 16.0), RAIL_WOOD)
+		draw_rect(Rect2(x + 3.0, -8.0, 1.0, 16.0), RAIL_SHADOW)
 
 
 signal exit_requested
@@ -550,12 +568,12 @@ func _add_fence(tile: Vector2i, orientation: String) -> void:
 		corner_post.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		corner_post.z_index = 1
 		fence.add_child(corner_post)
+	elif is_vertical:
+		var vertical_art := FenceVerticalArt.new()
+		fence.add_child(vertical_art)
 	else:
 		var sprite := Sprite2D.new()
-		sprite.texture = (
-			OverworldScript.VILLAGE_FENCE_VERTICAL_TEXTURE
-			if is_vertical else OverworldScript.VILLAGE_FENCE_TEXTURE
-		)
+		sprite.texture = OverworldScript.VILLAGE_FENCE_TEXTURE
 		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		fence.add_child(sprite)
 

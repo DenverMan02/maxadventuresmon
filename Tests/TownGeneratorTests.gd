@@ -95,6 +95,7 @@ func _test_seeded_generation() -> void:
 	var fence_segment_count := 0
 	var fence_gate_count := 0
 	var vertical_fence_count := 0
+	var fence_corner_orientations: Dictionary = {}
 	for prop in first["props"]:
 		var prop_type := str(prop["type"])
 		if prop_type == "fence_gate":
@@ -106,10 +107,12 @@ func _test_seeded_generation() -> void:
 		var orientation := str(prop["orientation"])
 		if orientation.begins_with("corner_"):
 			fence_corner_count += 1
+			fence_corner_orientations[orientation] = true
 		elif orientation == "vertical":
 			vertical_fence_count += 1
 	assert(fence_segment_count >= 8)
 	assert(fence_corner_count == 4)
+	assert(fence_corner_orientations.size() == 4)
 	assert(vertical_fence_count >= 4)
 	assert(fence_gate_count == 1)
 
