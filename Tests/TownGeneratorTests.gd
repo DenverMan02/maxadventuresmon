@@ -89,6 +89,7 @@ func _test_seeded_generation() -> void:
 	assert(first["animated_features"] == second["animated_features"])
 	assert(first["town_layout"] == second["town_layout"])
 	for crop_plot in first["crop_plots"]:
+		assert(first["town_style"].get("crop_types", []).has(str(crop_plot["type"])))
 		assert(crop_plot["plants"].size() == crop_plot["rect"].size.x * crop_plot["rect"].size.y)
 		for plant in crop_plot["plants"]:
 			assert(first["cells"][plant["position"].y][plant["position"].x] == TownGenerator.PROP)

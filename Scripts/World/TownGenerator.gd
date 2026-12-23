@@ -1359,7 +1359,19 @@ static func _place_town_buildings(
 ) -> Array[Dictionary]:
 	var placed_buildings: Array[Dictionary] = []
 	var requested_buildings: Array = town_style.get("secondary_buildings", [])
-	for building_value in requested_buildings:
+	var shuffled_buildings: Array = requested_buildings.duplicate()
+	for shuffle_index in range(shuffled_buildings.size() - 1, 0, -1):
+		var swap_index := rng.randi_range(0, shuffle_index)
+		var swap_value: Variant = shuffled_buildings[shuffle_index]
+		shuffled_buildings[shuffle_index] = shuffled_buildings[swap_index]
+		shuffled_buildings[swap_index] = swap_value
+	var minimum_buildings := mini(2, shuffled_buildings.size())
+	var target_building_count := (
+		rng.randi_range(minimum_buildings, shuffled_buildings.size())
+		if not shuffled_buildings.is_empty() else 0
+	)
+	for building_index in range(target_building_count):
+		var building_value: Variant = shuffled_buildings[building_index]
 		var building_type := str(building_value)
 		var footprint := Vector2i(4, 4)
 		if building_type.begins_with("house_large"):
@@ -1463,12 +1475,23 @@ static func _place_crop_plots(
 ) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	var crop_types: Array = town_style.get("crop_types", [])
-	var plot_count := mini(int(town_style.get("crop_plot_count", crop_types.size())), crop_types.size())
+	var shuffled_crop_types: Array = crop_types.duplicate()
+	for shuffle_index in range(shuffled_crop_types.size() - 1, 0, -1):
+		var swap_index := rng.randi_range(0, shuffle_index)
+		var swap_value: Variant = shuffled_crop_types[shuffle_index]
+		shuffled_crop_types[shuffle_index] = shuffled_crop_types[swap_index]
+		shuffled_crop_types[swap_index] = swap_value
+	var plot_count := mini(int(town_style.get("crop_plot_count", shuffled_crop_types.size())), shuffled_crop_types.size())
 	for crop_index in range(plot_count):
-		var crop_type := str(crop_types[crop_index])
+		var crop_type := str(shuffled_crop_types[crop_index])
 		var plot_size := Vector2i(4, 3)
-		if crop_type == "sunflower":
-			plot_size = Vector2i(3, 3)
+		match crop_type:
+			"corn":
+				plot_size = Vector2i(3, 4)
+			"pumpkin", "sunflower":
+				plot_size = Vector2i(3, 3)
+			"tomato":
+				plot_size = Vector2i(4, 2)
 		var placed := false
 		for attempt in range(260):
 			var rect := Rect2i(
