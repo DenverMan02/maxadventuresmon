@@ -1696,7 +1696,7 @@ static func _place_ground_patches(
 							continue
 						if reserved.has(point) or _distance_between(point, house_door) < 3.0:
 							continue
-						if _nearest_path_distance(point, path_cells) > 7.0:
+						if anchor_mode != "pond" and _nearest_path_distance(point, path_cells) > 7.0:
 							continue
 						if anchor_mode == "pond" and _nearest_path_distance(point, pond_cells) > 4.5:
 							continue

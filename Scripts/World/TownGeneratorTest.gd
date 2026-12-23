@@ -985,29 +985,28 @@ func _build_animated_town_features() -> void:
 		var frame_size: Vector2i = frame_size_value
 		var frame_count := int(TOWN_AMBIENT_FRAME_COUNTS.get(feature_type, 1))
 		var fps := float(TOWN_AMBIENT_FRAME_RATES.get(feature_type, 5.0))
-		var body := Node2D.new()
-		var anchor := Vector2.ZERO
-
 		if feature_type == "falling_leaves":
 			var tree_tile: Vector2i = feature["position"]
-			anchor = _tile_center(tree_tile)
-			body.position = anchor
-			body.z_index = clampi(roundi(anchor.y), 0, 4095)
+			var leaves_body := Node2D.new()
+			var leaves_anchor := _tile_center(tree_tile)
+			leaves_body.position = leaves_anchor
+			leaves_body.z_index = clampi(roundi(leaves_anchor.y), 0, 4095)
 			var leaves := AnimatedSprite2D.new()
 			leaves.sprite_frames = _make_looping_sprite_frames(sheet, frame_size, frame_count, fps)
 			leaves.centered = true
 			leaves.position = Vector2(0.0, -22.0)
 			leaves.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			body.add_child(leaves)
-			_objects_layer.add_child(body)
+			leaves_body.add_child(leaves)
+			_objects_layer.add_child(leaves_body)
 			leaves.play("idle")
 			continue
 
 		var rect: Rect2i = feature["rect"]
-		anchor = Vector2(
+		var anchor := Vector2(
 			(float(rect.position.x) + float(rect.size.x) * 0.5) * TILE_SIZE,
 			float(rect.end.y) * TILE_SIZE
 		)
+		var body := StaticBody2D.new()
 		body.position = anchor
 		body.z_index = clampi(roundi(anchor.y), 0, 4095)
 
