@@ -176,6 +176,24 @@ const TOWN_SECONDARY_BUILDING_TEXTURES := {
 	"shop_potions": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/shop_potions.png"),
 	"shop_smithy_sign": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/shop_smithy_sign.png")
 }
+const TOWN_WINTER_MAIN_BUILDING_TEXTURES := {
+	"orchard": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/house_small_red_winter.png"),
+	"farmstead": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/barn_winter.png"),
+	"market": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/shop_bakery_winter.png"),
+	"lakeside": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/house_small_blue_winter.png"),
+	"woodland": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/inn_winter.png"),
+	"garden": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/chapel_winter.png")
+}
+const TOWN_WINTER_SECONDARY_BUILDING_TEXTURES := {
+	"house_small_red": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/house_small_red_winter.png"),
+	"house_small_green": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/house_small_green_winter.png"),
+	"house_small_blue": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/house_small_blue_winter.png"),
+	"house_large_blue": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/house_large_blue_winter.png"),
+	"house_large_red": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/house_large_red_winter.png"),
+	"shop_bakery": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/shop_bakery_winter.png"),
+	"shop_potions": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/shop_potions_winter.png"),
+	"shop_smithy_sign": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/winter/shop_smithy_sign_winter.png")
+}
 const TOWN_TREE_PALETTES := {
 	"orchard": [
 		preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_apple.png"),
@@ -214,6 +232,22 @@ const TOWN_TREE_PROP_TEXTURES := {
 	"town_tree_pine": preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_pine.png"),
 	"town_tree_blossom": preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_round_blossom.png"),
 	"town_tree_autumn": preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_round_autumn.png")
+}
+const TOWN_WINTER_TREE_PALETTES := {
+	"woodland": [
+		preload("res://Assets/Tilesets/FreeStarterVillage/nature/winter/tree_pine_snow.png"),
+		preload("res://Assets/Tilesets/FreeStarterVillage/nature/winter/tree_pine_large_snow.png"),
+		preload("res://Assets/Tilesets/FreeStarterVillage/nature/winter/tree_oak_large_snow.png")
+	]
+}
+const TOWN_WINTER_TREE_PROP_TEXTURES := {
+	"town_tree_apple": preload("res://Assets/Tilesets/FreeStarterVillage/nature/winter/tree_apple_snow.png"),
+	"town_tree_oak": preload("res://Assets/Tilesets/FreeStarterVillage/nature/winter/tree_oak_small_snow.png"),
+	"town_tree_pine": preload("res://Assets/Tilesets/FreeStarterVillage/nature/winter/tree_pine_snow.png")
+}
+const TOWN_WINTER_BUSH_TEXTURES := [
+	preload("res://Assets/Tilesets/FreeStarterVillage/nature/winter/bush_green_snow.png"),
+	preload("res://Assets/Tilesets/FreeStarterVillage/nature/winter/bush_round_snow.png")
 }
 const TOWN_PROP_TEXTURES := {
 	"bush_berries": preload("res://Assets/Tilesets/FreeStarterVillage/nature/bush_berries.png"),
@@ -260,6 +294,17 @@ const TOWN_PROP_TEXTURES := {
 	"bush_flowers_pink": preload("res://Assets/Tilesets/FreeStarterVillage/nature/bush_flowers_pink.png"),
 	"bush_flowers_yellow": preload("res://Assets/Tilesets/FreeStarterVillage/nature/bush_flowers_yellow.png"),
 	"tree_round_autumn": preload("res://Assets/Tilesets/FreeStarterVillage/nature/tree_round_autumn.png")
+}
+const TOWN_WINTER_PROP_TEXTURES := {
+	"winter_festive_tree": preload("res://Assets/Tilesets/FreeStarterVillage/props/winter/festive_tree.png"),
+	"winter_gift_boxes": preload("res://Assets/Tilesets/FreeStarterVillage/props/winter/gift_boxes.png"),
+	"winter_snowman": preload("res://Assets/Tilesets/FreeStarterVillage/props/winter/snowman.png"),
+	"winter_candy_cane": preload("res://Assets/Tilesets/FreeStarterVillage/props/winter/candy_cane.png"),
+	"winter_sled": preload("res://Assets/Tilesets/FreeStarterVillage/props/winter/sled.png"),
+	"winter_snow_drift": preload("res://Assets/Tilesets/FreeStarterVillage/props/winter/snow_drift.png"),
+	"winter_snow_drift_large": preload("res://Assets/Tilesets/FreeStarterVillage/props/winter/snow_drift_large.png"),
+	"winter_snowy_lamp": preload("res://Assets/Tilesets/FreeStarterVillage/props/winter/snowy_lamp.png"),
+	"winter_market_stall": preload("res://Assets/Tilesets/FreeStarterVillage/props/winter/market_stall_winter.png")
 }
 
 
@@ -332,6 +377,10 @@ const TOWN_ANIMAL_FRAME_SIZES := {
 	"cat": Vector2i(20, 16),
 	"dog": Vector2i(26, 22)
 }
+const TOWN_BUTTERFLY_SHEETS := {
+	"butterfly_blue": preload("res://Assets/Tilesets/FreeStarterVillage/animals/butterfly_blue.png"),
+	"butterfly_pink": preload("res://Assets/Tilesets/FreeStarterVillage/animals/butterfly_pink.png")
+}
 const TOWN_AMBIENT_SHEETS := {
 	"windmill": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/windmill_anim.png"),
 	"fountain": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/fountain_anim.png"),
@@ -375,6 +424,20 @@ const TOWN_AMBIENT_FRAME_RATES := {
 	"fireflies": 8.0,
 	"falling_leaves": 5.0,
 	"laundry_line": 3.0
+}
+const CHIMNEY_SMOKE_SHEET = preload(
+	"res://Assets/Tilesets/FreeStarterVillage/animations/chimney_smoke.png"
+)
+const TOWN_CHIMNEY_OFFSETS := {
+	"inn": Vector2i(22, 2),
+	"house_small_red": Vector2i(8, 2),
+	"house_small_green": Vector2i(8, 2),
+	"house_small_blue": Vector2i(26, 2),
+	"house_large_red": Vector2i(8, 2),
+	"house_large_blue": Vector2i(34, 2),
+	"shop_bakery": Vector2i(8, 2),
+	"shop_potions": Vector2i(8, 2),
+	"shop_smithy_sign": Vector2i(36, 2)
 }
 
 const TownGenerator = preload("res://Scripts/World/TownGenerator.gd")
@@ -635,6 +698,7 @@ func _rebuild_world() -> void:
 	_build_crop_plots()
 	_build_farm_animals()
 	_build_animated_town_features()
+	_build_butterflies()
 	_build_pond_decorations()
 	_build_water_collision()
 	_build_forest_collision()
@@ -646,7 +710,11 @@ func _build_forest() -> void:
 	var positions: Array = _layout.get("forest_tree_positions", [])
 	var town_style: Dictionary = _layout.get("town_style", {})
 	var palette_id := str(town_style.get("tree_palette", "market"))
-	var textures: Array = TOWN_TREE_PALETTES.get(palette_id, OverworldScript.VILLAGE_TREE_TEXTURES)
+	var textures: Array = (
+		TOWN_WINTER_TREE_PALETTES.get(palette_id, TOWN_TREE_PALETTES.get(palette_id, OverworldScript.VILLAGE_TREE_TEXTURES))
+		if _is_winter_town()
+		else TOWN_TREE_PALETTES.get(palette_id, OverworldScript.VILLAGE_TREE_TEXTURES)
+	)
 	for index in range(positions.size()):
 		var tile: Vector2i = positions[index]
 		var texture: Texture2D = textures[posmod(tile.x * 3 + tile.y, textures.size())]
@@ -678,9 +746,14 @@ func _build_main_building() -> void:
 
 	var town_style: Dictionary = _layout.get("town_style", {})
 	var style_id := str(town_style.get("id", "orchard"))
+	var building_id := str(town_style.get("main_building", ""))
 	var building_texture: Texture2D = TOWN_BUILDING_TEXTURES.get(
 		style_id, OverworldScript.VILLAGE_HOUSE_TEXTURE
 	)
+	if _is_winter_town():
+		var winter_texture: Variant = TOWN_WINTER_MAIN_BUILDING_TEXTURES.get(style_id)
+		if winter_texture is Texture2D:
+			building_texture = winter_texture as Texture2D
 	var sprite := Sprite2D.new()
 	sprite.texture = building_texture
 	sprite.centered = false
@@ -696,13 +769,21 @@ func _build_main_building() -> void:
 	_add_collision(building, Vector2(0, -24), Vector2(collision_width, 12))
 	_add_collision(building, Vector2(-collision_width * 0.5 + 3.0, -8), Vector2(8, 16))
 	_add_collision(building, Vector2(collision_width * 0.5 - 3.0, -8), Vector2(8, 16))
+	_add_chimney_smoke(building, building_id, building_texture)
+	_add_winter_door_wreath(building, "main", -1, building_texture)
 	_objects_layer.add_child(building)
 
 
 func _build_secondary_town_buildings() -> void:
-	for building_data in _layout.get("town_buildings", []):
+	var town_buildings: Array = _layout.get("town_buildings", [])
+	for building_index in range(town_buildings.size()):
+		var building_data: Dictionary = town_buildings[building_index]
 		var building_type := str(building_data.get("type", ""))
 		var texture_value: Variant = TOWN_SECONDARY_BUILDING_TEXTURES.get(building_type)
+		if _is_winter_town():
+			var winter_texture: Variant = TOWN_WINTER_SECONDARY_BUILDING_TEXTURES.get(building_type)
+			if winter_texture is Texture2D:
+				texture_value = winter_texture
 		if not texture_value is Texture2D:
 			continue
 		var texture := texture_value as Texture2D
@@ -725,6 +806,8 @@ func _build_secondary_town_buildings() -> void:
 		_add_collision(building, Vector2(0, -20), Vector2(collision_width, 12))
 		_add_collision(building, Vector2(-collision_width * 0.5 + 3.0, -8), Vector2(8, 16))
 		_add_collision(building, Vector2(collision_width * 0.5 - 3.0, -8), Vector2(8, 16))
+		_add_chimney_smoke(building, building_type, texture)
+		_add_winter_door_wreath(building, "secondary", building_index, texture)
 		_objects_layer.add_child(building)
 
 
@@ -742,19 +825,40 @@ func _build_props() -> void:
 				if str(prop.get("type", "")).begins_with("town_tree_"):
 					_add_town_tree(tile, str(prop.get("type", "")))
 				elif TOWN_PROP_TEXTURES.has(prop_type):
+					if _is_winter_town() and prop_type == "bush_berries":
+						_add_simple_prop(
+							tile,
+							TOWN_WINTER_BUSH_TEXTURES[posmod(tile.x + tile.y, TOWN_WINTER_BUSH_TEXTURES.size())],
+							Vector2(0, -8)
+						)
+					else:
+						_add_town_theme_prop(tile, prop_type)
+				elif TOWN_WINTER_PROP_TEXTURES.has(prop_type):
 					_add_town_theme_prop(tile, prop_type)
 				elif prop_type == "bush":
-					_add_simple_prop(tile, OverworldScript.VILLAGE_BUSH_TEXTURE, Vector2(0, -8))
+					var bush_texture: Texture2D = (
+						TOWN_WINTER_BUSH_TEXTURES[posmod(tile.x + tile.y, TOWN_WINTER_BUSH_TEXTURES.size())]
+						if _is_winter_town()
+						else OverworldScript.VILLAGE_BUSH_TEXTURE
+					)
+					_add_simple_prop(tile, bush_texture, Vector2(0, -8))
 				elif prop_type == "rock":
 					_add_collidable_prop(
 						tile, OverworldScript.VILLAGE_ROCK_TEXTURE, Vector2(0, -6),
 						Vector2(10, 6), Vector2.ZERO
 					)
 				elif prop_type == "flower_cluster":
-					_add_simple_prop(
-						tile, OverworldScript.VILLAGE_FLOWERS_TEXTURE, Vector2(0, -7),
-						posmod(tile.x + tile.y, 2) == 0
-					)
+					if _is_winter_town():
+						_add_simple_prop(
+							tile,
+							TOWN_WINTER_PROP_TEXTURES["winter_snow_drift"],
+							Vector2(0, -3)
+						)
+					else:
+						_add_simple_prop(
+							tile, OverworldScript.VILLAGE_FLOWERS_TEXTURE, Vector2(0, -7),
+							posmod(tile.x + tile.y, 2) == 0
+						)
 				elif prop_type == "bench":
 					_add_collidable_prop(
 						tile, OverworldScript.VILLAGE_BENCH_TEXTURE, Vector2(0, -8),
@@ -811,7 +915,11 @@ func _add_fence_gate(tile: Vector2i) -> void:
 
 
 func _add_town_tree(tile: Vector2i, prop_type: String) -> void:
-	var texture_value: Variant = TOWN_TREE_PROP_TEXTURES.get(prop_type)
+	var texture_value: Variant = (
+		TOWN_WINTER_TREE_PROP_TEXTURES.get(prop_type, TOWN_TREE_PROP_TEXTURES.get(prop_type))
+		if _is_winter_town()
+		else TOWN_TREE_PROP_TEXTURES.get(prop_type)
+	)
 	if not texture_value is Texture2D:
 		return
 	var tree := StaticBody2D.new()
@@ -971,6 +1079,77 @@ func _make_animal_sprite_frames(animal_type: String) -> SpriteFrames:
 			)
 			frames.add_frame(animation_name, atlas_frame)
 	return frames
+
+
+func _is_winter_town() -> bool:
+	return bool(_layout.get("winter_town", false))
+
+
+func _add_chimney_smoke(
+	building: Node2D,
+	building_type: String,
+	building_texture: Texture2D
+) -> void:
+	if not _is_winter_town() or not TOWN_CHIMNEY_OFFSETS.has(building_type):
+		return
+	var chimney_offset: Vector2i = TOWN_CHIMNEY_OFFSETS[building_type]
+	var smoke := AnimatedSprite2D.new()
+	smoke.name = "ChimneySmoke"
+	smoke.sprite_frames = _make_looping_sprite_frames(
+		CHIMNEY_SMOKE_SHEET, Vector2i(16, 24), 7, 4.5
+	)
+	smoke.centered = true
+	smoke.position = Vector2(
+		-float(building_texture.get_width()) * 0.5 + float(chimney_offset.x),
+		-float(building_texture.get_height()) + float(chimney_offset.y) - 12.0
+	)
+	smoke.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	building.add_child(smoke)
+	smoke.play("idle")
+
+
+func _add_winter_door_wreath(
+	building: Node2D,
+	target: String,
+	building_index: int,
+	building_texture: Texture2D
+) -> void:
+	if not _is_winter_town():
+		return
+	for decoration_value in _layout.get("winter_decorations", []):
+		var decoration: Dictionary = decoration_value
+		if str(decoration.get("type", "")) != "door_wreath":
+			continue
+		if str(decoration.get("target", "")) != target:
+			continue
+		if target == "secondary" and int(decoration.get("index", -1)) != building_index:
+			continue
+		var wreath := Sprite2D.new()
+		wreath.texture = preload("res://Assets/Tilesets/FreeStarterVillage/props/winter/door_wreath.png")
+		wreath.position = Vector2(0.0, -minf(float(building_texture.get_height()) * 0.20, 20.0))
+		wreath.z_index = 2
+		wreath.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		building.add_child(wreath)
+		return
+
+
+func _build_butterflies() -> void:
+	for butterfly_value in _layout.get("butterfly_spawns", []):
+		var butterfly_data: Dictionary = butterfly_value
+		var butterfly_type := str(butterfly_data.get("type", ""))
+		var sheet_value: Variant = TOWN_BUTTERFLY_SHEETS.get(butterfly_type)
+		if not sheet_value is Texture2D:
+			continue
+		var butterfly := AnimatedSprite2D.new()
+		butterfly.sprite_frames = _make_looping_sprite_frames(
+			sheet_value as Texture2D, Vector2i(8, 8), 2, 5.0
+		)
+		var tile: Vector2i = butterfly_data["position"]
+		butterfly.position = _tile_center(tile) + Vector2(0.0, -7.0)
+		butterfly.z_index = clampi(roundi(butterfly.position.y), 0, 4095)
+		butterfly.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_objects_layer.add_child(butterfly)
+		butterfly.play("idle")
 
 
 func _build_animated_town_features() -> void:

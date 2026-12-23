@@ -12,6 +12,7 @@ func _run_tests() -> void:
 	_test_verified_tileset_metadata()
 	_test_seeded_generation()
 	_test_all_town_styles()
+	_test_seasonal_generation()
 	_test_additional_exits_and_sizes()
 	_test_terrain_layer_rendering()
 	_test_winter_terrain_rendering()
@@ -108,6 +109,9 @@ func _test_seeded_generation() -> void:
 	assert(first["animal_spawns"] == second["animal_spawns"])
 	assert(first["animated_features"] == second["animated_features"])
 	assert(first["crop_soil_cells"] == second["crop_soil_cells"])
+	assert(first["winter_decorations"] == second["winter_decorations"])
+	assert(first["butterfly_spawns"] == second["butterfly_spawns"])
+	assert(first["winter_town"] == second["winter_town"])
 	assert(first["town_layout"] == second["town_layout"])
 	for crop_plot in first["crop_plots"]:
 		assert(first["town_style"].get("crop_types", []).has(str(crop_plot["type"])))
@@ -255,6 +259,62 @@ func _test_all_town_styles() -> void:
 		seen_styles[style_id] = true
 	assert(seen_styles.size() == TownGenerator.TOWN_STYLES.size())
 	assert(seen_ground_tiles.size() == TownGenerator.TOWN_STYLES.size())
+
+
+func _test_seasonal_generation() -> void:
+	var winter := TownGenerator.generate_layout({
+		"width": 64,
+		"height": 44,
+		"seed": 74123,
+		"town_style": "woodland",
+		"tall_grass_patch_count": 4,
+		"trainer_spawn_count": 0
+	})
+	assert(winter["validation"]["valid"], str(winter["validation"]["errors"]))
+	assert(winter["winter_town"])
+	assert(winter["butterfly_spawns"].is_empty())
+	assert(winter["ground_terrain_id"] == TownGenerator.SNOW_TERRAIN_ID)
+	for decoration in winter["winter_decorations"]:
+		if str(decoration["type"]) == "door_wreath":
+			continue
+		assert(winter["cells"][decoration["position"].y][decoration["position"].x] == TownGenerator.PROP)
+
+	var found_holiday_town := false
+	for seed_value in range(1, 17):
+		var seasonal_winter := TownGenerator.generate_layout({
+			"width": 64,
+			"height": 44,
+			"seed": seed_value,
+			"town_style": "woodland",
+			"tall_grass_patch_count": 4,
+			"trainer_spawn_count": 0
+		})
+		assert(seasonal_winter["validation"]["valid"], str(seasonal_winter["validation"]["errors"]))
+		if not seasonal_winter["winter_decorations"].is_empty():
+			found_holiday_town = true
+			break
+	assert(found_holiday_town, "The seeded woodland sample did not produce a rare decorated holiday town.")
+
+	var found_butterflies := false
+	for seed_value in range(1, 17):
+		var warm_town := TownGenerator.generate_layout({
+			"width": 64,
+			"height": 44,
+			"seed": seed_value,
+			"town_style": "orchard",
+			"tall_grass_patch_count": 4,
+			"trainer_spawn_count": 0
+		})
+		assert(warm_town["validation"]["valid"], str(warm_town["validation"]["errors"]))
+		assert(not warm_town["winter_town"])
+		assert(warm_town["winter_decorations"].is_empty())
+		for butterfly in warm_town["butterfly_spawns"]:
+			assert(["butterfly_blue", "butterfly_pink"].has(str(butterfly["type"])))
+			assert(warm_town["cells"][butterfly["position"].y][butterfly["position"].x] == TownGenerator.GRASS)
+		if not warm_town["butterfly_spawns"].is_empty():
+			found_butterflies = true
+			break
+	assert(found_butterflies, "The seeded orchard sample did not produce rare butterflies.")
 
 
 func _test_additional_exits_and_sizes() -> void:

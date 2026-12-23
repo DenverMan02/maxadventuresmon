@@ -521,9 +521,24 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 		cells, path_cells, width, height, trainer_count, house_door, exit_specs, rng
 	)
 
+	# Seasonal ambience uses independent seeded RNG streams, so it never shifts roads,
+	# buildings, encounters, or the other authored town composition.
+	var holiday_rng := RandomNumberGenerator.new()
+	holiday_rng.seed = seed_value ^ 0x41C64E6D
+	var butterfly_rng := RandomNumberGenerator.new()
+	butterfly_rng.seed = seed_value ^ 0x6C8E9CF5
+	var winter_decorations := _place_rare_winter_decorations(
+		cells, width, height, house_door, exit_specs, path_cells,
+		town_buildings, town_style, holiday_rng, props
+	)
+	var butterfly_spawns := _place_rare_butterflies(
+		cells, width, height, house_door, exit_specs, path_cells,
+		town_style, butterfly_rng, props
+	)
+
 	var spawn: Vector2i = exit_specs[0]["position"] if not exit_specs.is_empty() else house_door
 	var layout := {
-		"generator_version": 7,
+		"generator_version": 8,
 		"seed": seed_value,
 		"town_style": town_style,
 		"town_layout": str(town_style.get("layout_pattern", "village")),
@@ -540,6 +555,9 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 		"animated_features": animated_features,
 		"crop_soil_cells": crop_soil_cells,
 		"shoreline_cells": shoreline_cells,
+		"winter_town": ground_terrain_id == SNOW_TERRAIN_ID,
+		"winter_decorations": winter_decorations,
+		"butterfly_spawns": butterfly_spawns,
 		"width": width,
 		"forest_border_width": border_width,
 		"height": height,
@@ -669,6 +687,40 @@ static func validate_layout(layout: Dictionary) -> Dictionary:
 		if not touches_pond:
 			errors.append("A shoreline tile does not touch the pond.")
 
+	var winter_town := bool(layout.get("winter_town", false))
+	if winter_town != (ground_terrain_id == SNOW_TERRAIN_ID):
+		errors.append("Winter town visuals do not match the town's snow ground profile.")
+	if winter_town and not layout.get("butterfly_spawns", []).is_empty():
+		errors.append("Butterflies should not spawn in snowy towns.")
+	if not winter_town and not layout.get("winter_decorations", []).is_empty():
+		errors.append("Christmas decorations should only appear in snowy towns.")
+	for butterfly_value in layout.get("butterfly_spawns", []):
+		var butterfly: Dictionary = butterfly_value
+		var butterfly_position: Vector2i = butterfly["position"]
+		if (
+			not ["butterfly_blue", "butterfly_pink"].has(str(butterfly.get("type", "")))
+			or not _in_bounds(butterfly_position, width, height)
+			or _cell(cells, butterfly_position) != GRASS
+		):
+			errors.append("A butterfly is not on a valid open grass tile.")
+	for decoration_value in layout.get("winter_decorations", []):
+		var decoration: Dictionary = decoration_value
+		if str(decoration.get("type", "")) == "door_wreath":
+			if not ["main", "secondary"].has(str(decoration.get("target", ""))):
+				errors.append("A winter door wreath has an invalid building target.")
+			continue
+		var decoration_position: Vector2i = decoration.get("position", Vector2i(-1, -1))
+		var decoration_found := false
+		for prop in layout.get("props", []):
+			if (
+				str(prop.get("type", "")) == str(decoration.get("type", ""))
+				and prop.get("position") == decoration_position
+			):
+				decoration_found = true
+				break
+		if not decoration_found:
+			errors.append("A winter decoration is missing its reserved prop.")
+
 	for crop_soil_value in layout.get("crop_soil_cells", []):
 		var crop_soil_cell: Vector2i = crop_soil_value
 		if not _in_bounds(crop_soil_cell, width, height) or _cell(cells, crop_soil_cell) != PROP:
@@ -793,6 +845,10 @@ static func validate_layout(layout: Dictionary) -> Dictionary:
 		"animal_count": layout.get("animal_spawns", []).size(),
 		"animated_feature_count": layout.get("animated_features", []).size(),
 		"shoreline_tile_count": layout.get("shoreline_cells", []).size(),
+		"winter_town": bool(layout.get("winter_town", false)),
+		"winter_decoration_count": layout.get("winter_decorations", []).size(),
+		"butterfly_count": layout.get("butterfly_spawns", []).size(),
+		"chimney_smoke_enabled": bool(layout.get("winter_town", false)),
 		"ground_terrain_id": int(layout.get("town_ground_terrain_id", GRASS_TERRAIN_ID)),
 		"ground_name": str(layout.get("town_ground_name", "Grass")),
 		"town_road_width": int(layout.get("town_road_width", 3)),
@@ -2028,6 +2084,127 @@ static func _add_prop(
 		"run_id": run_id,
 		"orientation": orientation
 	})
+
+
+static func _place_rare_winter_decorations(
+	cells: Array,
+	width: int,
+	height: int,
+	house_door: Vector2i,
+	exit_specs: Array[Dictionary],
+	path_cells: Array[Vector2i],
+	town_buildings: Array[Dictionary],
+	town_style: Dictionary,
+	rng: RandomNumberGenerator,
+	props: Array[Dictionary]
+) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if str(town_style.get("id", "")) != "woodland" or rng.randf() >= 0.24:
+		return result
+
+	# A festive town is uncommon, but when it happens it has a readable little cluster.
+	result.append({"type": "door_wreath", "target": "main"})
+	if not town_buildings.is_empty() and rng.randf() < 0.55:
+		result.append({
+			"type": "door_wreath",
+			"target": "secondary",
+			"index": rng.randi_range(0, town_buildings.size() - 1)
+		})
+
+	var extra_types: Array[String] = [
+		"gift_boxes", "snowman", "candy_cane", "sled", "snow_drift", "snow_drift_large", "snowy_lamp"
+	]
+	for index in range(extra_types.size() - 1, 0, -1):
+		var swap_index := rng.randi_range(0, index)
+		var swap_value := extra_types[index]
+		extra_types[index] = extra_types[swap_index]
+		extra_types[swap_index] = swap_value
+	var desired_count := rng.randi_range(3, 4)
+	var selected_types: Array[String] = ["festive_tree"]
+	for extra_index in range(mini(desired_count - 1, extra_types.size())):
+		selected_types.append(extra_types[extra_index])
+
+	for decoration_type in selected_types:
+		var placed := false
+		for attempt in range(180):
+			if path_cells.is_empty():
+				break
+			var anchor: Vector2i = path_cells[rng.randi_range(0, path_cells.size() - 1)]
+			var point := anchor + Vector2i(
+				rng.randi_range(-5, 5),
+				rng.randi_range(-4, 4)
+			)
+			if _nearest_path_distance(point, path_cells) < 2.0 or _nearest_path_distance(point, path_cells) > 8.0:
+				continue
+			if not _valid_prop_cell(cells, point, width, height, house_door, exit_specs, props):
+				continue
+			var prop_type := "winter_" + decoration_type
+			_add_prop(cells, props, point, prop_type)
+			result.append({"type": prop_type, "position": point})
+			placed = true
+			break
+		if not placed:
+			continue
+	return result
+
+
+static func _place_rare_butterflies(
+	cells: Array,
+	width: int,
+	height: int,
+	house_door: Vector2i,
+	exit_specs: Array[Dictionary],
+	path_cells: Array[Vector2i],
+	town_style: Dictionary,
+	rng: RandomNumberGenerator,
+	props: Array[Dictionary]
+) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if str(town_style.get("id", "")) == "woodland" or rng.randf() >= 0.24:
+		return result
+
+	var flower_anchors: Array[Vector2i] = []
+	var flower_types := [
+		"flower_cluster", "flowers_red", "flowers_white_yellow",
+		"bush_flowers_pink", "bush_flowers_yellow", "town_tree_blossom"
+	]
+	for prop in props:
+		if flower_types.has(str(prop.get("type", ""))):
+			flower_anchors.append(prop["position"])
+	if flower_anchors.is_empty():
+		return result
+
+	var desired_count := rng.randi_range(1, 2)
+	for butterfly_index in range(desired_count):
+		for attempt in range(100):
+			var flower_anchor: Vector2i = flower_anchors[rng.randi_range(0, flower_anchors.size() - 1)]
+			var point := flower_anchor + Vector2i(
+				rng.randi_range(-3, 3),
+				rng.randi_range(-3, 3)
+			)
+			if not _in_bounds(point, width, height) or _cell(cells, point) != GRASS:
+				continue
+			if _nearest_path_distance(point, path_cells) < 1.5 or _nearest_path_distance(point, path_cells) > 8.0:
+				continue
+			if _distance_between(point, house_door) < 4.0:
+				continue
+			var too_close := false
+			for exit_spec in exit_specs:
+				if _distance_between(point, exit_spec["position"]) < 4.0:
+					too_close = true
+					break
+			for existing in result:
+				if _distance_between(point, existing["position"]) < 4.0:
+					too_close = true
+					break
+			if too_close:
+				continue
+			result.append({
+				"type": "butterfly_blue" if rng.randf() < 0.5 else "butterfly_pink",
+				"position": point
+			})
+			break
+	return result
 
 
 static func _place_water_props(
