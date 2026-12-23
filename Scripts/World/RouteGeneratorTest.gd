@@ -360,6 +360,7 @@ func _add_fence(tile: Vector2i, orientation: String) -> void:
 	var sprite := Sprite2D.new()
 	if is_corner:
 		sprite.texture = OverworldScript.VILLAGE_FENCE_POST_TEXTURE
+		sprite.z_index = 1
 	else:
 		# fence_v.png is a single upright post, not a vertical rail segment.
 		# Rotate the horizontal rail panel so adjoining tiles form a continuous run.

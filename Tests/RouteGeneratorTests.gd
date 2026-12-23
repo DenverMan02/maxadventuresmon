@@ -162,8 +162,9 @@ func _test_pond_is_irregular_and_connected(pond_cells: Array) -> void:
 	assert(maximum_row_width - minimum_row_width >= 2, "Pond shoreline is too uniformly shaped.")
 
 	var visited: Dictionary = {}
-	var queue: Array[Vector2i] = [pond_cells[0]]
-	visited[queue[0]] = true
+	var first_pond_cell: Vector2i = pond_cells[0]
+	var queue: Array[Vector2i] = [first_pond_cell]
+	visited[first_pond_cell] = true
 	var directions: Array[Vector2i] = [
 		Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT
 	]
