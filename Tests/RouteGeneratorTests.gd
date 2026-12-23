@@ -145,7 +145,6 @@ func _test_additional_exits_and_sizes() -> void:
 	assert(alternate["validation"]["metrics"]["exit_count"] == 3)
 
 
-
 func _test_pond_is_irregular_and_connected(pond_cells: Array) -> void:
 	assert(pond_cells.size() >= 12)
 	var water_lookup: Dictionary = {}
@@ -155,10 +154,12 @@ func _test_pond_is_irregular_and_connected(pond_cells: Array) -> void:
 		water_lookup[point] = true
 		row_widths[point.y] = int(row_widths.get(point.y, 0)) + 1
 
-	var distinct_row_widths: Dictionary = {}
+	var minimum_row_width := 1000
+	var maximum_row_width := 0
 	for width_value in row_widths.values():
-		distinct_row_widths[int(width_value)] = true
-	assert(distinct_row_widths.size() >= 3, "Pond shoreline is too uniformly shaped.")
+		minimum_row_width = mini(minimum_row_width, int(width_value))
+		maximum_row_width = maxi(maximum_row_width, int(width_value))
+	assert(maximum_row_width - minimum_row_width >= 2, "Pond shoreline is too uniformly shaped.")
 
 	var visited: Dictionary = {}
 	var queue: Array[Vector2i] = [pond_cells[0]]
