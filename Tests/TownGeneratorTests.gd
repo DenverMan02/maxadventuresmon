@@ -28,6 +28,10 @@ func _test_verified_tileset_metadata() -> void:
 	assert(TownGenerator.STONE_PATH_TERRAIN_ID == 2)
 	assert(TownGenerator.WATER_TERRAIN_ID == 5)
 	assert(TownGenerator.SAND_TERRAIN_ID == 3)
+	assert(TownGenerator.SNOW_TERRAIN_ID == 4)
+	assert(TownGenerator.ICE_TERRAIN_ID == 6)
+	assert(TownGenerator.WINTER_ATLAS_SOURCE_ID == 1)
+	assert(STARTER_TILE_SET.has_source(TownGenerator.WINTER_ATLAS_SOURCE_ID))
 	assert(
 		TownGenerator.find_full_terrain_tile(
 			STARTER_TILE_SET, TownGenerator.GROUND_ATLAS_SOURCE_ID,
@@ -59,6 +63,18 @@ func _test_verified_tileset_metadata() -> void:
 			STARTER_TILE_SET, TownGenerator.WATER_ATLAS_SOURCE_ID,
 			TownGenerator.WATER_TERRAIN_ID
 		) == Vector2i(0, 0)
+	)
+	assert(
+		TownGenerator.find_full_terrain_tile(
+			STARTER_TILE_SET, TownGenerator.WINTER_ATLAS_SOURCE_ID,
+			TownGenerator.SNOW_TERRAIN_ID
+		) == Vector2i(0, 0)
+	)
+	assert(
+		TownGenerator.find_full_terrain_tile(
+			STARTER_TILE_SET, TownGenerator.WINTER_ATLAS_SOURCE_ID,
+			TownGenerator.ICE_TERRAIN_ID
+		) == Vector2i(7, 0)
 	)
 
 
@@ -189,6 +205,18 @@ func _test_all_town_styles() -> void:
 			assert(leaf_effect_attached)
 		if style_id == "garden":
 			assert(layout.get("crop_plots", []).size() >= 1)
+		if style_id == "woodland":
+			var woodland_has_snow := false
+			for patch in layout["ground_patches"]:
+				if int(patch["terrain_id"]) == TownGenerator.SNOW_TERRAIN_ID:
+					woodland_has_snow = true
+			assert(woodland_has_snow)
+		if style_id == "lakeside":
+			var lakeside_has_ice := false
+			for patch in layout["ground_patches"]:
+				if int(patch["terrain_id"]) == TownGenerator.ICE_TERRAIN_ID:
+					lakeside_has_ice = true
+			assert(lakeside_has_ice)
 		assert(layout.get("animated_features", []).size() >= 1)
 		assert(layout.get("ground_patches", []).size() >= 1)
 		assert(layout["exits"].size() == style["exits"].size())
@@ -298,6 +326,12 @@ func _test_terrain_layer_rendering() -> void:
 			var patch_tile_data := terrain_layer.get_cell_tile_data(patch_cell)
 			assert(patch_tile_data != null)
 			assert(patch_tile_data.get_terrain() == int(patch["terrain_id"]))
+			var expected_source := (
+				TownGenerator.WINTER_ATLAS_SOURCE_ID
+				if [TownGenerator.SNOW_TERRAIN_ID, TownGenerator.ICE_TERRAIN_ID].has(int(patch["terrain_id"]))
+				else TownGenerator.GROUND_ATLAS_SOURCE_ID
+			)
+			assert(terrain_layer.get_cell_source_id(patch_cell) == expected_source)
 	assert(terrain_layer.get_cell_source_id(water_cell) == TownGenerator.WATER_ATLAS_SOURCE_ID)
 
 	ground_layer.queue_free()

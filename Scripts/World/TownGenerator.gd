@@ -20,8 +20,11 @@ const GRASS_TERRAIN_ID := 0
 const DIRT_TERRAIN_ID := 1
 const STONE_PATH_TERRAIN_ID := 2
 const SAND_TERRAIN_ID := 3
+const SNOW_TERRAIN_ID := 4
 const WATER_TERRAIN_ID := 5
+const ICE_TERRAIN_ID := 6
 const GROUND_ATLAS_SOURCE_ID := 0
+const WINTER_ATLAS_SOURCE_ID := 1
 const WATER_ATLAS_SOURCE_ID := 2
 const STARTER_VILLAGE_TILE_SET = preload(
 	"res://Assets/Tilesets/FreeStarterVillage/village_ground_16.tres"
@@ -93,6 +96,7 @@ const TOWN_STYLES := [
 		"feature_cluster_radius": 8,
 		"road_terrain_id": DIRT_TERRAIN_ID,
 		"ground_patch_recipes": [{"terrain_id": DIRT_TERRAIN_ID, "count": 3, "anchor": "path", "radius": 2}],
+		"winter_ground_recipes": [{"terrain_id": SNOW_TERRAIN_ID, "count": 2, "anchor": "path", "radius": 2}],
 		"exits": ["west", "east"],
 		"road_width": 3,
 		"loop_count": 0,
@@ -173,6 +177,10 @@ const TOWN_STYLES := [
 		"feature_cluster_radius": 7,
 		"road_terrain_id": DIRT_TERRAIN_ID,
 		"ground_patch_recipes": [{"terrain_id": SAND_TERRAIN_ID, "count": 4, "anchor": "pond", "radius": 2}],
+		"winter_ground_recipes": [
+			{"terrain_id": SNOW_TERRAIN_ID, "count": 2, "anchor": "pond", "radius": 2},
+			{"terrain_id": ICE_TERRAIN_ID, "count": 2, "anchor": "pond_surface", "radius": 2}
+		],
 		"exits": ["north", "west"],
 		"road_width": 1,
 		"loop_count": 0,
@@ -212,6 +220,7 @@ const TOWN_STYLES := [
 		"feature_cluster_radius": 8,
 		"road_terrain_id": DIRT_TERRAIN_ID,
 		"ground_patch_recipes": [{"terrain_id": DIRT_TERRAIN_ID, "count": 4, "anchor": "path", "radius": 2}],
+		"winter_ground_recipes": [{"terrain_id": SNOW_TERRAIN_ID, "count": 4, "anchor": "path", "radius": 2}],
 		"exits": ["north", "south", "east"],
 		"road_width": 1,
 		"loop_count": 1,
@@ -604,15 +613,23 @@ static func validate_layout(layout: Dictionary) -> Dictionary:
 	for ground_patch_value in layout.get("ground_patches", []):
 		var ground_patch: Dictionary = ground_patch_value
 		var patch_terrain_id := int(ground_patch.get("terrain_id", -1))
-		if not [DIRT_TERRAIN_ID, STONE_PATH_TERRAIN_ID, SAND_TERRAIN_ID].has(patch_terrain_id):
+		if not [DIRT_TERRAIN_ID, STONE_PATH_TERRAIN_ID, SAND_TERRAIN_ID, SNOW_TERRAIN_ID, ICE_TERRAIN_ID].has(patch_terrain_id):
 			errors.append("A ground patch uses an unsupported terrain type.")
 		for patch_cell_value in ground_patch.get("cells", []):
 			var patch_cell: Vector2i = patch_cell_value
 			if not _in_bounds(patch_cell, width, height):
 				errors.append("A ground patch is outside the map.")
 				continue
-			if _cell(cells, patch_cell) == PATH or _cell(cells, patch_cell) == WATER or _cell(cells, patch_cell) == HOUSE:
-				errors.append("A ground patch overlaps a road, pond, or building.")
+			var logical_type := _cell(cells, patch_cell)
+			var patch_kind := str(ground_patch.get("kind", "natural"))
+			if patch_kind == "crop_soil":
+				if logical_type != PROP:
+					errors.append("Crop soil does not align with a reserved crop plant.")
+			elif patch_terrain_id == ICE_TERRAIN_ID:
+				if logical_type != WATER:
+					errors.append("An ice patch does not cover a pond cell.")
+			elif logical_type != GRASS:
+				errors.append("A ground patch overlaps a non-grass cell.")
 		if ground_patch.get("cells", []).is_empty():
 			errors.append("An empty ground patch was generated.")
 
@@ -779,6 +796,14 @@ static func apply_terrain_layers(
 	var path_cells: Array[Vector2i] = []
 	var water_cells: Array[Vector2i] = []
 	var patch_cells_by_terrain: Dictionary = {}
+	var frozen_pond_cells: Dictionary = {}
+	for patch_value in layout.get("ground_patches", []):
+		var frozen_patch: Dictionary = patch_value
+		if int(frozen_patch.get("terrain_id", -1)) != ICE_TERRAIN_ID:
+			continue
+		for frozen_cell_value in frozen_patch.get("cells", []):
+			var frozen_cell: Vector2i = frozen_cell_value
+			frozen_pond_cells[frozen_cell] = true
 	for y in range(height):
 		for x in range(width):
 			var point := Vector2i(x, y)
@@ -789,15 +814,21 @@ static func apply_terrain_layers(
 					path_cells.append(point)
 					terrain_layer.set_cell(point, GROUND_ATLAS_SOURCE_ID, road_coords)
 				WATER:
-					water_cells.append(point)
-					terrain_layer.set_cell(point, WATER_ATLAS_SOURCE_ID, water_coords)
+					if not frozen_pond_cells.has(point):
+						water_cells.append(point)
+						terrain_layer.set_cell(point, WATER_ATLAS_SOURCE_ID, water_coords)
 
 	# Add seeded dirt, sand and stone clearings over selected grass cells.
 	for patch_value in layout.get("ground_patches", []):
 		var patch: Dictionary = patch_value
 		var patch_terrain_id := int(patch.get("terrain_id", DIRT_TERRAIN_ID))
+		var patch_source_id := (
+			WINTER_ATLAS_SOURCE_ID
+			if [SNOW_TERRAIN_ID, ICE_TERRAIN_ID].has(patch_terrain_id)
+			else GROUND_ATLAS_SOURCE_ID
+		)
 		var patch_coords := _find_full_terrain_tile(
-			runtime_tile_set, GROUND_ATLAS_SOURCE_ID, patch_terrain_id
+			runtime_tile_set, patch_source_id, patch_terrain_id
 		)
 		if patch_coords == Vector2i(-1, -1):
 			push_error("Starter Village TileSet is missing a ground-patch terrain fill tile.")
@@ -806,15 +837,16 @@ static func apply_terrain_layers(
 		for patch_point_value in patch.get("cells", []):
 			var patch_point: Vector2i = patch_point_value
 			patch_cells.append(patch_point)
-			terrain_layer.set_cell(patch_point, GROUND_ATLAS_SOURCE_ID, patch_coords)
+			terrain_layer.set_cell(patch_point, patch_source_id, patch_coords)
 		if not patch_cells_by_terrain.has(patch_terrain_id):
 			patch_cells_by_terrain[patch_terrain_id] = []
 		var terrain_group: Array = patch_cells_by_terrain[patch_terrain_id]
 		terrain_group.append_array(patch_cells)
 		patch_cells_by_terrain[patch_terrain_id] = terrain_group
 
-	# Terrain connection picks correct edge/corner tiles for paths, clearings and water.
+	# Connect paths and water first; snow, sand, stone and ice patches then own their edge tiles.
 	terrain_layer.set_cells_terrain_connect(path_cells, TILESET_TERRAIN_SET, road_terrain_id)
+	terrain_layer.set_cells_terrain_connect(water_cells, TILESET_TERRAIN_SET, WATER_TERRAIN_ID)
 	for terrain_key in patch_cells_by_terrain.keys():
 		var patch_terrain_id := int(terrain_key)
 		var connected_patch_cells: Array[Vector2i] = []
@@ -824,7 +856,6 @@ static func apply_terrain_layers(
 		terrain_layer.set_cells_terrain_connect(
 			connected_patch_cells, TILESET_TERRAIN_SET, patch_terrain_id
 		)
-	terrain_layer.set_cells_terrain_connect(water_cells, TILESET_TERRAIN_SET, WATER_TERRAIN_ID)
 	return true
 
 
@@ -1651,11 +1682,13 @@ static func _place_ground_patches(
 				"cells": crop_soil_cells
 			})
 
-	var recipes: Array = town_style.get("ground_patch_recipes", [])
+	var recipes: Array = town_style.get("ground_patch_recipes", []).duplicate(true)
+	var winter_recipes: Array = town_style.get("winter_ground_recipes", [])
+	recipes.append_array(winter_recipes)
 	for recipe_value in recipes:
 		var recipe: Dictionary = recipe_value
 		var terrain_id := int(recipe.get("terrain_id", DIRT_TERRAIN_ID))
-		if not [DIRT_TERRAIN_ID, STONE_PATH_TERRAIN_ID, SAND_TERRAIN_ID].has(terrain_id):
+		if not [DIRT_TERRAIN_ID, STONE_PATH_TERRAIN_ID, SAND_TERRAIN_ID, SNOW_TERRAIN_ID, ICE_TERRAIN_ID].has(terrain_id):
 			continue
 		var patch_count := int(recipe.get("count", 0))
 		var radius := int(recipe.get("radius", 2))
@@ -1664,14 +1697,17 @@ static func _place_ground_patches(
 			var placed_patch := false
 			for attempt in range(100):
 				var anchor := Vector2i.ZERO
-				if anchor_mode == "pond":
+				if anchor_mode in ["pond", "pond_surface"]:
 					if pond_cells.is_empty():
 						break
 					var water_point: Vector2i = pond_cells[rng.randi_range(0, pond_cells.size() - 1)]
-					var shoreline_direction: Vector2i = CARDINAL_DIRECTIONS[
-						rng.randi_range(0, CARDINAL_DIRECTIONS.size() - 1)
-					]
-					anchor = water_point + shoreline_direction * rng.randi_range(1, 3)
+					if anchor_mode == "pond_surface":
+						anchor = water_point
+					else:
+						var shoreline_direction: Vector2i = CARDINAL_DIRECTIONS[
+							rng.randi_range(0, CARDINAL_DIRECTIONS.size() - 1)
+						]
+						anchor = water_point + shoreline_direction * rng.randi_range(1, 3)
 				else:
 					if path_cells.is_empty():
 						break
@@ -1692,13 +1728,19 @@ static func _place_ground_patches(
 						if shape_score > 1.15 + rng.randf_range(-0.08, 0.12):
 							continue
 						var point := anchor + Vector2i(x_offset, y_offset)
-						if not _in_bounds(point, width, height) or _cell(cells, point) != GRASS:
+						if not _in_bounds(point, width, height):
+							continue
+						var point_cell_type := _cell(cells, point)
+						var is_ice_over_water := terrain_id == ICE_TERRAIN_ID and anchor_mode == "pond_surface" and point_cell_type == WATER
+						if point_cell_type != GRASS and not is_ice_over_water:
 							continue
 						if reserved.has(point) or _distance_between(point, house_door) < 3.0:
 							continue
-						if anchor_mode != "pond" and _nearest_path_distance(point, path_cells) > 7.0:
+						if anchor_mode == "path" and _nearest_path_distance(point, path_cells) > 7.0:
 							continue
 						if anchor_mode == "pond" and _nearest_path_distance(point, pond_cells) > 4.5:
+							continue
+						if anchor_mode == "pond_surface" and not pond_cells.has(point):
 							continue
 						var near_exit := false
 						for exit_spec in exit_specs:
