@@ -50,6 +50,14 @@ const TOWN_STYLES := [
 		"display_name": "Orchard Town",
 		"main_building": "house_small_red",
 		"tree_palette": "orchard",
+		"layout_pattern": "orchard_lane",
+		"exits": ["north", "south", "west"],
+		"road_width": 1,
+		"loop_count": 0,
+		"plaza_size": 0,
+		"main_building_anchor": Vector2(0.22, 0.65),
+		"main_building_size": Vector2i(6, 5),
+		"secondary_buildings": ["house_small_green", "shop_bakery"],
 		"pond_scale": 1.0,
 		"feature_props": [
 			{"type": "town_tree_apple", "count": 3},
@@ -64,6 +72,14 @@ const TOWN_STYLES := [
 		"display_name": "Farmstead",
 		"main_building": "barn",
 		"tree_palette": "farm",
+		"layout_pattern": "farm_lane",
+		"exits": ["west", "east"],
+		"road_width": 3,
+		"loop_count": 0,
+		"plaza_size": 0,
+		"main_building_anchor": Vector2(0.72, 0.57),
+		"main_building_size": Vector2i(7, 6),
+		"secondary_buildings": ["house_small_red", "house_small_green"],
 		"pond_scale": 0.78,
 		"feature_props": [
 			{"type": "town_tree_oak", "count": 2},
@@ -79,6 +95,14 @@ const TOWN_STYLES := [
 		"display_name": "Market Town",
 		"main_building": "shop_bakery",
 		"tree_palette": "market",
+		"layout_pattern": "market_square",
+		"exits": ["north", "east", "south", "west"],
+		"road_width": 5,
+		"loop_count": 2,
+		"plaza_size": 7,
+		"main_building_anchor": Vector2(0.48, 0.66),
+		"main_building_size": Vector2i(6, 5),
+		"secondary_buildings": ["shop_potions", "house_small_green", "house_small_red"],
 		"pond_scale": 0.86,
 		"feature_props": [
 			{"type": "market_stall_bread", "count": 1},
@@ -96,6 +120,14 @@ const TOWN_STYLES := [
 		"display_name": "Lakeside Town",
 		"main_building": "house_small_blue",
 		"tree_palette": "lakeside",
+		"layout_pattern": "shoreline",
+		"exits": ["east", "west", "south"],
+		"road_width": 1,
+		"loop_count": 1,
+		"plaza_size": 0,
+		"main_building_anchor": Vector2(0.22, 0.52),
+		"main_building_size": Vector2i(6, 5),
+		"secondary_buildings": ["house_large_blue", "house_small_red"],
 		"pond_scale": 1.42,
 		"feature_props": [
 			{"type": "town_tree_oak", "count": 2},
@@ -111,6 +143,14 @@ const TOWN_STYLES := [
 		"display_name": "Woodland Town",
 		"main_building": "inn",
 		"tree_palette": "woodland",
+		"layout_pattern": "forest_clearing",
+		"exits": ["north", "south", "east"],
+		"road_width": 1,
+		"loop_count": 1,
+		"plaza_size": 0,
+		"main_building_anchor": Vector2(0.68, 0.64),
+		"main_building_size": Vector2i(7, 7),
+		"secondary_buildings": ["house_small_green", "house_small_blue", "shop_potions"],
 		"pond_scale": 1.12,
 		"feature_props": [
 			{"type": "town_tree_pine", "count": 3},
@@ -127,6 +167,14 @@ const TOWN_STYLES := [
 		"display_name": "Garden Town",
 		"main_building": "chapel",
 		"tree_palette": "garden",
+		"layout_pattern": "garden_boulevard",
+		"exits": ["north", "east", "south", "west"],
+		"road_width": 3,
+		"loop_count": 2,
+		"plaza_size": 5,
+		"main_building_anchor": Vector2(0.52, 0.61),
+		"main_building_size": Vector2i(5, 8),
+		"secondary_buildings": ["house_small_blue", "shop_bakery"],
 		"pond_scale": 0.92,
 		"feature_props": [
 			{"type": "town_tree_blossom", "count": 3},
@@ -242,14 +290,16 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 	var height := clampi(int(config.get("height", 44)), 32, 256)
 	var seed_value := int(config.get("seed", 164208))
 	var border_width := clampi(int(config.get("forest_border_width", 3)), 2, 3)
-	var loop_count := clampi(int(config.get("loop_count", 1)), 0, 2)
 	var grass_patch_count := clampi(int(config.get("tall_grass_patch_count", 4)), 3, 5)
 	var trainer_count := clampi(int(config.get("trainer_spawn_count", 2)), 0, 6)
-	var requested_exits: Array = config.get("exits", ["north", "south"])
 
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_value
 	var town_style := _select_town_style(seed_value, str(config.get("town_style", "auto")))
+	var loop_count := clampi(int(config.get("loop_count", town_style.get("loop_count", 1))), 0, 2)
+	var road_width := clampi(int(config.get("road_width", town_style.get("road_width", 3))), 1, 5)
+	var plaza_size := clampi(int(config.get("plaza_size", town_style.get("plaza_size", 0))), 0, 9)
+	var requested_exits: Array = config.get("exits", town_style.get("exits", ["north", "south"]))
 	var cells := _make_grid(width, height)
 
 	# Generation stage 1: reserve exits and the forest border.
@@ -259,7 +309,7 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 	)
 
 	# Generation stage 2: place the house footprint and its front door first.
-	var house := _place_house(cells, width, height, border_width)
+	var house := _place_house(cells, width, height, border_width, town_style)
 	var house_door: Vector2i = house["door"]
 
 	# Generation stage 3: connect the door to every designated map exit.
@@ -275,7 +325,7 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 				"Could not connect the main building to the %s town boundary." % exit_spec["direction"]
 			)
 			continue
-		_paint_path(cells, connection, width, height, 3)
+		_paint_path(cells, connection, width, height, road_width)
 		main_connections.append({
 			"from": house_door,
 			"to": exit_position,
@@ -285,22 +335,37 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 
 	# Generation stage 4: create optional connected streets through the town.
 	var loop_paths := _create_route_loops(
-		cells, main_connections, width, height, rng, loop_count
+		cells, main_connections, width, height, rng, loop_count, road_width
+	)
+	var town_plaza := _paint_town_plaza(
+		cells, width, height, main_connections, house, plaza_size
 	)
 
-	# Generation stage 5: place one organic pond, away from paths and buildings.
+	# Generation stage 5: create a landmark square where this town's plan calls for one.
+	var town_plaza := _paint_town_plaza(
+		cells, width, height, main_connections, house, plaza_size
+	)
+
+	# Generation stage 6: place the organic pond away from roads and buildings.
 	var pond_cells: Array[Vector2i] = []
 	var pond := _place_pond(cells, width, height, house, town_style, rng)
 	if not pond.is_empty():
 		pond_cells = pond["cells"]
 
-	# Generation stage 6: grow clustered encounter grass, never single-tile noise.
+	# Generation stage 7: add secondary homes/shops with connected doorways.
+	var path_cells := _collect_cells(cells, PATH, width, height)
+	var town_buildings := _place_town_buildings(
+		cells, width, height, border_width, house, house_door, exit_specs,
+		path_cells, pond_cells, town_style, rng
+	)
+	path_cells = _collect_cells(cells, PATH, width, height)
+
+	# Generation stage 8: grow clustered encounter grass, never single-tile noise.
 	var tall_grass_patches := _place_tall_grass(
 		cells, width, height, house, pond_cells, grass_patch_count, rng
 	)
 
-	# Generation stage 7: forest trees, grouped fences, and legal open-ground props.
-	var path_cells := _collect_cells(cells, PATH, width, height)
+	# Generation stage 9: woodland edges, yards, and town-life props.
 	var props: Array[Dictionary] = []
 	var fence_runs := _place_fenced_yard(
 		cells, width, height, house_door, exit_specs, path_cells, rng, props
@@ -321,6 +386,10 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 		"generator_version": 3,
 		"seed": seed_value,
 		"town_style": town_style,
+		"town_layout": str(town_style.get("layout_pattern", "village")),
+		"town_road_width": road_width,
+		"town_plaza": town_plaza,
+		"town_buildings": town_buildings,
 		"width": width,
 		"forest_border_width": border_width,
 		"height": height,
@@ -338,6 +407,7 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 		"path_cells": path_cells,
 		"props": props,
 		"town_feature_prop_count": town_feature_prop_count,
+		"town_building_count": town_buildings.size(),
 		"fence_runs": fence_runs,
 		"water_props": water_props,
 		"trainer_spawns": trainer_spawns,
@@ -404,6 +474,11 @@ static func validate_layout(layout: Dictionary) -> Dictionary:
 				break
 
 	var reachable := _flood_path(cells, house_door, width, height)
+	for town_building in layout.get("town_buildings", []):
+		var building_door: Vector2i = town_building["door"]
+		if _cell(cells, building_door) != PATH or not reachable.has(building_door):
+			errors.append("A secondary town building has a disconnected entrance.")
+
 	for exit_spec in exit_specs:
 		var exit_position: Vector2i = exit_spec["position"]
 		if not reachable.has(exit_position):
@@ -473,6 +548,9 @@ static func validate_layout(layout: Dictionary) -> Dictionary:
 		"loop_count": layout.get("loop_paths", []).size(),
 		"trainer_count": layout.get("trainer_spawns", []).size(),
 		"town_feature_prop_count": int(layout.get("town_feature_prop_count", 0)),
+		"town_building_count": layout.get("town_buildings", []).size(),
+		"town_road_width": int(layout.get("town_road_width", 3)),
+		"town_layout": str(layout.get("town_layout", "village")),
 		"town_style": str(layout.get("town_style", {}).get("id", "unknown"))
 	}
 	return {"valid": errors.is_empty(), "errors": errors, "metrics": metrics}
@@ -690,12 +768,18 @@ static func _place_house(
 	cells: Array,
 	width: int,
 	height: int,
-	border_width: int
+	border_width: int,
+	town_style: Dictionary
 ) -> Dictionary:
-	var house_size := Vector2i(6, 5)
-	var house_x := clampi(int(width * 0.24), border_width + 4, width - border_width - house_size.x - 4)
+	var house_size: Vector2i = town_style.get("main_building_size", Vector2i(6, 5))
+	var anchor: Vector2 = town_style.get("main_building_anchor", Vector2(0.24, 0.65))
+	var house_x := clampi(
+		roundi(float(width) * anchor.x),
+		border_width + 4,
+		width - border_width - house_size.x - 4
+	)
 	var house_y := clampi(
-		height - border_width - house_size.y - 8,
+		roundi(float(height) * anchor.y),
 		border_width + 3,
 		height - border_width - house_size.y - 3
 	)
@@ -790,13 +874,64 @@ static func _shuffled_directions(rng: RandomNumberGenerator) -> Array[Vector2i]:
 	return result
 
 
+static func _paint_town_plaza(
+	cells: Array,
+	width: int,
+	height: int,
+	main_connections: Array,
+	house: Dictionary,
+	plaza_size: int
+) -> Dictionary:
+	if plaza_size < 3 or main_connections.is_empty():
+		return {}
+	var route: Array = main_connections[0].get("cells", [])
+	if route.size() < plaza_size * 2:
+		return {}
+	var half_size := int(plaza_size / 2)
+	var first_index := int(route.size() * 0.34)
+	var last_index := int(route.size() * 0.68)
+	for route_index in range(first_index, last_index):
+		var center: Vector2i = route[route_index]
+		var rect := Rect2i(
+			center.x - half_size,
+			center.y - half_size,
+			plaza_size,
+			plaza_size
+		)
+		if rect.position.x < 3 or rect.position.y < 3:
+			continue
+		if rect.end.x >= width - 3 or rect.end.y >= height - 3:
+			continue
+		var valid := true
+		for y in range(rect.position.y, rect.end.y):
+			for x in range(rect.position.x, rect.end.x):
+				var point := Vector2i(x, y)
+				if _cell(cells, point) not in [GRASS, PATH]:
+					valid = false
+					break
+				if _distance_to_rect(point, house["rect"]) < 3.0:
+					valid = false
+					break
+			if not valid:
+				break
+		if not valid:
+			continue
+		for y in range(rect.position.y, rect.end.y):
+			for x in range(rect.position.x, rect.end.x):
+				if _cell(cells, Vector2i(x, y)) == GRASS:
+					cells[y][x] = PATH
+		return {"rect": rect, "center": center, "size": plaza_size}
+	return {}
+
+
 static func _create_route_loops(
 	cells: Array,
 	main_connections: Array,
 	width: int,
 	height: int,
 	rng: RandomNumberGenerator,
-	target_count: int
+	target_count: int,
+	road_width: int
 ) -> Array[Array]:
 	var loops: Array[Array] = []
 	if target_count <= 0 or main_connections.is_empty():
@@ -830,7 +965,7 @@ static func _create_route_loops(
 			var original_path: Dictionary = {}
 			for point in _collect_cells(cells, PATH, width, height):
 				original_path[point] = true
-			_paint_path(cells, first_segment, width, height, 3)
+			_paint_path(cells, first_segment, width, height, road_width)
 			var second_segment := _find_path(
 				cells, midpoint, finish, width, height, rng, true
 			)
@@ -840,7 +975,7 @@ static func _create_route_loops(
 						cells[point.y][point.x] = GRASS
 				continue
 
-			_paint_path(cells, second_segment, width, height, 3)
+			_paint_path(cells, second_segment, width, height, road_width)
 			var full_loop: Array[Vector2i] = first_segment.duplicate()
 			for point in second_segment:
 				if full_loop.is_empty() or full_loop[full_loop.size() - 1] != point:
@@ -1063,6 +1198,111 @@ static func _make_organic_blob(
 	return result
 
 
+static func _place_town_buildings(
+	cells: Array,
+	width: int,
+	height: int,
+	border_width: int,
+	house: Dictionary,
+	house_door: Vector2i,
+	exit_specs: Array[Dictionary],
+	path_cells: Array[Vector2i],
+	pond_cells: Array[Vector2i],
+	town_style: Dictionary,
+	rng: RandomNumberGenerator
+) -> Array[Dictionary]:
+	var placed_buildings: Array[Dictionary] = []
+	var requested_buildings: Array = town_style.get("secondary_buildings", [])
+	for building_value in requested_buildings:
+		var building_type := str(building_value)
+		var footprint := Vector2i(4, 4)
+		if building_type.begins_with("house_large"):
+			footprint = Vector2i(5, 5)
+		elif building_type == "inn":
+			footprint = Vector2i(6, 7)
+		var placed := false
+		for attempt in range(360):
+			var max_x := width - border_width - footprint.x - 4
+			var max_y := height - border_width - footprint.y - 4
+			if max_x <= border_width + 3 or max_y <= border_width + 3:
+				break
+			var rect := Rect2i(
+				rng.randi_range(border_width + 3, max_x),
+				rng.randi_range(border_width + 3, max_y),
+				footprint.x,
+				footprint.y
+			)
+			var center := Vector2i(
+				rect.position.x + int(rect.size.x / 2),
+				rect.position.y + int(rect.size.y / 2)
+			)
+			if _distance_to_rect(center, house["rect"]) < 6.0:
+				continue
+			var clear := true
+			for y in range(rect.position.y, rect.end.y):
+				for x in range(rect.position.x, rect.end.x):
+					if _cell(cells, Vector2i(x, y)) != GRASS:
+						clear = false
+					break
+				if not clear:
+					break
+			if not clear:
+				continue
+			var door := Vector2i(center.x, rect.end.y)
+			if not _in_bounds(door, width, height) or _cell(cells, door) != GRASS:
+				continue
+			if _distance_between(door, house_door) < 7.0:
+				continue
+			if _nearest_path_distance(door, path_cells) < 2.5 or _nearest_path_distance(door, path_cells) > 8.0:
+				continue
+			if not pond_cells.is_empty() and _nearest_path_distance(door, pond_cells) < 4.0:
+				continue
+			var too_close_to_exit := false
+			for exit_spec in exit_specs:
+				if _distance_between(door, exit_spec["position"]) < 4.0:
+					too_close_to_exit = true
+					break
+			if too_close_to_exit:
+				continue
+			for existing in placed_buildings:
+				var existing_rect: Rect2i = existing["rect"]
+				if rect.grow(2).intersects(existing_rect):
+					clear = false
+					break
+			if not clear:
+				continue
+
+			var nearest_road := path_cells[0]
+			var nearest_distance := INF
+			for road_point in path_cells:
+				var distance := _distance_between(door, road_point)
+				if distance < nearest_distance:
+					nearest_distance = distance
+					nearest_road = road_point
+			var connector := _find_path(
+				cells, door, nearest_road, width, height, rng, false
+			)
+			if connector.size() < 2:
+				continue
+
+			for y in range(rect.position.y, rect.end.y):
+				for x in range(rect.position.x, rect.end.x):
+					cells[y][x] = HOUSE
+			cells[door.y][door.x] = PATH
+			_paint_path(cells, connector, width, height, 1)
+			placed_buildings.append({
+				"type": building_type,
+				"rect": rect,
+				"door": door
+			})
+			path_cells = _collect_cells(cells, PATH, width, height)
+			placed = true
+			break
+		if not placed:
+			continue
+	return placed_buildings
+
+
 static func _place_fenced_yard(
 	cells: Array,
 	width: int,
@@ -1113,7 +1353,16 @@ static func _place_fenced_yard(
 				(point.x == left or point.x == right)
 				and (point.y == top or point.y == bottom)
 			)
-			var orientation := "corner" if is_corner else (
+			var corner_orientation := ""
+			if point == Vector2i(left, top):
+				corner_orientation = "corner_top_left"
+			elif point == Vector2i(right, top):
+				corner_orientation = "corner_top_right"
+			elif point == Vector2i(left, bottom):
+				corner_orientation = "corner_bottom_left"
+			elif point == Vector2i(right, bottom):
+				corner_orientation = "corner_bottom_right"
+			var orientation := corner_orientation if is_corner else (
 				"horizontal" if point.y == top or point.y == bottom else "vertical"
 			)
 			_add_prop(cells, props, point, "fence", run_id, orientation)

@@ -76,6 +76,8 @@ func _test_seeded_generation() -> void:
 	assert(first["exits"] == second["exits"])
 	assert(first["house"] == second["house"])
 	assert(first["town_style"] == second["town_style"])
+	assert(first["town_buildings"] == second["town_buildings"])
+	assert(first["town_layout"] == second["town_layout"])
 	assert(first["trainer_spawns"] == second["trainer_spawns"])
 	assert(first["props"] == second["props"])
 	assert(first["tall_grass_patches"] == second["tall_grass_patches"])
@@ -152,8 +154,6 @@ func _test_all_town_styles() -> void:
 			"height": 44,
 			"seed": 164208,
 			"town_style": style_id,
-			"exits": ["north", "south"],
-			"loop_count": 1,
 			"tall_grass_patch_count": 4,
 			"trainer_spawn_count": 2
 		})
@@ -163,6 +163,11 @@ func _test_all_town_styles() -> void:
 		assert(not str(style.get("tree_palette", "")).is_empty())
 		assert(int(layout.get("town_feature_prop_count", 0)) > 0)
 		assert(int(layout["validation"]["metrics"].get("town_feature_prop_count", 0)) > 0)
+		assert(layout["exits"].size() == style["exits"].size())
+		assert(int(layout.get("town_road_width", 0)) == int(style["road_width"]))
+		assert(layout.get("town_buildings", []).size() >= 1)
+		if int(style["plaza_size"]) > 0:
+			assert(not layout.get("town_plaza", {}).is_empty())
 		seen_styles[style_id] = true
 	assert(seen_styles.size() == TownGenerator.TOWN_STYLES.size())
 

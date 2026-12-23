@@ -1,5 +1,56 @@
 extends Control
 
+class FenceCornerArt extends Node2D:
+	var orientation: String = "corner_top_left"
+
+	const RAIL_OUTLINE := Color(0.20, 0.12, 0.075, 1.0)
+	const RAIL_SHADOW := Color(0.35, 0.22, 0.12, 1.0)
+	const RAIL_WOOD := Color(0.59, 0.37, 0.20, 1.0)
+	const RAIL_HIGHLIGHT := Color(0.82, 0.61, 0.36, 1.0)
+	const POST_LIGHT := Color(0.91, 0.70, 0.43, 1.0)
+
+	func _draw() -> void:
+		var goes_east := orientation in ["corner_top_left", "corner_bottom_left"]
+		var goes_west := orientation in ["corner_top_right", "corner_bottom_right"]
+		var goes_north := orientation in ["corner_bottom_left", "corner_bottom_right"]
+		var goes_south := orientation in ["corner_top_left", "corner_top_right"]
+		var horizontal_start := 0.0 if goes_east else -8.0
+		var vertical_start := 0.0 if goes_south else -8.0
+
+		if goes_east or goes_west:
+			for rail_y in [-5.0, 1.0]:
+				_draw_horizontal_rail(horizontal_start, 8.0 if goes_east else 0.0, rail_y)
+		if goes_north or goes_south:
+			for rail_x in [-5.0, 1.0]:
+				_draw_vertical_rail(rail_x, vertical_start, 8.0 if goes_south else 0.0)
+
+		# The central post caps both rails, making the corner a continuous junction.
+		draw_rect(Rect2(-4.0, -4.0, 8.0, 8.0), RAIL_OUTLINE)
+		draw_rect(Rect2(-3.0, -3.0, 6.0, 6.0), RAIL_WOOD)
+		draw_rect(Rect2(-2.0, -3.0, 2.0, 5.0), POST_LIGHT)
+		draw_rect(Rect2(1.0, 1.0, 2.0, 2.0), RAIL_SHADOW)
+
+	func _draw_horizontal_rail(x_start: float, x_end: float, y: float) -> void:
+		var left := minf(x_start, x_end)
+		var rail_width := absf(x_end - x_start)
+		if rail_width <= 0.0:
+			return
+		draw_rect(Rect2(left, y, rail_width, 4.0), RAIL_OUTLINE)
+		draw_rect(Rect2(left, y + 1.0, rail_width, 1.0), RAIL_HIGHLIGHT)
+		draw_rect(Rect2(left, y + 2.0, rail_width, 1.0), RAIL_WOOD)
+		draw_rect(Rect2(left, y + 3.0, rail_width, 1.0), RAIL_SHADOW)
+
+	func _draw_vertical_rail(x: float, y_start: float, y_end: float) -> void:
+		var top := minf(y_start, y_end)
+		var rail_height := absf(y_end - y_start)
+		if rail_height <= 0.0:
+			return
+		draw_rect(Rect2(x, top, 4.0, rail_height), RAIL_OUTLINE)
+		draw_rect(Rect2(x + 1.0, top, 1.0, rail_height), RAIL_HIGHLIGHT)
+		draw_rect(Rect2(x + 2.0, top, 1.0, rail_height), RAIL_WOOD)
+		draw_rect(Rect2(x + 3.0, top, 1.0, rail_height), RAIL_SHADOW)
+
+
 signal exit_requested
 
 const VIEWPORT_SIZE := Vector2i(1920, 1080)
@@ -16,6 +67,14 @@ const TOWN_BUILDING_TEXTURES := {
 	"lakeside": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/house_small_blue.png"),
 	"woodland": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/inn.png"),
 	"garden": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/chapel.png")
+}
+const TOWN_SECONDARY_BUILDING_TEXTURES := {
+	"house_small_red": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/house_small_red.png"),
+	"house_small_green": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/house_small_green.png"),
+	"house_small_blue": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/house_small_blue.png"),
+	"house_large_blue": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/house_large_blue.png"),
+	"shop_bakery": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/shop_bakery.png"),
+	"shop_potions": preload("res://Assets/Tilesets/FreeStarterVillage/buildings/shop_potions.png")
 }
 const TOWN_TREE_PALETTES := {
 	"orchard": [
@@ -291,8 +350,6 @@ func _generate_map(seed_value: int) -> void:
 		"height": 44,
 		"seed": seed_value,
 		"forest_border_width": 3,
-		"exits": ["north", "south"],
-		"loop_count": 1,
 		"tall_grass_patch_count": 4,
 		"trainer_spawn_count": 2
 	}
@@ -342,6 +399,7 @@ func _rebuild_world() -> void:
 	_build_forest()
 	_build_tall_grass()
 	_build_main_building()
+	_build_secondary_town_buildings()
 	_build_props()
 	_build_pond_decorations()
 	_build_water_collision()
@@ -407,6 +465,35 @@ func _build_main_building() -> void:
 	_objects_layer.add_child(building)
 
 
+func _build_secondary_town_buildings() -> void:
+	for building_data in _layout.get("town_buildings", []):
+		var building_type := str(building_data.get("type", ""))
+		var texture_value: Variant = TOWN_SECONDARY_BUILDING_TEXTURES.get(building_type)
+		if not texture_value is Texture2D:
+			continue
+		var texture := texture_value as Texture2D
+		var rect: Rect2i = building_data["rect"]
+		var anchor := Vector2(
+			(float(rect.position.x) + float(rect.size.x) * 0.5) * TILE_SIZE,
+			float(rect.end.y) * TILE_SIZE
+		)
+		var building := StaticBody2D.new()
+		building.name = "TownBuilding_" + building_type
+		building.position = anchor
+		building.z_index = clampi(roundi(anchor.y), 0, 4095)
+		var sprite := Sprite2D.new()
+		sprite.texture = texture
+		sprite.centered = false
+		sprite.position = Vector2(-float(texture.get_width()) * 0.5, -float(texture.get_height()))
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		building.add_child(sprite)
+		var collision_width := minf(float(texture.get_width()) - 10.0, 58.0)
+		_add_collision(building, Vector2(0, -20), Vector2(collision_width, 12))
+		_add_collision(building, Vector2(-collision_width * 0.5 + 3.0, -8), Vector2(8, 16))
+		_add_collision(building, Vector2(collision_width * 0.5 - 3.0, -8), Vector2(8, 16))
+		_objects_layer.add_child(building)
+
+
 func _build_props() -> void:
 	var props: Array = _layout.get("props", [])
 	for prop in props:
@@ -448,23 +535,29 @@ func _build_props() -> void:
 
 
 func _add_fence(tile: Vector2i, orientation: String) -> void:
-	var is_corner := orientation == "corner"
+	var is_corner := orientation.begins_with("corner_")
 	var is_vertical := orientation == "vertical"
 	var fence := StaticBody2D.new()
 	fence.position = _tile_center(tile)
 	fence.z_index = clampi(roundi(fence.position.y), 0, 4095)
 
-	var sprite := Sprite2D.new()
 	if is_corner:
-		sprite.texture = OverworldScript.VILLAGE_FENCE_POST_TEXTURE
-		sprite.z_index = 1
-	elif is_vertical:
-		# Match the established hand-built overworld fence orientation.
-		sprite.texture = OverworldScript.VILLAGE_FENCE_VERTICAL_TEXTURE
+		var corner_art := FenceCornerArt.new()
+		corner_art.orientation = orientation
+		fence.add_child(corner_art)
+		var corner_post := Sprite2D.new()
+		corner_post.texture = OverworldScript.VILLAGE_FENCE_POST_TEXTURE
+		corner_post.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		corner_post.z_index = 1
+		fence.add_child(corner_post)
 	else:
-		sprite.texture = OverworldScript.VILLAGE_FENCE_TEXTURE
-	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	fence.add_child(sprite)
+		var sprite := Sprite2D.new()
+		sprite.texture = (
+			OverworldScript.VILLAGE_FENCE_VERTICAL_TEXTURE
+			if is_vertical else OverworldScript.VILLAGE_FENCE_TEXTURE
+		)
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		fence.add_child(sprite)
 
 	var collision_size := Vector2(6, 6)
 	if not is_corner:
@@ -590,10 +683,6 @@ func _build_pond_decorations() -> void:
 
 
 func _build_tall_grass() -> void:
-	var grass_shader := Shader.new()
-	grass_shader.code = "shader_type canvas_item;\nvoid fragment() {\nvec4 texel = texture(TEXTURE, UV);\nfloat luminance = dot(texel.rgb, vec3(0.2126, 0.7152, 0.0722));\nfloat shadow_mask = (1.0 - smoothstep(0.035, 0.24, luminance)) * texel.a;\nvec3 forest_green = vec3(0.055, 0.19, 0.075);\ntexel.rgb = mix(texel.rgb, forest_green, shadow_mask * 0.9);\nCOLOR = texel * COLOR;\n}\n"
-	var material := ShaderMaterial.new()
-	material.shader = grass_shader
 	var textures: Array = OverworldScript.VILLAGE_TALL_GRASS_TEXTURES
 	for y in range(_map_size.y):
 		for x in range(_map_size.x):
@@ -605,7 +694,6 @@ func _build_tall_grass() -> void:
 			tuft.position = _tile_center(tile)
 			tuft.z_index = clampi(roundi(tuft.position.y), 0, 4095)
 			tuft.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			tuft.material = material
 			_tall_grass_layer.add_child(tuft)
 
 
@@ -755,19 +843,20 @@ func _update_status() -> void:
 	var is_valid := bool(validation.get("valid", false))
 	var town_style: Dictionary = _layout.get("town_style", {})
 	var town_name := str(town_style.get("display_name", "Unnamed Town"))
+	var layout_name := str(_layout.get("town_layout", "village")).replace("_", " ").capitalize()
 	_status_label.text = (
-		"%s  |  TOWN VALID  |  seed %d  |  attempt %d"
-		% [town_name, int(_layout.get("seed", 0)), int(_layout.get("seed_attempt", 0)) + 1]
+		"%s  |  %s  |  VALID  |  seed %d  |  attempt %d"
+		% [town_name, layout_name, int(_layout.get("seed", 0)), int(_layout.get("seed_attempt", 0)) + 1]
 		if is_valid else
-		"%s  |  TOWN NEEDS REVIEW  |  seed %d"
-		% [town_name, int(_layout.get("seed", 0))]
+		"%s  |  %s  |  NEEDS REVIEW  |  seed %d"
+		% [town_name, layout_name, int(_layout.get("seed", 0))]
 	)
 	_status_label.add_theme_color_override(
 		"font_color",
 		Color(0.64, 0.94, 0.66, 1.0) if is_valid else Color(1.0, 0.70, 0.48, 1.0)
 	)
 	_metrics_label.text = (
-		"Roads: %d   Forest: %d   Pond: %d tiles   Grass zones: %d   NPC slots: %d   Local features: %d\n"
+		"Roads: %d   Forest: %d   Pond: %d tiles   Grass zones: %d   NPC slots: %d   Buildings: %d\n"
 		+ "WASD / arrows: move   R: random seed   F5: regenerate   Esc: Field Camp"
 	) % [
 		int(metrics.get("path_tiles", 0)),
@@ -775,6 +864,6 @@ func _update_status() -> void:
 		int(metrics.get("water_tiles", 0)),
 		int(metrics.get("tall_grass_patch_count", 0)),
 		int(metrics.get("trainer_count", 0)),
-		int(_layout.get("town_feature_prop_count", 0))
+		int(_layout.get("town_building_count", 0))
 	]
 	_seed_input.value = int(_layout.get("seed", DEFAULT_SEED))
