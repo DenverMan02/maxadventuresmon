@@ -129,10 +129,10 @@ const TOWN_STYLES := [
 		"tree_palette": "lakeside",
 		"layout_pattern": "shoreline",
 		"feature_cluster_radius": 7,
-		"road_terrain_id": SAND_TERRAIN_ID,
-		"exits": ["east", "west", "south"],
+		"road_terrain_id": DIRT_TERRAIN_ID,
+		"exits": ["north", "west"],
 		"road_width": 1,
-		"loop_count": 1,
+		"loop_count": 0,
 		"plaza_size": 0,
 		"main_building_anchor": Vector2(0.22, 0.52),
 		"main_building_size": Vector2i(6, 5),
@@ -381,9 +381,8 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 
 	# Generation stage 9: woodland edges, yards, and town-life props.
 	var props: Array[Dictionary] = []
-	var fence_runs := _place_fenced_yard(
-		cells, width, height, house_door, exit_specs, path_cells, rng, props
-	)
+	# Fenced pens are intentionally disabled while town composition is being revised.
+	var fence_runs: Array[Array] = []
 	_place_scattered_props(
 		cells, width, height, house_door, exit_specs, path_cells, rng, props
 	)
@@ -398,7 +397,7 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 
 	var spawn: Vector2i = exit_specs[0]["position"] if not exit_specs.is_empty() else house_door
 	var layout := {
-		"generator_version": 3,
+		"generator_version": 4,
 		"seed": seed_value,
 		"town_style": town_style,
 		"town_layout": str(town_style.get("layout_pattern", "village")),
@@ -1318,78 +1317,6 @@ static func _place_town_buildings(
 		if not placed:
 			continue
 	return placed_buildings
-
-
-static func _place_fenced_yard(
-	cells: Array,
-	width: int,
-	height: int,
-	house_door: Vector2i,
-	exit_specs: Array[Dictionary],
-	path_cells: Array[Vector2i],
-	rng: RandomNumberGenerator,
-	props: Array[Dictionary]
-) -> Array[Array]:
-	var runs: Array[Array] = []
-	for attempt in range(100):
-		var center := Vector2i(
-			rng.randi_range(10, width - 11),
-			rng.randi_range(9, height - 10)
-		)
-		if _nearest_path_distance(center, path_cells) > 9.0:
-			continue
-		var half_width := rng.randi_range(2, 3)
-		var half_height := rng.randi_range(2, 3)
-		var left := center.x - half_width
-		var right := center.x + half_width
-		var top := center.y - half_height
-		var bottom := center.y + half_height
-		var fence_positions: Array[Vector2i] = []
-		for x in range(left, right + 1):
-			fence_positions.append(Vector2i(x, top))
-			fence_positions.append(Vector2i(x, bottom))
-		for y in range(top + 1, bottom):
-			fence_positions.append(Vector2i(left, y))
-			fence_positions.append(Vector2i(right, y))
-		# Remove a centered gate from the lower fence while retaining connected runs.
-		var gate := Vector2i(center.x, bottom)
-		fence_positions.erase(gate)
-		if not _valid_prop_cell(cells, gate, width, height, house_door, exit_specs, props):
-			continue
-		var valid := true
-		for point in fence_positions:
-			if not _valid_prop_cell(cells, point, width, height, house_door, exit_specs, props):
-				valid = false
-				break
-		if not valid:
-			continue
-		var run_id := "yard_%d" % runs.size()
-		var run: Array[Vector2i] = []
-		for point in fence_positions:
-			var is_corner := (
-				(point.x == left or point.x == right)
-				and (point.y == top or point.y == bottom)
-			)
-			var corner_orientation := ""
-			if point == Vector2i(left, top):
-				corner_orientation = "corner_top_left"
-			elif point == Vector2i(right, top):
-				corner_orientation = "corner_top_right"
-			elif point == Vector2i(left, bottom):
-				corner_orientation = "corner_bottom_left"
-			elif point == Vector2i(right, bottom):
-				corner_orientation = "corner_bottom_right"
-			var orientation := corner_orientation if is_corner else (
-				"horizontal" if point.y == top or point.y == bottom else "vertical"
-			)
-			_add_prop(cells, props, point, "fence", run_id, orientation)
-			run.append(point)
-		# The gate is a real map prop, not an empty hole in the lower fence.
-		_add_prop(cells, props, gate, "fence_gate", run_id, "horizontal")
-		run.append(gate)
-		runs.append(run)
-		break
-	return runs
 
 
 static func _place_scattered_props(

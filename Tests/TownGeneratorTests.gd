@@ -91,30 +91,9 @@ func _test_seeded_generation() -> void:
 	assert(first["pond_cells"] == second["pond_cells"])
 	_test_pond_is_irregular_and_connected(first["pond_cells"])
 
-	var fence_corner_count := 0
-	var fence_segment_count := 0
-	var fence_gate_count := 0
-	var vertical_fence_count := 0
-	var fence_corner_orientations: Dictionary = {}
+	assert(first["fence_runs"].is_empty())
 	for prop in first["props"]:
-		var prop_type := str(prop["type"])
-		if prop_type == "fence_gate":
-			fence_gate_count += 1
-			continue
-		if prop_type != "fence":
-			continue
-		fence_segment_count += 1
-		var orientation := str(prop["orientation"])
-		if orientation.begins_with("corner_"):
-			fence_corner_count += 1
-			fence_corner_orientations[orientation] = true
-		elif orientation == "vertical":
-			vertical_fence_count += 1
-	assert(fence_segment_count >= 8)
-	assert(fence_corner_count == 4)
-	assert(fence_corner_orientations.size() == 4)
-	assert(vertical_fence_count >= 4)
-	assert(fence_gate_count == 1)
+		assert(not ["fence", "fence_gate"].has(str(prop["type"])))
 
 	var cells: Array = first["cells"]
 	assert(cells.size() == 44)
@@ -177,6 +156,14 @@ func _test_all_town_styles() -> void:
 		assert(int(layout.get("town_road_width", 0)) == int(style["road_width"]))
 		assert(int(layout.get("town_road_terrain_id", -1)) == int(style["road_terrain_id"]))
 		assert(layout.get("town_buildings", []).size() >= 1)
+		assert(layout["fence_runs"].is_empty())
+		for prop in layout["props"]:
+			assert(not ["fence", "fence_gate"].has(str(prop["type"])))
+		if style_id == "lakeside":
+			assert(int(style["road_terrain_id"]) == TownGenerator.DIRT_TERRAIN_ID)
+			assert(int(style["road_width"]) == 1)
+			assert(int(style["loop_count"]) == 0)
+			assert(layout["exits"].size() == 2)
 		if int(style["plaza_size"]) > 0:
 			assert(not layout.get("town_plaza", {}).is_empty())
 		seen_styles[style_id] = true
