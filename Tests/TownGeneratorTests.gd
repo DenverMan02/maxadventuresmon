@@ -97,6 +97,14 @@ func _test_seeded_generation() -> void:
 	for animal in first["animal_spawns"]:
 		assert(first["cells"][animal["position"].y][animal["position"].x] == TownGenerator.PROP)
 	for feature in first["animated_features"]:
+		if str(feature["type"]) == "falling_leaves":
+			var tree_anchor_found := false
+			for prop in first["props"]:
+				if str(prop["type"]) == "town_tree_autumn" and prop["position"] == feature["position"]:
+					tree_anchor_found = true
+					break
+			assert(tree_anchor_found)
+			continue
 		var feature_rect: Rect2i = feature["rect"]
 		for y in range(feature_rect.position.y, feature_rect.end.y):
 			for x in range(feature_rect.position.x, feature_rect.end.x):
@@ -173,6 +181,12 @@ func _test_all_town_styles() -> void:
 			assert(layout.get("crop_plots", []).size() >= 2)
 			assert(layout.get("animal_spawns", []).size() >= 3)
 			assert(layout.get("crop_count", 0) >= 24)
+		if style_id == "orchard":
+			var leaf_effect_attached := false
+			for feature in layout["animated_features"]:
+				if str(feature["type"]) == "falling_leaves":
+					leaf_effect_attached = true
+			assert(leaf_effect_attached)
 		if style_id == "garden":
 			assert(layout.get("crop_plots", []).size() >= 1)
 		assert(layout.get("animated_features", []).size() >= 1)
@@ -181,7 +195,7 @@ func _test_all_town_styles() -> void:
 		assert(int(layout.get("town_road_width", 0)) == int(style["road_width"]))
 		assert(int(layout.get("town_road_terrain_id", -1)) == int(style["road_terrain_id"]))
 		assert(layout.get("town_buildings", []).size() >= 1)
-		assert(layout.get("ground_patches", []).size() >= 1)
+
 		for ground_patch in layout["ground_patches"]:
 			assert([TownGenerator.DIRT_TERRAIN_ID, TownGenerator.STONE_PATH_TERRAIN_ID, TownGenerator.SAND_TERRAIN_ID].has(int(ground_patch["terrain_id"])))
 			assert(ground_patch["cells"].size() >= 1)

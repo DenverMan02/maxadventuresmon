@@ -464,13 +464,6 @@ static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
 		cells, width, height, house, house_door, exit_specs, path_cells,
 		pond_cells, town_style, rng
 	)
-	var animal_spawns := _place_town_animals(
-		cells, width, height, house_door, exit_specs, path_cells, town_style, rng, crop_plots
-	)
-	var animated_features := _place_town_animated_features(
-		cells, width, height, house_door, exit_specs, path_cells, town_style, rng, crop_plots
-	)
-
 	# Generation stage 8: grow clustered encounter grass, never single-tile noise.
 	var tall_grass_patches := _place_tall_grass(
 		cells, width, height, house, pond_cells, grass_patch_count, rng
@@ -644,6 +637,17 @@ static func validate_layout(layout: Dictionary) -> Dictionary:
 
 	for feature_value in layout.get("animated_features", []):
 		var feature: Dictionary = feature_value
+		var feature_type := str(feature.get("type", ""))
+		if feature_type == "falling_leaves":
+			var leaf_position: Vector2i = feature.get("position", Vector2i(-1, -1))
+			var tree_anchor_found := false
+			for prop in layout.get("props", []):
+				if str(prop.get("type", "")) == "town_tree_autumn" and prop.get("position") == leaf_position:
+					tree_anchor_found = true
+					break
+			if not _in_bounds(leaf_position, width, height) or _cell(cells, leaf_position) != PROP or not tree_anchor_found:
+				errors.append("Falling leaves are not attached to a reserved autumn tree.")
+			continue
 		var feature_rect: Rect2i = feature["rect"]
 		for y in range(feature_rect.position.y, feature_rect.end.y):
 			for x in range(feature_rect.position.x, feature_rect.end.x):
@@ -813,7 +817,10 @@ static func apply_terrain_layers(
 	terrain_layer.set_cells_terrain_connect(path_cells, TILESET_TERRAIN_SET, road_terrain_id)
 	for terrain_key in patch_cells_by_terrain.keys():
 		var patch_terrain_id := int(terrain_key)
-		var connected_patch_cells: Array = patch_cells_by_terrain[terrain_key]
+		var connected_patch_cells: Array[Vector2i] = []
+		for patch_cell_value in patch_cells_by_terrain[terrain_key]:
+			var connected_patch_cell: Vector2i = patch_cell_value
+			connected_patch_cells.append(connected_patch_cell)
 		terrain_layer.set_cells_terrain_connect(
 			connected_patch_cells, TILESET_TERRAIN_SET, patch_terrain_id
 		)
@@ -1780,7 +1787,8 @@ static func _place_town_animated_features(
 	path_cells: Array[Vector2i],
 	town_style: Dictionary,
 	rng: RandomNumberGenerator,
-	crop_plots: Array[Dictionary]
+	crop_plots: Array[Dictionary],
+	props: Array[Dictionary]
 ) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	var crop_occupied: Dictionary = {}
