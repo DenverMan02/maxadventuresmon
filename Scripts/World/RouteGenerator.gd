@@ -1,0 +1,1248 @@
+@tool
+extends Node2D
+class_name RouteGenerator
+
+signal layout_generated(layout: Dictionary)
+
+# Logical cell types. FOREST, HOUSE, and PROP are rendered over the grass
+# underlay; PATH, WATER, and TALL_GRASS are terrain overlays.
+const GRASS := "GRASS"
+const PATH := "PATH"
+const WATER := "WATER"
+const TALL_GRASS := "TALL_GRASS"
+const FOREST := "FOREST"
+const HOUSE := "HOUSE"
+const PROP := "PROP"
+
+# Verified against Assets/Tilesets/FreeStarterVillage/village_ground_16.tres.
+const TILESET_TERRAIN_SET := 0
+const GRASS_TERRAIN_ID := 0
+const DIRT_TERRAIN_ID := 1
+const STONE_PATH_TERRAIN_ID := 2
+const WATER_TERRAIN_ID := 5
+const GROUND_ATLAS_SOURCE_ID := 0
+const WATER_ATLAS_SOURCE_ID := 2
+const STARTER_VILLAGE_TILE_SET = preload(
+	"res://Assets/Tilesets/FreeStarterVillage/village_ground_16.tres"
+)
+
+const CARDINAL_DIRECTIONS: Array[Vector2i] = [
+	Vector2i.UP,
+	Vector2i.RIGHT,
+	Vector2i.DOWN,
+	Vector2i.LEFT
+]
+const NEIGHBOR_OFFSETS: Array[Vector2i] = [
+	Vector2i(-1, -1), Vector2i(0, -1), Vector2i(1, -1),
+	Vector2i(-1, 0), Vector2i(1, 0),
+	Vector2i(-1, 1), Vector2i(0, 1), Vector2i(1, 1)
+]
+const VALID_CELL_TYPES := [
+	GRASS, PATH, WATER, TALL_GRASS, FOREST, HOUSE, PROP
+]
+
+@export_range(32, 256, 1) var map_width: int = 64
+@export_range(32, 256, 1) var map_height: int = 44
+@export_range(2, 3, 1) var forest_border_width: int = 3
+@export var map_seed: int = 164208:
+	set(value):
+		if map_seed == value:
+			return
+		map_seed = value
+		if regenerate_on_seed_change and is_inside_tree():
+			rebuild()
+
+@export var regenerate_on_seed_change: bool = true
+@export var generate_on_ready: bool = false
+@export_range(0, 2, 1) var optional_loop_count: int = 1
+@export_range(3, 5, 1) var tall_grass_patch_count: int = 4
+@export_range(0, 6, 1) var trainer_spawn_count: int = 2
+
+@export_tool_button("Re-roll Map Seed", "Reload")
+var reroll_seed_button = reroll_seed
+@export_tool_button("Generate Current Seed", "Play")
+var generate_current_seed_button = _editor_generate_current_seed
+
+var last_layout: Dictionary = {}
+
+
+func _ready() -> void:
+	if generate_on_ready:
+		rebuild()
+
+
+func rebuild() -> Dictionary:
+	last_layout = generate_layout({
+		"width": map_width,
+		"height": map_height,
+		"seed": map_seed,
+		"forest_border_width": forest_border_width,
+		"exits": ["north", "south"],
+		"loop_count": optional_loop_count,
+		"tall_grass_patch_count": tall_grass_patch_count,
+		"trainer_spawn_count": trainer_spawn_count
+	})
+	layout_generated.emit(last_layout)
+	return last_layout
+
+
+func _editor_generate_current_seed() -> void:
+	rebuild()
+
+
+func reroll_seed() -> void:
+	var randomizer := RandomNumberGenerator.new()
+	randomizer.randomize()
+	map_seed = int(randomizer.randi())
+	if not regenerate_on_seed_change:
+		rebuild()
+
+
+static func generate_layout(config: Dictionary = {}) -> Dictionary:
+	var base_seed := int(config.get("seed", 164208))
+	var best_candidate: Dictionary = {}
+	var best_error_count := 2147483647
+	# A failed placement attempt is retried with a deterministic derived seed.
+	# This keeps map_seed reproducible without accepting broken layouts.
+	for attempt in range(8):
+		var attempt_config := config.duplicate(true)
+		var attempt_seed := base_seed + attempt * 104729
+		attempt_config["seed"] = attempt_seed
+		var candidate := _generate_layout_once(attempt_config)
+		candidate["seed"] = base_seed
+		candidate["attempt_seed"] = attempt_seed
+		candidate["seed_attempt"] = attempt
+		var validation: Dictionary = candidate.get("validation", {})
+		if bool(validation.get("valid", false)):
+			return candidate
+		var validation_errors: Array = validation.get("errors", [])
+		var error_count: int = validation_errors.size()
+		if error_count < best_error_count:
+			best_error_count = error_count
+			best_candidate = candidate
+	return best_candidate
+
+
+static func _generate_layout_once(config: Dictionary = {}) -> Dictionary:
+	var width := clampi(int(config.get("width", 64)), 32, 256)
+	var height := clampi(int(config.get("height", 44)), 32, 256)
+	var seed_value := int(config.get("seed", 164208))
+	var border_width := clampi(int(config.get("forest_border_width", 3)), 2, 3)
+	var loop_count := clampi(int(config.get("loop_count", 1)), 0, 2)
+	var grass_patch_count := clampi(int(config.get("tall_grass_patch_count", 4)), 3, 5)
+	var trainer_count := clampi(int(config.get("trainer_spawn_count", 2)), 0, 6)
+	var requested_exits: Array = config.get("exits", ["north", "south"])
+
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_value
+	var cells := _make_grid(width, height)
+
+	# Generation stage 1: reserve exits and the forest border.
+	var exit_specs := _make_exit_specs(requested_exits, width, height, border_width, rng)
+	var forest_tree_positions := _paint_forest_border(
+		cells, width, height, border_width, exit_specs
+	)
+
+	# Generation stage 2: place the house footprint and its front door first.
+	var house := _place_house(cells, width, height, border_width)
+	var house_door: Vector2i = house["door"]
+
+	# Generation stage 3: connect the door to every designated map exit.
+	var main_connections: Array = []
+	var connection_errors: Array[String] = []
+	for exit_spec in exit_specs:
+		var exit_position: Vector2i = exit_spec["position"]
+		var connection := _find_path(
+			cells, house_door, exit_position, width, height, rng, false
+		)
+		if connection.is_empty():
+			connection_errors.append(
+				"Could not connect the house door to the %s exit." % exit_spec["direction"]
+			)
+			continue
+		_paint_path(cells, connection, width, height, 3)
+		main_connections.append({
+			"from": house_door,
+			"to": exit_position,
+			"exit": exit_spec["direction"],
+			"cells": connection
+		})
+
+	# Generation stage 4: create optional connected loops off the main route.
+	var loop_paths := _create_route_loops(
+		cells, main_connections, width, height, rng, loop_count
+	)
+
+	# Generation stage 5: place one organic pond, away from paths and buildings.
+	var pond_cells: Array[Vector2i] = []
+	var pond := _place_pond(cells, width, height, house, rng)
+	if not pond.is_empty():
+		pond_cells = pond["cells"]
+
+	# Generation stage 6: grow clustered encounter grass, never single-tile noise.
+	var tall_grass_patches := _place_tall_grass(
+		cells, width, height, house, pond_cells, grass_patch_count, rng
+	)
+
+	# Generation stage 7: forest trees, grouped fences, and legal open-ground props.
+	var path_cells := _collect_cells(cells, PATH, width, height)
+	var props: Array[Dictionary] = []
+	var fence_runs := _place_fenced_yard(
+		cells, width, height, house_door, exit_specs, path_cells, rng, props
+	)
+	_place_scattered_props(
+		cells, width, height, house_door, exit_specs, path_cells, rng, props
+	)
+	var water_props := _place_water_props(pond_cells, rng)
+	var trainer_spawns := _place_trainer_spawns(
+		cells, path_cells, width, height, trainer_count, house_door, exit_specs, rng
+	)
+
+	var spawn: Vector2i = exit_specs[0]["position"] if not exit_specs.is_empty() else house_door
+	var layout := {
+		"generator_version": 2,
+		"seed": seed_value,
+		"width": width,
+		"forest_border_width": border_width,
+		"height": height,
+		"cells": cells,
+		"spawn": spawn,
+		"house": house,
+		"house_door": house_door,
+		"exits": exit_specs,
+		"main_connections": main_connections,
+		"loop_paths": loop_paths,
+		"pond": pond,
+		"pond_cells": pond_cells,
+		"tall_grass_patches": tall_grass_patches,
+		"forest_tree_positions": forest_tree_positions,
+		"path_cells": path_cells,
+		"props": props,
+		"fence_runs": fence_runs,
+		"water_props": water_props,
+		"trainer_spawns": trainer_spawns,
+		"generation_errors": connection_errors
+	}
+	layout["validation"] = validate_layout(layout)
+	return layout
+
+
+static func reroll_layout(config: Dictionary = {}) -> Dictionary:
+	var next_config := config.duplicate(true)
+	var randomizer := RandomNumberGenerator.new()
+	randomizer.randomize()
+	next_config["seed"] = int(randomizer.randi())
+	return generate_layout(next_config)
+
+
+static func validate_layout(layout: Dictionary) -> Dictionary:
+	var errors: Array[String] = []
+	var width := int(layout.get("width", 0))
+	var height := int(layout.get("height", 0))
+	var cells: Array = layout.get("cells", [])
+	if width < 1 or height < 1 or cells.size() != height:
+		errors.append("The logical grid dimensions do not match the declared map size.")
+		return {"valid": false, "errors": errors, "metrics": {}}
+
+	for y in range(height):
+		if cells[y].size() != width:
+			errors.append("Logical grid row %d has an unexpected width." % y)
+			return {"valid": false, "errors": errors, "metrics": {}}
+		for x in range(width):
+			if not VALID_CELL_TYPES.has(str(cells[y][x])):
+				errors.append("Unknown logical cell type at (%d, %d)." % [x, y])
+
+	var house: Dictionary = layout.get("house", {})
+	var house_door: Vector2i = layout.get("house_door", Vector2i(-1, -1))
+	if house.is_empty():
+		errors.append("The route has no reserved house landmark.")
+	elif not _in_bounds(house_door, width, height) or _cell(cells, house_door) != PATH:
+		errors.append("The house front door is not connected to a path tile.")
+
+	var path_cells := _collect_cells(cells, PATH, width, height)
+	var exit_specs: Array[Dictionary] = layout.get("exits", [])
+	var border_width := int(layout.get("forest_border_width", 3))
+	var generation_errors: Array = layout.get("generation_errors", [])
+	for generation_error in generation_errors:
+		errors.append(str(generation_error))
+	if layout.get("pond_cells", []).is_empty():
+		errors.append("No organic pond was generated.")
+	if layout.get("tall_grass_patches", []).size() < 3:
+		errors.append("Fewer than three clustered encounter-grass patches were generated.")
+	for y in range(height):
+		for x in range(width):
+			var border_cell := x < border_width or y < border_width or x >= width - border_width or y >= height - border_width
+			if not border_cell:
+				continue
+			var border_point := Vector2i(x, y)
+			if _is_exit_gap(
+				border_point, exit_specs, width, height, border_width
+			):
+				continue
+			if _cell(cells, border_point) != FOREST:
+				errors.append("The forest border has an unintended opening at (%d, %d)." % [x, y])
+				break
+
+	var reachable := _flood_path(cells, house_door, width, height)
+	for exit_spec in exit_specs:
+		var exit_position: Vector2i = exit_spec["position"]
+		if not reachable.has(exit_position):
+			errors.append("The %s exit is disconnected from the house door." % exit_spec["direction"])
+		if not _exit_gap_is_clear(
+			exit_spec, cells, width, height, int(layout.get("forest_border_width", 3))
+		):
+			errors.append("The %s exit does not have a clear three-tile gap through the forest border." % exit_spec["direction"])
+
+	if path_cells.size() < height:
+		errors.append("The main route is too short to be a useful playable level.")
+
+	var pond_cells: Array = layout.get("pond_cells", [])
+	for pond_cell in pond_cells:
+		if _nearest_path_distance(pond_cell, path_cells) < 2.5:
+			errors.append("The pond is too close to a path.")
+			break
+		if _distance_to_rect(pond_cell, house.get("rect", Rect2i())) < 2.5:
+			errors.append("The pond is too close to the house.")
+			break
+
+	var grass_patch_count := 0
+	for y in range(height):
+		for x in range(width):
+			if _cell(cells, Vector2i(x, y)) == TALL_GRASS:
+				grass_patch_count += 1
+				var point := Vector2i(x, y)
+				if _distance_to_rect(point, house.get("rect", Rect2i())) < 2.0:
+					errors.append("Tall grass violates the house-wall buffer.")
+					break
+				if not pond_cells.is_empty() and _nearest_path_distance(point, pond_cells) < 1.5:
+					errors.append("Tall grass violates the pond-edge buffer.")
+					break
+
+	for prop in layout.get("props", []):
+		var prop_position: Vector2i = prop["position"]
+		if not _in_bounds(prop_position, width, height):
+			errors.append("A prop is outside the map.")
+			continue
+		if _cell(cells, prop_position) != PROP:
+			errors.append("A placed prop does not occupy a PROP logical cell.")
+		if _chebyshev_distance(prop_position, house_door) <= 2:
+			errors.append("A prop is within two tiles of the house doorway.")
+		for exit_spec in layout.get("exits", []):
+			if _chebyshev_distance(prop_position, exit_spec["position"]) <= 2:
+				errors.append("A prop is within two tiles of a map exit.")
+				break
+
+	for water_prop in layout.get("water_props", []):
+		var water_position: Vector2i = water_prop["position"]
+		if not ["duck", "lily_pad"].has(str(water_prop["type"])):
+			errors.append("Only ducks and lily pads may be placed on water.")
+		if not pond_cells.has(water_position):
+			errors.append("A water decoration is not placed on a water cell.")
+
+	var metrics := {
+		"path_tiles": path_cells.size(),
+		"reachable_path_tiles": reachable.size(),
+		"forest_tiles": _count_cells(cells, FOREST, width, height),
+		"water_tiles": pond_cells.size(),
+		"tall_grass_tiles": grass_patch_count,
+		"tall_grass_patch_count": layout.get("tall_grass_patches", []).size(),
+		"house_tiles": _count_cells(cells, HOUSE, width, height),
+		"prop_tiles": _count_cells(cells, PROP, width, height),
+		"tree_count": layout.get("forest_tree_positions", []).size(),
+		"exit_count": layout.get("exits", []).size(),
+		"loop_count": layout.get("loop_paths", []).size(),
+		"trainer_count": layout.get("trainer_spawns", []).size()
+	}
+	return {"valid": errors.is_empty(), "errors": errors, "metrics": metrics}
+
+
+static func apply_terrain_layers(
+	layout: Dictionary,
+	ground_layer: TileMapLayer,
+	terrain_layer: TileMapLayer,
+	tile_set: TileSet = STARTER_VILLAGE_TILE_SET
+) -> bool:
+	if ground_layer == null or terrain_layer == null or tile_set == null:
+		push_error("RouteGenerator requires ground, terrain, and TileSet resources.")
+		return false
+
+	var runtime_tile_set := tile_set.duplicate() as TileSet
+	var grass_coords := _find_full_terrain_tile(
+		runtime_tile_set, GROUND_ATLAS_SOURCE_ID, GRASS_TERRAIN_ID
+	)
+	var dirt_coords := _find_full_terrain_tile(
+		runtime_tile_set, GROUND_ATLAS_SOURCE_ID, DIRT_TERRAIN_ID
+	)
+	var water_coords := _find_full_terrain_tile(
+		runtime_tile_set, WATER_ATLAS_SOURCE_ID, WATER_TERRAIN_ID
+	)
+	if grass_coords == Vector2i(-1, -1) or dirt_coords == Vector2i(-1, -1) or water_coords == Vector2i(-1, -1):
+		push_error("Starter Village TileSet is missing a full grass, dirt, or water fill tile.")
+		return false
+
+	ground_layer.tile_set = runtime_tile_set
+	terrain_layer.tile_set = runtime_tile_set
+	ground_layer.clear()
+	terrain_layer.clear()
+
+	var width := int(layout.get("width", 0))
+	var height := int(layout.get("height", 0))
+	var cells: Array = layout.get("cells", [])
+	var path_cells: Array[Vector2i] = []
+	var water_cells: Array[Vector2i] = []
+	for y in range(height):
+		for x in range(width):
+			var point := Vector2i(x, y)
+			# Every location gets real grass beneath the terrain and prop layers.
+			ground_layer.set_cell(point, GROUND_ATLAS_SOURCE_ID, grass_coords)
+			match _cell(cells, point):
+				PATH:
+					path_cells.append(point)
+					terrain_layer.set_cell(point, GROUND_ATLAS_SOURCE_ID, dirt_coords)
+				WATER:
+					water_cells.append(point)
+					terrain_layer.set_cell(point, WATER_ATLAS_SOURCE_ID, water_coords)
+
+	# Warm dirt is terrain 1. Terrain 2 is the grey stone path and is not used.
+	terrain_layer.set_cells_terrain_connect(
+		path_cells, TILESET_TERRAIN_SET, DIRT_TERRAIN_ID
+	)
+	terrain_layer.set_cells_terrain_connect(
+		water_cells, TILESET_TERRAIN_SET, WATER_TERRAIN_ID
+	)
+	return true
+
+
+static func find_full_terrain_tile(
+	tile_set: TileSet,
+	source_id: int,
+	terrain_id: int
+) -> Vector2i:
+	return _find_full_terrain_tile(tile_set, source_id, terrain_id)
+
+
+static func _find_full_terrain_tile(
+	tile_set: TileSet,
+	source_id: int,
+	terrain_id: int
+) -> Vector2i:
+	if not tile_set.has_source(source_id):
+		return Vector2i(-1, -1)
+	var atlas_source := tile_set.get_source(source_id) as TileSetAtlasSource
+	if atlas_source == null:
+		return Vector2i(-1, -1)
+	var corner_bits := [
+		TileSet.CELL_NEIGHBOR_TOP_LEFT_CORNER,
+		TileSet.CELL_NEIGHBOR_TOP_RIGHT_CORNER,
+		TileSet.CELL_NEIGHBOR_BOTTOM_LEFT_CORNER,
+		TileSet.CELL_NEIGHBOR_BOTTOM_RIGHT_CORNER
+	]
+	for tile_index in range(atlas_source.get_tiles_count()):
+		var atlas_coords: Vector2i = atlas_source.get_tile_id(tile_index)
+		var tile_data := atlas_source.get_tile_data(atlas_coords, 0)
+		if tile_data == null:
+			continue
+		if tile_data.get_terrain_set() != TILESET_TERRAIN_SET or tile_data.get_terrain() != terrain_id:
+			continue
+		var full_fill := true
+		for corner_bit in corner_bits:
+			if (
+				not tile_data.is_valid_terrain_peering_bit(corner_bit)
+				or tile_data.get_terrain_peering_bit(corner_bit) != terrain_id
+			):
+				full_fill = false
+				break
+		if full_fill:
+			return atlas_coords
+	return Vector2i(-1, -1)
+
+
+static func _make_grid(width: int, height: int) -> Array:
+	var cells: Array = []
+	for y in range(height):
+		var row := PackedStringArray()
+		row.resize(width)
+		for x in range(width):
+			row[x] = GRASS
+		cells.append(row)
+	return cells
+
+
+static func _make_exit_specs(
+	requested_exits: Array,
+	width: int,
+	height: int,
+	border_width: int,
+	rng: RandomNumberGenerator
+) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var seen: Dictionary = {}
+	for direction_value in requested_exits:
+		var direction := str(direction_value).to_lower()
+		if not ["north", "south", "east", "west"].has(direction) or seen.has(direction):
+			continue
+		seen[direction] = true
+		var position := Vector2i.ZERO
+		match direction:
+			"north":
+				position = Vector2i(
+					clampi(int(width / 2) + rng.randi_range(-5, 5), border_width + 2, width - border_width - 3),
+					0
+				)
+			"south":
+				position = Vector2i(
+					clampi(int(width / 2) + rng.randi_range(-5, 5), border_width + 2, width - border_width - 3),
+					height - 1
+				)
+			"east":
+				position = Vector2i(
+					width - 1,
+					clampi(int(height / 2) + rng.randi_range(-4, 4), border_width + 2, height - border_width - 3)
+				)
+			"west":
+				position = Vector2i(
+					0,
+					clampi(int(height / 2) + rng.randi_range(-4, 4), border_width + 2, height - border_width - 3)
+				)
+		result.append({
+			"direction": direction,
+			"position": position,
+			"center": position.x if direction in ["north", "south"] else position.y
+		})
+	if result.is_empty():
+		result.append({
+			"direction": "north",
+			"position": Vector2i(int(width / 2), 0),
+			"center": int(width / 2)
+		})
+	return result
+
+
+static func _paint_forest_border(
+	cells: Array,
+	width: int,
+	height: int,
+	border_width: int,
+	exit_specs: Array[Dictionary]
+) -> Array[Vector2i]:
+	var tree_positions: Array[Vector2i] = []
+	for y in range(height):
+		for x in range(width):
+			if x >= border_width and y >= border_width and x < width - border_width and y < height - border_width:
+				continue
+			var point := Vector2i(x, y)
+			if _is_exit_gap(point, exit_specs, width, height, border_width):
+				continue
+			cells[y][x] = FOREST
+			# Staggered tree crowns fill the border densely without a rigid grid.
+			if posmod(x + y, 2) == 0 or posmod(x - y, 5) == 0:
+				tree_positions.append(point)
+	return tree_positions
+
+
+static func _is_exit_gap(
+	point: Vector2i,
+	exit_specs: Array[Dictionary],
+	width: int,
+	height: int,
+	border_width: int
+) -> bool:
+	for exit_spec in exit_specs:
+		var position: Vector2i = exit_spec["position"]
+		match str(exit_spec["direction"]):
+			"north":
+				if point.y < border_width and abs(point.x - position.x) <= 1:
+					return true
+			"south":
+				if point.y >= height - border_width and abs(point.x - position.x) <= 1:
+					return true
+			"east":
+				if point.x >= width - border_width and abs(point.y - position.y) <= 1:
+					return true
+			"west":
+				if point.x < border_width and abs(point.y - position.y) <= 1:
+					return true
+	return false
+
+static func _place_house(
+	cells: Array,
+	width: int,
+	height: int,
+	border_width: int
+) -> Dictionary:
+	var house_size := Vector2i(6, 5)
+	var house_x := clampi(int(width * 0.24), border_width + 4, width - border_width - house_size.x - 4)
+	var house_y := clampi(
+		height - border_width - house_size.y - 8,
+		border_width + 3,
+		height - border_width - house_size.y - 3
+	)
+	var house_rect := Rect2i(house_x, house_y, house_size.x, house_size.y)
+	for y in range(house_rect.position.y, house_rect.end.y):
+		for x in range(house_rect.position.x, house_rect.end.x):
+			cells[y][x] = HOUSE
+	var door := Vector2i(house_rect.position.x + int(house_size.x / 2), house_rect.end.y)
+	cells[door.y][door.x] = PATH
+	return {
+		"rect": house_rect,
+		"size": house_size,
+		"door": door,
+		"door_direction": "south"
+	}
+
+
+static func _find_path(
+	cells: Array,
+	start: Vector2i,
+	goal: Vector2i,
+	width: int,
+	height: int,
+	rng: RandomNumberGenerator,
+	avoid_existing_path: bool
+) -> Array[Vector2i]:
+	if not _in_bounds(start, width, height) or not _in_bounds(goal, width, height):
+		return []
+	var frontier: Array[Vector2i] = [start]
+	var came_from: Dictionary = {}
+	var came_direction: Dictionary = {}
+	var costs: Dictionary = {start: 0.0}
+	var priorities: Dictionary = {start: _manhattan(start, goal)}
+	var closed: Dictionary = {}
+
+	while not frontier.is_empty():
+		var best_index := 0
+		for index in range(1, frontier.size()):
+			if float(priorities.get(frontier[index], INF)) < float(priorities.get(frontier[best_index], INF)):
+				best_index = index
+		var current: Vector2i = frontier.pop_at(best_index)
+		if current == goal:
+			return _reconstruct_path(came_from, start, goal)
+		closed[current] = true
+		for direction in _shuffled_directions(rng):
+			var neighbor: Vector2i = current + direction
+			if not _in_bounds(neighbor, width, height) or closed.has(neighbor):
+				continue
+			var type := _cell(cells, neighbor)
+			if type in [FOREST, HOUSE, WATER, PROP, TALL_GRASS]:
+				continue
+			var movement_cost := 1.0
+			if type == PATH and avoid_existing_path and neighbor != goal:
+				movement_cost += 5.0
+			var previous_direction: Vector2i = came_direction.get(current, Vector2i.ZERO)
+			if previous_direction != Vector2i.ZERO and previous_direction != direction:
+				movement_cost += 1.15
+			var tentative := float(costs[current]) + movement_cost + rng.randf_range(0.0, 0.08)
+			if tentative >= float(costs.get(neighbor, INF)):
+				continue
+			came_from[neighbor] = current
+			came_direction[neighbor] = direction
+			costs[neighbor] = tentative
+			priorities[neighbor] = tentative + _manhattan(neighbor, goal)
+			if not frontier.has(neighbor):
+				frontier.append(neighbor)
+	return []
+
+
+static func _reconstruct_path(
+	came_from: Dictionary,
+	start: Vector2i,
+	goal: Vector2i
+) -> Array[Vector2i]:
+	var path: Array[Vector2i] = [goal]
+	var current := goal
+	while current != start:
+		if not came_from.has(current):
+			return []
+		current = came_from[current]
+		path.push_front(current)
+	return path
+
+
+static func _shuffled_directions(rng: RandomNumberGenerator) -> Array[Vector2i]:
+	var result: Array[Vector2i] = CARDINAL_DIRECTIONS.duplicate()
+	for index in range(result.size() - 1, 0, -1):
+		var swap_index := rng.randi_range(0, index)
+		var temporary := result[index]
+		result[index] = result[swap_index]
+		result[swap_index] = temporary
+	return result
+
+
+static func _create_route_loops(
+	cells: Array,
+	main_connections: Array,
+	width: int,
+	height: int,
+	rng: RandomNumberGenerator,
+	target_count: int
+) -> Array[Array]:
+	var loops: Array[Array] = []
+	if target_count <= 0 or main_connections.is_empty():
+		return loops
+	var source_path: Array = main_connections[0]["cells"]
+	if source_path.size() < 20:
+		return loops
+	for loop_index in range(target_count):
+		for attempt in range(32):
+			var first_index := rng.randi_range(int(source_path.size() * 0.18), int(source_path.size() * 0.38))
+			var second_index := rng.randi_range(int(source_path.size() * 0.62), int(source_path.size() * 0.84))
+			var start: Vector2i = source_path[first_index]
+			var finish: Vector2i = source_path[second_index]
+			var side := -1 if rng.randi_range(0, 1) == 0 else 1
+			var midpoint := Vector2i(
+				int((start.x + finish.x) / 2) + side * rng.randi_range(8, 13),
+				int((start.y + finish.y) / 2) + rng.randi_range(-5, 5)
+			)
+			midpoint.x = clampi(midpoint.x, 3, width - 4)
+			midpoint.y = clampi(midpoint.y, 3, height - 4)
+			if _cell(cells, midpoint) != GRASS:
+				continue
+			var first_segment := _find_path(
+				cells, start, midpoint, width, height, rng, true
+			)
+			if first_segment.size() < 5:
+				continue
+
+			# Temporarily reserve the first arc so the return arc does not simply
+			# retrace it. Restore only newly painted cells if the loop cannot finish.
+			var original_path: Dictionary = {}
+			for point in _collect_cells(cells, PATH, width, height):
+				original_path[point] = true
+			_paint_path(cells, first_segment, width, height, 3)
+			var second_segment := _find_path(
+				cells, midpoint, finish, width, height, rng, true
+			)
+			if second_segment.size() < 5:
+				for point in _collect_cells(cells, PATH, width, height):
+					if not original_path.has(point):
+						cells[point.y][point.x] = GRASS
+				continue
+
+			_paint_path(cells, second_segment, width, height, 3)
+			var full_loop: Array[Vector2i] = first_segment.duplicate()
+			for point in second_segment:
+				if full_loop.is_empty() or full_loop[full_loop.size() - 1] != point:
+					full_loop.append(point)
+			loops.append(full_loop)
+			break
+	return loops
+
+static func _paint_path(
+	cells: Array,
+	path: Array[Vector2i],
+	width: int,
+	height: int,
+	brush_width: int
+) -> void:
+	var radius := int((brush_width - 1) / 2)
+	for point in path:
+		for offset_y in range(-radius, radius + 1):
+			for offset_x in range(-radius, radius + 1):
+				var target := point + Vector2i(offset_x, offset_y)
+				if not _in_bounds(target, width, height):
+					continue
+				var type := _cell(cells, target)
+				if type in [HOUSE, FOREST, WATER, PROP, TALL_GRASS]:
+					continue
+				cells[target.y][target.x] = PATH
+
+
+static func _place_pond(
+	cells: Array,
+	width: int,
+	height: int,
+	house: Dictionary,
+	rng: RandomNumberGenerator
+) -> Dictionary:
+	var path_cells := _collect_cells(cells, PATH, width, height)
+	for attempt in range(120):
+		var center := Vector2i(
+			rng.randi_range(7, width - 8),
+			rng.randi_range(7, height - 8)
+		)
+		var radius_x := rng.randi_range(4, 6)
+		var radius_y := rng.randi_range(3, 4)
+		var blob := _make_pond_blob(center, radius_x, radius_y, rng)
+		if blob.size() < 12:
+			continue
+		var valid := true
+		for point in blob:
+			if not _in_bounds(point, width, height) or _cell(cells, point) != GRASS:
+				valid = false
+				break
+			if _nearest_path_distance(point, path_cells) < 2.5:
+				valid = false
+				break
+			if _distance_to_rect(point, house["rect"]) < 2.5:
+				valid = false
+				break
+		if not valid:
+			continue
+		for point in blob:
+			cells[point.y][point.x] = WATER
+		return {
+			"center": center,
+			"radius": Vector2i(radius_x, radius_y),
+			"cells": blob
+		}
+	return {}
+
+
+static func _place_tall_grass(
+	cells: Array,
+	width: int,
+	height: int,
+	house: Dictionary,
+	pond_cells: Array[Vector2i],
+	target_count: int,
+	rng: RandomNumberGenerator
+) -> Array[Dictionary]:
+	var patches: Array[Dictionary] = []
+	var path_cells := _collect_cells(cells, PATH, width, height)
+	for patch_index in range(target_count):
+		for attempt in range(160):
+			var center := Vector2i(
+				rng.randi_range(7, width - 8),
+				rng.randi_range(6, height - 7)
+			)
+			var radius_x := rng.randi_range(3, 5)
+			var radius_y := rng.randi_range(2, 3)
+			var distance_to_path := _nearest_path_distance(center, path_cells)
+			if distance_to_path < 2.0 or distance_to_path > 8.0:
+				continue
+			var blob := _make_organic_blob(center, radius_x, radius_y, rng)
+			if blob.size() < 8:
+				continue
+			var valid := true
+			for point in blob:
+				if not _in_bounds(point, width, height) or _cell(cells, point) != GRASS:
+					valid = false
+					break
+				if _distance_to_rect(point, house["rect"]) < 2.0:
+					valid = false
+					break
+				if not pond_cells.is_empty() and _nearest_path_distance(point, pond_cells) < 1.5:
+					valid = false
+					break
+			if not valid:
+				continue
+			for point in blob:
+				cells[point.y][point.x] = TALL_GRASS
+			patches.append({
+				"center": center,
+				"radius": Vector2i(radius_x, radius_y),
+				"cells": blob,
+				"encounter_zone": true
+			})
+			break
+	return patches
+
+
+static func _make_pond_blob(
+	center: Vector2i,
+	radius_x: int,
+	radius_y: int,
+	rng: RandomNumberGenerator
+) -> Array[Vector2i]:
+	# Vary the shoreline by angle instead of adding independent square-cell noise.
+	# The two-, three-, and five-lobed waves keep the outline asymmetric and soft.
+	var phase_two := rng.randf_range(0.0, TAU)
+	var phase_three := rng.randf_range(0.0, TAU)
+	var phase_five := rng.randf_range(0.0, TAU)
+	var cove_angle := rng.randf_range(0.0, TAU)
+	var blob: Dictionary = {}
+
+	for y in range(center.y - radius_y - 1, center.y + radius_y + 2):
+		for x in range(center.x - radius_x - 1, center.x + radius_x + 2):
+			var nx := float(x - center.x) / float(radius_x)
+			var ny := float(y - center.y) / float(radius_y)
+			var angle := atan2(ny, nx)
+			var normalized_distance := sqrt(nx * nx + ny * ny)
+			var shoreline_wave := (
+				0.17 * sin(angle * 2.0 + phase_two)
+				+ 0.12 * sin(angle * 3.0 + phase_three)
+				+ 0.07 * sin(angle * 5.0 + phase_five)
+			)
+			# A shallow, broad indentation gives the pond a natural inlet rather
+			# than a uniformly oval or rectangular perimeter.
+			var cove_alignment := maxf(0.0, cos(angle - cove_angle))
+			var cove := 0.14 * pow(cove_alignment, 8.0)
+			var shoreline_jitter := rng.randf_range(-0.035, 0.035)
+			var shoreline_radius := 1.0 + shoreline_wave - cove + shoreline_jitter
+			if normalized_distance <= shoreline_radius:
+				blob[Vector2i(x, y)] = true
+
+	blob[center] = true
+
+	# One majority pass removes tiny teeth while preserving broad coves and lobes.
+	var smoothed_blob: Dictionary = {}
+	for y in range(center.y - radius_y - 1, center.y + radius_y + 2):
+		for x in range(center.x - radius_x - 1, center.x + radius_x + 2):
+			var point := Vector2i(x, y)
+			var neighbors := 0
+			for offset in NEIGHBOR_OFFSETS:
+				if blob.has(point + offset):
+					neighbors += 1
+			var was_inside := blob.has(point)
+			if point == center or (was_inside and neighbors >= 3) or (not was_inside and neighbors >= 6):
+				smoothed_blob[point] = true
+
+	var result: Array[Vector2i] = []
+	for key in smoothed_blob.keys():
+		result.append(key)
+	result.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
+		if a.y == b.y:
+			return a.x < b.x
+		return a.y < b.y
+	)
+	return result
+
+
+static func _make_organic_blob(
+	center: Vector2i,
+	radius_x: int,
+	radius_y: int,
+	rng: RandomNumberGenerator
+) -> Array[Vector2i]:
+	var blob: Dictionary = {}
+	for y in range(center.y - radius_y, center.y + radius_y + 1):
+		for x in range(center.x - radius_x, center.x + radius_x + 1):
+			var nx := float(x - center.x) / float(radius_x)
+			var ny := float(y - center.y) / float(radius_y)
+			var edge_noise := rng.randf_range(-0.16, 0.12)
+			if nx * nx + ny * ny <= 1.0 + edge_noise:
+				blob[Vector2i(x, y)] = true
+	blob[center] = true
+
+	# Two small cellular-automata smoothing passes remove jagged single-cell edges.
+	for pass_index in range(2):
+		var next_blob: Dictionary = {}
+		for key in blob.keys():
+			var point: Vector2i = key
+			var neighbors := 0
+			for offset in NEIGHBOR_OFFSETS:
+				if blob.has(point + offset):
+					neighbors += 1
+			if neighbors >= 2 or point == center:
+				next_blob[point] = true
+		blob = next_blob
+		blob[center] = true
+
+	var result: Array[Vector2i] = []
+	for key in blob.keys():
+		result.append(key)
+	result.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
+		if a.y == b.y:
+			return a.x < b.x
+		return a.y < b.y
+	)
+	return result
+
+
+static func _place_fenced_yard(
+	cells: Array,
+	width: int,
+	height: int,
+	house_door: Vector2i,
+	exit_specs: Array[Dictionary],
+	path_cells: Array[Vector2i],
+	rng: RandomNumberGenerator,
+	props: Array[Dictionary]
+) -> Array[Array]:
+	var runs: Array[Array] = []
+	for attempt in range(100):
+		var center := Vector2i(
+			rng.randi_range(10, width - 11),
+			rng.randi_range(9, height - 10)
+		)
+		if _nearest_path_distance(center, path_cells) > 9.0:
+			continue
+		var half_width := rng.randi_range(2, 3)
+		var half_height := rng.randi_range(2, 3)
+		var left := center.x - half_width
+		var right := center.x + half_width
+		var top := center.y - half_height
+		var bottom := center.y + half_height
+		var fence_positions: Array[Vector2i] = []
+		for x in range(left, right + 1):
+			fence_positions.append(Vector2i(x, top))
+			fence_positions.append(Vector2i(x, bottom))
+		for y in range(top + 1, bottom):
+			fence_positions.append(Vector2i(left, y))
+			fence_positions.append(Vector2i(right, y))
+		# Remove a centered gate from the lower fence while retaining connected runs.
+		var gate := Vector2i(center.x, bottom)
+		fence_positions.erase(gate)
+		var valid := true
+		for point in fence_positions:
+			if not _valid_prop_cell(cells, point, width, height, house_door, exit_specs, props):
+				valid = false
+				break
+		if not valid:
+			continue
+		var run_id := "yard_%d" % runs.size()
+		var run: Array[Vector2i] = []
+		for point in fence_positions:
+			var is_corner := (
+				(point.x == left or point.x == right)
+				and (point.y == top or point.y == bottom)
+			)
+			var orientation := "corner" if is_corner else (
+				"horizontal" if point.y == top or point.y == bottom else "vertical"
+			)
+			_add_prop(cells, props, point, "fence", run_id, orientation)
+			run.append(point)
+		runs.append(run)
+		break
+	return runs
+
+
+static func _place_scattered_props(
+	cells: Array,
+	width: int,
+	height: int,
+	house_door: Vector2i,
+	exit_specs: Array[Dictionary],
+	path_cells: Array[Vector2i],
+	rng: RandomNumberGenerator,
+	props: Array[Dictionary]
+) -> void:
+	var requests := [
+		{"type": "bush", "count": 5},
+		{"type": "rock", "count": 3},
+		{"type": "flower_cluster", "count": 4},
+		{"type": "bench", "count": 1},
+		{"type": "signpost", "count": 1}
+	]
+	for request in requests:
+		var placed := 0
+		for attempt in range(100):
+			if placed >= int(request["count"]):
+				break
+			var point := Vector2i(
+				rng.randi_range(3, width - 4),
+				rng.randi_range(3, height - 4)
+			)
+			if _nearest_path_distance(point, path_cells) > 8.0:
+				continue
+			if not _valid_prop_cell(cells, point, width, height, house_door, exit_specs, props):
+				continue
+			_add_prop(cells, props, point, str(request["type"]))
+			placed += 1
+
+
+static func _valid_prop_cell(
+	cells: Array,
+	point: Vector2i,
+	width: int,
+	height: int,
+	house_door: Vector2i,
+	exit_specs: Array[Dictionary],
+	props: Array[Dictionary]
+) -> bool:
+	if not _in_bounds(point, width, height) or _cell(cells, point) != GRASS:
+		return false
+	if _chebyshev_distance(point, house_door) <= 2:
+		return false
+	for exit_spec in exit_specs:
+		if _chebyshev_distance(point, exit_spec["position"]) <= 2:
+			return false
+	for existing in props:
+		if _distance_between(point, existing["position"]) < 2.5:
+			return false
+	return true
+
+
+static func _add_prop(
+	cells: Array,
+	props: Array[Dictionary],
+	point: Vector2i,
+	prop_type: String,
+	run_id: String = "",
+	orientation: String = ""
+) -> void:
+	cells[point.y][point.x] = PROP
+	props.append({
+		"type": prop_type,
+		"position": point,
+		"run_id": run_id,
+		"orientation": orientation
+	})
+
+
+static func _place_water_props(
+	pond_cells: Array[Vector2i],
+	rng: RandomNumberGenerator
+) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if pond_cells.is_empty():
+		return result
+	var sorted_cells := pond_cells.duplicate()
+	sorted_cells.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
+		if a.y == b.y:
+			return a.x < b.x
+		return a.y < b.y
+	)
+	var center: Vector2i = sorted_cells[int(sorted_cells.size() / 2)]
+	result.append({"type": "duck", "position": center})
+	if sorted_cells.size() >= 8:
+		var first_index := rng.randi_range(0, int(sorted_cells.size() / 3))
+		var last_index := rng.randi_range(int(sorted_cells.size() * 2 / 3), sorted_cells.size() - 1)
+		result.append({"type": "lily_pad", "position": sorted_cells[first_index]})
+		result.append({"type": "lily_pad", "position": sorted_cells[last_index]})
+	return result
+
+
+static func _place_trainer_spawns(
+	cells: Array,
+	path_cells: Array[Vector2i],
+	width: int,
+	height: int,
+	target_count: int,
+	house_door: Vector2i,
+	exit_specs: Array[Dictionary],
+	rng: RandomNumberGenerator
+) -> Array[Vector2i]:
+	var result: Array[Vector2i] = []
+	for attempt in range(180):
+		if result.size() >= target_count:
+			break
+		if path_cells.is_empty():
+			break
+		var anchor: Vector2i = path_cells[rng.randi_range(0, path_cells.size() - 1)]
+		var offset := CARDINAL_DIRECTIONS[rng.randi_range(0, CARDINAL_DIRECTIONS.size() - 1)]
+		var candidate := anchor + offset * rng.randi_range(3, 5)
+		if not _in_bounds(candidate, width, height) or _cell(cells, candidate) != GRASS:
+			continue
+		if _distance_between(candidate, house_door) <= 2.0:
+			continue
+		var too_close := false
+		for exit_spec in exit_specs:
+			if _distance_between(candidate, exit_spec["position"]) <= 2.0:
+				too_close = true
+				break
+		if too_close:
+			continue
+		for existing in result:
+			if _distance_between(candidate, existing) < 7.0:
+				too_close = true
+				break
+		if not too_close:
+			result.append(candidate)
+	return result
+
+
+static func _collect_cells(
+	cells: Array,
+	cell_type: String,
+	width: int,
+	height: int
+) -> Array[Vector2i]:
+	var result: Array[Vector2i] = []
+	for y in range(height):
+		for x in range(width):
+			if _cell(cells, Vector2i(x, y)) == cell_type:
+				result.append(Vector2i(x, y))
+	return result
+
+
+static func _count_cells(cells: Array, cell_type: String, width: int, height: int) -> int:
+	var count := 0
+	for y in range(height):
+		for x in range(width):
+			if _cell(cells, Vector2i(x, y)) == cell_type:
+				count += 1
+	return count
+
+
+static func _flood_path(
+	cells: Array,
+	start: Vector2i,
+	width: int,
+	height: int
+) -> Array[Vector2i]:
+	var reachable: Array[Vector2i] = []
+	if not _in_bounds(start, width, height) or _cell(cells, start) != PATH:
+		return reachable
+	var visited: Dictionary = {start: true}
+	var queue: Array[Vector2i] = [start]
+	var queue_index := 0
+	while queue_index < queue.size():
+		var current := queue[queue_index]
+		queue_index += 1
+		reachable.append(current)
+		for direction in CARDINAL_DIRECTIONS:
+			var neighbor: Vector2i = current + direction
+			if not _in_bounds(neighbor, width, height):
+				continue
+			if visited.has(neighbor) or _cell(cells, neighbor) != PATH:
+				continue
+			visited[neighbor] = true
+			queue.append(neighbor)
+	return reachable
+
+
+static func _exit_gap_is_clear(
+	exit_spec: Dictionary,
+	cells: Array,
+	width: int,
+	height: int,
+	border_width: int
+) -> bool:
+	var position: Vector2i = exit_spec["position"]
+	var direction := str(exit_spec["direction"])
+	for offset in range(-1, 2):
+		for depth in range(border_width):
+			var point := position
+			match direction:
+				"north":
+					point.x += offset
+					point.y = depth
+				"south":
+					point.x += offset
+					point.y = height - 1 - depth
+				"east":
+					point.y += offset
+					point.x = width - 1 - depth
+				"west":
+					point.y += offset
+					point.x = depth
+			if not _in_bounds(point, width, height) or _cell(cells, point) == FOREST:
+				return false
+	return true
+
+static func _nearest_path_distance(point: Vector2i, path_cells: Array) -> float:
+	if path_cells.is_empty():
+		return INF
+	var nearest := INF
+	for path_point in path_cells:
+		nearest = minf(nearest, _distance_between(point, path_point))
+	return nearest
+
+
+static func _distance_to_rect(point: Vector2i, rect: Rect2i) -> float:
+	if rect.size == Vector2i.ZERO:
+		return INF
+	var nearest_x := clampi(point.x, rect.position.x, rect.end.x - 1)
+	var nearest_y := clampi(point.y, rect.position.y, rect.end.y - 1)
+	return _distance_between(point, Vector2i(nearest_x, nearest_y))
+
+
+static func _distance_between(first: Vector2i, second: Vector2i) -> float:
+	return Vector2(first).distance_to(Vector2(second))
+
+
+static func _chebyshev_distance(first: Vector2i, second: Vector2i) -> int:
+	return maxi(abs(first.x - second.x), abs(first.y - second.y))
+
+
+static func _manhattan(first: Vector2i, second: Vector2i) -> float:
+	return float(abs(first.x - second.x) + abs(first.y - second.y))
+
+
+static func _cell(cells: Array, point: Vector2i) -> String:
+	return str(cells[point.y][point.x])
+
+
+static func _in_bounds(point: Vector2i, width: int, height: int) -> bool:
+	return point.x >= 0 and point.y >= 0 and point.x < width and point.y < height
